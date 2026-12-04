@@ -518,11 +518,18 @@ document.addEventListener('click', (e) => {
 (() => {
   const REPO = 'almiroca111/roca-mockups', TAG = 'QuickBooks', HK = 'rv-public-history:' + location.pathname
   const hist = () => { try { return JSON.parse(localStorage.getItem(HK) || '[]') } catch { return [] } }
-  const real = window.fetch.bind(window)
+  const real = window.fetch.bind(window), pub = {}
   window.fetch = async (url, opt) => {
     const u = String(url)
-    if (u.endsWith('/__review/state'))
-      return new Response(JSON.stringify({ mtime: 1, bar: '', version: 1, history: hist(), answers: [], lane: '', branch: '' }), { status: 200 })
+    if (u.endsWith('/__review/state')) {
+      // review-state.json is published with each new version (version, answers to his questions): read every 30 s.
+      if (!pub.at || Date.now() - pub.at > 30000) {
+        try { const r = await real('review-state.json?t=' + Date.now(), { cache: 'no-store' }); if (r.ok) pub.s = await r.json() } catch {}
+        pub.at = Date.now()
+      }
+      const st = pub.s || { version: 1, answers: [] }
+      return new Response(JSON.stringify({ mtime: st.version, bar: '', version: st.version, history: hist(), answers: st.answers || [], lane: '', branch: '' }), { status: 200 })
+    }
     if (u.endsWith('/__review/submit')) {
       const f = JSON.parse(opt.body), it = f.items[0]
       const word = it.verdict === 'approve' ? 'Aprobado' : it.verdict === 'reject' ? 'Rechazado' : it.verdict === 'opinion' ? 'Pregunta' : 'Cambios'
@@ -532,7 +539,7 @@ document.addEventListener('click', (e) => {
         `\n\n— ${it.item}${it.option ? ' · opción ' + it.option : ''} · ${f.context || ''}`
       const title = `[${TAG}] ${word} · ${it.item}${it.option ? ' (opción ' + it.option + ')' : ''}`
       window.open(`https://github.com/${REPO}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`, '_blank', 'noopener')
-      const h = hist(); h.push({ ...it, images: [], version: 1 }); localStorage.setItem(HK, JSON.stringify(h))
+      const h = hist(); h.push({ ...it, images: [], version: (pub.s && pub.s.version) || 1 }); localStorage.setItem(HK, JSON.stringify(h))
       return new Response('{"ok":true}', { status: 200 })
     }
     return real(url, opt)
