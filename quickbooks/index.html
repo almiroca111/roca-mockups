@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BildKor · Nómina a QuickBooks Desktop — propuesta</title>
+<style>
+  :root { --hdr: 0px; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Plus Jakarta Sans", system-ui, -apple-system, Segoe UI, sans-serif; background: #e9ebef; color: #1d211c; }
+  .top { position: sticky; top: 0; z-index: 50; background: #1d211c; color: #f1efe9; padding: 10px 18px; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+  .top h1 { font-size: 14px; margin: 0 10px 0 0; font-weight: 700; }
+  .tabs { display: flex; gap: 4px; flex-wrap: wrap; }
+  .tabs button { background: transparent; color: #c9cbc2; border: 1px solid #3f433a; border-radius: 7px; padding: 5px 10px; font: inherit; font-size: 12.5px; cursor: pointer; }
+  .tabs button.on { background: #db5b23; border-color: #db5b23; color: #fff; }
+  .sub { position: sticky; z-index: 40; background: #f4f5f7; border-bottom: 1px solid #d9dde3; padding: 8px 18px; display: flex; gap: 18px; flex-wrap: wrap; align-items: center; font-size: 12.5px; }
+  .seg { display: inline-flex; border: 1px solid #d9dde3; border-radius: 7px; overflow: hidden; background: #fff; }
+  .seg button { border: 0; background: transparent; padding: 5px 11px; font: inherit; font-size: 12.5px; cursor: pointer; color: #555; }
+  .seg button.on { background: #1d211c; color: #fff; }
+  .seglabel { color: #76796e; margin-right: 6px; }
+  .pane { display: none; padding: 18px; }
+  .pane.on { display: block; }
+  .stage { display: flex; justify-content: center; }
+  .cap { text-align: center; font-size: 11.5px; color: #76796e; margin: 6px 0 0; }
+  .notes { max-width: 980px; margin: 26px auto 120px; background: #fff; border: 1px solid #d9dde3; border-radius: 10px; padding: 18px 22px; font-size: 13.5px; line-height: 1.55; }
+  .notes h3 { font-size: 14px; margin: 16px 0 6px; }
+  .notes h3:first-child { margin-top: 0; }
+  .notes ol { padding-left: 20px; }
+  .notes blockquote { margin: 6px 0; padding: 6px 12px; border-left: 3px solid #db5b23; background: #faf6f3; font-size: 12.5px; }
+  .new { outline: 2px dashed #db5b23; outline-offset: 3px; border-radius: 8px; }
+
+  /* ── the app, inside a frame ── */
+  .frame { --background:#f7f8fa; --foreground:#1d211c; --card:#fff; --primary:#db5b23; --secondary:#edf0f4; --muted:#e9ecf1; --border:#d9dde3; --ink2:#76796e;
+    --success:#3f7d58; --success-bg:#e7ede3; --success-text:#41684c; --warning-bg:#f5ecd6; --warning-text:#8a6d1f; --info-bg:#e4edf3; --info-text:#35576f; --danger:#c0503f; --danger-bg:#f6e3df;
+    background: var(--background); color: var(--foreground); border: 1px solid #c9ccd2; border-radius: 10px; overflow: hidden; font-size: 13px; box-shadow: 0 6px 24px rgba(0,0,0,.08); }
+  .frame.dark { --background:#1a1c19; --foreground:#f1efe9; --card:#282b26; --secondary:#2c2f2a; --muted:#2c2f2a; --border:#3f433a; --ink2:#a7a99f;
+    --success:#6fae86; --success-bg:#25302a; --success-text:#9cc7ab; --warning-bg:#332b18; --warning-text:#e6cf94; --info-bg:#1f2b34; --info-text:#a8c8de; --danger:#d2674f; --danger-bg:#3a2420; }
+  .computer { width: 1440px; min-height: 860px; display: grid; grid-template-columns: 232px 1fr; }
+  .phone { width: 390px; min-height: 844px; }
+  .side { background: var(--card); border-right: 1px solid var(--border); padding: 14px 10px; }
+  .brand { font-weight: 800; color: var(--primary); font-size: 19px; letter-spacing: -.3px; padding: 2px 8px 12px; }
+  .side .grp { font-size: 10.5px; text-transform: none; color: var(--ink2); font-weight: 700; padding: 10px 8px 4px; }
+  .side a { display: flex; gap: 8px; align-items: center; padding: 6px 8px; border-radius: 7px; color: var(--foreground); text-decoration: none; font-size: 13px; }
+  .side a.on { background: var(--secondary); font-weight: 600; }
+  .side svg { width: 15px; height: 15px; color: var(--ink2); }
+  .appbar { height: 51px; border-bottom: 1px solid var(--border); background: var(--card); display: flex; align-items: center; justify-content: space-between; padding: 0 18px; font-size: 12.5px; color: var(--ink2); }
+  .mbar { height: 52px; border-bottom: 1px solid var(--border); background: var(--card); display: flex; align-items: center; justify-content: space-between; padding: 0 14px; }
+  .mbar .brand { padding: 0; font-size: 17px; }
+  .main { padding: 22px; }
+  .wrap { max-width: 768px; margin: 0 auto; }
+  .wrap.wide { max-width: 1100px; }
+  .phone .main { padding: 14px; }
+  h2.t { margin: 0; display: flex; gap: 8px; align-items: center; font-size: 17px; font-weight: 600; }
+  h2.t svg { width: 18px; height: 18px; color: var(--primary); }
+  .intro { margin: 4px 0 14px; color: var(--ink2); font-size: 12.5px; line-height: 1.5; }
+  .ttabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border); margin-bottom: 14px; overflow-x: auto; }
+  .ttabs span { padding: 8px 12px; font-size: 13px; color: var(--ink2); border-bottom: 2px solid transparent; margin-bottom: -1px; white-space: nowrap; font-weight: 500; cursor: pointer; }
+  .ttabs span.on { color: var(--primary); border-color: var(--primary); }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 12px; }
+  .frame svg { width: 15px; height: 15px; flex-shrink: 0; }
+  .card h3 svg { width: 16px; height: 16px; color: var(--primary); }
+  .card h3 { margin: 0 0 4px; font-size: 14.5px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+  .muted { color: var(--ink2); }
+  .small { font-size: 12px; line-height: 1.5; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 13px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); color: var(--foreground); font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; }
+  .btn.pri { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .btn.ghost { border-color: transparent; background: transparent; }
+  .btn.danger { color: var(--danger); }
+  .btn svg { width: 15px; height: 15px; }
+  .steps { list-style: none; margin: 10px 0 0; padding: 0; }
+  .steps li { display: grid; grid-template-columns: 26px 1fr; gap: 10px; padding: 10px 0; border-top: 1px solid var(--border); }
+  .steps li:first-child { border-top: 0; }
+  .num { width: 24px; height: 24px; border-radius: 50%; background: var(--secondary); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px; }
+  .path { display: inline-block; background: var(--secondary); border-radius: 6px; padding: 2px 7px; font-weight: 600; font-size: 12px; margin: 2px 0; }
+  .note { border-radius: 8px; padding: 9px 11px; font-size: 12px; line-height: 1.5; display: flex; gap: 8px; align-items: flex-start; }
+  .note svg { width: 15px; height: 15px; flex-shrink: 0; margin-top: 1px; }
+  .note.info { background: var(--info-bg); color: var(--info-text); }
+  .note.warn { background: var(--warning-bg); color: var(--warning-text); }
+  .note.ok { background: var(--success-bg); color: var(--success-text); }
+  .note.bad { background: var(--danger-bg); color: var(--danger); }
+  .note.grey { background: var(--muted); color: var(--ink2); }
+  .pill { display: inline-flex; align-items: center; gap: 4px; border-radius: 999px; padding: 2px 8px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+  .pill svg { width: 12px; height: 12px; }
+  .pill.ok { background: var(--success-bg); color: var(--success-text); }
+  .pill.warn { background: var(--warning-bg); color: var(--warning-text); }
+  .pill.info { background: var(--info-bg); color: var(--info-text); }
+  .pill.grey { background: var(--muted); color: var(--ink2); }
+  .pill.bad { background: var(--danger-bg); color: var(--danger); }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .switch { width: 36px; height: 20px; border-radius: 999px; background: var(--muted); position: relative; cursor: pointer; flex-shrink: 0; border: 1px solid var(--border); }
+  .switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.3); transition: left .15s; }
+  .switch.on { background: var(--primary); border-color: var(--primary); }
+  .switch.on::after { left: 18px; }
+  table.tb { width: 100%; border-collapse: collapse; font-size: 13px; }
+  table.tb th { text-align: left; font-size: 11.5px; color: var(--ink2); font-weight: 600; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+  table.tb td { padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+  table.tb tr:last-child td { border-bottom: 0; }
+  .sel { position: relative; }
+  .sel > button { width: 100%; min-width: 230px; height: 34px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); color: var(--foreground); font: inherit; font-size: 13px; text-align: left; padding: 0 30px 0 10px; cursor: pointer; position: relative; }
+  .sel > button.empty { color: var(--ink2); border-color: var(--warning-text); }
+  .sel > button::after { content: ""; position: absolute; right: 11px; top: 13px; width: 6px; height: 6px; border-right: 1.5px solid var(--ink2); border-bottom: 1.5px solid var(--ink2); transform: rotate(45deg); }
+  .menu { position: absolute; top: 38px; left: 0; right: 0; z-index: 20; background: var(--card); border: 1px solid var(--border); border-radius: 9px; box-shadow: 0 10px 28px rgba(0,0,0,.18); padding: 6px; display: none; }
+  .menu.open { display: block; }
+  .menu input { width: 100%; height: 32px; border: 1px solid var(--border); border-radius: 7px; background: var(--background); color: var(--foreground); padding: 0 9px 0 28px; font: inherit; font-size: 12.5px; margin-bottom: 5px; }
+  .menu .srch { position: relative; }
+  .menu .srch svg { position: absolute; left: 8px; top: 8px; width: 14px; height: 14px; color: var(--ink2); }
+  .menu .opts { max-height: 210px; overflow: auto; }
+  .menu .opt { padding: 6px 9px; border-radius: 6px; cursor: pointer; font-size: 12.5px; display: flex; justify-content: space-between; gap: 8px; }
+  .menu .opt:hover, .menu .opt.cur { background: var(--secondary); }
+  .menu .opt small { color: var(--ink2); }
+  .menu .grp { font-size: 10.5px; color: var(--ink2); padding: 5px 9px 2px; font-weight: 700; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 12px; }
+  .phone .kpis { grid-template-columns: 1fr; }
+  .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 11px 13px; }
+  .kpi .l { font-size: 11.5px; color: var(--ink2); }
+  .kpi .v { font-size: 19px; font-weight: 700; font-variant-numeric: tabular-nums; margin-top: 2px; }
+  .search { position: relative; }
+  .search input { width: 100%; height: 34px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); color: var(--foreground); padding: 0 10px 0 30px; font: inherit; font-size: 13px; }
+  .search svg { position: absolute; left: 9px; top: 10px; width: 14px; height: 14px; color: var(--ink2); }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0; }
+  .chip { border: 1px solid var(--border); background: var(--card); border-radius: 999px; padding: 4px 10px; font-size: 12px; cursor: pointer; color: var(--foreground); }
+  .chip.on { background: var(--foreground); color: var(--background); border-color: var(--foreground); }
+  .mcard { border: 1px solid var(--border); background: var(--card); border-radius: 10px; padding: 11px 12px; margin-bottom: 8px; }
+  .mcard .lab { font-size: 11px; color: var(--ink2); margin: 7px 0 3px; }
+  .tabular { font-variant-numeric: tabular-nums; }
+  .periodhead { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+  .fakeselect { height: 36px; min-width: 256px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); padding: 0 10px; display: flex; align-items: center; justify-content: space-between; font-size: 13px; }
+  .lock { display: inline-flex; gap: 5px; align-items: center; font-size: 12px; color: var(--ink2); }
+  .lock svg { width: 13px; height: 13px; }
+  .qbline { display: grid; grid-template-columns: 1fr auto; gap: 8px 12px; align-items: center; }
+  .phone .qbline { grid-template-columns: 1fr; }
+  .phone table.tb.reg { display: none; }
+  .reglist { display: none; }
+  .phone .reglist { display: block; }
+  .bar { height: 6px; background: var(--muted); border-radius: 99px; overflow: hidden; margin-top: 7px; }
+  .bar i { display: block; height: 100%; background: var(--success); }
+  .frame { position: relative; }
+  .veil { position: absolute; inset: 0; background: rgba(0,0,0,.38); z-index: 30; }
+  .win { position: absolute; z-index: 31; left: 50%; top: 70px; transform: translateX(-50%); width: 820px; max-height: calc(100% - 100px); display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 18px 50px rgba(0,0,0,.3); }
+  .drawer { position: absolute; z-index: 31; left: 0; right: 0; bottom: 0; top: 60px; display: flex; flex-direction: column; background: var(--card); border-radius: 16px 16px 0 0; box-shadow: 0 -10px 30px rgba(0,0,0,.25); }
+  .wbody { padding: 4px 16px 12px; overflow: auto; flex: 1; }
+  .wbody .card { box-shadow: none; }
+  .wfoot { border-top: 1px solid var(--border); padding: 10px 16px; display: flex; justify-content: flex-end; }
+  .tabsrow { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .fb { max-width: 980px; margin: 14px auto 0; background: #fff; border: 1px solid #d9dde3; border-radius: 10px; padding: 14px 18px; font-size: 13px; }
+  .notes .fb { margin: 12px 0 0; padding: 12px 0 0; border: 0; border-top: 1px solid #d9dde3; border-radius: 0; }
+  .fb h4 { margin: 0 0 8px; font-size: 13.5px; }
+  .fb textarea { width: 100%; min-height: 84px; border: 1px solid #d9dde3; border-radius: 8px; padding: 8px 10px; font: inherit; font-size: 13px; resize: vertical; }
+  .fb .fbsend { margin-top: 8px; background: #db5b23; color: #fff; border: 0; border-radius: 8px; height: 34px; padding: 0 14px; font: inherit; font-weight: 600; cursor: pointer; }
+  .fb .fbsend:disabled { opacity: .5; cursor: default; }
+  .fbnote { color: #76796e; font-size: 11.5px; margin: 6px 0 0; }
+  .notes .qs li { margin-bottom: 4px; }
+</style>
+</head>
+<body>
+<div class="top" id="top">
+  <h1>BildKor · Nómina a QuickBooks Desktop · propuesta para comentar</h1>
+  <div class="tabs" id="screens">
+    <button data-s="conectar" class="on">1 · Conectar</button>
+    <button data-s="partidas">2 · Partidas de nómina</button>
+    <button data-s="enlazar">3 · Personas y obras</button>
+    <button data-s="cerrar">4 · Al cerrar el período</button>
+  </div>
+</div>
+<div class="sub" id="sub">
+  <span><span class="seglabel">Pantalla</span><span class="seg" id="dev"><button data-v="computer" class="on">Computadora</button><button data-v="phone">Teléfono</button></span></span>
+  <span><span class="seglabel">Tema</span><span class="seg" id="theme"><button data-v="light" class="on">Claro</button><button data-v="dark">Oscuro</button></span></span>
+  <span id="stateWrap"></span>
+</div>
+
+<section class="pane on" id="p-conectar" data-review-section="1 · Conectar QuickBooks Desktop">
+  <div class="stage" id="st-conectar"></div><p class="cap" id="cap-conectar"></p><div class="fb" data-fb="1 · Conectar"><h4>¿Algo que cambiar o que falta en esta pantalla?</h4><textarea placeholder="Escribe aquí tu comentario…"></textarea><button class="fbsend">Enviar comentario</button><p class="fbnote">Se abre GitHub con tu comentario ya escrito; solo presiona «Submit new issue». Necesitas entrar con tu cuenta de GitHub.</p></div>
+</section>
+<section class="pane" id="p-partidas" data-review-section="2 · Partidas de nómina">
+  <div class="stage" id="st-partidas"></div><p class="cap" id="cap-partidas"></p><div class="fb" data-fb="2 · Partidas de nómina"><h4>¿Algo que cambiar o que falta en esta pantalla?</h4><textarea placeholder="Escribe aquí tu comentario…"></textarea><button class="fbsend">Enviar comentario</button><p class="fbnote">Se abre GitHub con tu comentario ya escrito; solo presiona «Submit new issue». Necesitas entrar con tu cuenta de GitHub.</p></div>
+</section>
+<section class="pane" id="p-enlazar" data-review-section="3 · Personas y obras">
+  <div class="stage" id="st-enlazar"></div><p class="cap" id="cap-enlazar"></p><div class="fb" data-fb="3 · Personas y obras"><h4>¿Algo que cambiar o que falta en esta pantalla?</h4><textarea placeholder="Escribe aquí tu comentario…"></textarea><button class="fbsend">Enviar comentario</button><p class="fbnote">Se abre GitHub con tu comentario ya escrito; solo presiona «Submit new issue». Necesitas entrar con tu cuenta de GitHub.</p></div>
+</section>
+<section class="pane" id="p-cerrar" data-review-section="4 · Al cerrar el período">
+  <div class="stage" id="st-cerrar"></div><p class="cap" id="cap-cerrar"></p><div class="fb" data-fb="4 · Al cerrar el período"><h4>¿Algo que cambiar o que falta en esta pantalla?</h4><textarea placeholder="Escribe aquí tu comentario…"></textarea><button class="fbsend">Enviar comentario</button><p class="fbnote">Se abre GitHub con tu comentario ya escrito; solo presiona «Submit new issue». Necesitas entrar con tu cuenta de GitHub.</p></div>
+</section>
+
+<div class="notes" id="notes">
+  <h3>1 · Quién lo pidió</h3>
+  <p><b>Rafito</b>, para la tarea 21 del MVP (el archivo de nómina para contabilidad): «En BuilderTrend lo podían subir automáticamente a QuickBooks Desktop… quisiera que hiciéramos lo mismo». Contabilidad nos mandó su lista de <b>partidas de nómina</b> de QuickBooks, su catálogo de cuentas y un ejemplo de «Descargar horas». <b>Allen</b> no es contable, así que antes de construir nada te pedimos que nos digas qué falta o qué está mal.</p>
+  <p class="muted" style="font-size:12px">Los nombres de personas y obras en esta página son inventados. Las partidas de nómina («Hourly - Jobs», «Hourly Vacation»…) son las que nos mandaron.</p>
+
+  <h3>2 · Qué queremos hacer</h3>
+  <p>Que las horas de cada período de nómina cerrado lleguen solas a QuickBooks Desktop, como hacía BuilderTrend. El programa gratis de Intuit <b>Web Connector</b>, instalado en la computadora de contabilidad (Windows), se conecta con BildKor cada 2 horas y recibe las horas como <b>hojas de tiempo</b> (Timesheets): persona, partida de nómina, día, horas y, si se quiere, la obra. <b>QuickBooks sigue calculando la nómina y todos los impuestos de Puerto Rico como hoy</b>; BildKor nunca calcula un impuesto.</p>
+  <p>Cuatro pantallas: (1) en Ajustes › Empresa, «Programa de contabilidad» → QuickBooks Desktop, con el archivo para instalar y los pasos; (2) cada tipo de hora de BildKor con su partida de QuickBooks; (3) cada persona (y obra) de BildKor con su nombre en QuickBooks, una sola vez; (4) en Contabilidad › Nómina, qué pasa después de «Cerrar período».</p>
+
+  <h3>3 · Lo que proponemos y por qué</h3>
+  <ul>
+    <li><b>Horas, no un asiento contable.</b> QuickBooks ya calcula Seguro Social, Medicare, Hacienda, SINOT, desempleo y Choferil; mandarle horas deja eso donde ya funciona.</li>
+    <li><b>Se envía al cerrar el período</b>, nunca antes: es el único momento en que las horas son finales.</li>
+    <li><b>Los nombres se leen de QuickBooks</b> en la primera conexión (empleados, obras, partidas, versión): nadie escribe ni exporta listas.</li>
+    <li><b>Una persona sin enlazar solo detiene SUS horas</b>; el resto del período sale.</li>
+    <li><b>«Enviar las horas por obra»</b> es un interruptor de la compañía, apagado de entrada (hoy todas las partidas van a una sola cuenta).</li>
+    <li><b>Solo el dueño de la compañía</b> conecta y configura. Sin Windows no cambia nada: sigue «Descargar horas».</li>
+  </ul>
+
+  <h3>4 · Cómo probar esta página</h3>
+  <ol>
+    <li>Arriba escoges la pantalla (1 a 4), <b>Computadora | Teléfono</b> y <b>Claro | Oscuro</b>. En las pantallas 1, 3 y 4 hay un «Estado» para ver cada caso.</li>
+    <li><b>1 · Conectar</b>: detrás está Ajustes › Empresa. Cierra la ventana (✕) para ver la sección nueva; «Conectar» la abre otra vez. Cambia el estado a «Conectado».</li>
+    <li><b>2 · Partidas de nómina</b>: abre una lista (por ejemplo «Cumpleaños») y escoge una partida.</li>
+    <li><b>3 · Personas y obras</b>: «Aceptar las 38 sugeridas», los filtros, y una persona «Sin pareja».</li>
+    <li><b>4 · Al cerrar el período</b>: cambia entre «En cola», «Enviado» y «Con problema».</li>
+    <li>Debajo de cada pantalla hay un cuadro para comentar esa pantalla.</li>
+  </ol>
+
+  <h3>5 · Preguntas para ti</h3>
+  <ol class="qs">
+    <li>¿Pagan la nómina con <b>QuickBooks Desktop Payroll</b> (los cheques o el depósito salen de QuickBooks)?</li>
+    <li>¿Quieren las horas <b>por obra</b> dentro de QuickBooks (Customer:Job), o solo por persona?</li>
+    <li>¿Falta algo que deba llegar a QuickBooks: <b>bonos, gasolina, millaje, reembolsos de recibos</b>, días de enfermedad pagados…?</li>
+    <li>¿Quién cierra el período y quién entra en QuickBooks después? ¿Es la misma persona?</li>
+    <li>¿Los asalariados marcan el reloj? ¿Se les debe mandar algo además de vacaciones, enfermedad y tiempo extra?</li>
+    <li>¿Qué versión de QuickBooks usan y en qué computadora está?</li>
+  </ol>
+  <div class="fb" data-fb="Preguntas generales"><h4>Tus respuestas, o lo que falte</h4><textarea placeholder="1. …&#10;2. …"></textarea><button class="fbsend">Enviar comentario</button><p class="fbnote">Se abre GitHub con tu comentario ya escrito; solo presiona «Submit new issue». Necesitas entrar con tu cuenta de GitHub.</p></div>
+</div>
+
+
+<script>
+const S = { screen: sessionStorage.getItem('qbd.s') || 'conectar', dev: sessionStorage.getItem('qbd.d') || 'computer', theme: sessionStorage.getItem('qbd.t') || 'light',
+  conn: 'off', porObra: false, sendState: 'queued', chip: 'all', accepted: false, peopleTab: 'people', downloaded: false, win: true,
+  map: { 'Trabajadas en una obra':'Hourly - Jobs', 'Trabajadas sin obra (oficina)':'Hourly - Office', 'Tiempo extra en una obra':'Overtime (x1.5) hourly-Jobs', 'Tiempo extra sin obra':'Overtime (x1.5) Hourly-Office', 'Doble tiempo':'Double-time hourly', 'Feriado pagado':'Holiday', 'Vacaciones':'Hourly Vacation', 'Enfermedad':'Hourly Sick', 'Cumpleaños':'', 'Licencia':'Hourly - Licencia', 'Paternidad':'Paternity', 'Desastre natural':'' },
+  links: {} }
+const I = {
+  plug:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></svg>',
+  dl:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>',
+  check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>',
+  info:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>',
+  warn:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>',
+  clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>',
+  search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>',
+  link:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>',
+  lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+  refresh:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>',
+  send:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>',
+  users:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>',
+  calc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M8 6h8"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/></svg>',
+  cog:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>',
+  folder:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>',
+  help:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>',
+}
+const ITEMS = {
+  'Por hora': ['Hourly - Jobs','Hourly - Office','Hourly Jobs - adm','Overtime (x1.5) hourly','Overtime (x1.5) hourly-Jobs','Overtime (x1.5) Hourly-Office','Double-time hourly','Double-time hourly {2}','Double-time hourly {3}','Double-time hourly {4}','Holiday','Hourly Vacation','Hourly Sick','Hourly Birthday','Birthday {2}','Hourly - Licencia','Paternity','Natural Disaster {2}'],
+  'Salario': ['Salary','Salary Vacation','Sick','Natural Disaster'],
+}
+const PEOPLE = [
+  ['Luis M. Ortiz Vega','Luis M. Ortiz Vega','linked'],
+  ['Ramón Torres Colón','Ramon Torres','sug'],
+  ['Marisol Díaz Ortiz','Marisol Diaz','sug'],
+  ['Pedro Santana Ruiz','Pedro Santana Ruiz','linked'],
+  ['Héctor Rivas Medina','Hector Rivas','sug'],
+  ['Javier Soto Marrero','Javier Soto','sug'],
+  ['Javier Soto Pagán','','none'],
+  ['Ángel D. Cruz Méndez','','none'],
+  ['Carmen Vélez Rosa','Carmen Velez','sug'],
+  ['Lucía Figueroa Mena','Lucia Figueroa','sug'],
+]
+const QBPEOPLE = ['Luis M. Ortiz Vega','Ramon Torres','Marisol Diaz','Pedro Santana Ruiz','Hector Rivas','Javier Soto','Javier Soto Jr.','Carmen Velez','Angel Cruz','Angel D. Cruz','Lucia Figueroa','Wilfredo Ramos']
+const JOBS = [['Residencial Las Palmas','Las Palmas LLC:Fase 2','sug'],['Planta Industrial Norte','Industrias del Norte:Planta 3','sug'],['No job (overhead)','— Sin obra (no se envía obra) —','fixed']]
+
+function sel(id, value, groups, ph) {
+  const cur = value || ''
+  let opts = ''
+  for (const [g, list] of Object.entries(groups)) {
+    opts += `<div class="grp">${g}</div>` + list.map(o => `<div class="opt ${o===cur?'cur':''}" data-pick="${id}" data-val="${o}"><span>${o}</span>${o===cur?I.check.replace('<svg','<svg width="13" height="13"'):''}</div>`).join('')
+  }
+  return `<div class="sel"><button class="${cur?'':'empty'}" data-open="${id}">${cur || ph}</button><div class="menu" id="m-${id}"><div class="srch">${I.search}<input placeholder="Buscar en QuickBooks…" data-filter="${id}"></div><div class="opts">${opts}</div></div></div>`
+}
+
+function shell(dev, active, body) {
+  if (dev === 'phone') return `<div class="mbar"><span class="brand">bildkor</span><span class="muted small">ES · EN</span></div><div class="main">${body}</div>`
+  const nav = (ic, t, on) => `<a class="${on?'on':''}">${I[ic]}${t}</a>`
+  return `<aside class="side"><div class="brand">bildkor</div>
+    <div class="grp">Contabilidad</div>${nav('calc','Nómina', active==='nomina')}${nav('calc','Recibos', false)}
+    <div class="grp">Ajustes</div>${nav('cog','Empresa', active==='empresa')}${nav('users','Personas',false)}${nav('calc','Rentabilidad y avisos',false)}${nav('plug','Integraciones', active==='integ')}</aside>
+    <div><div class="appbar"><span>Constructora Demo</span><span>ES · EN</span></div><div class="main">${body}</div></div>`
+}
+
+function integHead(tab) {
+  return `<div class="row" style="align-items:flex-start"><div><h2 class="t">${I.plug}Integraciones</h2>
+   <p class="intro">Conecta BildKor con otros programas de la compañía —contabilidad, reportes, nómina—. Una clave deja que un programa lea o escriba aquí; un aviso le dice a un programa que algo pasó.</p></div><button class="btn ghost" title="Ayuda">${I.help}</button></div>
+   <div class="ttabs"><span>Claves</span><span>Avisos a otros programas</span><span>Registro</span><span class="${tab?'on':''} new" style="outline-offset:-2px">QuickBooks Desktop</span></div>`
+}
+
+function subnav(which) {
+  const t = (k, l) => `<span class="${which===k?'on':''}" data-qbsub="${k}">${l}</span>`
+  return `<div class="ttabs new" style="margin-top:-4px;outline-offset:2px">${t('con','Conexión')}${t('par','Partidas de nómina')}${t('per','Personas')}${S.porObra?t('obr','Obras'):''}</div>`
+}
+
+function companyPage(dev) {
+  const owner = true
+  const connected = S.conn === 'on'
+  const panel = (t, inner, cls='') => `<div class="card ${cls}"><h3>${t}</h3>${inner}</div>`
+  let b = `<div class="row" style="justify-content:flex-start;gap:8px;margin-bottom:12px"><h2 class="t" style="font-size:15px">Identidad de la empresa</h2><span class="muted">${I.help}</span></div>`
+  b += panel('Identidad', `<div class="muted small">Nombre de la compañía</div><div class="fakeselect" style="margin-top:4px;max-width:360px">Constructora Demo</div>`)
+  b += panel('Zona horaria', `<div class="small">Puerto Rico (AST, UTC−4)</div>`)
+  b += panel('Impuestos en las facturas', `<div class="small muted">IVU 11.5 % · en toda la factura</div>`)
+  b += panel('Programa de contabilidad', `
+     <p class="muted small" style="margin:0 0 10px">Las horas de cada período de nómina cerrado pasan solas a tu programa de contabilidad. Solo el dueño de la compañía lo conecta y lo configura.</p>
+     <div class="row" style="border:1px solid var(--border);border-radius:9px;padding:10px 12px;flex-wrap:wrap">
+       <div><b>QuickBooks Desktop</b><div class="muted small">${connected ? 'Premier Contractor 2024 · última conexión hoy, 8:14 a. m.' : 'Para QuickBooks instalado en una computadora con Windows.'}</div></div>
+       <div class="tabsrow">${connected ? `<span class="pill ok">${I.check}Conectado</span>` : `<span class="pill grey">Sin conectar</span>`}<button class="btn ${connected?'':'pri'}" id="openWin">${connected ? 'Configurar' : 'Conectar'}</button></div>
+     </div>
+     <p class="muted small" style="margin:8px 0 0">Más programas se añadirán aquí.</p>`, 'new')
+  b += panel('Logo', `<div class="muted small">logo-pedcon.png</div>`)
+  return b
+}
+
+function qbWindow(dev, tab, body) {
+  const t = (k, l) => `<span class="${tab===k?'on':''}" data-qbsub="${k}">${l}</span>`
+  const tabs = `<div class="ttabs">${t('con','Conexión')}${t('par','Partidas de nómina')}${t('per','Personas')}${S.porObra?t('obr','Obras'):''}</div>`
+  const head = `<div class="row" style="padding:14px 16px 0"><h3 style="margin:0;font-size:15px;display:flex;gap:8px;align-items:center"><span style="color:var(--primary)">${I.calc}</span>QuickBooks Desktop</h3><button class="btn ghost" id="closeWin" title="Cerrar">✕</button></div>`
+  const win = !S.win ? '' : dev === 'phone'
+    ? `<div class="veil"></div><div class="drawer new">${head}<div style="padding:8px 16px 0">${tabs}</div><div class="wbody">${body}</div><div class="wfoot"><button class="btn" id="closeWin2">Cerrar</button></div></div>`
+    : `<div class="veil"></div><div class="win new">${head}<div style="padding:8px 16px 0">${tabs}</div><div class="wbody">${body}</div><div class="wfoot"><button class="btn" id="closeWin2">Cerrar</button></div></div>`
+  return shell(dev, 'empresa', `<div class="wrap">${companyPage(dev)}</div>`) + win
+}
+
+function screenConectar(dev) {
+  let b = ''
+  if (S.conn === 'off') {
+    b += `<div class="card new"><h3>${I.link}Conectar QuickBooks Desktop</h3>
+      <p class="muted small" style="margin:0">Las horas de cada período cerrado llegan solas a QuickBooks como hojas de tiempo. QuickBooks sigue calculando la nómina y los impuestos como siempre.</p>
+      <ol class="steps">
+        <li><span class="num">1</span><div><b>Descarga el archivo de conexión</b><div class="muted small">En la computadora donde está QuickBooks (Windows).</div>
+          <div style="margin-top:8px" class="tabsrow"><button class="btn pri" id="dlbtn">${I.dl}Descargar el archivo de conexión</button>${S.downloaded?`<span class="pill ok">${I.check}bildkor-quickbooks.qwc</span>`:''}</div></div></li>
+        <li><span class="num">2</span><div><b>Abre QuickBooks</b> con el archivo de la compañía, entrando como Admin.</div></li>
+        <li><span class="num">3</span><div><b>Abre el Web Connector</b>
+          <div class="small" style="margin-top:4px">Si en el menú File ves «App Management»: <span class="path">File › App Management › Update Web Services</span></div>
+          <div class="small">Si no lo ves (QuickBooks 2020 o antes): <span class="path">File › Update Web Services</span></div>
+          <div class="muted small" style="margin-top:4px">Cuando se conecte, aquí solo saldrá el camino de tu versión.</div></div></li>
+        <li><span class="num">4</span><div><b>Añade el archivo</b> con «Add an application», escoge el que descargaste, permite el acceso («Yes, always») y escribe la contraseña que sale abajo. Marca <b>Auto-Run</b> cada <b>120</b> minutos y deja el Web Connector minimizado, no cerrado.
+          <div class="note grey" style="margin-top:8px">${I.lock}<div>Contraseña de conexión: <b class="tabular">K7-MQ4T-29XP</b> · Se muestra una vez. Si la pierdes, «Desconectar» y empieza de nuevo.</div></div></div></li>
+      </ol>
+      <div class="note warn" style="margin-top:12px">${I.clock}<div>Esperando la primera conexión. Cuando el Web Connector se conecte, BildKor lee de QuickBooks su versión, los empleados, las obras y las partidas de nómina.</div></div>
+    </div>
+    <div class="note info new">${I.info}<div><b>¿QuickBooks no está en Windows?</b> El Web Connector solo existe para Windows. Sigue usando <b>Descargar horas</b> en Ponches, como hasta ahora.</div></div>`
+  } else {
+    b += `<div class="card new"><div class="row" style="align-items:flex-start"><div><h3><span class="pill ok">${I.check}Conectado</span>QuickBooks Desktop Premier Contractor 2024</h3>
+        <div class="muted small">Última conexión: hoy, 8:14 a. m. · la próxima, cerca de las 10:14 a. m. (cada 120 minutos)</div>
+        <div class="muted small">Leído de QuickBooks: <b>46</b> empleados · <b>12</b> obras · <b>49</b> partidas de nómina</div></div>
+        <button class="btn danger">Desconectar</button></div>
+      <div class="row" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border)"><div><b>Enviar las horas por obra</b>
+        <div class="muted small" id="poline">${S.porObra?'Cada línea va con su obra, enlazada a la obra de QuickBooks (Customer:Job). Enlaza las obras en «Obras».':'Las horas van por persona y partida, sin obra. QuickBooks no reparte la mano de obra entre obras.'}</div></div>
+        <span class="switch ${S.porObra?'on':''}" id="poswitch" role="switch"></span></div>
+    </div>
+    <div class="card new"><h3>Antes del primer envío</h3>
+      <div class="qbline small"><span>Partidas de nómina escogidas</span><span class="pill warn">${I.warn}2 por escoger</span>
+      <span>Personas enlazadas</span><span class="pill warn">${I.warn}2 sin pareja · 38 sugeridas</span>
+      ${S.porObra?`<span>Obras enlazadas</span><span class="pill warn">${I.warn}2 sugeridas</span>`:''}</div>
+      <p class="muted small" style="margin:10px 0 0">Lo que falte no detiene el período: solo esas horas esperan, y el período dice cuáles.</p></div>`
+  }
+  return qbWindow(dev, 'con', b)
+}
+
+function screenPartidas(dev) {
+  let b = ''
+  b += `<p class="intro" style="margin-top:0">Cada tipo de hora de BildKor va a QuickBooks con la partida de nómina que escojas. La lista sale de tu QuickBooks.</p>`
+  const rows = Object.entries(S.map)
+  if (dev === 'phone') {
+    b += rows.map(([k,v],i) => `<div class="mcard new"><div class="row"><b>${k}</b>${v?'':`<span class="pill warn">Falta escoger</span>`}</div><div class="lab">Partida en QuickBooks</div>${sel('p'+i, v, ITEMS, 'Escoger partida…')}</div>`).join('')
+    b += `<div class="mcard"><div class="row"><b>Sin paga</b><span class="pill grey">No se envía</span></div><div class="muted small" style="margin-top:4px">No es pago: no llega a QuickBooks.</div></div>
+          <div class="mcard"><div class="row"><b>Asalariados — horas normales</b><span class="pill grey">No se envía</span></div><div class="muted small" style="margin-top:4px">QuickBooks ya les paga el salario. Sí se envían sus vacaciones, enfermedad y tiempo extra.</div></div>`
+  } else {
+    b += `<div class="card new" style="padding:4px 6px"><table class="tb"><thead><tr><th style="width:42%">Tipo de hora en BildKor</th><th>Partida de nómina en QuickBooks</th><th style="width:120px"></th></tr></thead><tbody>
+      ${rows.map(([k,v],i) => `<tr><td>${k}</td><td>${sel('p'+i, v, ITEMS, 'Escoger partida…')}</td><td>${v?'':`<span class="pill warn">${I.warn}Falta escoger</span>`}</td></tr>`).join('')}
+      <tr><td>Sin paga</td><td class="muted small">No es pago: no llega a QuickBooks.</td><td><span class="pill grey">No se envía</span></td></tr>
+      <tr><td>Asalariados — horas normales</td><td class="muted small">QuickBooks ya les paga el salario. Sí se envían sus vacaciones, enfermedad y tiempo extra.</td><td><span class="pill grey">No se envía</span></td></tr>
+      </tbody></table></div>`
+  }
+  b += `<div class="note info">${I.info}<div>Las partidas se leen de QuickBooks en cada conexión. Si creas una nueva allá, sale aquí en la próxima. Los impuestos y descuentos (Seguro Social, Hacienda, SINOT, Choferil…) no se escogen: QuickBooks los calcula.</div></div>`
+  return qbWindow(dev, 'par', b)
+}
+
+function screenEnlazar(dev) {
+  const jobsTab = S.peopleTab === 'jobs' && S.porObra
+  let b = ''
+  const list = jobsTab ? JOBS : PEOPLE
+  const state = (r) => S.links[r[0]] ? 'linked' : (S.accepted && r[2]==='sug' ? 'linked' : r[2])
+  const n = (s) => list.filter(r => state(r)===s).length
+  const nSug = n('sug')
+  b += `<p class="intro" style="margin-top:0">${jobsTab?'Cada obra de BildKor con su obra en QuickBooks (Customer:Job). Se hace una vez.':'Cada persona de BildKor con su nombre en QuickBooks. QuickBooks rechaza un nombre que no sea exacto, por eso se enlaza una vez.'}</p>`
+  b += `<div class="row" style="flex-wrap:wrap"><div class="search" style="flex:1;min-width:200px">${I.search}<input placeholder="Buscar ${jobsTab?'una obra':'una persona'}…"></div>${nSug?`<button class="btn pri" id="acceptAll">${I.check}Aceptar las ${jobsTab?nSug:38} sugeridas</button>`:''}</div>`
+  const chips = [['all','Todas'],['sug',`Sugeridas (${jobsTab?nSug:(S.accepted?0:38)})`],['none',`Sin pareja (${n('none')})`],['linked',`Enlazadas (${jobsTab?n('linked'):(S.accepted?44:6)})`]]
+  b += `<div class="chips">${chips.map(([k,l])=>`<span class="chip ${S.chip===k?'on':''}" data-chip="${k}">${l}</span>`).join('')}</div>`
+  const vis = list.filter(r => S.chip==='all' || state(r)===S.chip)
+  const pill = (s) => s==='linked'?`<span class="pill ok">${I.check}Enlazada</span>`: s==='sug'?`<span class="pill info">Sugerida</span>`: s==='fixed'?`<span class="pill grey">Sin obra</span>`:`<span class="pill warn">${I.warn}Sin pareja</span>`
+  const qbList = jobsTab ? {'Obras en QuickBooks':['Las Palmas LLC:Fase 2','Industrias del Norte:Planta 3','Constructora Demo:Oficina']} : {'Empleados en QuickBooks': QBPEOPLE}
+  const val = (r) => S.links[r[0]] || (r[2]==='none' ? '' : r[1])
+  if (dev === 'phone') {
+    b += vis.map((r,i) => `<div class="mcard new"><div class="row"><b>${r[0]}</b>${pill(state(r))}</div><div class="lab">En QuickBooks</div>${r[2]==='fixed'?`<div class="muted small">${r[1]}</div>`:sel('l'+i+r[0].length, val(r), qbList, 'Escoger en QuickBooks…')}${state(r)==='sug'?`<div style="margin-top:7px"><button class="btn" data-accept="${r[0]}">${I.check}Aceptar</button></div>`:''}</div>`).join('')
+  } else {
+    b += `<div class="card new" style="padding:4px 6px"><table class="tb"><thead><tr><th style="width:34%">${jobsTab?'Obra en BildKor':'Persona en BildKor'}</th><th>En QuickBooks</th><th style="width:210px"></th></tr></thead><tbody>
+      ${vis.map((r,i) => `<tr><td>${r[0]}</td><td>${r[2]==='fixed'?`<span class="muted small">${r[1]}</span>`:sel('l'+i+r[0].length, val(r), qbList, 'Escoger en QuickBooks…')}</td><td><div class="tabsrow">${pill(state(r))}${state(r)==='sug'?`<button class="btn" style="height:28px" data-accept="${r[0]}">Aceptar</button>`:''}</div></td></tr>`).join('')}
+    </tbody></table></div>`
+  }
+  b += `<p class="muted small">${jobsTab?'Mostrando 3 de 12 obras.':'Mostrando 10 de 46 personas.'} Una persona sin pareja no detiene el período: solo sus horas esperan.</p>`
+  return qbWindow(dev, jobsTab ? 'obr' : 'per', b)
+}
+
+function screenCerrar(dev) {
+  let b = `<div class="periodhead"><div><h2 class="t">${I.calc}Contabilidad</h2><p class="intro" style="margin:2px 0 0">Captura, aprobación y cierre del costo de cada período.</p></div>
+    <div class="tabsrow"><div class="fakeselect"><span>15–28 nov 2026 <span class="pill grey" style="margin-left:6px">Cerrado</span></span><span class="muted">▾</span></div><button class="btn">+ Nuevo período</button></div></div>
+    <div class="ttabs"><span class="on">Datos del período</span><span>Costo del período</span></div>
+    <div class="kpis"><div class="kpi"><div class="l">Costo total</div><div class="v">$61,482.10</div></div><div class="kpi"><div class="l">Horas</div><div class="v">3,486:12</div></div><div class="kpi"><div class="l">Tarifa efectiva /h</div><div class="v">$17.64</div></div><div class="kpi"><div class="l">Pendientes</div><div class="v">0</div></div></div>
+    <div class="tabsrow" style="margin-bottom:12px"><span class="lock">${I.lock}Período cerrado — valores congelados</span></div>`
+  let qb = ''
+  if (S.sendState === 'queued') qb = `<div class="card new"><div class="qbline"><div><h3><span class="pill warn">${I.clock}En cola</span>QuickBooks Desktop</h3>
+      <div class="muted small">Se cerró hoy a las 9:02 a. m. Sale en la próxima conexión de la computadora de contabilidad (la última fue a las 8:14 a. m.; se conecta cada 120 minutos).</div>
+      <div class="muted small">Va: <b>44</b> personas · <b>3,452:40</b> horas en 11 partidas. Esperan: <b>2</b> personas sin enlazar (33:32 h).</div></div>
+      <div class="tabsrow"><button class="btn">Ver lo que va</button></div></div></div>`
+  if (S.sendState === 'sent') qb = `<div class="card new"><div class="qbline"><div><h3><span class="pill ok">${I.check}Enviado a QuickBooks</span>hoy, 10:15 a. m.</h3>
+      <div class="muted small"><b>44</b> personas · <b>3,452:40</b> horas en 11 partidas, como hojas de tiempo. Ya puedes crear los cheques en QuickBooks (Payroll › Pay Employees, «Use time data»).</div>
+      <div class="bar"><i style="width:100%"></i></div></div><div class="tabsrow"><button class="btn">Ver lo que se envió</button></div></div></div>`
+  if (S.sendState === 'problem') qb = `<div class="card new"><div class="qbline"><div><h3><span class="pill bad">${I.warn}2 líneas no entraron</span>QuickBooks Desktop · hoy, 10:15 a. m.</h3>
+      <div class="muted small">Entraron <b>42</b> personas · <b>3,371:05</b> horas. Lo demás espera aquí hasta que se arregle; no se envía dos veces lo que ya entró.</div></div>
+      <div class="tabsrow"><button class="btn pri">${I.send}Reenviar lo que faltó</button></div></div>
+      <div style="margin-top:10px;border-top:1px solid var(--border)">
+        <div class="row" style="padding:9px 0;border-bottom:1px solid var(--border);flex-wrap:wrap"><div><b>Ángel D. Cruz Méndez</b> · 64:00 h<div class="small" style="color:var(--danger)">No está enlazado a un empleado de QuickBooks.</div></div><button class="btn">${I.link}Enlazar</button></div>
+        <div class="row" style="padding:9px 0;flex-wrap:wrap"><div><b>Cumpleaños</b> · 3 personas · 24:00 h<div class="small" style="color:var(--danger)">QuickBooks respondió: «Hourly Birthday» ya no existe en la lista de partidas.</div></div><button class="btn">Escoger partida</button></div>
+      </div></div>`
+  b += qb
+  b += `<div class="card"><h3>Registro de nómina</h3><table class="tb reg"><thead><tr><th>Empleado</th><th>Horas</th><th>Total</th><th>Estado</th></tr></thead><tbody>
+    <tr><td>Luis M. Ortiz Vega</td><td class="tabular">80:00</td><td class="tabular">$1,440.00</td><td><span class="pill ok">Aprobado</span></td></tr>
+    <tr><td>Ramón Torres Colón</td><td class="tabular">40:00</td><td class="tabular">$720.00</td><td><span class="pill ok">Aprobado</span></td></tr>
+    <tr><td>Marisol Díaz Ortiz</td><td class="tabular">80:00</td><td class="tabular">—</td><td><span class="pill ok">Aprobado</span></td></tr></tbody></table>
+    <div class="reglist"><div class="mcard"><b>Luis M. Ortiz Vega</b><div class="muted small tabular">80:00 h · $1,440.00 · Aprobado</div></div><div class="mcard"><b>Ramón Torres Colón</b><div class="muted small tabular">40:00 h · $720.00 · Aprobado</div></div></div></div>`
+  return shell(dev, 'nomina', `<div class="wrap wide">${b}</div>`)
+}
+
+const SCREENS = { conectar: screenConectar, partidas: screenPartidas, enlazar: screenEnlazar, cerrar: screenCerrar }
+const STATES = {
+  conectar: [['conn','off','Sin conectar'],['conn','on','Conectado']],
+  enlazar: [['peopleTab','people','Personas'],['peopleTab','jobs','Obras (si «por obra»)']],
+  cerrar: [['sendState','queued','En cola'],['sendState','sent','Enviado'],['sendState','problem','Con problema']],
+}
+
+function render() {
+  document.querySelectorAll('#screens button').forEach(b => b.classList.toggle('on', b.dataset.s === S.screen))
+  document.querySelectorAll('.pane').forEach(p => p.classList.toggle('on', p.id === 'p-' + S.screen))
+  document.querySelectorAll('#dev button').forEach(b => b.classList.toggle('on', b.dataset.v === S.dev))
+  document.querySelectorAll('#theme button').forEach(b => b.classList.toggle('on', b.dataset.v === S.theme))
+  const st = STATES[S.screen]
+  document.getElementById('stateWrap').innerHTML = st ? `<span class="seglabel">Estado</span><span class="seg">${st.map(([k,v,l]) => `<button data-st="${k}" data-v="${v}" class="${S[k]===v?'on':''}">${l}</button>`).join('')}</span>` : ''
+  const host = document.getElementById('st-' + S.screen)
+  const frame = document.createElement('div')
+  frame.className = `frame ${S.dev} ${S.theme==='dark'?'dark':''}`
+  frame.innerHTML = SCREENS[S.screen](S.dev)
+  host.innerHTML = ''
+  host.appendChild(frame)
+  const cap = document.getElementById('cap-' + S.screen)
+  if (S.dev === 'computer') {
+    const z = Math.min(1, (document.documentElement.clientWidth - 40) / 1440)
+    frame.style.zoom = z
+    cap.textContent = z < 1 ? `Computadora 1440 px, mostrada al ${Math.round(z*100)} % para que quepa en tu ventana.` : 'Computadora 1440 px, a tamaño real.'
+  } else cap.textContent = 'Teléfono 390 px, a tamaño real.'
+  sessionStorage.setItem('qbd.s', S.screen); sessionStorage.setItem('qbd.d', S.dev); sessionStorage.setItem('qbd.t', S.theme)
+  const h = document.getElementById('top').offsetHeight
+  document.getElementById('sub').style.top = h + 'px'
+}
+
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('[data-s],[data-v],[data-st],[data-open],[data-pick],[data-chip],[data-accept],[data-qbsub],#dlbtn,#poswitch,#acceptAll,#openWin,#closeWin,#closeWin2')
+  if (!t) { document.querySelectorAll('.menu.open').forEach(m => m.classList.remove('open')); return }
+  if (t.dataset.s) { S.screen = t.dataset.s; S.chip = 'all'; if (t.dataset.s !== 'cerrar') S.win = true }
+  else if (t.dataset.st) { S[t.dataset.st] = t.dataset.v; if (t.dataset.st==='peopleTab' && t.dataset.v==='jobs') S.porObra = true }
+  else if (t.closest('#dev')) S.dev = t.dataset.v
+  else if (t.closest('#theme')) S.theme = t.dataset.v
+  else if (t.dataset.open) { const m = document.getElementById('m-' + t.dataset.open); const was = m.classList.contains('open'); document.querySelectorAll('.menu.open').forEach(x => x.classList.remove('open')); if (!was) { m.classList.add('open'); m.querySelector('input').focus() } return }
+  else if (t.dataset.pick) {
+    const id = t.dataset.pick
+    if (id[0]==='p') { const k = Object.keys(S.map)[Number(id.slice(1))]; S.map[k] = t.dataset.val }
+    else { const row = t.closest('tr, .mcard'); const name = row.querySelector('td, b').textContent; S.links[name] = t.dataset.val }
+  }
+  else if (t.dataset.chip) S.chip = t.dataset.chip
+  else if (t.dataset.accept) S.links[t.dataset.accept] = (PEOPLE.concat(JOBS)).find(r => r[0]===t.dataset.accept)[1]
+  else if (t.dataset.qbsub) { const m = { con:'conectar', par:'partidas', per:'enlazar', obr:'enlazar' }; S.screen = m[t.dataset.qbsub]; S.peopleTab = t.dataset.qbsub==='obr'?'jobs':'people' }
+  else if (t.id === 'openWin') S.win = true
+  else if (t.id === 'closeWin' || t.id === 'closeWin2') S.win = false
+  else if (t.id === 'dlbtn') S.downloaded = true
+  else if (t.id === 'poswitch') S.porObra = !S.porObra
+  else if (t.id === 'acceptAll') S.accepted = true
+  render()
+})
+document.addEventListener('input', (e) => {
+  const f = e.target.dataset.filter; if (!f) return
+  const q = e.target.value.toLowerCase()
+  document.querySelectorAll(`#m-${f} .opt`).forEach(o => o.style.display = o.textContent.toLowerCase().includes(q) ? '' : 'none')
+})
+window.addEventListener('resize', render)
+render()
+
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('.fbsend'); if (!b) return
+  const box = b.closest('.fb'), text = box.querySelector('textarea').value.trim()
+  if (!text) { box.querySelector('textarea').focus(); return }
+  const where = box.dataset.fb
+  const ctx = where === 'Preguntas generales' ? '' : `\n\n— Pantalla: ${where} · ${S.dev === 'phone' ? 'Teléfono' : 'Computadora'} · ${S.theme === 'dark' ? 'Oscuro' : 'Claro'}`
+  const url = 'https://github.com/almiroca111/roca-mockups/issues/new?labels=quickbooks&title=' + encodeURIComponent('QuickBooks · ' + where) + '&body=' + encodeURIComponent(text + ctx)
+  window.open(url, '_blank', 'noopener')
+})
+</script>
+</body>
+</html>
