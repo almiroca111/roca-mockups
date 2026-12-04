@@ -1,4 +1,9 @@
 {
   "version": 2,
-  "answers": []
+  "answers": [],
+  "changes": {
+    "2": [
+      "En el teléfono la página abre en «Teléfono», y en «Computadora» el texto ya no sale gigante ni encimado (lo que se veía en el iPhone)."
+    ]
+  }
 }
