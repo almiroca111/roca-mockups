@@ -153,6 +153,8 @@
   .notes .qs li { margin-bottom: 4px; }
 </style>
 <style>
+  /* iPhone Safari enlarges text inside a shrunk frame (text autosizing): the computer frame read as giant, overlapping text. */
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   /* The bar stays at the bottom of the SCREEN, also over the notes under the screens. */
   .rv-box{position:fixed !important;left:12px;right:12px;bottom:12px;margin:0 auto !important}
   body{padding-bottom:96px}
@@ -230,7 +232,7 @@
 
 
 <script>
-const S = { screen: sessionStorage.getItem('qbd.s') || 'conectar', dev: sessionStorage.getItem('qbd.d') || 'computer', theme: sessionStorage.getItem('qbd.t') || 'light',
+const S = { screen: sessionStorage.getItem('qbd.s') || 'conectar', dev: sessionStorage.getItem('qbd.d') || (innerWidth < 700 ? 'phone' : 'computer'), theme: sessionStorage.getItem('qbd.t') || 'light',
   conn: 'off', porObra: false, sendState: 'queued', chip: 'all', accepted: false, peopleTab: 'people', downloaded: false, win: true,
   map: { 'Trabajadas en una obra':'Hourly - Jobs', 'Trabajadas sin obra (oficina)':'Hourly - Office', 'Tiempo extra en una obra':'Overtime (x1.5) hourly-Jobs', 'Tiempo extra sin obra':'Overtime (x1.5) Hourly-Office', 'Doble tiempo':'Double-time hourly', 'Feriado pagado':'Holiday', 'Vacaciones':'Hourly Vacation', 'Enfermedad':'Hourly Sick', 'Cumpleaños':'', 'Licencia':'Hourly - Licencia', 'Paternidad':'Paternity', 'Desastre natural':'' },
   links: {} }
