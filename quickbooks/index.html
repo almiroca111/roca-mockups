@@ -170,16 +170,16 @@
 </div>
 
 <section class="pane on" id="p-conectar" data-review-section="1 · Conectar QuickBooks Desktop">
-  <div class="stage" id="st-conectar"></div><p class="cap" id="cap-conectar"></p><div class="fb" data-fb="1 · Conectar"><h4>¿Algo que cambiar o que falta en esta pantalla?</h4><textarea placeholder="Escribe aquí tu comentario…"></textarea><button class="fbsend">Enviar comentario</button><p class="fbnote">Se abre GitHub con tu comentario ya escrito; solo presiona «Submit new issue». Necesitas entrar con tu cuenta de GitHub.</p></div>
+  <div class="stage" id="st-conectar"></div><p class="cap" id="cap-conectar"></p>
 </section>
 <section class="pane" id="p-partidas" data-review-section="2 · Partidas de nómina">
-  <div class="stage" id="st-partidas"></div><p class="cap" id="cap-partidas"></p><div class="fb" data-fb="2 · Partidas de nómina"><h4>¿Algo que cambiar o que falta en esta pantalla?</h4><textarea placeholder="Escribe aquí tu comentario…"></textarea><button class="fbsend">Enviar comentario</button><p class="fbnote">Se abre GitHub con tu comentario ya escrito; solo presiona «Submit new issue». Necesitas entrar con tu cuenta de GitHub.</p></div>
+  <div class="stage" id="st-partidas"></div><p class="cap" id="cap-partidas"></p>
 </section>
 <section class="pane" id="p-enlazar" data-review-section="3 · Personas y obras">
-  <div class="stage" id="st-enlazar"></div><p class="cap" id="cap-enlazar"></p><div class="fb" data-fb="3 · Personas y obras"><h4>¿Algo que cambiar o que falta en esta pantalla?</h4><textarea placeholder="Escribe aquí tu comentario…"></textarea><button class="fbsend">Enviar comentario</button><p class="fbnote">Se abre GitHub con tu comentario ya escrito; solo presiona «Submit new issue». Necesitas entrar con tu cuenta de GitHub.</p></div>
+  <div class="stage" id="st-enlazar"></div><p class="cap" id="cap-enlazar"></p>
 </section>
 <section class="pane" id="p-cerrar" data-review-section="4 · Al cerrar el período">
-  <div class="stage" id="st-cerrar"></div><p class="cap" id="cap-cerrar"></p><div class="fb" data-fb="4 · Al cerrar el período"><h4>¿Algo que cambiar o que falta en esta pantalla?</h4><textarea placeholder="Escribe aquí tu comentario…"></textarea><button class="fbsend">Enviar comentario</button><p class="fbnote">Se abre GitHub con tu comentario ya escrito; solo presiona «Submit new issue». Necesitas entrar con tu cuenta de GitHub.</p></div>
+  <div class="stage" id="st-cerrar"></div><p class="cap" id="cap-cerrar"></p>
 </section>
 
 <div class="notes" id="notes">
@@ -208,7 +208,7 @@
     <li><b>2 · Partidas de nómina</b>: abre una lista (por ejemplo «Cumpleaños») y escoge una partida.</li>
     <li><b>3 · Personas y obras</b>: «Aceptar las 38 sugeridas», los filtros, y una persona «Sin pareja».</li>
     <li><b>4 · Al cerrar el período</b>: cambia entre «En cola», «Enviado» y «Con problema».</li>
-    <li>Debajo de cada pantalla hay un cuadro para comentar esa pantalla.</li>
+    <li>Abajo de cada pantalla está la barra: <b>«Aprobar»</b> si la pantalla está bien, o <b>«Rechazar con comentario»</b> para decir qué cambiar (puedes pegar capturas). Al enviar se abre GitHub con todo ya escrito: presiona <b>«Create»</b>. Necesitas entrar con tu cuenta de GitHub.</li>
   </ol>
 
   <h3>5 · Preguntas para ti</h3>
@@ -220,7 +220,7 @@
     <li>¿Los asalariados marcan el reloj? ¿Se les debe mandar algo además de vacaciones, enfermedad y tiempo extra?</li>
     <li>¿Qué versión de QuickBooks usan y en qué computadora está?</li>
   </ol>
-  <div class="fb" data-fb="Preguntas generales"><h4>Tus respuestas, o lo que falte</h4><textarea placeholder="1. …&#10;2. …"></textarea><button class="fbsend">Enviar comentario</button><p class="fbnote">Se abre GitHub con tu comentario ya escrito; solo presiona «Submit new issue». Necesitas entrar con tu cuenta de GitHub.</p></div>
+  <div class="fb" data-fb="Preguntas generales"><h4>Tus respuestas, o lo que falte</h4><textarea placeholder="1. …&#10;2. …"></textarea><button class="fbsend">Enviar respuestas</button><p class="fbnote">Se abre GitHub con tu comentario ya escrito; solo presiona «Create». Necesitas entrar con tu cuenta de GitHub.</p></div>
 </div>
 
 
@@ -508,5 +508,911 @@ document.addEventListener('click', (e) => {
   window.open(url, '_blank', 'noopener')
 })
 </script>
-</body>
+<script>
+// Public copy: the review bar's two doors go to GitHub instead of the local review server.
+(() => {
+  const REPO = 'almiroca111/roca-mockups', TAG = 'QuickBooks', HK = 'rv-public-history:' + location.pathname
+  const hist = () => { try { return JSON.parse(localStorage.getItem(HK) || '[]') } catch { return [] } }
+  const real = window.fetch.bind(window)
+  window.fetch = async (url, opt) => {
+    const u = String(url)
+    if (u.endsWith('/__review/state'))
+      return new Response(JSON.stringify({ mtime: 1, bar: '', version: 1, history: hist(), answers: [], lane: '', branch: '' }), { status: 200 })
+    if (u.endsWith('/__review/submit')) {
+      const f = JSON.parse(opt.body), it = f.items[0]
+      const word = it.verdict === 'approve' ? 'Aprobado' : it.verdict === 'reject' ? 'Rechazado' : it.verdict === 'opinion' ? 'Pregunta' : 'Cambios'
+      const pics = (it.images || []).length
+      const body = (it.notes || (it.verdict === 'approve' ? 'Aprobado.' : it.verdict === 'opinion' ? 'Pregunta.' : 'Rechazado.')) +
+        (pics ? `\n\n(Tenía ${pics} imagen(es): pégalas aquí con ⌘V antes de enviar.)` : '') +
+        `\n\n— ${it.item}${it.option ? ' · opción ' + it.option : ''} · ${f.context || ''}`
+      const title = `[${TAG}] ${word} · ${it.item}${it.option ? ' (opción ' + it.option + ')' : ''}`
+      window.open(`https://github.com/${REPO}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`, '_blank', 'noopener')
+      const h = hist(); h.push({ ...it, images: [], version: 1 }); localStorage.setItem(HK, JSON.stringify(h))
+      return new Response('{"ok":true}', { status: 200 })
+    }
+    return real(url, opt)
+  }
+})()
+</script><script>// Injected by review-server.mjs into every mockup page: «Aprobar» · «Rechazar» · «Rechazar con comentario».
+// Vanilla, self-contained, one IIFE. Spanish copy: the PM reviews in the app's language.
+//
+// ONE SET OF BUTTONS PER TICKET, INSIDE ITS TAB (the PM, 2026-11-05: «all three tickets in different tabs but each tab
+// gets [its own] buttons»). A mockup with several tickets/options marks each one's PANE with
+// `data-review-section="#96 Iconos abren todo"`; the bar is appended inside that pane. Without marks, one bar for the page.
+//
+// THE BAR IS STICKY at the bottom of the screen while its tab scrolls (the PM, 2026-11-10: «aprobar and rechazar [should
+// be sticky]… rechazar should open a pop up for the note… three buttons, rechazar which asks you for confirmation in a
+// pop up, and rechazar con comentario which is the popup with commentary»):
+//   «Aprobar» sends at once · «Rechazar» asks «¿Seguro?» in a pop-up · «Rechazar con comentario» opens the comment pop-up
+//   (text + screen grabs: ⌘V anywhere while that tab is on screen, drop, «Adjuntar imagen»; a click on a picture opens
+//   the picture editor). Closing the pop-up keeps the draft. Each ticket is sent on its own; an approved one stays
+//   approved. A reload (the model saved a new version) keeps the open tab, the drafts and the pictures.
+// QUESTIONS ARE ANSWERED IN THE PAGE (the PM: «if in the comment I ask a question show me what I asked and your concise
+// answer»): the model appends `{"round": N, "item": "…", "q": "…", "a": "…"}` lines to `.review/answers.jsonl`; the
+// next version shows, above the bar, what was asked in round N and, under it, each question with its answer.
+;(() => {
+  // Which lane made the mockup, at the very top of the page and beside the version in the bar (the PM, 2026-11-20).
+  let lane = ''
+  let branch = ''
+  const showLane = () => {
+    if (!lane || document.querySelector('.rv-lane')) return
+    const strip = document.createElement('div')
+    strip.className = 'rv-lane'
+    strip.innerHTML = `Mockup hecho por la sesión <b>${esc(lane)}</b>${branch ? ` · rama <span>${esc(branch)}</span>` : ''}`
+    document.body.prepend(strip)
+  }
+  const css = `
+  .rv-lane{background:#1d211c;color:#f1efe9;font:12px/1.4 system-ui,-apple-system,'Segoe UI',sans-serif;padding:5px 14px;letter-spacing:.01em}
+  .rv-lane b{color:#ffb38a;font-weight:650} .rv-lane span{opacity:.75}
+  .rv-box [hidden],.rv-m [hidden]{display:none!important}
+  .rv-box{position:sticky;bottom:12px;z-index:2147483000;margin:16px auto 8px;border:1px solid #d9dde3;border-radius:12px;
+    background:rgba(255,255,255,.97);backdrop-filter:blur(6px);box-shadow:0 8px 28px rgba(0,0,0,.18);padding:10px 14px;
+    font:13px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif;color:#1d211c;max-width:1100px;
+    display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+  .rv-name{font-weight:700} .rv-ver{color:#76796e;font-size:12px}
+  .rv-st{font-size:12.5px;font-weight:600}
+  .rv-st.ok{color:#2f8a5f} .rv-st.redo{color:#c0581f} .rv-st.no{color:#c0503f}
+  .rv-draft{font-size:12px;color:#c0581f;cursor:pointer;text-decoration:underline}
+  .rv-btns{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap}
+  .rv-box button,.rv-m button{border:0;border-radius:7px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer}
+  .rv-ok{background:#2f8a5f;color:#fff} .rv-no{background:#db5b23;color:#fff}
+  .rv-rej{background:#fff;color:#c0503f;box-shadow:inset 0 0 0 1.5px #c0503f}
+  .rv-op{background:#fff;color:#1d211c;box-shadow:inset 0 0 0 1.5px #8a8a85}
+  .rv-ghost{background:#fff;color:#1d211c;box-shadow:inset 0 0 0 1px #d9dde3}
+  .rv-asked{margin:16px auto 0;max-width:1100px;padding:10px 12px;border-radius:9px;background:#fff7f2;border:1px solid #f0c2a8;
+    font:12.5px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif;color:#1d211c}
+  .rv-asked b{color:#c0581f} .rv-asked .rv-q{margin-top:8px;padding-top:8px;border-top:1px solid #f0c2a8}
+  .rv-asked .rv-q div{margin-top:4px} .rv-asked .rv-q i{color:#76796e;font-style:normal;font-weight:600}
+  .rv-asked .rv-q div+div{border-top:1px dashed #f0c2a8;padding-top:6px;margin-top:6px}
+  .rv-m{position:fixed;inset:0;z-index:2147483600;background:rgba(10,12,10,.5);display:flex;align-items:center;justify-content:center;
+    font:13px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif;color:#1d211c}
+  .rv-m-pop{background:#fff;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.35);width:min(680px,calc(100vw - 32px));max-height:calc(100vh - 48px);
+    display:flex;flex-direction:column;overflow:hidden}
+  .rv-m.rv-free{background:transparent;pointer-events:none;display:block}
+  .rv-m.rv-free .rv-m-pop{pointer-events:auto;position:fixed;box-shadow:0 18px 50px rgba(0,0,0,.38),0 0 0 1px rgba(0,0,0,.08)}
+  .rv-m.rv-free .rv-m-h{cursor:move;user-select:none}
+  .rv-m-h{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid #d9dde3;font-size:15px;font-weight:600}
+  .rv-m-h .rv-x{width:32px;height:32px;padding:0!important;border-radius:999px!important;background:#eceef1;color:#1d211c;font-size:16px}
+  .rv-m-b{padding:14px 18px;overflow-y:auto}
+  .rv-m-f{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;padding:12px 18px;border-top:1px solid #d9dde3}
+  .rv-hint{font-size:11.5px;color:#76796e;margin-bottom:6px}
+  .rv-m textarea{width:100%;min-height:120px;border:1px solid #d9dde3;border-radius:7px;padding:8px 10px;font:inherit;resize:vertical;box-sizing:border-box}
+  .rv-m textarea.drag{border-color:#db5b23;outline:2px dashed #db5b23}
+  .rv-pics{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+  .rv-pic{position:relative} .rv-pic img{height:84px;border-radius:6px;display:block;border:1px solid #d9dde3;cursor:zoom-in}
+  .rv-pic button{position:absolute;top:-7px;right:-7px;width:20px;height:20px;padding:0!important;border-radius:999px!important;background:#db5b23;color:#fff;font-size:12px;line-height:20px}
+  .rv-marked{position:absolute;left:4px;bottom:4px;background:#db5b23;color:#fff;font-size:10px;font-weight:700;padding:1px 5px;border-radius:4px}
+  .rv-ed{position:fixed;inset:0;z-index:2147483646;background:rgba(10,12,10,.62);font:13px/1.4 system-ui,-apple-system,'Segoe UI',sans-serif}
+  .rv-ed-pop{position:absolute;inset:24px;background:#16181a;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.5);display:flex;flex-direction:column;overflow:hidden}
+  .rv-ed .rv-ed-x{width:34px;height:34px;padding:0;border-radius:999px;font-size:18px;line-height:34px;background:#2f342d;color:#fff;margin-left:4px}
+  .rv-ed .rv-ed-x:hover{background:#db5b23}
+  .rv-ed-bar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:10px 14px;background:#1d211c;color:#fff;border-bottom:1px solid #2f342d}
+  .rv-ed-group{display:inline-flex;gap:4px;align-items:center}
+  .rv-ed-end{margin-left:auto;gap:8px}
+  .rv-ed button{border:0;border-radius:7px;padding:7px 11px;font:inherit;font-weight:600;cursor:pointer;background:#2f342d;color:#e6e7e2}
+  .rv-ed button.on{background:#db5b23;color:#fff}
+  .rv-ed button:disabled{opacity:.4;cursor:default}
+  .rv-ed .rv-ok{background:#2f8a5f;color:#fff} .rv-ed .rv-ghost{background:#fff;color:#1d211c}
+  .rv-ed-colors button{width:24px;height:24px;padding:0;border-radius:999px;border:2px solid #2f342d}
+  .rv-ed-colors button.on{outline:2px solid #fff;outline-offset:1px}
+  .rv-ed-title{color:#cfd2c9;font-size:12px;max-width:340px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  img[data-review-zoom]{cursor:zoom-in}
+  .rv-ed-zoom{min-width:52px;text-align:right;color:#cfd2c9;font-variant-numeric:tabular-nums}
+  .rv-ed-cv{flex:1;width:100%;min-height:0;touch-action:none;display:block}
+  .rv-ed-hint{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.6);color:#fff;font-size:12px;padding:5px 10px;border-radius:6px;pointer-events:none}
+  .rv-ed-text{position:fixed;z-index:2147483647;min-width:260px;min-height:44px;font:600 16px system-ui,sans-serif;border:2px solid currentColor;border-radius:6px;padding:6px 8px;background:#fff;resize:both}`
+  const st = document.createElement('style')
+  st.textContent = css
+  document.head.appendChild(st)
+
+  const KEY = 'rv-draft:' + location.pathname
+  let drafts = {}
+  // localStorage, not sessionStorage (the PM, 2026-11-19: «if i write something and close it to view something behind,
+  // i want what i wrote to persist»): a draft survives closing the pop-up, a reload, a new version opened in another
+  // tab and a closed tab. It is cleared only when it is sent.
+  try { drafts = JSON.parse(localStorage.getItem(KEY) || sessionStorage.getItem(KEY) || '{}') } catch {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(drafts)) } catch { try { sessionStorage.setItem(KEY, JSON.stringify(drafts)) } catch {} } }
+  const draft = (it) => (drafts[it] ??= { notes: '', pics: [], open: false })
+  let history = []
+  let answers = []
+  let version = 1
+
+  const marked = [...document.querySelectorAll('[data-review-section]')]
+  // `data-review-label` is what the bar SHOWS; `data-review-section` stays the key the history is filed under, so a
+  // renamed ticket keeps its earlier rounds.
+  const sections = marked.length
+    ? marked.map((el) => ({ el, item: el.dataset.reviewSection, label: el.dataset.reviewLabel || el.dataset.reviewSection }))
+    : [{ el: document.body, item: '', label: '' }]
+  const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
+
+  for (const s of sections) {
+    // What was asked in the last round (and the answers to its questions) — in the page, above the sticky bar.
+    const asked = document.createElement('div')
+    asked.className = 'rv-asked'
+    asked.hidden = true
+    s.el.appendChild(asked)
+    s.asked = asked
+    const box = document.createElement('div')
+    box.className = 'rv-box'
+    box.innerHTML = `
+      <span class="rv-name">${esc(s.label || 'Este mockup')}</span><span class="rv-ver"></span>
+      <span class="rv-st"></span>
+      <span class="rv-draft" hidden></span>
+      <span class="rv-btns"><button class="rv-op" title="Antes de aprobar: la sesión te da su opinión de esta versión y los huecos que vea, aquí en la página">Tu opinión antes de aprobar</button><button class="rv-ok">Aprobar</button><button class="rv-rej">Rechazar</button><button class="rv-no">Rechazar con comentario</button></span>`
+    s.el.appendChild(box)
+    s.box = box
+    // «Tu opinión antes de aprobar» (Allen, 2026-11-30: «a pre aprove button … that asks for your take on latest version
+    // before aproval along with any recommendations you have to cover gaps»). Sends OPINION; the buttons stay — the answer
+    // lands above the bar (answers.jsonl, shown without a reload) and he approves or comments after reading it.
+    box.querySelector('.rv-op').onclick = () => send(s, 'opinion', curOpt(s).key)
+    box.querySelector('.rv-ok').onclick = () => send(s, 'approve', curOpt(s).key)
+    box.querySelector('.rv-rej').onclick = () => confirmReject(s)
+    box.querySelector('.rv-no').onclick = () => openComment(s)
+    box.querySelector('.rv-draft').onclick = () => openComment(s, draft(s.item).option)
+  }
+
+  // ── Several options for the SAME problem (the PM, 2026-11-10: «multiple options for the same problem we are solving,
+  // so I can eliminate the ones I don't like and you can refresh it with only the options I am truly considering»).
+  // The mockup marks each option's switcher button with `data-review-option="A"` (Today is NOT marked). The buttons
+  // then act on the option on screen: «Aprobar A» · «Rechazar A» · «Rechazar A con comentario». On «Today» they wait
+  // for an option to be picked. Without marks the three buttons answer for the whole ticket, as before.
+  // `multi`: two or more options to choose between. Only then is there a plain «Rechazar» — it ELIMINATES the option on
+  // screen (the PM, 2026-11-10: «if I had to choose between A, B, C, D… the rechazar button would be used to reject the
+  // options I don't like, and then we remove it from the option tabs»). One proposal (or one option left): «Aprobar» and
+  // «Rechazar con comentario» only.
+  function curOpt(s) {
+    const n = s.el.querySelectorAll('[data-review-option]').length
+    const on = s.el.querySelector('[data-review-option].on, [data-review-option][aria-selected="true"], [data-review-option][aria-pressed="true"], [data-review-option].active')
+    const key = n >= 2 ? on?.dataset.reviewOption ?? '' : ''
+    return { has: n >= 1, multi: n >= 2, key, label: n >= 2 && on ? on.textContent.trim() : '' }
+  }
+  // Switching option (or tab) relabels the bar at once.
+  document.addEventListener('click', () => setTimeout(() => sections.forEach((x) => x.box && renderBar(x)), 0))
+
+  // ── The two pop-ups ──
+  let modal = null // { s, root, kind }
+  function closeModal() {
+    if (!modal) return
+    modal.root.remove()
+    const s = modal.s
+    modal = null
+    render(s)
+  }
+  function mountModal(s, kind, title, body, foot) {
+    closeModal()
+    const root = document.createElement('div')
+    root.className = 'rv-m'
+    root.innerHTML = `<div class="rv-m-pop" role="dialog" aria-label="${esc(title)}">
+      <div class="rv-m-h"><span>${esc(title)}</span><button class="rv-x" aria-label="Cerrar" title="Cerrar (Esc)">✕</button></div>
+      <div class="rv-m-b">${body}</div><div class="rv-m-f">${foot}</div></div>`
+    document.body.appendChild(root)
+    // The comment pop-up is a WINDOW, not a wall (the PM, 2026-11-19: «this prompt in which i am writing needs to be
+    // draggable»): the page behind stays visible and usable, and the pop-up is dragged by its title bar. Where it was
+    // left is remembered with the draft. The reject confirmation keeps the dimmed backdrop.
+    if (kind === 'comment') {
+      root.classList.add('rv-free')
+      const pop = root.querySelector('.rv-m-pop')
+      const d = draft(s.item)
+      const place = (x, y) => {
+        const w = pop.offsetWidth, h = pop.offsetHeight
+        x = Math.max(8 - w + 120, Math.min(innerWidth - 120, x)); y = Math.max(8, Math.min(innerHeight - 48, y))
+        pop.style.left = x + 'px'; pop.style.top = y + 'px'
+      }
+      requestAnimationFrame(() => {
+        if (d.pos) place(d.pos[0], d.pos[1])
+        else place((innerWidth - pop.offsetWidth) / 2, Math.max(24, (innerHeight - pop.offsetHeight) / 2))
+      })
+      const head = root.querySelector('.rv-m-h')
+      head.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0 || e.target.closest('button')) return
+        e.preventDefault()
+        const sx = e.clientX - pop.offsetLeft, sy = e.clientY - pop.offsetTop
+        head.setPointerCapture(e.pointerId)
+        const move = (ev) => place(ev.clientX - sx, ev.clientY - sy)
+        const up = () => {
+          head.removeEventListener('pointermove', move); head.removeEventListener('pointerup', up)
+          d.pos = [pop.offsetLeft, pop.offsetTop]; save()
+        }
+        head.addEventListener('pointermove', move); head.addEventListener('pointerup', up)
+      })
+    } else {
+      root.addEventListener('pointerdown', (e) => { if (e.target === root) closeModal() })
+    }
+    root.querySelector('.rv-x').onclick = closeModal
+    modal = { s, root, kind }
+    return root
+  }
+  function confirmReject(s) {
+    const o = curOpt(s)
+    const what = o.key ? `la opción ${o.key} de ${s.label || 'este mockup'}` : (s.label || 'este mockup')
+    const root = mountModal(s, 'reject', o.key ? `Rechazar la opción ${o.key} · ${s.label}` : `Rechazar · ${s.label || 'este mockup'}`,
+      `<p style="margin:0">¿Seguro que quieres rechazar <b>${esc(what)}</b> sin comentario?</p>
+       ${o.key ? `<p class="rv-hint" style="margin:8px 0 0">«${esc(o.label)}» sale de la próxima versión; las demás opciones se quedan.</p>` : ''}
+       <p class="rv-hint" style="margin:6px 0 0">Si quieres decir por qué, usa «Rechazar con comentario».</p>`,
+      `<button class="rv-ghost rv-m-no">No</button><button class="rv-rej rv-m-yes">Sí, rechazar</button>`)
+    root.querySelector('.rv-m-no').onclick = closeModal
+    root.querySelector('.rv-m-yes').onclick = async () => { const ok = await send(s, 'reject', o.key); if (ok) closeModal() }
+    root.querySelector('.rv-m-yes').focus()
+  }
+  function openComment(s, option) {
+    const d = draft(s.item)
+    const o = curOpt(s)
+    d.option = option ?? o.key ?? ''
+    d.open = true
+    save()
+    const root = mountModal(s, 'comment', d.option ? `Rechazar la opción ${d.option} con comentario · ${s.label}` : `Rechazar con comentario · ${s.label || 'este mockup'}`,
+      `<div class="rv-hint">Di qué cambiar — o pregunta: te respondo en la próxima versión. Pega capturas con ⌘V (⌘⇧⌃4 copia una), todas las que quieras, o arrástralas aquí; toca una para marcarla.</div>
+       <textarea placeholder="Qué está mal, qué cambiar, o qué quieres saber de ${esc(s.label || 'este mockup')}…"></textarea>
+       <div class="rv-pics"></div><input type="file" accept="image/*" multiple hidden>`,
+      `<button class="rv-ghost rv-attach">Adjuntar imagen</button><button class="rv-ghost rv-m-close">Cerrar (se guarda el borrador)</button><button class="rv-no rv-send">Enviar comentario</button>`)
+    const ta = root.querySelector('textarea')
+    ta.value = d.notes
+    ta.addEventListener('input', () => { d.notes = ta.value; save(); renderBar(s) })
+    ta.addEventListener('dragover', (e) => { e.preventDefault(); ta.classList.add('drag') })
+    ta.addEventListener('dragleave', () => ta.classList.remove('drag'))
+    ta.addEventListener('drop', (e) => { e.preventDefault(); ta.classList.remove('drag'); addFiles(s, e.dataTransfer.files) })
+    root.addEventListener('dragover', (e) => e.preventDefault())
+    root.addEventListener('drop', (e) => { e.preventDefault(); addFiles(s, e.dataTransfer.files) })
+    root.querySelector('.rv-attach').onclick = () => root.querySelector('input[type=file]').click()
+    root.querySelector('input[type=file]').onchange = (e) => { addFiles(s, e.target.files); e.target.value = '' }
+    root.querySelector('.rv-m-close').onclick = closeModal
+    root.querySelector('.rv-send').onclick = async () => {
+      if (!ta.value.trim() && !d.pics.length) return ta.focus()
+      const ok = await send(s, 'redo', d.option)
+      if (ok) closeModal()
+    }
+    renderPics(s)
+    setTimeout(() => ta.focus(), 0)
+  }
+  // Esc closes the pop-up (keeping the draft) — but not while the picture editor sits on top of it.
+  window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modal && !ed) { e.preventDefault(); e.stopPropagation(); closeModal() } }, true)
+
+  const lastVerdict = (it) => {
+    const mine = history.filter((h) => (h.item ?? '') === it)
+    return mine.length ? mine[mine.length - 1] : null
+  }
+  function renderPics(s) {
+    if (!modal || modal.s !== s || modal.kind !== 'comment') return
+    const d = draft(s.item)
+    const pics = modal.root.querySelector('.rv-pics')
+    pics.innerHTML = ''
+    d.pics.forEach((src, i) => {
+      const w = document.createElement('span')
+      w.className = 'rv-pic'
+      w.innerHTML = '<img alt="" title="Abrir en grande para marcar"><button title="Quitar">✕</button>'
+      w.querySelector('img').src = src
+      w.querySelector('img').onclick = () => openEditor(s, i)
+      w.querySelector('button').onclick = () => {
+        d.pics.splice(i, 1); (d.orig ??= []).splice(i, 1); (d.marks ??= []).splice(i, 1); save(); render(s)
+      }
+      if (d.marks?.[i]?.length) w.insertAdjacentHTML('beforeend', `<span class="rv-marked">${d.marks[i].length} marca(s)</span>`)
+      pics.appendChild(w)
+    })
+  }
+  function renderBar(s) {
+    const d = draft(s.item)
+    const box = s.box
+    const o = curOpt(s)
+    const mine = history.filter((h) => (h.item ?? '') === s.item)
+    // Approving any option approves the ticket. A reject/comment blocks only what it was about — the option it named
+    // (in this version), or the whole ticket when there are no options.
+    const appr = [...mine].reverse().find((h) => h.verdict === 'approve')
+    const approved = !!appr
+    const v = [...mine].reverse().find((h) => h.version >= version && (h.option ?? '') === (o.key || '') && h.verdict !== 'approve' && h.verdict !== 'opinion')
+    const askedOpinion = !approved && mine.some((h) => h.verdict === 'opinion' && h.version === version && (h.option ?? '') === (o.key || ''))
+      && !answers.some((x) => (x.item ?? '') === s.item && Number(x.round) === version && x.kind === 'opinion')
+    const waiting = !approved && !!v
+    const pickFirst = o.multi && !o.key && !approved
+    box.querySelector('.rv-ver').textContent = '· versión ' + version + (lane ? ' · ' + lane : '')
+    const stEl = box.querySelector('.rv-st')
+    stEl.className = 'rv-st ' + (approved ? 'ok' : waiting ? (v.verdict === 'reject' ? 'no' : 'redo') : '')
+    stEl.textContent = approved ? `✓ Aprobado${appr.option ? ` — la opción ${appr.option}` : ''} en la versión ${appr.version}`
+      : waiting ? (v.verdict === 'reject'
+        ? (o.key ? `✕ Opción ${o.key} rechazada — sale de la próxima versión` : '✕ Rechazado — te traigo otra propuesta')
+        : (o.key ? `⟳ Comentario sobre la opción ${o.key} enviado — esta página se recarga sola` : '⟳ Comentario enviado — esta página se recarga sola con los cambios'))
+      : pickFirst ? 'Para aprobar, escoge una opción arriba'
+      : askedOpinion ? '… pediste mi opinión — te la escribo aquí arriba en un momento' : ''
+    // The buttons never disappear on «Today» (Allen, 1 Dec 2026: «you keep building it without the approve reject
+    // buttons»): a comment on the whole ticket and «Tu opinión» are always there; only «Aprobar» / «Rechazar» of an
+    // option wait for one to be picked.
+    box.querySelector('.rv-btns').hidden = approved || waiting
+    box.querySelector('.rv-ok').hidden = pickFirst
+    box.querySelector('.rv-rej').hidden = !o.multi || pickFirst
+    const k = o.key ? ` ${o.key}` : ''
+    box.querySelector('.rv-ok').textContent = o.key ? `Aprobar la opción${k}` : 'Aprobar'
+    box.querySelector('.rv-rej').textContent = o.key ? `Rechazar la opción${k}` : 'Rechazar'
+    box.querySelector('.rv-no').textContent = o.key ? `Rechazar${k} con comentario` : 'Rechazar con comentario'
+    const dr = box.querySelector('.rv-draft')
+    const has = !approved && (d.notes.trim() || d.pics.length)
+    dr.hidden = !has
+    if (has) dr.textContent = `Borrador sin enviar${d.pics.length ? ` · ${d.pics.length} imagen(es)` : ''} — seguir`
+  }
+  function render(s) {
+    renderBar(s)
+    renderPics(s)
+    // What was asked for THIS ticket in the round this version answers, so the PM can check it was done — and the
+    // answer to every question he asked. Per ticket: its own last round, not the page's.
+    const v = lastVerdict(s.item)
+    const approved = v?.verdict === 'approve'
+    const mine = history.filter((h) => (h.item ?? '') === s.item)
+    const lastV = Math.max(0, ...mine.map((h) => h.version))
+    const asked = mine.filter((h) => h.version === lastV && (h.verdict === 'redo' || (h.verdict === 'reject' && h.option)))
+    // EVERY round's questions and answers, OLDEST first so the newest sits at the bottom (the PM, 2026-11-20: «make it
+    // from oldest question to newest so the newest is at the bottom») (the PM, 2026-11-20: «it should show question and answer for
+    // each version in the mockup») — not only the last round's.
+    const qa = answers
+      .filter((x) => (x.item ?? '') === s.item)
+      .sort((x, y) => Number(x.round) - Number(y.round))
+    // ONE timeline, every version, OLDEST first so the last request and its answer sit at the bottom, right above the bar
+    // (the PM, 2026-11-20: «all the questions or modification requests for each version should appear in the bottom
+    // from oldest to newest so that i can scroll all the way to the bottom to see my last question answered»): each round's
+    // request — his comment, the option it was about, its pictures, or the option he rejected — then my answers to it.
+    const rounds = mine
+      .filter((h) => h.verdict === 'redo' || h.verdict === 'reject' || h.verdict === 'opinion')
+      .sort((x, y) => x.version - y.version || String(x.at ?? '').localeCompare(String(y.at ?? '')))
+    const a = s.asked
+    if ((rounds.length || qa.length) && !approved) {
+      a.hidden = false
+      a.innerHTML = `<b>Versión ${version}</b> · lo que pediste en cada versión, de la primera a la última:`
+      const used = new Set()
+      const answerDiv = (x) => {
+        const d = document.createElement('div')
+        d.className = 'rv-q'
+        d.innerHTML = `<i>Preguntaste:</i> ${esc(x.q)}<br><i>Respuesta:</i> ${esc(x.a)}`
+        return d
+      }
+      for (const r of rounds) {
+        const div = document.createElement('div')
+        div.style.cssText = 'margin-top:8px;padding-top:6px;border-top:1px solid rgba(127,127,127,.25)'
+        const what = r.verdict === 'opinion'
+          ? `Pediste mi opinión antes de aprobar${r.option ? ` (opción ${r.option})` : ''}.`
+          : r.verdict === 'reject'
+          ? `Rechazaste la opción ${r.option}${r.notes ? `: ${r.notes}` : ' — ya no está en esta versión.'}`
+          : (r.option ? `(opción ${r.option}) ` : '') + (r.notes || '(solo imágenes)') + (r.images?.length ? ` · ${r.images.length} imagen(es)` : '')
+        div.innerHTML = `<span style="opacity:.7">Versión ${esc(String(r.version))}</span><br>`
+        div.appendChild(document.createTextNode(what))
+        qa.forEach((x, i) => { if (!used.has(i) && Number(x.round) === r.version) { used.add(i); div.appendChild(answerDiv(x)) } })
+        a.appendChild(div)
+      }
+      // An answer to a round with no request on record (asked in the chat, say) still shows, in its place by version.
+      qa.forEach((x, i) => {
+        if (used.has(i)) return
+        const div = document.createElement('div')
+        div.style.cssText = 'margin-top:8px;padding-top:6px;border-top:1px solid rgba(127,127,127,.25)'
+        div.innerHTML = `<span style="opacity:.7">Versión ${esc(String(x.round))}</span>`
+        div.appendChild(answerDiv(x))
+        a.appendChild(div)
+      })
+    } else a.hidden = true
+  }
+  const renderAll = () => sections.forEach(render)
+
+  // ── The picture editor (the PM, 2026-11-10: «When I attach a picture I want to be able to expand it full screen by
+  // clicking on it… zoom in or out with the mouse scroller, and drag it… mark boxes, circles, free draw or add
+  // textboxes. Then you will update the uploaded picture with my marks»).
+  // A click on an attached picture opens it over the whole screen. The wheel zooms around the pointer; the right button (or
+  // holding the space bar, or the middle button) drags it. Marks are kept as shapes in the picture's own pixels, so
+  // zooming never blurs them; the RIGHT mouse button (or the middle one, or the space bar) drags the picture, and
+  // «Deshacer» / «Rehacer» sit in the bar beside ⌘Z / ⇧⌘Z; «Guardar marcas» paints them onto the picture at its full size and that marked picture is
+  // what is sent. The original is kept beside it, so the picture can be reopened and its marks changed.
+  const COLORS = ['#e5322d', '#db5b23', '#f2c230', '#2f8a5f', '#2b6fd6', '#111111', '#ffffff']
+  let ed = null
+  const editorOpen = () => !!ed
+  // For the skill's own browser test: how many marks the open picture holds.
+  window.__rvMarks = () => (ed ? ed.marks.length : -1)
+  function openEditor(s, i) {
+    const d = draft(s.item)
+    d.orig ??= []
+    d.marks ??= []
+    const src = d.orig[i] ?? d.pics[i]
+    const img = new Image()
+    img.onload = () => mountEditor(s, i, img, JSON.parse(JSON.stringify(d.marks[i] ?? [])))
+    img.src = src
+  }
+  // ── The asker's own pictures (the PM, 2026-11-10: «if they attached a picture also upload it as a preview in my
+  // mockup, which I can expand»). The mockup puts the ticket's / chat's / PR's pictures in its «Who asked» block as
+  // `<img data-review-zoom src="…">`. A click opens it in this same viewer — wheel zoom, drag, «Ajustar» — starting on
+  // no tool picked, so a left click never draws by accident. Marking it and pressing «Adjuntar al comentario» attaches the marked
+  // copy to the comment of the ticket the picture belongs to; «Cerrar» just looks.
+  document.addEventListener('click', (e) => {
+    const im = e.target.closest?.('img[data-review-zoom]')
+    if (!im || ed) return
+    e.preventDefault()
+    e.stopPropagation()
+    const pane = im.closest('[data-review-section]')
+    const s = sections.find((x) => x.el === pane) ?? onScreen()
+    const img = new Image()
+    img.onload = () => mountEditor(s, -1, img, [], { evidence: im.currentSrc || im.src, title: im.alt || '' })
+    img.src = im.currentSrc || im.src
+  }, true)
+  function mountEditor(s, i, img, marks, opts = {}) {
+    const root = document.createElement('div')
+    root.className = 'rv-ed'
+    // A pop-up over the page (the PM, 2026-11-10: «I need a way to exit full screen… it should open in a full screen
+    // pop up»): the page stays dimmed behind it, ✕ in the corner, Esc or a click on the dimmed edge closes it.
+    root.innerHTML = `<div class="rv-ed-pop">
+      <div class="rv-ed-bar">
+        <span class="rv-ed-group">
+          <button data-tool="rect" title="Cuadro">▭ Cuadro</button>
+          <button data-tool="ellipse" title="Círculo">◯ Círculo</button>
+          <button data-tool="pen" title="Dibujo libre">✎ Lápiz</button>
+          <button data-tool="arrow" title="Flecha">➜ Flecha</button>
+          <button data-tool="text" title="Texto: toca donde va y escribe">T Texto</button>
+        </span>
+        <span class="rv-ed-group rv-ed-colors">${COLORS.map((c) => `<button data-color="${c}" title="${c}" style="background:${c}"></button>`).join('')}</span>
+        <span class="rv-ed-group">
+          <button data-act="undo" title="Deshacer (⌘Z)">↶ Deshacer</button>
+          <button data-act="redo" title="Rehacer (⇧⌘Z)">↷ Rehacer</button>
+          <button data-act="clear" title="Quitar todas las marcas">Borrar marcas</button>
+          <button data-act="fit" title="Ver la imagen entera">Ajustar</button>
+          <button data-act="copy" title="Copiar la imagen con sus marcas (⌘C) — pégala donde quieras con ⌘V">⧉ Copiar</button>
+          <span class="rv-ed-zoom"></span>
+        </span>
+        <span class="rv-ed-group rv-ed-end">
+          ${opts.title ? `<span class="rv-ed-title">${esc(opts.title)}</span>` : ''}
+          <button data-act="cancel" class="rv-ghost">${opts.evidence ? 'Cerrar' : 'Cerrar sin guardar'}</button>
+          <button data-act="save" class="rv-ok">${opts.evidence ? 'Adjuntar al comentario' : 'Guardar marcas'}</button>
+          <button data-act="cancel" class="rv-ed-x" title="Cerrar (Esc)" aria-label="Cerrar">✕</button>
+        </span>
+      </div>
+      <canvas class="rv-ed-cv"></canvas>
+      <div class="rv-ed-hint">La rueda acerca o aleja · mantén el clic derecho y arrastra para moverla · Esc o ✕ cierra</div></div>`
+    document.body.appendChild(root)
+    const cv = root.querySelector('canvas')
+    const cx = cv.getContext('2d')
+    ed = { s, i, img, marks, tool: opts.evidence ? null : 'rect', color: COLORS[0], scale: 1, ox: 0, oy: 0, draft: null, root, cv, space: false, redo: [] }
+    const dpr = window.devicePixelRatio || 1
+    const size = () => {
+      const r = cv.getBoundingClientRect()
+      cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr)
+      draw()
+    }
+    const fit = () => {
+      const r = cv.getBoundingClientRect()
+      ed.scale = Math.min((r.width - 40) / img.width, (r.height - 40) / img.height, 4)
+      ed.ox = (r.width - img.width * ed.scale) / 2
+      ed.oy = (r.height - img.height * ed.scale) / 2
+      draw()
+    }
+    const toImg = (e) => {
+      const r = cv.getBoundingClientRect()
+      return { x: (e.clientX - r.left - ed.ox) / ed.scale, y: (e.clientY - r.top - ed.oy) / ed.scale }
+    }
+    function paint(ctx, m, k) {
+      // `k` = how many canvas pixels one picture pixel is (the zoom on screen, 1 when saving).
+      ctx.save()
+      ctx.strokeStyle = ctx.fillStyle = m.color
+      ctx.lineWidth = m.w * k
+      ctx.lineCap = ctx.lineJoin = 'round'
+      const X = (v) => v * k
+      if (m.t === 'rect') ctx.strokeRect(X(m.x), X(m.y), X(m.w2), X(m.h))
+      else if (m.t === 'ellipse') {
+        ctx.beginPath()
+        ctx.ellipse(X(m.x + m.w2 / 2), X(m.y + m.h / 2), Math.abs(X(m.w2 / 2)), Math.abs(X(m.h / 2)), 0, 0, Math.PI * 2)
+        ctx.stroke()
+      } else if (m.t === 'pen') {
+        ctx.beginPath()
+        m.pts.forEach(([x, y], n) => (n ? ctx.lineTo(X(x), X(y)) : ctx.moveTo(X(x), X(y))))
+        ctx.stroke()
+      } else if (m.t === 'arrow') {
+        const [x1, y1, x2, y2] = [X(m.x), X(m.y), X(m.x + m.w2), X(m.y + m.h)]
+        const a = Math.atan2(y2 - y1, x2 - x1), hl = Math.max(10, m.w * k * 4)
+        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke()
+        ctx.beginPath(); ctx.moveTo(x2, y2)
+        ctx.lineTo(x2 - hl * Math.cos(a - 0.45), y2 - hl * Math.sin(a - 0.45))
+        ctx.lineTo(x2 - hl * Math.cos(a + 0.45), y2 - hl * Math.sin(a + 0.45))
+        ctx.closePath(); ctx.fill()
+      } else if (m.t === 'text') {
+        ctx.font = `600 ${m.size * k}px system-ui,-apple-system,sans-serif`
+        ctx.textBaseline = 'top'
+        const lines = m.text.split('\n')
+        const lh = m.size * k * 1.25
+        const wmax = Math.max(...lines.map((l) => ctx.measureText(l).width))
+        // A white box under the words, so they read on any part of a screenshot.
+        ctx.fillStyle = m.color === '#ffffff' ? 'rgba(0,0,0,.75)' : 'rgba(255,255,255,.9)'
+        ctx.fillRect(X(m.x) - 6 * k, X(m.y) - 4 * k, wmax + 12 * k, lh * lines.length + 8 * k)
+        ctx.strokeStyle = m.color; ctx.lineWidth = Math.max(1, 2 * k)
+        ctx.strokeRect(X(m.x) - 6 * k, X(m.y) - 4 * k, wmax + 12 * k, lh * lines.length + 8 * k)
+        ctx.fillStyle = m.color
+        lines.forEach((l, n) => ctx.fillText(l, X(m.x), X(m.y) + n * lh))
+      }
+      ctx.restore()
+    }
+    function draw() {
+      cx.setTransform(1, 0, 0, 1, 0, 0)
+      cx.fillStyle = '#16181a'; cx.fillRect(0, 0, cv.width, cv.height)
+      cx.setTransform(dpr, 0, 0, dpr, 0, 0)
+      cx.imageSmoothingQuality = 'high'
+      cx.drawImage(img, ed.ox, ed.oy, img.width * ed.scale, img.height * ed.scale)
+      cx.save(); cx.translate(ed.ox, ed.oy)
+      for (const m of [...ed.marks, ...(ed.draft ? [ed.draft] : [])]) paint(cx, m, ed.scale)
+      cx.restore()
+      root.querySelector('.rv-ed-zoom').textContent = Math.round(ed.scale * 100) + ' %'
+      root.querySelectorAll('[data-tool]').forEach((b) => b.classList.toggle('on', b.dataset.tool === ed.tool))
+      root.querySelectorAll('[data-act=undo]').forEach((b) => (b.disabled = !ed.marks.length))
+      root.querySelectorAll('[data-act=redo]').forEach((b) => (b.disabled = !ed.redo.length))
+      root.querySelectorAll('[data-color]').forEach((b) => b.classList.toggle('on', b.dataset.color === ed.color))
+      cv.style.cursor = ed.panning ? 'grabbing' : ed.space ? 'grab' : !ed.tool ? 'default' : ed.tool === 'text' ? 'text' : 'crosshair'
+    }
+    // Stroke width and text size are chosen in SCREEN pixels and stored in picture pixels, so a mark drawn zoomed in
+    // is as thin on screen as one drawn zoomed out.
+    const strokeW = () => 3 / ed.scale
+    cv.addEventListener('wheel', (e) => {
+      e.preventDefault()
+      const r = cv.getBoundingClientRect()
+      const px = e.clientX - r.left, py = e.clientY - r.top
+      const f = Math.exp(-e.deltaY * 0.0015)
+      const ns = Math.min(16, Math.max(0.05, ed.scale * f))
+      ed.ox = px - ((px - ed.ox) * ns) / ed.scale
+      ed.oy = py - ((py - ed.oy) * ns) / ed.scale
+      ed.scale = ns
+      draw()
+    }, { passive: false })
+    // ⚠️ A press on the picture must never move the keyboard focus: the text box opened by that same press would lose
+    // it, and what is typed next goes nowhere (found by the skill's own test: the second text mark was lost).
+    cv.addEventListener('mousedown', (e) => e.preventDefault())
+    // The right button drags the picture (the PM, 2026-11-10: «instead of a mover button I can drag it by keeping the
+    // right click pressed») — so the browser's own menu must not open over it.
+    cv.addEventListener('contextmenu', (e) => e.preventDefault())
+    cv.addEventListener('pointerdown', (e) => {
+      // A press elsewhere on the picture while a text box is open keeps what was typed, and does nothing else.
+      if (ed.textDone) return ed.textDone(true)
+      cv.setPointerCapture(e.pointerId)
+      const p = toImg(e)
+      if (e.button === 2 || e.button === 1 || ed.space) {
+        ed.panning = { x: e.clientX, y: e.clientY, ox: ed.ox, oy: ed.oy }; draw(); return
+      }
+      if (e.button !== 0 || !ed.tool) return
+      if (ed.tool === 'text') return askText(e, p)
+      if (ed.tool === 'pen') ed.draft = { t: 'pen', color: ed.color, w: strokeW(), pts: [[p.x, p.y]] }
+      else ed.draft = { t: ed.tool, color: ed.color, w: strokeW(), x: p.x, y: p.y, w2: 0, h: 0 }
+      draw()
+    })
+    cv.addEventListener('pointermove', (e) => {
+      if (ed.panning) {
+        ed.ox = ed.panning.ox + (e.clientX - ed.panning.x); ed.oy = ed.panning.oy + (e.clientY - ed.panning.y); draw(); return
+      }
+      if (!ed.draft) return
+      const p = toImg(e)
+      if (ed.draft.t === 'pen') ed.draft.pts.push([p.x, p.y])
+      else { ed.draft.w2 = p.x - ed.draft.x; ed.draft.h = p.y - ed.draft.y }
+      draw()
+    })
+    cv.addEventListener('pointerup', () => {
+      if (ed.panning) { ed.panning = null; draw(); return }
+      if (!ed.draft) return
+      const m = ed.draft
+      ed.draft = null
+      if (m.t === 'rect' || m.t === 'ellipse') { if (m.w2 < 0) { m.x += m.w2; m.w2 = -m.w2 } if (m.h < 0) { m.y += m.h; m.h = -m.h } }
+      const tiny = m.t === 'pen' ? m.pts.length < 2 : Math.hypot(m.w2, m.h) * ed.scale < 4
+      if (!tiny) { ed.marks.push(m); ed.redo = [] }
+      draw()
+    })
+    function askText(e, p) {
+      const box = document.createElement('textarea')
+      box.className = 'rv-ed-text'
+      box.placeholder = 'Escribe… (Enter guarda, ⇧ Enter otra línea, Esc cancela)'
+      box.style.left = e.clientX + 'px'; box.style.top = e.clientY + 'px'; box.style.color = ed.color
+      root.appendChild(box)
+      box.focus()
+      setTimeout(() => box.isConnected && box.focus(), 30)
+      let finished = false
+      const done = (keep) => {
+        // ⚠️ Removing a focused box fires its own blur, which calls this again — the flag stops the second pass.
+        if (finished) return
+        finished = true
+        ed.textDone = null
+        const text = box.value.trim()
+        box.remove()
+        if (keep && text) { ed.marks.push({ t: 'text', color: ed.color, size: 20 / ed.scale, x: p.x, y: p.y, text }); ed.redo = [] }
+        draw()
+      }
+      box.addEventListener('keydown', (k) => {
+        k.stopPropagation()
+        if (k.key === 'Enter' && !k.shiftKey) { k.preventDefault(); done(true) }
+        if (k.key === 'Escape') { k.preventDefault(); done(false) }
+      })
+      box.addEventListener('blur', () => done(true))
+      ed.textDone = done
+    }
+    // The picture with its marks, at the picture's own size — what is attached, sent and copied.
+    function composite() {
+      const out = document.createElement('canvas')
+      out.width = img.width; out.height = img.height
+      const o = out.getContext('2d')
+      o.drawImage(img, 0, 0)
+      for (const m of ed.marks) paint(o, m, 1)
+      return out
+    }
+    // «Copiar» (the PM, 2026-11-10): the marked picture to the clipboard, to paste anywhere with ⌘V.
+    async function copy() {
+      const btn = root.querySelector('[data-act=copy]')
+      try {
+        const blob = await new Promise((res) => composite().toBlob(res, 'image/png'))
+        await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })])
+        btn.textContent = '✓ Copiada'
+      } catch {
+        btn.textContent = 'No se pudo copiar'
+      }
+      setTimeout(() => btn.isConnected && (btn.textContent = '⧉ Copiar'), 1600)
+    }
+    function close(keep) {
+      if (keep) {
+        const out = composite()
+        const d = draft(s.item)
+        d.orig ??= []
+        d.marks ??= []
+        const marked = ed.marks.length ? out.toDataURL('image/png') : null
+        if (opts.evidence) {
+          // The asker's picture becomes one of the comment's attachments — marked if he marked it — and the comment
+          // box opens so he can say what it shows.
+          const plain = marked ? null : out.toDataURL('image/png')
+          d.pics.push(marked ?? plain)
+          d.orig.push(plain ?? (() => { const c = document.createElement('canvas'); c.width = img.width; c.height = img.height; c.getContext('2d').drawImage(img, 0, 0); return c.toDataURL('image/png') })())
+          d.marks.push(ed.marks)
+          d.open = true
+        } else {
+          d.orig[i] = d.orig[i] ?? d.pics[i]
+          d.marks[i] = ed.marks
+          d.pics[i] = marked ?? d.orig[i]
+        }
+        save()
+      }
+      window.removeEventListener('keydown', onKey, true)
+      window.removeEventListener('keyup', onKeyUp, true)
+      window.removeEventListener('resize', size)
+      root.remove()
+      ed = null
+      render(s)
+      // An asker's picture attached to the comment: show it in the comment pop-up, ready to say what it shows.
+      if (keep && opts.evidence && !(modal?.kind === 'comment' && modal.s === s)) openComment(s)
+    }
+    const onKey = (e) => {
+      if (e.target.classList?.contains('rv-ed-text')) return
+      if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(false) }
+      else if (e.key === ' ') { e.preventDefault(); if (!ed.space) { ed.space = true; draw() } }
+      else if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'c') { e.preventDefault(); copy() }
+      else if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z') {
+        e.preventDefault()
+        if (e.shiftKey) { const m = ed.redo.pop(); if (m) ed.marks.push(m) } else { const m = ed.marks.pop(); if (m) ed.redo.push(m) }
+        draw()
+      }
+      e.stopPropagation()
+    }
+    const onKeyUp = (e) => { if (e.key === ' ' && ed) { ed.space = false; draw() } }
+    window.addEventListener('keydown', onKey, true)
+    window.addEventListener('keyup', onKeyUp, true)
+    window.addEventListener('resize', size)
+    // A press on the dimmed edge outside the pop-up closes it, like «Cerrar».
+    root.addEventListener('pointerdown', (e) => { if (e.target === root) close(false) })
+    root.addEventListener('click', (e) => {
+      const t = e.target.closest('button')
+      if (!t) return
+      if (t.dataset.tool) ed.tool = t.dataset.tool
+      if (t.dataset.color) ed.color = t.dataset.color
+      const a = t.dataset.act
+      if (a === 'undo') { const m = ed.marks.pop(); if (m) ed.redo.push(m) }
+      if (a === 'redo') { const m = ed.redo.pop(); if (m) ed.marks.push(m) }
+      if (a === 'clear' && ed.marks.length && confirm('¿Quitar todas las marcas de esta imagen?')) { ed.redo = []; ed.marks = [] }
+      if (a === 'fit') return fit()
+      if (a === 'copy') return copy()
+      if (a === 'cancel') return close(false)
+      if (a === 'save') return close(true)
+      draw()
+    })
+    size(); fit()
+  }
+
+  function addFiles(s, files) {
+    const d = draft(s.item)
+    for (const f of files) {
+      if (!f.type.startsWith('image/')) continue
+      if (f.size > 8 * 1024 * 1024) { alert('Esa imagen pesa más de 8 MB.'); continue }
+      const r = new FileReader()
+      r.onload = () => { d.pics.push(r.result); d.open = true; save(); render(s) }
+      r.readAsDataURL(f)
+    }
+  }
+  // The ticket on screen: the marked pane that is visible (its tab selected).
+  const onScreen = () => sections.find((s) => s.el.offsetParent !== null || s.el === document.body) ?? sections[0]
+  document.addEventListener('paste', (e) => {
+    const files = [...(e.clipboardData?.files ?? [])].filter((f) => f.type.startsWith('image/'))
+    if (!files.length) return
+    if (ed) return
+    // Into the comment pop-up that is open, else the ticket on screen — opening its pop-up.
+    const s = modal?.kind === 'comment' ? modal.s : onScreen()
+    const v = lastVerdict(s.item)
+    if (v?.verdict === 'approve' || ((v?.verdict === 'redo' || v?.verdict === 'reject') && v.version >= version)) return
+    e.preventDefault()
+    if (!(modal?.kind === 'comment' && modal.s === s)) openComment(s)
+    addFiles(s, files)
+  })
+
+  const context = () =>
+    [...document.querySelectorAll('button.on, [aria-selected="true"], [aria-pressed="true"], .active')]
+      .filter((b) => !b.closest('.rv-box') && !b.closest('.rv-m')).map((b) => b.textContent.trim()).filter(Boolean).slice(0, 4).join(' · ')
+  // Returns whether it was sent. «reject» = rejected without a comment (after the «¿Seguro?» pop-up).
+  async function send(s, verdict, option = '') {
+    const d = draft(s.item)
+    const it = { item: s.item, option: option || '', verdict, notes: verdict === 'redo' ? d.notes.trim() : '', images: verdict === 'redo' ? d.pics : [] }
+    let r
+    try {
+      r = await fetch('/__review/submit', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ items: [it], context: context() }) })
+    } catch {}
+    if (!r?.ok) { alert('No se pudo enviar. Intenta otra vez.'); return false }
+    history.push({ ...it, version, images: it.images.map(() => '') })
+    drafts[s.item] = { notes: '', pics: [], open: false, pos: draft(s.item).pos }
+    save()
+    render(s)
+    return true
+  }
+
+  // Which tab was open, so a reload lands back on it.
+  const remember = () => { try { sessionStorage.setItem(KEY + ':tab', onScreen().item) } catch {} }
+  document.addEventListener('click', () => setTimeout(remember, 0), true)
+
+  let loaded = null
+  let barLoaded = null
+  const poll = async () => {
+    try {
+      const s = await (await fetch('/__review/state', { cache: 'no-store' })).json()
+      if (loaded === null) {
+        loaded = s.mtime
+        barLoaded = s.bar
+        history = s.history
+        answers = s.answers ?? []
+        version = s.version
+        lane = s.lane ?? ''
+        branch = s.branch ?? ''
+        showLane()
+        let back = null
+        try { back = sessionStorage.getItem(KEY + ':tab') } catch {}
+        // Back on the ticket that was open before the reload: click the tab that shows its pane.
+        const target = sections.find((x) => x.item === back)
+        if (target && target.el.offsetParent === null) {
+          const id = target.el.id
+          const tab = [...document.querySelectorAll('[data-t], [data-tab], [role=tab]')].find((t) =>
+            id && (id.endsWith(t.dataset.t ?? '#') || t.dataset.tab === id || t.getAttribute('aria-controls') === id))
+          tab?.click()
+        }
+        renderAll()
+      } else if (JSON.stringify(s.answers ?? []) !== JSON.stringify(answers) && s.mtime === loaded) {
+        // A new answer with no new version (an opinion asked before approving): show it in place, no reload.
+        answers = s.answers ?? []
+        renderAll()
+      } else if ((s.mtime !== loaded || (s.bar && s.bar !== barLoaded)) && !editorOpen() && !modal) {
+        // ⚠️ Never while a picture is being marked or a pop-up is open: a reload would throw that work away.
+        remember()
+        location.reload()
+        return
+      }
+    } catch {}
+    setTimeout(poll, 2000)
+  }
+
+  // ── «Instrucciones» (the PM, 2026-11-23: «add the instructions for the mockup to a sticky button on top that when you
+  // click it a popup with the instructions follows you as you scroll the screen, this pop up is draggable and can close
+  // it and reopen it at any time»). A button fixed at the top right; it opens a window fixed on the screen (it stays as the
+  // page scrolls), dragged by its title, closed with ✕ or the button again. Open/closed and where it was dragged survive
+  // a new version. What it shows: the element the mockup marks `data-review-instructions` (the one on screen, when each
+  // ticket has its own), else the «How to test» / «Cómo probar» section — its heading and everything up to the next heading.
+  ;(() => {
+    const IK = KEY + ':instr'
+    const st = (() => { try { return JSON.parse(sessionStorage.getItem(IK) || '{}') } catch { return {} } })()
+    const keep = () => { try { sessionStorage.setItem(IK, JSON.stringify(st)) } catch {} }
+    const source = () => {
+      const marked = [...document.querySelectorAll('[data-review-instructions]')]
+      const shown = marked.find((m) => m.offsetParent !== null) ?? marked[0]
+      if (shown) return shown.innerHTML
+      const h = [...document.querySelectorAll('h2,h3,h4')].find((x) => /how to test|cómo probar/i.test(x.textContent || ''))
+      if (!h) return ''
+      let html = '', n = h.nextElementSibling
+      while (n && !/^H[1-4]$/.test(n.tagName)) { html += n.outerHTML; n = n.nextElementSibling }
+      return html
+    }
+    if (!source()) return
+    const icss = document.createElement('style')
+    icss.textContent = `
+    .rv-ibtn{position:fixed;top:10px;right:14px;z-index:2147483001;display:inline-flex;align-items:center;gap:6px;border:0;border-radius:999px;
+      background:#db5b23;color:#fff;font:600 13px/1 system-ui,-apple-system,'Segoe UI',sans-serif;padding:9px 14px;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer}
+    .rv-ibtn.on{background:#1d211c}
+    .rv-iwin{position:fixed;z-index:2147483002;width:min(440px,calc(100vw - 24px));max-height:min(72vh,680px);display:flex;flex-direction:column;
+      background:#fff;color:#1d211c;border:1px solid #d9dde3;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.28);font:13px/1.55 system-ui,-apple-system,'Segoe UI',sans-serif}
+    .rv-iwin .h{display:flex;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid #e3e6ea;cursor:move;user-select:none;touch-action:none;background:#f7f8fa;border-radius:12px 12px 0 0}
+    .rv-iwin .h b{flex:1;font-size:13.5px}
+    .rv-iwin .h small{color:#76796e;font-size:11px}
+    .rv-iwin .h button{border:0;background:none;font-size:18px;line-height:1;cursor:pointer;color:#76796e;padding:2px 4px}
+    .rv-iwin .b{overflow:auto;min-height:0;flex:1;padding:10px 16px 14px}
+    .rv-iwin.shift,.rv-iwin.shift *{cursor:ew-resize!important}
+    .rv-iwin .b ol,.rv-iwin .b ul{padding-left:20px;margin:6px 0} .rv-iwin .b li{margin:5px 0}
+    .rv-iwin .b p{margin:6px 0} .rv-iwin .b h4,.rv-iwin .b h3{margin:10px 0 4px;font-size:13.5px}`
+    document.head.appendChild(icss)
+    const btn = document.createElement('button')
+    btn.type = 'button'; btn.className = 'rv-ibtn'
+    btn.innerHTML = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M11 11h1v6M10 17h4"/><circle cx="12" cy="7.5" r=".9" fill="currentColor" stroke="none"/></svg>Instrucciones'
+    document.body.appendChild(btn)
+    let win = null
+    const place = () => {
+      if (st.w) { win.style.width = st.w + 'px'; win.style.maxHeight = 'none'; win.style.height = st.h + 'px' }
+      const w = win.offsetWidth, h = win.offsetHeight
+      const x = Math.min(Math.max(8, st.x ?? innerWidth - w - 14), innerWidth - w - 8)
+      const y = Math.min(Math.max(8, st.y ?? 54), Math.max(8, innerHeight - h - 8))
+      win.style.left = x + 'px'; win.style.top = y + 'px'
+    }
+    const close = () => { win?.remove(); win = null; st.open = false; keep(); btn.classList.remove('on') }
+    const open = () => {
+      if (win) return
+      win = document.createElement('div')
+      win.className = 'rv-iwin'
+      win.innerHTML = '<div class="h"><b>Instrucciones</b><small>arrástrala por aquí</small><button type="button" aria-label="Cerrar">×</button></div><div class="b"></div>'
+      win.querySelector('.b').innerHTML = source()
+      win.querySelector('.h button').onclick = close
+      document.body.appendChild(win)
+      place()
+      const head = win.querySelector('.h')
+      let d = null
+      head.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('button') || e.shiftKey) return
+        d = { x: e.clientX - win.offsetLeft, y: e.clientY - win.offsetTop }
+        head.setPointerCapture(e.pointerId)
+      })
+      head.addEventListener('pointermove', (e) => {
+        if (!d) return
+        st.x = e.clientX - d.x; st.y = e.clientY - d.y; place()
+      })
+      head.addEventListener('pointerup', () => { if (d) { d = null; keep() } })
+      // Shift + left button held anywhere inside it resizes it (the PM, 2026-11-23: «if i drag the mouse to the left it
+      // gets bigger and if I drag the right it gets smaller it only happens while im hovering the pointer inside»). The
+      // right edge stays put, so it grows to the left, under the pointer; both sides grow by the same amount.
+      let r = null
+      win.addEventListener('pointerdown', (e) => {
+        if (!e.shiftKey || e.button !== 0) return
+        e.preventDefault()
+        r = { x: e.clientX, w: win.offsetWidth, h: win.offsetHeight, right: win.offsetLeft + win.offsetWidth }
+        win.setPointerCapture(e.pointerId)
+      }, true)
+      win.addEventListener('pointermove', (e) => {
+        if (!r) return
+        const grow = r.x - e.clientX
+        st.w = Math.round(Math.min(innerWidth - 16, Math.max(300, r.w + grow)))
+        st.h = Math.round(Math.min(innerHeight - 16, Math.max(180, r.h + grow * (r.h / r.w))))
+        st.x = r.right - st.w
+        place()
+      })
+      win.addEventListener('pointerup', () => { if (r) { r = null; keep() } })
+      win.addEventListener('pointermove', (e) => win.classList.toggle('shift', e.shiftKey))
+      win.addEventListener('pointerleave', () => win.classList.remove('shift'))
+      st.open = true; keep(); btn.classList.add('on')
+    }
+    btn.onclick = () => (win ? close() : open())
+    addEventListener('resize', () => win && place())
+    // Another ticket on screen: the window follows it when each ticket marks its own steps.
+    document.addEventListener('click', () => setTimeout(() => { const b = win?.querySelector('.b'); const h = source(); if (b && b.innerHTML !== h) b.innerHTML = h }, 0))
+    if (st.open) open()
+  })()
+  renderAll()
+  poll()
+})()
+</script></body>
 </html>
