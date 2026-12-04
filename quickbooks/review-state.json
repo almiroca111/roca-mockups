@@ -1,9 +1,22 @@
 {
   "version": 2,
-  "answers": [],
-  "changes": {
-    "2": [
-      "En el teléfono la página abre en «Teléfono», y en «Computadora» el texto ya no sale gigante ni encimado (lo que se veía en el iPhone)."
-    ]
-  }
+  "history": [
+    {
+      "item": "1 · Conectar QuickBooks Desktop",
+      "option": "",
+      "verdict": "redo",
+      "version": 1,
+      "at": "2026-12-04T19:40:00Z",
+      "images": [],
+      "notes": "(Por WhatsApp) En el iPhone, la página se ve con el texto gigante y encimado."
+    }
+  ],
+  "answers": [
+    {
+      "round": 1,
+      "item": "1 · Conectar QuickBooks Desktop",
+      "q": "En el iPhone el texto sale gigante y encimado.",
+      "a": "Arreglado en la versión 2: en el teléfono la página abre en «Teléfono», y en «Computadora» el texto ya no se agranda."
+    }
+  ]
 }

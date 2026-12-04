@@ -158,11 +158,6 @@
   /* The bar stays at the bottom of the SCREEN, also over the notes under the screens. */
   .rv-box{position:fixed !important;left:12px;right:12px;bottom:12px;margin:0 auto !important}
   body{padding-bottom:96px}
-  .rv-changes{position:fixed;left:12px;right:12px;bottom:84px;margin:0 auto;max-width:1100px;z-index:2147482999;background:#fff8ec;border:1px solid #e8cf9c;
-    border-radius:10px;padding:9px 38px 9px 14px;font:13px/1.45 system-ui,-apple-system,sans-serif;color:#5b4512;box-shadow:0 6px 20px rgba(0,0,0,.12)}
-  .rv-changes b{color:#3d2e0b} .rv-changes ul{margin:4px 0 0;padding-left:18px}
-  .rv-changes button{position:absolute;top:6px;right:8px;border:0;background:none;font-size:16px;color:#8a6a12;cursor:pointer}
-  body.has-changes{padding-bottom:180px}
 </style>
 </head>
 <body>
@@ -535,7 +530,7 @@ document.addEventListener('click', (e) => {
         pub.at = Date.now()
       }
       const st = pub.s || { version: 1, answers: [] }
-      return new Response(JSON.stringify({ mtime: st.version, bar: '', version: st.version, history: hist(), answers: st.answers || [], lane: '', branch: '' }), { status: 200 })
+      return new Response(JSON.stringify({ mtime: st.version, bar: '', version: st.version, history: [...(st.history || []), ...hist().filter(h => !(st.history || []).some(x => x.item === h.item && x.version === h.version && x.verdict === h.verdict))], answers: st.answers || [], lane: '', branch: '' }), { status: 200 })
     }
     if (u.endsWith('/__review/submit')) {
       const f = JSON.parse(opt.body), it = f.items[0]
@@ -1432,22 +1427,6 @@ document.addEventListener('click', (e) => {
   })()
   renderAll()
   poll()
-})()
-</script><script>
-// «Qué cambió en esta versión»: from review-state.json's `changes`, above the bar, until closed (per version).
-;(async () => {
-  try {
-    const st = await (await fetch('review-state.json?t=' + Date.now(), { cache: 'no-store' })).json()
-    const list = (st.changes || {})[st.version]
-    if (!list || !list.length || localStorage.getItem('rv-changes-closed:' + st.version)) return
-    const box = document.createElement('div'); box.className = 'rv-changes'
-    box.innerHTML = '<b>Versión ' + st.version + ' — qué cambió:</b><ul>' + list.map(t => '<li>' + t + '</li>').join('') + '</ul><button title="Cerrar">✕</button>'
-    box.querySelector('button').onclick = () => { localStorage.setItem('rv-changes-closed:' + st.version, '1'); box.remove(); document.body.classList.remove('has-changes') }
-    document.body.appendChild(box); document.body.classList.add('has-changes')
-    // Sits just above the bar, whatever height the bar has (it wraps to two rows on a phone).
-    const place = () => { const bar = [...document.querySelectorAll('.rv-box')].find(e => e.closest('.pane.on')); if (bar) box.style.bottom = (innerHeight - bar.getBoundingClientRect().top + 8) + 'px' }
-    place(); addEventListener('resize', place); document.addEventListener('click', () => setTimeout(place, 50)); setInterval(place, 1000)
-  } catch {}
 })()
 </script></body>
 </html>
