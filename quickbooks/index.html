@@ -202,6 +202,7 @@
   <ul>
     <li><b>Horas, no un asiento contable.</b> QuickBooks ya calcula Seguro Social, Medicare, Hacienda, SINOT, desempleo y Choferil; mandarle horas deja eso donde ya funciona.</li>
     <li><b>Se envía al cerrar el período</b>, nunca antes: es el único momento en que las horas son finales.</li>
+    <li><b>Solo van horas aprobadas.</b> La nómina cuenta solo los ponches aprobados, y el período no se puede cerrar mientras una línea esté en Borrador, Pendiente o En corrección. Un ponche sin aprobar nunca llega a QuickBooks.</li>
     <li><b>Los nombres se leen de QuickBooks</b> en la primera conexión (empleados, obras, partidas, versión): nadie escribe ni exporta listas.</li>
     <li><b>Una persona sin enlazar solo detiene SUS horas</b>; el resto del período sale.</li>
     <li><b>«Enviar las horas por obra»</b> es un interruptor de la compañía, apagado de entrada (hoy todas las partidas van a una sola cuenta).</li>
@@ -311,7 +312,7 @@ function companyPage(dev) {
   b += panel('Zona horaria', `<div class="small">Puerto Rico (AST, UTC−4)</div>`)
   b += panel('Impuestos en las facturas', `<div class="small muted">IVU 11.5 % · en toda la factura</div>`)
   b += panel('Programa de contabilidad', `
-     <p class="muted small" style="margin:0 0 10px">Las horas de cada período de nómina cerrado pasan solas a tu programa de contabilidad. Solo el dueño de la compañía lo conecta y lo configura.</p>
+     <p class="muted small" style="margin:0 0 10px">Las horas aprobadas de cada período de nómina cerrado pasan solas a tu programa de contabilidad. Solo el dueño de la compañía lo conecta y lo configura.</p>
      <div class="row" style="border:1px solid var(--border);border-radius:9px;padding:10px 12px;flex-wrap:wrap">
        <div><b>QuickBooks Desktop</b><div class="muted small">${connected ? 'Premier Contractor 2024 · última conexión hoy, 8:14 a. m.' : 'Para QuickBooks instalado en una computadora con Windows.'}</div></div>
        <div class="tabsrow">${connected ? `<span class="pill ok">${I.check}Conectado</span>` : `<span class="pill grey">Sin conectar</span>`}<button class="btn ${connected?'':'pri'}" id="openWin">${connected ? 'Configurar' : 'Conectar'}</button></div>
@@ -335,7 +336,7 @@ function screenConectar(dev) {
   let b = ''
   if (S.conn === 'off') {
     b += `<div class="card new"><h3>${I.link}Conectar QuickBooks Desktop</h3>
-      <p class="muted small" style="margin:0">Las horas de cada período cerrado llegan solas a QuickBooks como hojas de tiempo. QuickBooks sigue calculando la nómina y los impuestos como siempre.</p>
+      <p class="muted small" style="margin:0">Las horas <b>aprobadas</b> de cada período cerrado llegan solas a QuickBooks como hojas de tiempo. QuickBooks sigue calculando la nómina y los impuestos como siempre.</p>
       <ol class="steps">
         <li><span class="num">1</span><div><b>Descarga el archivo de conexión</b><div class="muted small">En la computadora donde está QuickBooks (Windows).</div>
           <div style="margin-top:8px" class="tabsrow"><button class="btn pri" id="dlbtn">${I.dl}Descargar el archivo de conexión</button>${S.downloaded?`<span class="pill ok">${I.check}bildkor-quickbooks.qwc</span>`:''}</div></div></li>
@@ -418,7 +419,8 @@ function screenCerrar(dev) {
     <div class="tabsrow"><div class="fakeselect"><span>15–28 nov 2026 <span class="pill grey" style="margin-left:6px">Cerrado</span></span><span class="muted">▾</span></div><button class="btn">+ Nuevo período</button></div></div>
     <div class="ttabs"><span class="on">Datos del período</span><span>Costo del período</span></div>
     <div class="kpis"><div class="kpi"><div class="l">Costo total</div><div class="v">$61,482.10</div></div><div class="kpi"><div class="l">Horas</div><div class="v">3,486:12</div></div><div class="kpi"><div class="l">Tarifa efectiva /h</div><div class="v">$17.64</div></div><div class="kpi"><div class="l">Pendientes</div><div class="v">0</div></div></div>
-    <div class="tabsrow" style="margin-bottom:12px"><span class="lock">${I.lock}Período cerrado — valores congelados</span></div>`
+    <div class="tabsrow" style="margin-bottom:12px"><span class="lock">${I.lock}Período cerrado — valores congelados</span></div>
+    <div class="note info new">${I.info}<div>Solo se envían <b>horas aprobadas</b>: el período no se cierra mientras una línea esté en Borrador, Pendiente o En corrección, y la nómina cuenta solo los ponches aprobados.</div></div>`
   let qb = ''
   if (S.sendState === 'queued') qb = `<div class="card new"><div class="qbline"><div><h3><span class="pill warn">${I.clock}En cola</span>QuickBooks Desktop</h3>
       <div class="muted small">Se cerró hoy a las 9:02 a. m. Sale en la próxima conexión de la computadora de contabilidad (la última fue a las 8:14 a. m.; se conecta cada 120 minutos).</div>

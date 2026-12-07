@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "history": [
     {
       "item": "1 · Conectar QuickBooks Desktop",
@@ -9,6 +9,15 @@
       "at": "2026-12-04T19:40:00Z",
       "images": [],
       "notes": "(Por WhatsApp) En el iPhone, la página se ve con el texto gigante y encimado."
+    },
+    {
+      "item": "1 · Conectar QuickBooks Desktop",
+      "option": "",
+      "verdict": "opinion",
+      "version": 2,
+      "at": "2026-12-06T17:47:00Z",
+      "images": [],
+      "notes": "las horas deben ser aprobadas antes de que hagan sync con quickbooks"
     }
   ],
   "answers": [
@@ -17,6 +26,17 @@
       "item": "1 · Conectar QuickBooks Desktop",
       "q": "En el iPhone el texto sale gigante y encimado.",
       "a": "Arreglado en la versión 2: en el teléfono la página abre en «Teléfono», y en «Computadora» el texto ya no se agranda."
+    },
+    {
+      "round": 2,
+      "item": "1 · Conectar QuickBooks Desktop",
+      "q": "Las horas deben ser aprobadas antes de que hagan sync con QuickBooks.",
+      "a": "Así es. La nómina cuenta solo los ponches aprobados, el período no se cierra mientras una línea esté sin aprobar, y las horas salen solo al cerrar el período. Un ponche sin aprobar nunca llega a QuickBooks. Ahora la página lo dice."
     }
-  ]
+  ],
+  "changes": {
+    "3": [
+      "Dice en las pantallas 1 y 4, y en «Lo que proponemos», que solo van a QuickBooks las horas aprobadas."
+    ]
+  }
 }
