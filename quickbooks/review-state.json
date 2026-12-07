@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "history": [
     {
       "item": "1 · Conectar QuickBooks Desktop",
@@ -18,6 +18,15 @@
       "at": "2026-12-06T17:47:00Z",
       "images": [],
       "notes": "las horas deben ser aprobadas antes de que hagan sync con quickbooks"
+    },
+    {
+      "item": "Preguntas generales",
+      "option": "",
+      "verdict": "opinion",
+      "version": 3,
+      "at": "2026-12-06T17:51:41Z",
+      "images": [],
+      "notes": "1. no salen de Qbooks 2. Solo por persona por ahora 3. todo gasto de nómina a Qbooks 4. HR cierra; Contabilidad o el dueño trabajan Qbooks 5. asalariados informan su tiempo por proyecto 6. 2018, servidor local en BCPOS"
     }
   ],
   "answers": [
@@ -32,11 +41,24 @@
       "item": "1 · Conectar QuickBooks Desktop",
       "q": "Las horas deben ser aprobadas antes de que hagan sync con QuickBooks.",
       "a": "Así es. La nómina cuenta solo los ponches aprobados, el período no se cierra mientras una línea esté sin aprobar, y las horas salen solo al cerrar el período. Un ponche sin aprobar nunca llega a QuickBooks. Ahora la página lo dice."
+    },
+    {
+      "round": 3,
+      "item": "Preguntas generales",
+      "q": "Tus seis respuestas",
+      "a": "Están en la página, cada una con lo que cambia. La primera (los cheques no salen de QuickBooks) cambia qué le mandamos: la preguntamos más concreta en «Lo que falta saber»."
     }
   ],
   "changes": {
     "3": [
       "Dice en las pantallas 1 y 4, y en «Lo que proponemos», que solo van a QuickBooks las horas aprobadas."
+    ],
+    "4": [
+      "Tus seis respuestas están en «Lo que contestaste», con lo que cambia cada una.",
+      "Pantalla 1: QuickBooks 2018 y el servidor de BCPOS; conectan el dueño o Contabilidad.",
+      "Pantalla 2: «Pagos que no son horas» (gasolina, millaje, bonos, recibos pagados con su dinero).",
+      "Pantalla 4: lo cierra Recursos Humanos y Contabilidad recibe el aviso.",
+      "Tres preguntas nuevas en «Lo que falta saber»: la primera decide qué le mandamos a QuickBooks."
     ]
   }
 }

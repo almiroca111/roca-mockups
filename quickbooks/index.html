@@ -200,13 +200,14 @@
 
   <h3>3 · Lo que proponemos y por qué</h3>
   <ul>
-    <li><b>Horas, no un asiento contable.</b> QuickBooks ya calcula Seguro Social, Medicare, Hacienda, SINOT, desempleo y Choferil; mandarle horas deja eso donde ya funciona.</li>
+    <li><b>Horas o asiento: depende de la pregunta 1 de abajo.</b> Si QuickBooks calcula las retenciones, le mandamos horas; si las calcula otro, le mandamos un asiento con los totales.</li>
     <li><b>Se envía al cerrar el período</b>, nunca antes: es el único momento en que las horas son finales.</li>
     <li><b>Solo van horas aprobadas.</b> La nómina cuenta solo los ponches aprobados, y el período no se puede cerrar mientras una línea esté en Borrador, Pendiente o En corrección. Un ponche sin aprobar nunca llega a QuickBooks.</li>
     <li><b>Los nombres se leen de QuickBooks</b> en la primera conexión (empleados, obras, partidas, versión): nadie escribe ni exporta listas.</li>
     <li><b>Una persona sin enlazar solo detiene SUS horas</b>; el resto del período sale.</li>
-    <li><b>«Enviar las horas por obra»</b> es un interruptor de la compañía, apagado de entrada (hoy todas las partidas van a una sola cuenta).</li>
-    <li><b>Solo el dueño de la compañía</b> conecta y configura. Sin Windows no cambia nada: sigue «Descargar horas».</li>
+    <li><b>Por ahora, solo por persona</b> (tu respuesta 2). «Enviar las horas por obra» queda como interruptor apagado, para cuando lo financiero esté más adelantado.</li>
+    <li><b>El dueño o Contabilidad</b> conectan y configuran; <b>Recursos Humanos</b> cierra el período, como hoy (tu respuesta 4). Contabilidad recibe un aviso cuando llega a QuickBooks. Sin Windows no cambia nada: sigue «Descargar horas».</li>
+    <li><b>Todo pago de nómina llega a QuickBooks</b> (tu respuesta 3): además de las horas, la gasolina, el millaje, los bonos y los recibos pagados con su dinero. Ver la pantalla 2.</li>
   </ul>
 
   <h3>4 · Cómo probar esta página</h3>
@@ -219,14 +220,20 @@
     <li>Abajo de cada pantalla está la barra: <b>«Aprobar»</b> si la pantalla está bien, o <b>«Rechazar con comentario»</b> para decir qué cambiar (puedes pegar capturas). Al enviar se abre GitHub con todo ya escrito: presiona <b>«Create»</b>. Necesitas entrar con tu cuenta de GitHub.</li>
   </ol>
 
-  <h3>5 · Preguntas para ti</h3>
+  <h3>5 · Lo que contestaste (6 dic) y qué cambia</h3>
   <ol class="qs">
-    <li>¿Pagan la nómina con <b>QuickBooks Desktop Payroll</b> (los cheques o el depósito salen de QuickBooks)?</li>
-    <li>¿Quieren las horas <b>por obra</b> dentro de QuickBooks (Customer:Job), o solo por persona?</li>
-    <li>¿Falta algo que deba llegar a QuickBooks: <b>bonos, gasolina, millaje, reembolsos de recibos</b>, días de enfermedad pagados…?</li>
-    <li>¿Quién cierra el período y quién entra en QuickBooks después? ¿Es la misma persona?</li>
-    <li>¿Los asalariados marcan el reloj? ¿Se les debe mandar algo además de vacaciones, enfermedad y tiempo extra?</li>
-    <li>¿Qué versión de QuickBooks usan y en qué computadora está?</li>
+    <li><b>Los cheques no salen de QuickBooks.</b> Esto cambia lo que le mandamos: ver la pregunta 1 de abajo.</li>
+    <li><b>Solo por persona por ahora</b>; por obra más adelante. → El interruptor «por obra» queda apagado.</li>
+    <li><b>Todo gasto de nómina debe llegar a QuickBooks.</b> → La pantalla 2 tiene ahora «Pagos que no son horas»: gasolina, millaje, bonos y recibos pagados con su dinero.</li>
+    <li><b>HR cierra el período; Contabilidad o el dueño trabajan QuickBooks.</b> → Conectan el dueño o Contabilidad; Contabilidad recibe el aviso del envío (pantalla 4).</li>
+    <li><b>Los asalariados no marcan el reloj, pero informan qué parte de su tiempo fue a cada proyecto.</b> → Mientras vaya por persona, a QuickBooks solo les llega lo que no es salario fijo (vacaciones, enfermedad, extras). Su tiempo por proyecto es para el costo de las obras: lo vemos aparte.</li>
+    <li><b>QuickBooks 2018, en un servidor local de BCPOS.</b> → La pantalla 1 da solo el camino de 2018, y el conector se instala en ese servidor: BCPOS tiene que hacerlo, y el servidor tiene que poder salir a internet (app.bildkor.com).</li>
+  </ol>
+  <h3>6 · Lo que falta saber</h3>
+  <ol class="qs">
+    <li><b>¿Quién calcula las retenciones</b> (Seguro Social, Medicare, Hacienda, SINOT, Choferil) y hace los cheques o el depósito: un servicio de nómina, el contable, el banco…? Y <b>qué entra hoy a QuickBooks por cada nómina</b>: ¿un cheque por persona escrito a mano, un asiento con los totales, o nada? Contabilidad nos mandó partidas de nómina de QuickBooks con esas retenciones; queremos saber si todavía se usan.</li>
+    <li><b>¿Cómo se pagan los bonos y los recibos pagados con su dinero</b>: en el mismo cheque de nómina, o aparte?</li>
+    <li><b>¿Quién en BCPOS</b> puede instalar el conector en el servidor de QuickBooks?</li>
   </ol>
   <div class="fb" data-fb="Preguntas generales"><h4>Tus respuestas, o lo que falte</h4><textarea placeholder="1. …&#10;2. …"></textarea><button class="fbsend">Enviar respuestas</button><p class="fbnote">Se abre GitHub con tu comentario ya escrito; solo presiona «Create». Necesitas entrar con tu cuenta de GitHub.</p></div>
 </div>
@@ -236,6 +243,7 @@
 const S = { screen: sessionStorage.getItem('qbd.s') || 'conectar', dev: sessionStorage.getItem('qbd.d') || (innerWidth < 700 ? 'phone' : 'computer'), theme: sessionStorage.getItem('qbd.t') || 'light',
   conn: 'off', porObra: false, sendState: 'queued', chip: 'all', accepted: false, peopleTab: 'people', downloaded: false, win: true,
   map: { 'Trabajadas en una obra':'Hourly - Jobs', 'Trabajadas sin obra (oficina)':'Hourly - Office', 'Tiempo extra en una obra':'Overtime (x1.5) hourly-Jobs', 'Tiempo extra sin obra':'Overtime (x1.5) Hourly-Office', 'Doble tiempo':'Double-time hourly', 'Feriado pagado':'Holiday', 'Vacaciones':'Hourly Vacation', 'Enfermedad':'Hourly Sick', 'Cumpleaños':'', 'Licencia':'Hourly - Licencia', 'Paternidad':'Paternity', 'Desastre natural':'' },
+  money: { 'Gasolina':'Gasto de Gasolina', 'Millaje / uso del vehículo':'Vehicle', 'Bonos':'', 'Recibos pagados con su dinero':'' },
   links: {} }
 const I = {
   plug:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></svg>',
@@ -258,6 +266,7 @@ const I = {
 const ITEMS = {
   'Por hora': ['Hourly - Jobs','Hourly - Office','Hourly Jobs - adm','Overtime (x1.5) hourly','Overtime (x1.5) hourly-Jobs','Overtime (x1.5) Hourly-Office','Double-time hourly','Double-time hourly {2}','Double-time hourly {3}','Double-time hourly {4}','Holiday','Hourly Vacation','Hourly Sick','Hourly Birthday','Birthday {2}','Hourly - Licencia','Paternity','Natural Disaster {2}'],
   'Salario': ['Salary','Salary Vacation','Sick','Natural Disaster'],
+  'Adiciones': ['Gasto de Gasolina','Vehicle'],
 }
 const PEOPLE = [
   ['Luis M. Ortiz Vega','Luis M. Ortiz Vega','linked'],
@@ -312,9 +321,9 @@ function companyPage(dev) {
   b += panel('Zona horaria', `<div class="small">Puerto Rico (AST, UTC−4)</div>`)
   b += panel('Impuestos en las facturas', `<div class="small muted">IVU 11.5 % · en toda la factura</div>`)
   b += panel('Programa de contabilidad', `
-     <p class="muted small" style="margin:0 0 10px">Las horas aprobadas de cada período de nómina cerrado pasan solas a tu programa de contabilidad. Solo el dueño de la compañía lo conecta y lo configura.</p>
+     <p class="muted small" style="margin:0 0 10px">Lo aprobado de cada período de nómina cerrado pasa solo a tu programa de contabilidad. Lo conectan y lo configuran el dueño o Contabilidad.</p>
      <div class="row" style="border:1px solid var(--border);border-radius:9px;padding:10px 12px;flex-wrap:wrap">
-       <div><b>QuickBooks Desktop</b><div class="muted small">${connected ? 'Premier Contractor 2024 · última conexión hoy, 8:14 a. m.' : 'Para QuickBooks instalado en una computadora con Windows.'}</div></div>
+       <div><b>QuickBooks Desktop</b><div class="muted small">${connected ? 'QuickBooks 2018 · última conexión hoy, 8:14 a. m.' : 'Para QuickBooks instalado en una computadora con Windows.'}</div></div>
        <div class="tabsrow">${connected ? `<span class="pill ok">${I.check}Conectado</span>` : `<span class="pill grey">Sin conectar</span>`}<button class="btn ${connected?'':'pri'}" id="openWin">${connected ? 'Configurar' : 'Conectar'}</button></div>
      </div>
      <p class="muted small" style="margin:8px 0 0">Más programas se añadirán aquí.</p>`, 'new')
@@ -338,13 +347,11 @@ function screenConectar(dev) {
     b += `<div class="card new"><h3>${I.link}Conectar QuickBooks Desktop</h3>
       <p class="muted small" style="margin:0">Las horas <b>aprobadas</b> de cada período cerrado llegan solas a QuickBooks como hojas de tiempo. QuickBooks sigue calculando la nómina y los impuestos como siempre.</p>
       <ol class="steps">
-        <li><span class="num">1</span><div><b>Descarga el archivo de conexión</b><div class="muted small">En la computadora donde está QuickBooks (Windows).</div>
+        <li><span class="num">1</span><div><b>Descarga el archivo de conexión</b><div class="muted small">En la computadora o el servidor donde corre QuickBooks (Windows). Si está en un servidor de BCPOS, se instala allí, y ese servidor tiene que poder salir a internet (app.bildkor.com).</div>
           <div style="margin-top:8px" class="tabsrow"><button class="btn pri" id="dlbtn">${I.dl}Descargar el archivo de conexión</button>${S.downloaded?`<span class="pill ok">${I.check}bildkor-quickbooks.qwc</span>`:''}</div></div></li>
         <li><span class="num">2</span><div><b>Abre QuickBooks</b> con el archivo de la compañía, entrando como Admin.</div></li>
         <li><span class="num">3</span><div><b>Abre el Web Connector</b>
-          <div class="small" style="margin-top:4px">Si en el menú File ves «App Management»: <span class="path">File › App Management › Update Web Services</span></div>
-          <div class="small">Si no lo ves (QuickBooks 2020 o antes): <span class="path">File › Update Web Services</span></div>
-          <div class="muted small" style="margin-top:4px">Cuando se conecte, aquí solo saldrá el camino de tu versión.</div></div></li>
+          <div class="small" style="margin-top:4px">En QuickBooks 2018: <span class="path">File › Update Web Services</span></div></div></li>
         <li><span class="num">4</span><div><b>Añade el archivo</b> con «Add an application», escoge el que descargaste, permite el acceso («Yes, always») y escribe la contraseña que sale abajo. Marca <b>Auto-Run</b> cada <b>120</b> minutos y deja el Web Connector minimizado, no cerrado.
           <div class="note grey" style="margin-top:8px">${I.lock}<div>Contraseña de conexión: <b class="tabular">K7-MQ4T-29XP</b> · Se muestra una vez. Si la pierdes, «Desconectar» y empieza de nuevo.</div></div></div></li>
       </ol>
@@ -352,7 +359,7 @@ function screenConectar(dev) {
     </div>
     <div class="note info new">${I.info}<div><b>¿QuickBooks no está en Windows?</b> El Web Connector solo existe para Windows. Sigue usando <b>Descargar horas</b> en Ponches, como hasta ahora.</div></div>`
   } else {
-    b += `<div class="card new"><div class="row" style="align-items:flex-start"><div><h3><span class="pill ok">${I.check}Conectado</span>QuickBooks Desktop Premier Contractor 2024</h3>
+    b += `<div class="card new"><div class="row" style="align-items:flex-start"><div><h3><span class="pill ok">${I.check}Conectado</span>QuickBooks Desktop 2018</h3>
         <div class="muted small">Última conexión: hoy, 8:14 a. m. · la próxima, cerca de las 10:14 a. m. (cada 120 minutos)</div>
         <div class="muted small">Leído de QuickBooks: <b>46</b> empleados · <b>12</b> obras · <b>49</b> partidas de nómina</div></div>
         <button class="btn danger">Desconectar</button></div>
@@ -371,17 +378,20 @@ function screenConectar(dev) {
 
 function screenPartidas(dev) {
   let b = ''
-  b += `<p class="intro" style="margin-top:0">Cada tipo de hora de BildKor va a QuickBooks con la partida de nómina que escojas. La lista sale de tu QuickBooks.</p>`
+  b += `<p class="intro" style="margin-top:0">Cada tipo de hora de BildKor, y cada pago que no es hora, va a QuickBooks con la partida de nómina que escojas. La lista sale de tu QuickBooks.</p>`
   const rows = Object.entries(S.map)
   if (dev === 'phone') {
     b += rows.map(([k,v],i) => `<div class="mcard new"><div class="row"><b>${k}</b>${v?'':`<span class="pill warn">Falta escoger</span>`}</div><div class="lab">Partida en QuickBooks</div>${sel('p'+i, v, ITEMS, 'Escoger partida…')}</div>`).join('')
     b += `<div class="mcard"><div class="row"><b>Sin paga</b><span class="pill grey">No se envía</span></div><div class="muted small" style="margin-top:4px">No es pago: no llega a QuickBooks.</div></div>
-          <div class="mcard"><div class="row"><b>Asalariados — horas normales</b><span class="pill grey">No se envía</span></div><div class="muted small" style="margin-top:4px">QuickBooks ya les paga el salario. Sí se envían sus vacaciones, enfermedad y tiempo extra.</div></div>`
+          <div class="mcard"><div class="row"><b>Asalariados — horas normales</b><span class="pill grey">No se envía</span></div><div class="muted small" style="margin-top:4px">No marcan el reloj: su salario fijo no se manda. Sí se envían sus vacaciones, enfermedad y extras.</div></div>`
+    b += `<h4 class="new" style="margin:14px 0 6px">Pagos que no son horas</h4>` + Object.entries(S.money).map(([k,v],i) => `<div class="mcard new"><div class="row"><b>${k}</b>${v?'':`<span class="pill warn">Falta escoger</span>`}</div><div class="lab">Partida en QuickBooks</div>${sel('m'+i, v, ITEMS, 'Escoger partida…')}</div>`).join('')
   } else {
     b += `<div class="card new" style="padding:4px 6px"><table class="tb"><thead><tr><th style="width:42%">Tipo de hora en BildKor</th><th>Partida de nómina en QuickBooks</th><th style="width:120px"></th></tr></thead><tbody>
       ${rows.map(([k,v],i) => `<tr><td>${k}</td><td>${sel('p'+i, v, ITEMS, 'Escoger partida…')}</td><td>${v?'':`<span class="pill warn">${I.warn}Falta escoger</span>`}</td></tr>`).join('')}
       <tr><td>Sin paga</td><td class="muted small">No es pago: no llega a QuickBooks.</td><td><span class="pill grey">No se envía</span></td></tr>
-      <tr><td>Asalariados — horas normales</td><td class="muted small">QuickBooks ya les paga el salario. Sí se envían sus vacaciones, enfermedad y tiempo extra.</td><td><span class="pill grey">No se envía</span></td></tr>
+      <tr><td>Asalariados — horas normales</td><td class="muted small">No marcan el reloj: su salario fijo no se manda. Sí se envían sus vacaciones, enfermedad y extras.</td><td><span class="pill grey">No se envía</span></td></tr>
+      <tr><th colspan="3" style="padding-top:14px">Pagos que no son horas</th></tr>
+      ${Object.entries(S.money).map(([k,v],i) => `<tr><td>${k}</td><td>${sel('m'+i, v, ITEMS, 'Escoger partida…')}</td><td>${v?'':`<span class="pill warn">${I.warn}Falta escoger</span>`}</td></tr>`).join('')}
       </tbody></table></div>`
   }
   b += `<div class="note info">${I.info}<div>Las partidas se leen de QuickBooks en cada conexión. Si creas una nueva allá, sale aquí en la próxima. Los impuestos y descuentos (Seguro Social, Hacienda, SINOT, Choferil…) no se escogen: QuickBooks los calcula.</div></div>`
@@ -423,11 +433,11 @@ function screenCerrar(dev) {
     <div class="note info new">${I.info}<div>Solo se envían <b>horas aprobadas</b>: el período no se cierra mientras una línea esté en Borrador, Pendiente o En corrección, y la nómina cuenta solo los ponches aprobados.</div></div>`
   let qb = ''
   if (S.sendState === 'queued') qb = `<div class="card new"><div class="qbline"><div><h3><span class="pill warn">${I.clock}En cola</span>QuickBooks Desktop</h3>
-      <div class="muted small">Se cerró hoy a las 9:02 a. m. Sale en la próxima conexión de la computadora de contabilidad (la última fue a las 8:14 a. m.; se conecta cada 120 minutos).</div>
+      <div class="muted small">Recursos Humanos lo cerró hoy a las 9:02 a. m. Sale en la próxima conexión de la computadora de contabilidad (la última fue a las 8:14 a. m.; se conecta cada 120 minutos).</div>
       <div class="muted small">Va: <b>44</b> personas · <b>3,452:40</b> horas en 11 partidas. Esperan: <b>2</b> personas sin enlazar (33:32 h).</div></div>
       <div class="tabsrow"><button class="btn">Ver lo que va</button></div></div></div>`
   if (S.sendState === 'sent') qb = `<div class="card new"><div class="qbline"><div><h3><span class="pill ok">${I.check}Enviado a QuickBooks</span>hoy, 10:15 a. m.</h3>
-      <div class="muted small"><b>44</b> personas · <b>3,452:40</b> horas en 11 partidas, como hojas de tiempo. Ya puedes crear los cheques en QuickBooks (Payroll › Pay Employees, «Use time data»).</div>
+      <div class="muted small"><b>44</b> personas · <b>3,452:40</b> horas en 11 partidas, y 3 pagos que no son horas. Contabilidad recibió un aviso.</div>
       <div class="bar"><i style="width:100%"></i></div></div><div class="tabsrow"><button class="btn">Ver lo que se envió</button></div></div></div>`
   if (S.sendState === 'problem') qb = `<div class="card new"><div class="qbline"><div><h3><span class="pill bad">${I.warn}2 líneas no entraron</span>QuickBooks Desktop · hoy, 10:15 a. m.</h3>
       <div class="muted small">Entraron <b>42</b> personas · <b>3,371:05</b> horas. Lo demás espera aquí hasta que se arregle; no se envía dos veces lo que ya entró.</div></div>
@@ -487,6 +497,7 @@ document.addEventListener('click', (e) => {
   else if (t.dataset.pick) {
     const id = t.dataset.pick
     if (id[0]==='p') { const k = Object.keys(S.map)[Number(id.slice(1))]; S.map[k] = t.dataset.val }
+    if (id[0]==='m') { const k = Object.keys(S.money)[Number(id.slice(1))]; S.money[k] = t.dataset.val }
     else { const row = t.closest('tr, .mcard'); const name = row.querySelector('td, b').textContent; S.links[name] = t.dataset.val }
   }
   else if (t.dataset.chip) S.chip = t.dataset.chip
