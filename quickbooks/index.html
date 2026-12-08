@@ -151,6 +151,12 @@
   .fb .fbsend:disabled { opacity: .5; cursor: default; }
   .fbnote { color: #76796e; font-size: 11.5px; margin: 6px 0 0; }
   .notes .qs li { margin-bottom: 4px; }
+.calcgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.frame.phone .calcgrid{grid-template-columns:1fr}
+.calcopt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--border);border-radius:9px;padding:10px 12px;cursor:pointer}
+.calcopt.on{border-color:var(--primary);box-shadow:0 0 0 1px var(--primary)}
+.calcopt .radio{flex:none;width:16px;height:16px;border-radius:50%;border:2px solid var(--border);margin-top:2px}
+.calcopt.on .radio{border:5px solid var(--primary)}
 </style>
 <style>
   /* iPhone Safari enlarges text inside a shrunk frame (text autosizing): the computer frame read as giant, overlapping text. */
@@ -195,26 +201,28 @@
   <p class="muted" style="font-size:12px">Los nombres de personas y obras en esta página son inventados. Las partidas de nómina («Hourly - Jobs», «Hourly Vacation»…) son las que nos mandaron.</p>
 
   <h3>2 · Qué queremos hacer</h3>
-  <p>Que las horas de cada período de nómina cerrado lleguen solas a QuickBooks Desktop, como hacía BuilderTrend. El programa gratis de Intuit <b>Web Connector</b>, instalado en la computadora de contabilidad (Windows), se conecta con BildKor cada 2 horas y recibe las horas como <b>hojas de tiempo</b> (Timesheets): persona, partida de nómina, día, horas y, si se quiere, la obra. <b>QuickBooks sigue calculando la nómina y todos los impuestos de Puerto Rico como hoy</b>; BildKor nunca calcula un impuesto.</p>
+  <p>Que las horas de cada período de nómina cerrado lleguen solas a QuickBooks Desktop, como hacía BuilderTrend. El programa gratis de Intuit <b>Web Connector</b>, instalado en la computadora de contabilidad (Windows), se conecta con BildKor cada 2 horas y recibe lo del período. <b>Hay dos maneras, y cada compañía escoge la suya</b> (tu respuesta: varía por compañía): si la nómina la calcula <b>el contable o un servicio de nómina</b>, como en Pedcon, BildKor manda un <b>asiento</b> con lo que costó el período por cuenta; si la calcula <b>QuickBooks con su módulo de nómina</b>, manda las horas como <b>hojas de tiempo</b>. En las dos, BildKor nunca calcula un impuesto.</p>
   <p>Cuatro pantallas: (1) en Ajustes › Empresa, «Programa de contabilidad» → QuickBooks Desktop, con el archivo para instalar y los pasos; (2) cada tipo de hora de BildKor con su partida de QuickBooks; (3) cada persona (y obra) de BildKor con su nombre en QuickBooks, una sola vez; (4) en Contabilidad › Nómina, qué pasa después de «Cerrar período».</p>
 
   <h3>3 · Lo que proponemos y por qué</h3>
   <ul>
-    <li><b>Horas o asiento: depende de la pregunta 1 de abajo.</b> Si QuickBooks calcula las retenciones, le mandamos horas; si las calcula otro, le mandamos un asiento con los totales.</li>
+    <li><b>Asiento o horas, según quién calcula la nómina.</b> Pedcon: el contable, en la oficina → un asiento por período: cada tipo de pago a su cuenta de gasto, contra «Nómina por pagar». El contable sigue haciendo las retenciones y los cheques como hoy. Una compañía con el módulo de nómina de QuickBooks → hojas de tiempo. Se escoge arriba de la pantalla 1; para ver cada caso, usa «Nómina» en la barra de arriba.</li>
+    <li><b>Con el asiento no hay que enlazar personas</b>: va por cuenta. La pantalla 3 solo se usa con el módulo de nómina.</li>
+    <li><b>Los pagos aparte van en su propio asiento</b> (tu respuesta: se pagan en cheque aparte): gasolina, millaje, bonos y recibos pagados con su dinero nunca se mezclan con la nómina.</li>
     <li><b>Se envía al cerrar el período</b>, nunca antes: es el único momento en que las horas son finales.</li>
     <li><b>Solo van horas aprobadas.</b> La nómina cuenta solo los ponches aprobados, y el período no se puede cerrar mientras una línea esté en Borrador, Pendiente o En corrección. Un ponche sin aprobar nunca llega a QuickBooks.</li>
     <li><b>Los nombres se leen de QuickBooks</b> en la primera conexión (empleados, obras, partidas, versión): nadie escribe ni exporta listas.</li>
     <li><b>Una persona sin enlazar solo detiene SUS horas</b>; el resto del período sale.</li>
     <li><b>Por ahora, solo por persona</b> (tu respuesta 2). «Enviar las horas por obra» queda como interruptor apagado, para cuando lo financiero esté más adelantado.</li>
     <li><b>El dueño o Contabilidad</b> conectan y configuran; <b>Recursos Humanos</b> cierra el período, como hoy (tu respuesta 4). Contabilidad recibe un aviso cuando llega a QuickBooks. Sin Windows no cambia nada: sigue «Descargar horas».</li>
-    <li><b>Todo pago de nómina llega a QuickBooks</b> (tu respuesta 3): además de las horas, la gasolina, el millaje, los bonos y los recibos pagados con su dinero. Ver la pantalla 2.</li>
+    <li><b>Todo pago de nómina llega a QuickBooks</b>: lo de las horas y los pagos aparte. Ver la pantalla 2.</li>
   </ul>
 
   <h3>4 · Cómo probar esta página</h3>
   <ol>
-    <li>Arriba escoges la pantalla (1 a 4), <b>Computadora | Teléfono</b> y <b>Claro | Oscuro</b>. En las pantallas 1, 3 y 4 hay un «Estado» para ver cada caso.</li>
+    <li>Arriba escoges la pantalla (1 a 4), <b>Computadora | Teléfono</b> y <b>Claro | Oscuro</b>. <b>«Nómina»</b> cambia entre «La calcula el contable» (asiento, como Pedcon) y «La calcula QuickBooks» (horas). En las pantallas 1, 3 y 4 hay además un «Estado».</li>
     <li><b>1 · Conectar</b>: detrás está Ajustes › Empresa. Cierra la ventana (✕) para ver la sección nueva; «Conectar» la abre otra vez. Cambia el estado a «Conectado».</li>
-    <li><b>2 · Partidas de nómina</b>: abre una lista (por ejemplo «Cumpleaños») y escoge una partida.</li>
+    <li><b>2 · Cuentas</b> (o «Partidas de nómina» con QuickBooks): abre una lista (por ejemplo «Cumpleaños» o «Bonos») y escoge una. Las cuentas que ves son de ejemplo; salen de tu QuickBooks.</li>
     <li><b>3 · Personas y obras</b>: «Aceptar las 38 sugeridas», los filtros, y una persona «Sin pareja».</li>
     <li><b>4 · Al cerrar el período</b>: cambia entre «En cola», «Enviado» y «Con problema».</li>
     <li>Abajo de cada pantalla está la barra: <b>«Aprobar»</b> si la pantalla está bien, o <b>«Rechazar con comentario»</b> para decir qué cambiar (puedes pegar capturas). Al enviar se abre GitHub con todo ya escrito: presiona <b>«Create»</b>. Necesitas entrar con tu cuenta de GitHub.</li>
@@ -229,13 +237,17 @@
     <li><b>Los asalariados no marcan el reloj, pero informan qué parte de su tiempo fue a cada proyecto.</b> → Mientras vaya por persona, a QuickBooks solo les llega lo que no es salario fijo (vacaciones, enfermedad, extras). Su tiempo por proyecto es para el costo de las obras: lo vemos aparte.</li>
     <li><b>QuickBooks 2018, en un servidor local de BCPOS.</b> → La pantalla 1 da solo el camino de 2018, y el conector se instala en ese servidor: BCPOS tiene que hacerlo, y el servidor tiene que poder salir a internet (app.bildkor.com).</li>
   </ol>
-  <h3>6 · Lo que falta saber</h3>
+  <h3>6 · Lo que contestaste (8 dic) y qué cambia</h3>
   <ol class="qs">
-    <li><b>¿Quién calcula las retenciones</b> (Seguro Social, Medicare, Hacienda, SINOT, Choferil) y hace los cheques o el depósito: un servicio de nómina, el contable, el banco…? Y <b>qué entra hoy a QuickBooks por cada nómina</b>: ¿un cheque por persona escrito a mano, un asiento con los totales, o nada? Contabilidad nos mandó partidas de nómina de QuickBooks con esas retenciones; queremos saber si todavía se usan.</li>
-    <li><b>¿Cómo se pagan los bonos y los recibos pagados con su dinero</b>: en el mismo cheque de nómina, o aparte?</li>
-    <li><b>¿Quién en BCPOS</b> puede instalar el conector en el servidor de QuickBooks?</li>
+    <li><b>En Pedcon la nómina la hace el contable, en la oficina; los cheques no salen de QuickBooks. Otra compañía puede tener el módulo de nómina.</b> → Las dos maneras, y cada compañía escoge (pantalla 1). Pedcon: asiento.</li>
+    <li><b>Bonos y recibos: cheque aparte.</b> → Van en su propio asiento, «Pagos aparte» (pantallas 2 y 4).</li>
+    <li><b>Quién instala el conector: tres personas.</b> → Ya tenemos sus nombres; no los ponemos aquí porque esta página es pública. Los contactamos cuando toque instalar.</li>
   </ol>
-  <div class="fb" data-fb="Preguntas generales"><h4>Tus respuestas, o lo que falte</h4><textarea placeholder="1. …&#10;2. …"></textarea><button class="fbsend">Enviar respuestas</button><p class="fbnote">Se abre GitHub con tu comentario ya escrito; solo presiona «Create». Necesitas entrar con tu cuenta de GitHub.</p></div>
+  <h3>7 · Lo que falta saber</h3>
+  <ol class="qs">
+    <li><b>Que el contable mire el asiento</b> (pantalla 2 y «Ver lo que va» en la 4): cada tipo de pago a una cuenta de gasto, contra «Nómina por pagar». ¿Es así como lo quiere ver en QuickBooks, y qué cuentas usa? Si prefiere otra contrapartida, o el asiento por persona, se cambia.</li>
+  </ol>
+  <div class="fb" data-fb="Preguntas generales"><h4>Tu respuesta, o lo que falte</h4><textarea placeholder="…"></textarea><button class="fbsend">Enviar respuestas</button><p class="fbnote">Se abre GitHub con tu comentario ya escrito; solo presiona «Create». Necesitas entrar con tu cuenta de GitHub.</p></div>
 </div>
 
 
@@ -244,7 +256,10 @@ const S = { screen: sessionStorage.getItem('qbd.s') || 'conectar', dev: sessionS
   conn: 'off', porObra: false, sendState: 'queued', chip: 'all', accepted: false, peopleTab: 'people', downloaded: false, win: true,
   map: { 'Trabajadas en una obra':'Hourly - Jobs', 'Trabajadas sin obra (oficina)':'Hourly - Office', 'Tiempo extra en una obra':'Overtime (x1.5) hourly-Jobs', 'Tiempo extra sin obra':'Overtime (x1.5) Hourly-Office', 'Doble tiempo':'Double-time hourly', 'Feriado pagado':'Holiday', 'Vacaciones':'Hourly Vacation', 'Enfermedad':'Hourly Sick', 'Cumpleaños':'', 'Licencia':'Hourly - Licencia', 'Paternidad':'Paternity', 'Desastre natural':'' },
   money: { 'Gasolina':'Gasto de Gasolina', 'Millaje / uso del vehículo':'Vehicle', 'Bonos':'', 'Recibos pagados con su dinero':'' },
-  links: {} }
+  links: {},
+  calc: sessionStorage.getItem('qbd.c') || 'fuera',
+  acct: { 'Trabajadas en una obra':'6010 · Salarios de obra', 'Trabajadas sin obra (oficina)':'6020 · Salarios de oficina', 'Tiempo extra en una obra':'6010 · Salarios de obra', 'Tiempo extra sin obra':'6020 · Salarios de oficina', 'Doble tiempo':'6010 · Salarios de obra', 'Feriado pagado':'6030 · Vacaciones, enfermedad y feriados', 'Vacaciones':'6030 · Vacaciones, enfermedad y feriados', 'Enfermedad':'6030 · Vacaciones, enfermedad y feriados', 'Cumpleaños':'', 'Licencia':'6030 · Vacaciones, enfermedad y feriados', 'Paternidad':'6030 · Vacaciones, enfermedad y feriados', 'Desastre natural':'' },
+  macct: { 'Gasolina':'6110 · Gasolina', 'Millaje / uso del vehículo':'6120 · Uso de vehículo', 'Bonos':'', 'Recibos pagados con su dinero':'' } }
 const I = {
   plug:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></svg>',
   dl:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>',
@@ -267,6 +282,16 @@ const ITEMS = {
   'Por hora': ['Hourly - Jobs','Hourly - Office','Hourly Jobs - adm','Overtime (x1.5) hourly','Overtime (x1.5) hourly-Jobs','Overtime (x1.5) Hourly-Office','Double-time hourly','Double-time hourly {2}','Double-time hourly {3}','Double-time hourly {4}','Holiday','Hourly Vacation','Hourly Sick','Hourly Birthday','Birthday {2}','Hourly - Licencia','Paternity','Natural Disaster {2}'],
   'Salario': ['Salary','Salary Vacation','Sick','Natural Disaster'],
   'Adiciones': ['Gasto de Gasolina','Vehicle'],
+}
+const ACCTS = {
+  'Gastos': ['6010 · Salarios de obra','6020 · Salarios de oficina','6030 · Vacaciones, enfermedad y feriados','6040 · Bonos','6110 · Gasolina','6120 · Uso de vehículo','6130 · Reembolsos a empleados'],
+  'Pasivo': ['2100 · Nómina por pagar','2110 · Pagos aparte por pagar'],
+}
+function calcBlock() {
+  const o = (k, t, d) => `<label class="calcopt ${S.calc===k?'on':''}" data-calc="${k}"><span class="radio"></span><span><b>${t}</b><span class="muted small" style="display:block">${d}</span></span></label>`
+  return `<div class="card new"><h3>¿Quién calcula la nómina de esta compañía?</h3>
+    <div class="calcgrid">${o('fuera','El contable o un servicio de nómina, fuera de QuickBooks','BildKor le manda a QuickBooks un asiento con lo que costó el período, por cuenta. Las retenciones y los cheques siguen como hoy.')}
+    ${o('qb','QuickBooks, con su módulo de nómina','BildKor le manda las horas de cada persona como hojas de tiempo, y QuickBooks calcula la nómina y los impuestos.')}</div></div>`
 }
 const PEOPLE = [
   ['Luis M. Ortiz Vega','Luis M. Ortiz Vega','linked'],
@@ -309,7 +334,7 @@ function integHead(tab) {
 
 function subnav(which) {
   const t = (k, l) => `<span class="${which===k?'on':''}" data-qbsub="${k}">${l}</span>`
-  return `<div class="ttabs new" style="margin-top:-4px;outline-offset:2px">${t('con','Conexión')}${t('par','Partidas de nómina')}${t('per','Personas')}${S.porObra?t('obr','Obras'):''}</div>`
+  return `<div class="ttabs new" style="margin-top:-4px;outline-offset:2px">${t('con','Conexión')}${t('par',S.calc==='fuera'?'Cuentas':'Partidas de nómina')}${S.calc==='qb'?t('per','Personas'):''}${S.porObra&&S.calc==='qb'?t('obr','Obras'):''}</div>`
 }
 
 function companyPage(dev) {
@@ -333,7 +358,7 @@ function companyPage(dev) {
 
 function qbWindow(dev, tab, body) {
   const t = (k, l) => `<span class="${tab===k?'on':''}" data-qbsub="${k}">${l}</span>`
-  const tabs = `<div class="ttabs">${t('con','Conexión')}${t('par','Partidas de nómina')}${t('per','Personas')}${S.porObra?t('obr','Obras'):''}</div>`
+  const tabs = `<div class="ttabs">${t('con','Conexión')}${t('par',S.calc==='fuera'?'Cuentas':'Partidas de nómina')}${S.calc==='qb'?t('per','Personas'):''}${S.porObra&&S.calc==='qb'?t('obr','Obras'):''}</div>`
   const head = `<div class="row" style="padding:14px 16px 0"><h3 style="margin:0;font-size:15px;display:flex;gap:8px;align-items:center"><span style="color:var(--primary)">${I.calc}</span>QuickBooks Desktop</h3><button class="btn ghost" id="closeWin" title="Cerrar">✕</button></div>`
   const win = !S.win ? '' : dev === 'phone'
     ? `<div class="veil"></div><div class="drawer new">${head}<div style="padding:8px 16px 0">${tabs}</div><div class="wbody">${body}</div><div class="wfoot"><button class="btn" id="closeWin2">Cerrar</button></div></div>`
@@ -342,10 +367,10 @@ function qbWindow(dev, tab, body) {
 }
 
 function screenConectar(dev) {
-  let b = ''
+  let b = calcBlock()
   if (S.conn === 'off') {
     b += `<div class="card new"><h3>${I.link}Conectar QuickBooks Desktop</h3>
-      <p class="muted small" style="margin:0">Las horas <b>aprobadas</b> de cada período cerrado llegan solas a QuickBooks como hojas de tiempo. QuickBooks sigue calculando la nómina y los impuestos como siempre.</p>
+      <p class="muted small" style="margin:0">${S.calc==='fuera'?'Lo <b>aprobado</b> de cada período cerrado llega solo a QuickBooks como un asiento de nómina. Las retenciones y los cheques siguen como hoy.':'Las horas <b>aprobadas</b> de cada período cerrado llegan solas a QuickBooks como hojas de tiempo. QuickBooks sigue calculando la nómina y los impuestos como siempre.'}</p>
       <ol class="steps">
         <li><span class="num">1</span><div><b>Descarga el archivo de conexión</b><div class="muted small">En la computadora o el servidor donde corre QuickBooks (Windows). Si está en un servidor de BCPOS, se instala allí, y ese servidor tiene que poder salir a internet (app.bildkor.com).</div>
           <div style="margin-top:8px" class="tabsrow"><button class="btn pri" id="dlbtn">${I.dl}Descargar el archivo de conexión</button>${S.downloaded?`<span class="pill ok">${I.check}bildkor-quickbooks.qwc</span>`:''}</div></div></li>
@@ -355,21 +380,21 @@ function screenConectar(dev) {
         <li><span class="num">4</span><div><b>Añade el archivo</b> con «Add an application», escoge el que descargaste, permite el acceso («Yes, always») y escribe la contraseña que sale abajo. Marca <b>Auto-Run</b> cada <b>120</b> minutos y deja el Web Connector minimizado, no cerrado.
           <div class="note grey" style="margin-top:8px">${I.lock}<div>Contraseña de conexión: <b class="tabular">K7-MQ4T-29XP</b> · Se muestra una vez. Si la pierdes, «Desconectar» y empieza de nuevo.</div></div></div></li>
       </ol>
-      <div class="note warn" style="margin-top:12px">${I.clock}<div>Esperando la primera conexión. Cuando el Web Connector se conecte, BildKor lee de QuickBooks su versión, los empleados, las obras y las partidas de nómina.</div></div>
+      <div class="note warn" style="margin-top:12px">${I.clock}<div>Esperando la primera conexión. Cuando el Web Connector se conecte, BildKor lee de QuickBooks su versión, ${S.calc==='fuera'?'las cuentas y las obras':'los empleados, las obras y las partidas de nómina'}.</div></div>
     </div>
     <div class="note info new">${I.info}<div><b>¿QuickBooks no está en Windows?</b> El Web Connector solo existe para Windows. Sigue usando <b>Descargar horas</b> en Ponches, como hasta ahora.</div></div>`
   } else {
     b += `<div class="card new"><div class="row" style="align-items:flex-start"><div><h3><span class="pill ok">${I.check}Conectado</span>QuickBooks Desktop 2018</h3>
         <div class="muted small">Última conexión: hoy, 8:14 a. m. · la próxima, cerca de las 10:14 a. m. (cada 120 minutos)</div>
-        <div class="muted small">Leído de QuickBooks: <b>46</b> empleados · <b>12</b> obras · <b>49</b> partidas de nómina</div></div>
+        <div class="muted small">Leído de QuickBooks: ${S.calc==='fuera'?'<b>214</b> cuentas · <b>12</b> obras':'<b>46</b> empleados · <b>12</b> obras · <b>49</b> partidas de nómina'}</div></div>
         <button class="btn danger">Desconectar</button></div>
       <div class="row" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border)"><div><b>Enviar las horas por obra</b>
-        <div class="muted small" id="poline">${S.porObra?'Cada línea va con su obra, enlazada a la obra de QuickBooks (Customer:Job). Enlaza las obras en «Obras».':'Las horas van por persona y partida, sin obra. QuickBooks no reparte la mano de obra entre obras.'}</div></div>
+        <div class="muted small" id="poline">${S.calc==='fuera'?(S.porObra?'Cada línea del asiento va con su obra (Customer:Job).':'El asiento va por cuenta, sin obra. QuickBooks no reparte la mano de obra entre obras.'):(S.porObra?'Cada línea va con su obra, enlazada a la obra de QuickBooks (Customer:Job). Enlaza las obras en «Obras».':'Las horas van por persona y partida, sin obra. QuickBooks no reparte la mano de obra entre obras.')}</div></div>
         <span class="switch ${S.porObra?'on':''}" id="poswitch" role="switch"></span></div>
     </div>
     <div class="card new"><h3>Antes del primer envío</h3>
-      <div class="qbline small"><span>Partidas de nómina escogidas</span><span class="pill warn">${I.warn}2 por escoger</span>
-      <span>Personas enlazadas</span><span class="pill warn">${I.warn}2 sin pareja · 38 sugeridas</span>
+      <div class="qbline small">${S.calc==='fuera'?`<span>Cuentas escogidas</span><span class="pill warn">${I.warn}4 por escoger</span>`:`<span>Partidas de nómina escogidas</span><span class="pill warn">${I.warn}2 por escoger</span>
+      <span>Personas enlazadas</span><span class="pill warn">${I.warn}2 sin pareja · 38 sugeridas</span>`}
       ${S.porObra?`<span>Obras enlazadas</span><span class="pill warn">${I.warn}2 sugeridas</span>`:''}</div>
       <p class="muted small" style="margin:10px 0 0">Lo que falte no detiene el período: solo esas horas esperan, y el período dice cuáles.</p></div>`
   }
@@ -377,6 +402,7 @@ function screenConectar(dev) {
 }
 
 function screenPartidas(dev) {
+  if (S.calc === 'fuera') return screenCuentas(dev)
   let b = ''
   b += `<p class="intro" style="margin-top:0">Cada tipo de hora de BildKor, y cada pago que no es hora, va a QuickBooks con la partida de nómina que escojas. La lista sale de tu QuickBooks.</p>`
   const rows = Object.entries(S.map)
@@ -398,7 +424,30 @@ function screenPartidas(dev) {
   return qbWindow(dev, 'par', b)
 }
 
+function screenCuentas(dev) {
+  let b = `<p class="intro" style="margin-top:0">Cada tipo de pago de BildKor va a la cuenta de gasto que escojas. La lista sale de tu QuickBooks. Varios tipos pueden ir a la misma cuenta.</p>`
+  const rows = Object.entries(S.acct), money = Object.entries(S.macct)
+  const pend = (v) => v ? '' : `<span class="pill warn">${I.warn}Falta escoger</span>`
+  if (dev === 'phone') {
+    b += rows.map(([k,v],i) => `<div class="mcard new"><div class="row"><b>${k}</b>${pend(v)}</div><div class="lab">Cuenta en QuickBooks</div>${sel('a'+i, v, ACCTS, 'Escoger cuenta…')}</div>`).join('')
+    b += `<div class="mcard"><div class="row"><b>Sin paga</b><span class="pill grey">No se envía</span></div><div class="muted small" style="margin-top:4px">No es pago: no llega a QuickBooks.</div></div>`
+    b += `<div class="mcard new"><div class="row"><b>Contrapartida del asiento</b></div><div class="lab">Cuenta en QuickBooks</div>${sel('cp', '2100 · Nómina por pagar', ACCTS, 'Escoger cuenta…')}</div>`
+    b += `<h4 class="new" style="margin:14px 0 6px">Pagos aparte</h4><p class="muted small" style="margin:0 0 6px">Se pagan en un cheque aparte: van en su propio asiento.</p>` + money.map(([k,v],i) => `<div class="mcard new"><div class="row"><b>${k}</b>${pend(v)}</div><div class="lab">Cuenta en QuickBooks</div>${sel('b'+i, v, ACCTS, 'Escoger cuenta…')}</div>`).join('')
+  } else {
+    b += `<div class="card new" style="padding:4px 6px"><table class="tb"><thead><tr><th style="width:42%">Tipo de pago en BildKor</th><th>Cuenta en QuickBooks</th><th style="width:120px"></th></tr></thead><tbody>
+      ${rows.map(([k,v],i) => `<tr><td>${k}</td><td>${sel('a'+i, v, ACCTS, 'Escoger cuenta…')}</td><td>${pend(v)}</td></tr>`).join('')}
+      <tr><td>Sin paga</td><td class="muted small">No es pago: no llega a QuickBooks.</td><td><span class="pill grey">No se envía</span></td></tr>
+      <tr><td><b>Contrapartida del asiento</b><div class="muted small">Lo que se le debe a la gente hasta que se paga</div></td><td>${sel('cp', '2100 · Nómina por pagar', ACCTS, 'Escoger cuenta…')}</td><td></td></tr>
+      <tr><th colspan="3" style="padding-top:14px">Pagos aparte <span class="muted small" style="font-weight:400">— se pagan en un cheque aparte: van en su propio asiento</span></th></tr>
+      ${money.map(([k,v],i) => `<tr><td>${k}</td><td>${sel('b'+i, v, ACCTS, 'Escoger cuenta…')}</td><td>${pend(v)}</td></tr>`).join('')}
+      </tbody></table></div>`
+  }
+  b += `<div class="note info">${I.info}<div>BildKor manda lo bruto: lo que costó cada tipo de pago. Las retenciones (Seguro Social, Medicare, Hacienda, SINOT, Choferil) y los cheques los sigue haciendo el contable, como hoy.</div></div>`
+  return qbWindow(dev, 'par', b)
+}
+
 function screenEnlazar(dev) {
+  if (S.calc === 'fuera') return qbWindow(dev, 'con', `<div class="note info new">${I.info}<div><b>Con el asiento no hace falta enlazar personas.</b> El asiento va por cuenta, no por persona. Esta pantalla solo se usa cuando QuickBooks calcula la nómina: cámbialo arriba, en «Nómina», para verla.</div></div>`)
   const jobsTab = S.peopleTab === 'jobs' && S.porObra
   let b = ''
   const list = jobsTab ? JOBS : PEOPLE
@@ -434,12 +483,15 @@ function screenCerrar(dev) {
   let qb = ''
   if (S.sendState === 'queued') qb = `<div class="card new"><div class="qbline"><div><h3><span class="pill warn">${I.clock}En cola</span>QuickBooks Desktop</h3>
       <div class="muted small">Recursos Humanos lo cerró hoy a las 9:02 a. m. Sale en la próxima conexión de la computadora de contabilidad (la última fue a las 8:14 a. m.; se conecta cada 120 minutos).</div>
-      <div class="muted small">Va: <b>44</b> personas · <b>3,452:40</b> horas en 11 partidas. Esperan: <b>2</b> personas sin enlazar (33:32 h).</div></div>
+      <div class="muted small">${S.calc==='fuera'?'Va: un asiento de <b>$61,482.10</b> en 3 cuentas, y otro de <b>$1,315.40</b> con los pagos aparte (gasolina, millaje, bonos, recibos).':'Va: <b>44</b> personas · <b>3,452:40</b> horas en 11 partidas. Esperan: <b>2</b> personas sin enlazar (33:32 h).'}</div></div>
       <div class="tabsrow"><button class="btn">Ver lo que va</button></div></div></div>`
   if (S.sendState === 'sent') qb = `<div class="card new"><div class="qbline"><div><h3><span class="pill ok">${I.check}Enviado a QuickBooks</span>hoy, 10:15 a. m.</h3>
-      <div class="muted small"><b>44</b> personas · <b>3,452:40</b> horas en 11 partidas, y 3 pagos que no son horas. Contabilidad recibió un aviso.</div>
+      <div class="muted small">${S.calc==='fuera'?'Asiento de nómina <b>$61,482.10</b> (3 cuentas) y asiento de pagos aparte <b>$1,315.40</b>. Contabilidad recibió un aviso.':'<b>44</b> personas · <b>3,452:40</b> horas en 11 partidas, y 3 pagos que no son horas. Contabilidad recibió un aviso.'}</div>
       <div class="bar"><i style="width:100%"></i></div></div><div class="tabsrow"><button class="btn">Ver lo que se envió</button></div></div></div>`
-  if (S.sendState === 'problem') qb = `<div class="card new"><div class="qbline"><div><h3><span class="pill bad">${I.warn}2 líneas no entraron</span>QuickBooks Desktop · hoy, 10:15 a. m.</h3>
+  if (S.sendState === 'problem' && S.calc === 'fuera') qb = `<div class="card new"><div class="qbline"><div><h3><span class="pill bad">${I.warn}El asiento no entró</span>QuickBooks Desktop · hoy, 10:15 a. m.</h3>
+      <div class="muted small">QuickBooks respondió: «6040 · Bonos» ya no existe en el catálogo de cuentas. No entró nada del asiento de pagos aparte; el de nómina sí entró.</div></div>
+      <div class="tabsrow"><button class="btn">Escoger cuenta</button><button class="btn pri">${I.send}Reenviar lo que faltó</button></div></div></div>`
+  else if (S.sendState === 'problem') qb = `<div class="card new"><div class="qbline"><div><h3><span class="pill bad">${I.warn}2 líneas no entraron</span>QuickBooks Desktop · hoy, 10:15 a. m.</h3>
       <div class="muted small">Entraron <b>42</b> personas · <b>3,371:05</b> horas. Lo demás espera aquí hasta que se arregle; no se envía dos veces lo que ya entró.</div></div>
       <div class="tabsrow"><button class="btn pri">${I.send}Reenviar lo que faltó</button></div></div>
       <div style="margin-top:10px;border-top:1px solid var(--border)">
@@ -464,11 +516,12 @@ const STATES = {
 
 function render() {
   document.querySelectorAll('#screens button').forEach(b => b.classList.toggle('on', b.dataset.s === S.screen))
+  const pb = document.querySelector('#screens [data-s="partidas"]'); if (pb) pb.textContent = S.calc==='fuera' ? '2 · Cuentas' : '2 · Partidas de nómina'
   document.querySelectorAll('.pane').forEach(p => p.classList.toggle('on', p.id === 'p-' + S.screen))
   document.querySelectorAll('#dev button').forEach(b => b.classList.toggle('on', b.dataset.v === S.dev))
   document.querySelectorAll('#theme button').forEach(b => b.classList.toggle('on', b.dataset.v === S.theme))
   const st = STATES[S.screen]
-  document.getElementById('stateWrap').innerHTML = st ? `<span class="seglabel">Estado</span><span class="seg">${st.map(([k,v,l]) => `<button data-st="${k}" data-v="${v}" class="${S[k]===v?'on':''}">${l}</button>`).join('')}</span>` : ''
+  document.getElementById('stateWrap').innerHTML = `<span class="seglabel">Nómina</span><span class="seg"><button data-calc="fuera" class="${S.calc==='fuera'?'on':''}">La calcula el contable</button><button data-calc="qb" class="${S.calc==='qb'?'on':''}">La calcula QuickBooks</button></span>` + (st ? `<span class="seglabel">Estado</span><span class="seg">${st.map(([k,v,l]) => `<button data-st="${k}" data-v="${v}" class="${S[k]===v?'on':''}">${l}</button>`).join('')}</span>` : '')
   const host = document.getElementById('st-' + S.screen)
   const frame = document.createElement('div')
   frame.className = `frame ${S.dev} ${S.theme==='dark'?'dark':''}`
@@ -481,15 +534,16 @@ function render() {
     frame.style.zoom = z
     cap.textContent = z < 1 ? `Computadora 1440 px, mostrada al ${Math.round(z*100)} % para que quepa en tu ventana.` : 'Computadora 1440 px, a tamaño real.'
   } else cap.textContent = 'Teléfono 390 px, a tamaño real.'
-  sessionStorage.setItem('qbd.s', S.screen); sessionStorage.setItem('qbd.d', S.dev); sessionStorage.setItem('qbd.t', S.theme)
+  sessionStorage.setItem('qbd.s', S.screen); sessionStorage.setItem('qbd.d', S.dev); sessionStorage.setItem('qbd.t', S.theme); sessionStorage.setItem('qbd.c', S.calc)
   const h = document.getElementById('top').offsetHeight
   document.getElementById('sub').style.top = h + 'px'
 }
 
 document.addEventListener('click', (e) => {
-  const t = e.target.closest('[data-s],[data-v],[data-st],[data-open],[data-pick],[data-chip],[data-accept],[data-qbsub],#dlbtn,#poswitch,#acceptAll,#openWin,#closeWin,#closeWin2')
+  const t = e.target.closest('[data-calc],[data-s],[data-v],[data-st],[data-open],[data-pick],[data-chip],[data-accept],[data-qbsub],#dlbtn,#poswitch,#acceptAll,#openWin,#closeWin,#closeWin2')
   if (!t) { document.querySelectorAll('.menu.open').forEach(m => m.classList.remove('open')); return }
-  if (t.dataset.s) { S.screen = t.dataset.s; S.chip = 'all'; if (t.dataset.s !== 'cerrar') S.win = true }
+  if (t.dataset.calc) { S.calc = t.dataset.calc; if (S.calc==='fuera' && S.peopleTab==='jobs') S.peopleTab = 'people' }
+  else if (t.dataset.s) { S.screen = t.dataset.s; S.chip = 'all'; if (t.dataset.s !== 'cerrar') S.win = true }
   else if (t.dataset.st) { S[t.dataset.st] = t.dataset.v; if (t.dataset.st==='peopleTab' && t.dataset.v==='jobs') S.porObra = true }
   else if (t.closest('#dev')) S.dev = t.dataset.v
   else if (t.closest('#theme')) S.theme = t.dataset.v
@@ -497,7 +551,10 @@ document.addEventListener('click', (e) => {
   else if (t.dataset.pick) {
     const id = t.dataset.pick
     if (id[0]==='p') { const k = Object.keys(S.map)[Number(id.slice(1))]; S.map[k] = t.dataset.val }
-    if (id[0]==='m') { const k = Object.keys(S.money)[Number(id.slice(1))]; S.money[k] = t.dataset.val }
+    else if (id[0]==='m') { const k = Object.keys(S.money)[Number(id.slice(1))]; S.money[k] = t.dataset.val }
+    else if (id[0]==='a') { const k = Object.keys(S.acct)[Number(id.slice(1))]; S.acct[k] = t.dataset.val }
+    else if (id[0]==='b') { const k = Object.keys(S.macct)[Number(id.slice(1))]; S.macct[k] = t.dataset.val }
+    else if (id==='cp') {}
     else { const row = t.closest('tr, .mcard'); const name = row.querySelector('td, b').textContent; S.links[name] = t.dataset.val }
   }
   else if (t.dataset.chip) S.chip = t.dataset.chip

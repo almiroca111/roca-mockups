@@ -1,5 +1,5 @@
 {
-  "version": 4,
+  "version": 5,
   "history": [
     {
       "item": "1 · Conectar QuickBooks Desktop",
@@ -27,6 +27,15 @@
       "at": "2026-12-06T17:51:41Z",
       "images": [],
       "notes": "1. no salen de Qbooks 2. Solo por persona por ahora 3. todo gasto de nómina a Qbooks 4. HR cierra; Contabilidad o el dueño trabajan Qbooks 5. asalariados informan su tiempo por proyecto 6. 2018, servidor local en BCPOS"
+    },
+    {
+      "item": "Preguntas generales",
+      "option": "",
+      "verdict": "opinion",
+      "version": 4,
+      "at": "2026-12-08T05:11:31Z",
+      "images": [],
+      "notes": "1. En Pedcon la nómina la hace el contable en la oficina; los cheques no salen de QuickBooks; otra compañía puede tener el módulo de nómina. 2. Cheque aparte. 3. Tres personas (nombres fuera de esta página pública)."
     }
   ],
   "answers": [
@@ -47,6 +56,12 @@
       "item": "Preguntas generales",
       "q": "Tus seis respuestas",
       "a": "Están en la página, cada una con lo que cambia. La primera (los cheques no salen de QuickBooks) cambia qué le mandamos: la preguntamos más concreta en «Lo que falta saber»."
+    },
+    {
+      "round": 4,
+      "item": "Preguntas generales",
+      "q": "Tus tres respuestas",
+      "a": "Están en «Lo que contestaste (8 dic)». Como varía por compañía, ahora hay dos maneras y cada compañía escoge: asiento (el contable calcula, como Pedcon) u horas (QuickBooks calcula). Queda una pregunta: que el contable mire el asiento."
     }
   ],
   "changes": {
@@ -59,6 +74,14 @@
       "Pantalla 2: «Pagos que no son horas» (gasolina, millaje, bonos, recibos pagados con su dinero).",
       "Pantalla 4: lo cierra Recursos Humanos y Contabilidad recibe el aviso.",
       "Tres preguntas nuevas en «Lo que falta saber»: la primera decide qué le mandamos a QuickBooks."
+    ],
+    "5": [
+      "Pantalla 1: «¿Quién calcula la nómina de esta compañía?» — el contable (asiento) o QuickBooks (horas). Pedcon: el contable.",
+      "Pantalla 2: con el contable, cada tipo de pago va a una cuenta de gasto, contra «Nómina por pagar». Los pagos aparte (bonos, recibos, gasolina, millaje) van en su propio asiento.",
+      "Pantalla 3: con el asiento no hace falta enlazar personas.",
+      "Pantalla 4: lo que va y lo que se envió, como asiento.",
+      "Arriba, «Nómina» cambia entre las dos maneras para ver cada una.",
+      "Una sola pregunta queda en «Lo que falta saber»."
     ]
   }
 }
