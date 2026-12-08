@@ -208,14 +208,15 @@
   <ul>
     <li><b>Asiento o horas, según quién calcula la nómina.</b> Pedcon: el contable, en la oficina → un asiento por período: cada tipo de pago a su cuenta de gasto, contra «Nómina por pagar». El contable sigue haciendo las retenciones y los cheques como hoy. Una compañía con el módulo de nómina de QuickBooks → hojas de tiempo. Se escoge arriba de la pantalla 1; para ver cada caso, usa «Nómina» en la barra de arriba.</li>
     <li><b>Con el asiento no hay que enlazar personas</b>: va por cuenta. La pantalla 3 solo se usa con el módulo de nómina.</li>
-    <li><b>Los pagos aparte van en su propio asiento</b> (tu respuesta: se pagan en cheque aparte): gasolina, millaje, bonos y recibos pagados con su dinero nunca se mezclan con la nómina.</li>
+    <li><b>Los pagos aparte van en su propio asiento</b>: solo lo que no es sueldo — recibos pagados con su dinero, gasolina contra recibo y millaje por tarifa — contra «Reembolsos por pagar». Los bonos son sueldo: van con la nómina, en su cuenta.</li>
+    <li><b>Una sola vez, con fecha y referencia del período.</b> Un período reabierto manda un asiento que reversa el anterior y uno nuevo; nunca se cambia el viejo.</li>
     <li><b>Se envía al cerrar el período</b>, nunca antes: es el único momento en que las horas son finales.</li>
     <li><b>Solo van horas aprobadas.</b> La nómina cuenta solo los ponches aprobados, y el período no se puede cerrar mientras una línea esté en Borrador, Pendiente o En corrección. Un ponche sin aprobar nunca llega a QuickBooks.</li>
     <li><b>Los nombres se leen de QuickBooks</b> en la primera conexión (empleados, obras, partidas, versión): nadie escribe ni exporta listas.</li>
     <li><b>Una persona sin enlazar solo detiene SUS horas</b>; el resto del período sale.</li>
     <li><b>Por ahora, solo por persona</b> (tu respuesta 2). «Enviar las horas por obra» queda como interruptor apagado, para cuando lo financiero esté más adelantado.</li>
     <li><b>El dueño o Contabilidad</b> conectan y configuran; <b>Recursos Humanos</b> cierra el período, como hoy (tu respuesta 4). Contabilidad recibe un aviso cuando llega a QuickBooks. Sin Windows no cambia nada: sigue «Descargar horas».</li>
-    <li><b>Todo pago de nómina llega a QuickBooks</b>: lo de las horas y los pagos aparte. Ver la pantalla 2.</li>
+    <li><b>Todo gasto de nómina llega a QuickBooks</b>: con el asiento, el sueldo bruto de todos (asalariados incluidos) y los bonos; aparte, los reembolsos. Ver la pantalla 2.</li>
   </ul>
 
   <h3>4 · Cómo probar esta página</h3>
@@ -224,7 +225,7 @@
     <li><b>1 · Conectar</b>: detrás está Ajustes › Empresa. Cierra la ventana (✕) para ver la sección nueva; «Conectar» la abre otra vez. Cambia el estado a «Conectado».</li>
     <li><b>2 · Cuentas</b> (o «Partidas de nómina» con QuickBooks): abre una lista (por ejemplo «Cumpleaños» o «Bonos») y escoge una. Las cuentas que ves son de ejemplo; salen de tu QuickBooks.</li>
     <li><b>3 · Personas y obras</b>: «Aceptar las 38 sugeridas», los filtros, y una persona «Sin pareja».</li>
-    <li><b>4 · Al cerrar el período</b>: cambia entre «En cola», «Enviado» y «Con problema».</li>
+    <li><b>4 · Al cerrar el período</b>: cambia entre «En cola», «Enviado», «Con problema» y «Reabierto». «Ver lo que va» abre los dos asientos con sus cuentas; «Enviado» trae el cuadre.</li>
     <li>Abajo de cada pantalla está la barra: <b>«Aprobar»</b> si la pantalla está bien, o <b>«Rechazar con comentario»</b> para decir qué cambiar (puedes pegar capturas). Al enviar se abre GitHub con todo ya escrito: presiona <b>«Create»</b>. Necesitas entrar con tu cuenta de GitHub.</li>
   </ol>
 
@@ -234,18 +235,29 @@
     <li><b>Solo por persona por ahora</b>; por obra más adelante. → El interruptor «por obra» queda apagado.</li>
     <li><b>Todo gasto de nómina debe llegar a QuickBooks.</b> → La pantalla 2 tiene ahora «Pagos que no son horas»: gasolina, millaje, bonos y recibos pagados con su dinero.</li>
     <li><b>HR cierra el período; Contabilidad o el dueño trabajan QuickBooks.</b> → Conectan el dueño o Contabilidad; Contabilidad recibe el aviso del envío (pantalla 4).</li>
-    <li><b>Los asalariados no marcan el reloj, pero informan qué parte de su tiempo fue a cada proyecto.</b> → Mientras vaya por persona, a QuickBooks solo les llega lo que no es salario fijo (vacaciones, enfermedad, extras). Su tiempo por proyecto es para el costo de las obras: lo vemos aparte.</li>
+    <li><b>Los asalariados no marcan el reloj, pero informan qué parte de su tiempo fue a cada proyecto.</b> → Con hojas de tiempo, a QuickBooks solo les llega lo que no es salario fijo (vacaciones, enfermedad, extras). Con el asiento, el salario fijo también va (ver 8 dic, tarde).</li>
     <li><b>QuickBooks 2018, en un servidor local de BCPOS.</b> → La pantalla 1 da solo el camino de 2018, y el conector se instala en ese servidor: BCPOS tiene que hacerlo, y el servidor tiene que poder salir a internet (app.bildkor.com).</li>
   </ol>
   <h3>6 · Lo que contestaste (8 dic) y qué cambia</h3>
   <ol class="qs">
     <li><b>En Pedcon la nómina la hace el contable, en la oficina; los cheques no salen de QuickBooks. Otra compañía puede tener el módulo de nómina.</b> → Las dos maneras, y cada compañía escoge (pantalla 1). Pedcon: asiento.</li>
-    <li><b>Bonos y recibos: cheque aparte.</b> → Van en su propio asiento, «Pagos aparte» (pantallas 2 y 4).</li>
+    <li><b>Bonos y recibos: cheque aparte.</b> → Van en su propio asiento, «Pagos aparte» (pantallas 2 y 4). Corregido después: los bonos van con la nómina (punto 4 de abajo).</li>
     <li><b>Quién instala el conector: tres personas.</b> → Ya tenemos sus nombres; no los ponemos aquí porque esta página es pública. Los contactamos cuando toque instalar.</li>
   </ol>
-  <h3>7 · Lo que falta saber</h3>
+  <h3>7 · Lo que contestaste (8 dic, tarde) y qué cambia</h3>
   <ol class="qs">
-    <li><b>Que el contable mire el asiento</b> (pantalla 2 y «Ver lo que va» en la 4): cada tipo de pago a una cuenta de gasto, contra «Nómina por pagar». ¿Es así como lo quiere ver en QuickBooks, y qué cuentas usa? Si prefiere otra contrapartida, o el asiento por persona, se cambia.</li>
+    <li><b>Doble gasto.</b> → Pantalla 1, paso 2: preguntarle al contable que, al pagar, cargue contra «Nómina por pagar» y no otra vez al gasto.</li>
+    <li><b>Sueldo bruto; retenciones y parte del patrono, del contable.</b> → Dicho así en la pantalla 2 y en «Ver lo que va» (pantalla 4).</li>
+    <li><b>Los asalariados también.</b> → Con el asiento, «Salario fijo (asalariados)» tiene su cuenta en la pantalla 2. «Solo lo que no es salario fijo» queda solo para las hojas de tiempo.</li>
+    <li><b>Los bonos son sueldo.</b> → Van con la nómina, en «6040 · Bonos». «Pagos aparte» ahora es: cada recibo a la cuenta de su código de costo (y su obra), la gasolina y el millaje, contra «Reembolsos por pagar».</li>
+    <li><b>Fecha y una sola vez.</b> → Fecha del último día del período y referencia con el período (NOM-2026-11-28). Período reabierto: asiento que reversa y uno nuevo (pantalla 4, «Reabierto»). Antes de la fecha de cierre de libros: «Con problema» con esa razón.</li>
+    <li><b>Cuadre.</b> → Pantalla 4, «Enviado»: el total mandado a «Nómina por pagar» y a «Reembolsos por pagar», y qué quiere decir si no queda en cero.</li>
+    <li><b>QuickBooks 2018.</b> → Por lo que sabemos, el Web Connector todavía trabaja con ella (qbXML hasta la 13), aunque Intuit ya no le da soporte; lo probamos en el servidor de BCPOS antes de construir. Pantalla 1, paso 6: un usuario de QuickBooks para BildKor y entrar aunque QuickBooks esté cerrado.</li>
+    <li><b>Por obra, más adelante.</b> → El interruptor sigue apagado; al prenderlo, cada línea lleva Customer:Job y Class.</li>
+  </ol>
+  <h3>8 · Lo que falta saber</h3>
+  <ol class="qs">
+    <li><b>Lo del contable de Pedcon</b> (se lo pasaste con los puntos 1 a 4): cómo registra hoy el pago de la nómina, qué cuentas usa, y si quiere el asiento así (pantalla 2 y «Ver lo que va» en la 4). Las cuentas de la página son de ejemplo.</li>
   </ol>
   <div class="fb" data-fb="Preguntas generales"><h4>Tu respuesta, o lo que falte</h4><textarea placeholder="…"></textarea><button class="fbsend">Enviar respuestas</button><p class="fbnote">Se abre GitHub con tu comentario ya escrito; solo presiona «Create». Necesitas entrar con tu cuenta de GitHub.</p></div>
 </div>
@@ -258,8 +270,8 @@ const S = { screen: sessionStorage.getItem('qbd.s') || 'conectar', dev: sessionS
   money: { 'Gasolina':'Gasto de Gasolina', 'Millaje / uso del vehículo':'Vehicle', 'Bonos':'', 'Recibos pagados con su dinero':'' },
   links: {},
   calc: sessionStorage.getItem('qbd.c') || 'fuera',
-  acct: { 'Trabajadas en una obra':'6010 · Salarios de obra', 'Trabajadas sin obra (oficina)':'6020 · Salarios de oficina', 'Tiempo extra en una obra':'6010 · Salarios de obra', 'Tiempo extra sin obra':'6020 · Salarios de oficina', 'Doble tiempo':'6010 · Salarios de obra', 'Feriado pagado':'6030 · Vacaciones, enfermedad y feriados', 'Vacaciones':'6030 · Vacaciones, enfermedad y feriados', 'Enfermedad':'6030 · Vacaciones, enfermedad y feriados', 'Cumpleaños':'', 'Licencia':'6030 · Vacaciones, enfermedad y feriados', 'Paternidad':'6030 · Vacaciones, enfermedad y feriados', 'Desastre natural':'' },
-  macct: { 'Gasolina':'6110 · Gasolina', 'Millaje / uso del vehículo':'6120 · Uso de vehículo', 'Bonos':'', 'Recibos pagados con su dinero':'' } }
+  acct: { 'Trabajadas en una obra':'6010 · Salarios de obra', 'Trabajadas sin obra (oficina)':'6020 · Salarios de oficina', 'Tiempo extra en una obra':'6010 · Salarios de obra', 'Tiempo extra sin obra':'6020 · Salarios de oficina', 'Doble tiempo':'6010 · Salarios de obra', 'Feriado pagado':'6030 · Vacaciones, enfermedad y feriados', 'Vacaciones':'6030 · Vacaciones, enfermedad y feriados', 'Enfermedad':'6030 · Vacaciones, enfermedad y feriados', 'Cumpleaños':'', 'Licencia':'6030 · Vacaciones, enfermedad y feriados', 'Paternidad':'6030 · Vacaciones, enfermedad y feriados', 'Desastre natural':'', 'Salario fijo (asalariados)':'6020 · Salarios de oficina', 'Bonos':'6040 · Bonos' },
+  macct: { 'Gasolina (contra recibo)':'6110 · Gasolina', 'Millaje (tarifa por milla)':'6120 · Uso de vehículo' }, ver: false }
 const I = {
   plug:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></svg>',
   dl:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>',
@@ -284,13 +296,13 @@ const ITEMS = {
   'Adiciones': ['Gasto de Gasolina','Vehicle'],
 }
 const ACCTS = {
-  'Gastos': ['6010 · Salarios de obra','6020 · Salarios de oficina','6030 · Vacaciones, enfermedad y feriados','6040 · Bonos','6110 · Gasolina','6120 · Uso de vehículo','6130 · Reembolsos a empleados'],
-  'Pasivo': ['2100 · Nómina por pagar','2110 · Pagos aparte por pagar'],
+  'Gastos': ['5200 · Materiales','6010 · Salarios de obra','6020 · Salarios de oficina','6030 · Vacaciones, enfermedad y feriados','6040 · Bonos','6110 · Gasolina','6120 · Uso de vehículo','6130 · Herramientas menores'],
+  'Pasivo': ['2100 · Nómina por pagar','2120 · Reembolsos por pagar'],
 }
 function calcBlock() {
   const o = (k, t, d) => `<label class="calcopt ${S.calc===k?'on':''}" data-calc="${k}"><span class="radio"></span><span><b>${t}</b><span class="muted small" style="display:block">${d}</span></span></label>`
   return `<div class="card new"><h3>¿Quién calcula la nómina de esta compañía?</h3>
-    <div class="calcgrid">${o('fuera','El contable o un servicio de nómina, fuera de QuickBooks','BildKor le manda a QuickBooks un asiento con lo que costó el período, por cuenta. Las retenciones y los cheques siguen como hoy.')}
+    <div class="calcgrid">${o('fuera','El contable o un servicio de nómina, fuera de QuickBooks','BildKor le manda a QuickBooks un asiento con el sueldo bruto del período, por cuenta. Las retenciones, la parte del patrono y los cheques siguen con el contable.')}
     ${o('qb','QuickBooks, con su módulo de nómina','BildKor le manda las horas de cada persona como hojas de tiempo, y QuickBooks calcula la nómina y los impuestos.')}</div></div>`
 }
 const PEOPLE = [
@@ -374,12 +386,15 @@ function screenConectar(dev) {
       <ol class="steps">
         <li><span class="num">1</span><div><b>Descarga el archivo de conexión</b><div class="muted small">En la computadora o el servidor donde corre QuickBooks (Windows). Si está en un servidor de BCPOS, se instala allí, y ese servidor tiene que poder salir a internet (app.bildkor.com).</div>
           <div style="margin-top:8px" class="tabsrow"><button class="btn pri" id="dlbtn">${I.dl}Descargar el archivo de conexión</button>${S.downloaded?`<span class="pill ok">${I.check}bildkor-quickbooks.qwc</span>`:''}</div></div></li>
-        <li><span class="num">2</span><div><b>Abre QuickBooks</b> con el archivo de la compañía, entrando como Admin.</div></li>
-        <li><span class="num">3</span><div><b>Abre el Web Connector</b>
+        ${S.calc==='fuera'?`<li class="new"><span class="num">2</span><div><b>Pregúntale al contable cómo registra el pago</b><div class="muted small">El asiento de BildKor ya carga el gasto de sueldos. Cuando el contable haga la nómina y los cheques, tiene que cargar el pago contra <b>«Nómina por pagar»</b>, no otra vez al gasto; si no, el gasto queda duplicado. Si hoy lo registra al gasto, hay que cambiar eso antes del primer envío.</div></div></li>`:''}
+        <li><span class="num">${S.calc==='fuera'?3:2}</span><div><b>Abre QuickBooks</b> con el archivo de la compañía, entrando como Admin.</div></li>
+        <li><span class="num">${S.calc==='fuera'?4:3}</span><div><b>Abre el Web Connector</b>
           <div class="small" style="margin-top:4px">En QuickBooks 2018: <span class="path">File › Update Web Services</span></div></div></li>
-        <li><span class="num">4</span><div><b>Añade el archivo</b> con «Add an application», escoge el que descargaste, permite el acceso («Yes, always») y escribe la contraseña que sale abajo. Marca <b>Auto-Run</b> cada <b>120</b> minutos y deja el Web Connector minimizado, no cerrado.
+        <li><span class="num">${S.calc==='fuera'?5:4}</span><div><b>Añade el archivo</b> con «Add an application», escoge el que descargaste, permite el acceso («Yes, always; allow access even if QuickBooks is not running») y escribe la contraseña que sale abajo. Marca <b>Auto-Run</b> cada <b>120</b> minutos y deja el Web Connector minimizado, no cerrado.
           <div class="note grey" style="margin-top:8px">${I.lock}<div>Contraseña de conexión: <b class="tabular">K7-MQ4T-29XP</b> · Se muestra una vez. Si la pierdes, «Desconectar» y empieza de nuevo.</div></div></div></li>
+        <li class="new"><span class="num">${S.calc==='fuera'?6:5}</span><div><b>Que QuickBooks abra el archivo sin nadie frente a la pantalla</b><div class="muted small">En el servidor, el Web Connector abre el archivo de la compañía solo. Crea en QuickBooks un usuario para BildKor con permiso ${S.calc==='fuera'?'de asientos':'de hojas de tiempo'} (Company › Set Up Users and Passwords), y en <span class="path">Edit › Preferences › Integrated Applications</span> deja a BildKor entrar con ese usuario aunque QuickBooks esté cerrado.</div></div></li>
       </ol>
+      <div class="note grey new" style="margin-top:10px">${I.info}<div><b>QuickBooks 2018.</b> Intuit ya no le da soporte, pero el Web Connector todavía trabaja con ella (habla qbXML hasta la versión 13). Antes de construir lo probamos en el servidor de BCPOS.</div></div>
       <div class="note warn" style="margin-top:12px">${I.clock}<div>Esperando la primera conexión. Cuando el Web Connector se conecte, BildKor lee de QuickBooks su versión, ${S.calc==='fuera'?'las cuentas y las obras':'los empleados, las obras y las partidas de nómina'}.</div></div>
     </div>
     <div class="note info new">${I.info}<div><b>¿QuickBooks no está en Windows?</b> El Web Connector solo existe para Windows. Sigue usando <b>Descargar horas</b> en Ponches, como hasta ahora.</div></div>`
@@ -389,7 +404,7 @@ function screenConectar(dev) {
         <div class="muted small">Leído de QuickBooks: ${S.calc==='fuera'?'<b>214</b> cuentas · <b>12</b> obras':'<b>46</b> empleados · <b>12</b> obras · <b>49</b> partidas de nómina'}</div></div>
         <button class="btn danger">Desconectar</button></div>
       <div class="row" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border)"><div><b>Enviar las horas por obra</b>
-        <div class="muted small" id="poline">${S.calc==='fuera'?(S.porObra?'Cada línea del asiento va con su obra (Customer:Job).':'El asiento va por cuenta, sin obra. QuickBooks no reparte la mano de obra entre obras.'):(S.porObra?'Cada línea va con su obra, enlazada a la obra de QuickBooks (Customer:Job). Enlaza las obras en «Obras».':'Las horas van por persona y partida, sin obra. QuickBooks no reparte la mano de obra entre obras.')}</div></div>
+        <div class="muted small" id="poline">${S.calc==='fuera'?(S.porObra?'Cada línea del asiento va con su obra (Customer:Job) y su clase (Class): el costo por obra sin hojas de tiempo.':'Apagado por ahora: el asiento va por cuenta, sin obra. Al prenderlo, cada línea lleva su obra (Customer:Job) y su clase (Class).'):(S.porObra?'Cada línea va con su obra, enlazada a la obra de QuickBooks (Customer:Job). Enlaza las obras en «Obras».':'Las horas van por persona y partida, sin obra. QuickBooks no reparte la mano de obra entre obras.')}</div></div>
         <span class="switch ${S.porObra?'on':''}" id="poswitch" role="switch"></span></div>
     </div>
     <div class="card new"><h3>Antes del primer envío</h3>
@@ -425,24 +440,29 @@ function screenPartidas(dev) {
 }
 
 function screenCuentas(dev) {
-  let b = `<p class="intro" style="margin-top:0">Cada tipo de pago de BildKor va a la cuenta de gasto que escojas. La lista sale de tu QuickBooks. Varios tipos pueden ir a la misma cuenta.</p>`
+  let b = `<p class="intro" style="margin-top:0">Cada tipo de pago de BildKor va a la cuenta de gasto que escojas, con el <b>sueldo bruto</b>: lo de antes de retenciones. La lista sale de tu QuickBooks. Varios tipos pueden ir a la misma cuenta.</p>`
   const rows = Object.entries(S.acct), money = Object.entries(S.macct)
   const pend = (v) => v ? '' : `<span class="pill warn">${I.warn}Falta escoger</span>`
   if (dev === 'phone') {
     b += rows.map(([k,v],i) => `<div class="mcard new"><div class="row"><b>${k}</b>${pend(v)}</div><div class="lab">Cuenta en QuickBooks</div>${sel('a'+i, v, ACCTS, 'Escoger cuenta…')}</div>`).join('')
     b += `<div class="mcard"><div class="row"><b>Sin paga</b><span class="pill grey">No se envía</span></div><div class="muted small" style="margin-top:4px">No es pago: no llega a QuickBooks.</div></div>`
     b += `<div class="mcard new"><div class="row"><b>Contrapartida del asiento</b></div><div class="lab">Cuenta en QuickBooks</div>${sel('cp', '2100 · Nómina por pagar', ACCTS, 'Escoger cuenta…')}</div>`
-    b += `<h4 class="new" style="margin:14px 0 6px">Pagos aparte</h4><p class="muted small" style="margin:0 0 6px">Se pagan en un cheque aparte: van en su propio asiento.</p>` + money.map(([k,v],i) => `<div class="mcard new"><div class="row"><b>${k}</b>${pend(v)}</div><div class="lab">Cuenta en QuickBooks</div>${sel('b'+i, v, ACCTS, 'Escoger cuenta…')}</div>`).join('')
+    b += `<h4 class="new" style="margin:14px 0 6px">Pagos aparte (no son sueldo)</h4><p class="muted small" style="margin:0 0 6px">Reembolsos: van en su propio asiento, contra «Reembolsos por pagar».</p>`
+    b += `<div class="mcard new"><div class="row"><b>Recibos pagados con su dinero</b><span class="pill grey">Cuenta de cada recibo</span></div><div class="muted small" style="margin-top:4px">Cada recibo va a la cuenta de gasto de su código de costo, y a su obra cuando la tenga.</div></div>`
+    b += money.map(([k,v],i) => `<div class="mcard new"><div class="row"><b>${k}</b>${pend(v)}</div><div class="lab">Cuenta en QuickBooks</div>${sel('b'+i, v, ACCTS, 'Escoger cuenta…')}</div>`).join('')
+    b += `<div class="mcard new"><div class="row"><b>Contrapartida de los pagos aparte</b></div><div class="lab">Cuenta en QuickBooks</div>${sel('cq', '2120 · Reembolsos por pagar', ACCTS, 'Escoger cuenta…')}</div>`
   } else {
     b += `<div class="card new" style="padding:4px 6px"><table class="tb"><thead><tr><th style="width:42%">Tipo de pago en BildKor</th><th>Cuenta en QuickBooks</th><th style="width:120px"></th></tr></thead><tbody>
       ${rows.map(([k,v],i) => `<tr><td>${k}</td><td>${sel('a'+i, v, ACCTS, 'Escoger cuenta…')}</td><td>${pend(v)}</td></tr>`).join('')}
       <tr><td>Sin paga</td><td class="muted small">No es pago: no llega a QuickBooks.</td><td><span class="pill grey">No se envía</span></td></tr>
       <tr><td><b>Contrapartida del asiento</b><div class="muted small">Lo que se le debe a la gente hasta que se paga</div></td><td>${sel('cp', '2100 · Nómina por pagar', ACCTS, 'Escoger cuenta…')}</td><td></td></tr>
-      <tr><th colspan="3" style="padding-top:14px">Pagos aparte <span class="muted small" style="font-weight:400">— se pagan en un cheque aparte: van en su propio asiento</span></th></tr>
+      <tr><th colspan="3" style="padding-top:14px">Pagos aparte (no son sueldo) <span class="muted small" style="font-weight:400">— reembolsos: van en su propio asiento, contra «Reembolsos por pagar»</span></th></tr>
+      <tr><td>Recibos pagados con su dinero</td><td class="muted small">Cada recibo va a la cuenta de gasto de su código de costo, y a su obra cuando la tenga.</td><td><span class="pill grey">Cuenta de cada recibo</span></td></tr>
       ${money.map(([k,v],i) => `<tr><td>${k}</td><td>${sel('b'+i, v, ACCTS, 'Escoger cuenta…')}</td><td>${pend(v)}</td></tr>`).join('')}
+      <tr><td><b>Contrapartida de los pagos aparte</b><div class="muted small">Lo que se le debe a la gente por recibos y millaje</div></td><td>${sel('cq', '2120 · Reembolsos por pagar', ACCTS, 'Escoger cuenta…')}</td><td></td></tr>
       </tbody></table></div>`
   }
-  b += `<div class="note info">${I.info}<div>BildKor manda lo bruto: lo que costó cada tipo de pago. Las retenciones (Seguro Social, Medicare, Hacienda, SINOT, Choferil) y los cheques los sigue haciendo el contable, como hoy.</div></div>`
+  b += `<div class="note info new">${I.info}<div>BildKor manda el <b>sueldo bruto</b>, antes de retenciones, también el salario fijo de los asalariados y los bonos. Las retenciones y la parte del patrono (Seguro Social, Medicare, desempleo, incapacidad, Fondo del Seguro del Estado) y los cheques los sigue poniendo el contable, como hoy.</div></div>`
   return qbWindow(dev, 'par', b)
 }
 
@@ -473,6 +493,18 @@ function screenEnlazar(dev) {
   return qbWindow(dev, jobsTab ? 'obr' : 'per', b)
 }
 
+function verAsiento() {
+  if (!S.ver || S.calc !== 'fuera') return ''
+  const L = (a, d, c, o='') => `<tr><td>${a}${o?`<div class="muted small">${o}</div>`:''}</td><td class="tabular" style="text-align:right">${d}</td><td class="tabular" style="text-align:right">${c}</td></tr>`
+  const T = (rows) => `<table class="tb" style="margin-top:6px"><thead><tr><th>Cuenta</th><th style="text-align:right">Débito</th><th style="text-align:right">Crédito</th></tr></thead><tbody>${rows}</tbody></table>`
+  return `<div class="new" style="margin-top:12px;border-top:1px solid var(--border);padding-top:10px">
+    <div class="row" style="flex-wrap:wrap"><b>Asiento de nómina</b><span class="muted small">Fecha <b>28 nov 2026</b> (último día del período) · Referencia <b class="tabular">NOM-2026-11-28</b></span></div>
+    ${T(L('6010 · Salarios de obra','$48,210.60','')+L('6020 · Salarios de oficina','$8,940.00','','incluye el salario fijo de los asalariados')+L('6030 · Vacaciones, enfermedad y feriados','$3,311.50','')+L('6040 · Bonos','$1,020.00','')+L('2100 · Nómina por pagar','','$61,482.10'))}
+    <div class="row" style="flex-wrap:wrap;margin-top:12px"><b>Asiento de pagos aparte</b><span class="muted small">Fecha <b>28 nov 2026</b> · Referencia <b class="tabular">REE-2026-11-28</b></span></div>
+    ${T(L('5200 · Materiales','$412.80','','recibo de Ferretería del Este · Obra Norte')+L('6110 · Gasolina','$538.20','','4 recibos')+L('6120 · Uso de vehículo','$364.40','','560 millas a la tarifa por milla')+L('2120 · Reembolsos por pagar','','$1,315.40'))}
+    <div class="note info" style="margin-top:10px">${I.info}<div>Es el <b>sueldo bruto</b>, antes de retenciones. Las retenciones y la parte del patrono (Seguro Social, Medicare, desempleo, incapacidad, Fondo del Seguro del Estado) las pone el contable. La referencia lleva el período: el mismo asiento nunca entra dos veces.</div></div></div>`
+}
+
 function screenCerrar(dev) {
   let b = `<div class="periodhead"><div><h2 class="t">${I.calc}Contabilidad</h2><p class="intro" style="margin:2px 0 0">Captura, aprobación y cierre del costo de cada período.</p></div>
     <div class="tabsrow"><div class="fakeselect"><span>15–28 nov 2026 <span class="pill grey" style="margin-left:6px">Cerrado</span></span><span class="muted">▾</span></div><button class="btn">+ Nuevo período</button></div></div>
@@ -483,14 +515,21 @@ function screenCerrar(dev) {
   let qb = ''
   if (S.sendState === 'queued') qb = `<div class="card new"><div class="qbline"><div><h3><span class="pill warn">${I.clock}En cola</span>QuickBooks Desktop</h3>
       <div class="muted small">Recursos Humanos lo cerró hoy a las 9:02 a. m. Sale en la próxima conexión de la computadora de contabilidad (la última fue a las 8:14 a. m.; se conecta cada 120 minutos).</div>
-      <div class="muted small">${S.calc==='fuera'?'Va: un asiento de <b>$61,482.10</b> en 3 cuentas, y otro de <b>$1,315.40</b> con los pagos aparte (gasolina, millaje, bonos, recibos).':'Va: <b>44</b> personas · <b>3,452:40</b> horas en 11 partidas. Esperan: <b>2</b> personas sin enlazar (33:32 h).'}</div></div>
-      <div class="tabsrow"><button class="btn">Ver lo que va</button></div></div></div>`
+      <div class="muted small">${S.calc==='fuera'?'Va: un asiento de nómina de <b>$61,482.10</b> (sueldo bruto, en 4 cuentas), y otro de <b>$1,315.40</b> con los pagos aparte (recibos, gasolina, millaje). Los dos con fecha del 28 nov.':'Va: <b>44</b> personas · <b>3,452:40</b> horas en 11 partidas. Esperan: <b>2</b> personas sin enlazar (33:32 h).'}</div></div>
+      <div class="tabsrow"><button class="btn" id="verbtn">${S.ver&&S.calc==='fuera'?'Ocultar lo que va':'Ver lo que va'}</button></div></div>${verAsiento()}</div>`
   if (S.sendState === 'sent') qb = `<div class="card new"><div class="qbline"><div><h3><span class="pill ok">${I.check}Enviado a QuickBooks</span>hoy, 10:15 a. m.</h3>
-      <div class="muted small">${S.calc==='fuera'?'Asiento de nómina <b>$61,482.10</b> (3 cuentas) y asiento de pagos aparte <b>$1,315.40</b>. Contabilidad recibió un aviso.':'<b>44</b> personas · <b>3,452:40</b> horas en 11 partidas, y 3 pagos que no son horas. Contabilidad recibió un aviso.'}</div>
-      <div class="bar"><i style="width:100%"></i></div></div><div class="tabsrow"><button class="btn">Ver lo que se envió</button></div></div></div>`
-  if (S.sendState === 'problem' && S.calc === 'fuera') qb = `<div class="card new"><div class="qbline"><div><h3><span class="pill bad">${I.warn}El asiento no entró</span>QuickBooks Desktop · hoy, 10:15 a. m.</h3>
-      <div class="muted small">QuickBooks respondió: «6040 · Bonos» ya no existe en el catálogo de cuentas. No entró nada del asiento de pagos aparte; el de nómina sí entró.</div></div>
-      <div class="tabsrow"><button class="btn">Escoger cuenta</button><button class="btn pri">${I.send}Reenviar lo que faltó</button></div></div></div>`
+      <div class="muted small">${S.calc==='fuera'?'Asiento de nómina <b>NOM-2026-11-28</b> y asiento de pagos aparte <b>REE-2026-11-28</b>, con fecha del 28 nov. Contabilidad recibió un aviso.':'<b>44</b> personas · <b>3,452:40</b> horas en 11 partidas, y 3 pagos que no son horas. Contabilidad recibió un aviso.'}</div>
+      <div class="bar"><i style="width:100%"></i></div></div><div class="tabsrow"><button class="btn" id="verbtn">${S.ver&&S.calc==='fuera'?'Ocultar lo que se envió':'Ver lo que se envió'}</button></div></div>
+      ${S.calc==='fuera'?`<div class="new" style="margin-top:12px;border-top:1px solid var(--border);padding-top:10px"><b>Cuadre</b>
+        <div class="qbline small" style="margin-top:6px"><span>Enviado a «Nómina por pagar»</span><b class="tabular">$61,482.10</b><span>Enviado a «Reembolsos por pagar»</span><b class="tabular">$1,315.40</b></div>
+        <p class="muted small" style="margin:8px 0 0">Cuando el contable pague la nómina contra «Nómina por pagar», esa cuenta debe quedar en cero para este período. Si no queda en cero, la diferencia es lo que no cuadra entre BildKor y su nómina.</p></div>`:''}${verAsiento()}</div>`
+  if (S.sendState === 'problem' && S.calc === 'fuera') qb = `<div class="card new"><div class="qbline"><div><h3><span class="pill bad">${I.warn}Con problema</span>QuickBooks Desktop · hoy, 10:15 a. m.</h3>
+      <div class="muted small">No entró ninguno de los dos asientos: el período (15–28 nov) cae antes de la <b>fecha de cierre de libros</b> de QuickBooks (30 nov 2026). Para que entren, el contable mueve esa fecha en QuickBooks (Company › Set Closing Date) y se reenvía.</div></div>
+      <div class="tabsrow"><button class="btn pri">${I.send}Reenviar</button></div></div></div>`
+  if (S.sendState === 'reopened' && S.calc === 'fuera') qb = `<div class="card new"><div class="qbline"><div><h3><span class="pill warn">${I.clock}En cola · corrección</span>QuickBooks Desktop</h3>
+      <div class="muted small">Recursos Humanos reabrió el período (ya enviado el 28 nov) y lo volvió a cerrar. BildKor nunca cambia el asiento viejo: manda uno que lo <b>reversa</b> y uno nuevo.</div>
+      <div class="qbline small" style="margin-top:8px"><span>Reversa de NOM-2026-11-28</span><b class="tabular">−$61,482.10</b><span>Nuevo NOM-2026-11-28-2</span><b class="tabular">$61,630.10</b></div>
+      <div class="muted small" style="margin-top:6px">La diferencia, <b>$148.00</b>, es un ponche corregido de Ramón Torres Colón. Los pagos aparte no cambiaron: no se reenvían.</div></div></div></div>`
   else if (S.sendState === 'problem') qb = `<div class="card new"><div class="qbline"><div><h3><span class="pill bad">${I.warn}2 líneas no entraron</span>QuickBooks Desktop · hoy, 10:15 a. m.</h3>
       <div class="muted small">Entraron <b>42</b> personas · <b>3,371:05</b> horas. Lo demás espera aquí hasta que se arregle; no se envía dos veces lo que ya entró.</div></div>
       <div class="tabsrow"><button class="btn pri">${I.send}Reenviar lo que faltó</button></div></div>
@@ -511,7 +550,7 @@ const SCREENS = { conectar: screenConectar, partidas: screenPartidas, enlazar: s
 const STATES = {
   conectar: [['conn','off','Sin conectar'],['conn','on','Conectado']],
   enlazar: [['peopleTab','people','Personas'],['peopleTab','jobs','Obras (si «por obra»)']],
-  cerrar: [['sendState','queued','En cola'],['sendState','sent','Enviado'],['sendState','problem','Con problema']],
+  cerrar: [['sendState','queued','En cola'],['sendState','sent','Enviado'],['sendState','problem','Con problema'],['sendState','reopened','Reabierto']],
 }
 
 function render() {
@@ -540,9 +579,10 @@ function render() {
 }
 
 document.addEventListener('click', (e) => {
-  const t = e.target.closest('[data-calc],[data-s],[data-v],[data-st],[data-open],[data-pick],[data-chip],[data-accept],[data-qbsub],#dlbtn,#poswitch,#acceptAll,#openWin,#closeWin,#closeWin2')
+  const t = e.target.closest('[data-calc],[data-s],[data-v],[data-st],[data-open],[data-pick],[data-chip],[data-accept],[data-qbsub],#verbtn,#dlbtn,#poswitch,#acceptAll,#openWin,#closeWin,#closeWin2')
   if (!t) { document.querySelectorAll('.menu.open').forEach(m => m.classList.remove('open')); return }
-  if (t.dataset.calc) { S.calc = t.dataset.calc; if (S.calc==='fuera' && S.peopleTab==='jobs') S.peopleTab = 'people' }
+  if (t.id === 'verbtn') S.ver = !S.ver
+  else if (t.dataset.calc) { S.calc = t.dataset.calc; if (S.calc==='fuera' && S.peopleTab==='jobs') S.peopleTab = 'people'; if (S.calc==='qb' && S.sendState==='reopened') S.sendState = 'queued' }
   else if (t.dataset.s) { S.screen = t.dataset.s; S.chip = 'all'; if (t.dataset.s !== 'cerrar') S.win = true }
   else if (t.dataset.st) { S[t.dataset.st] = t.dataset.v; if (t.dataset.st==='peopleTab' && t.dataset.v==='jobs') S.porObra = true }
   else if (t.closest('#dev')) S.dev = t.dataset.v
@@ -554,7 +594,7 @@ document.addEventListener('click', (e) => {
     else if (id[0]==='m') { const k = Object.keys(S.money)[Number(id.slice(1))]; S.money[k] = t.dataset.val }
     else if (id[0]==='a') { const k = Object.keys(S.acct)[Number(id.slice(1))]; S.acct[k] = t.dataset.val }
     else if (id[0]==='b') { const k = Object.keys(S.macct)[Number(id.slice(1))]; S.macct[k] = t.dataset.val }
-    else if (id==='cp') {}
+    else if (id==='cp' || id==='cq') {}
     else { const row = t.closest('tr, .mcard'); const name = row.querySelector('td, b').textContent; S.links[name] = t.dataset.val }
   }
   else if (t.dataset.chip) S.chip = t.dataset.chip

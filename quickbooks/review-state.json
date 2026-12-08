@@ -1,5 +1,5 @@
 {
-  "version": 5,
+  "version": 6,
   "history": [
     {
       "item": "1 · Conectar QuickBooks Desktop",
@@ -36,6 +36,15 @@
       "at": "2026-12-08T05:11:31Z",
       "images": [],
       "notes": "1. En Pedcon la nómina la hace el contable en la oficina; los cheques no salen de QuickBooks; otra compañía puede tener el módulo de nómina. 2. Cheque aparte. 3. Tres personas (nombres fuera de esta página pública)."
+    },
+    {
+      "item": "Preguntas generales",
+      "option": "",
+      "verdict": "opinion",
+      "version": 5,
+      "at": "2026-12-08T16:25:15Z",
+      "images": [],
+      "notes": "Chat #1: ocho cambios antes de aprobar — doble gasto, sueldo bruto, asalariados, bonos son sueldo, fecha y una sola vez, cuadre, QuickBooks 2018 y el Web Connector, por obra más adelante."
     }
   ],
   "answers": [
@@ -62,6 +71,12 @@
       "item": "Preguntas generales",
       "q": "Tus tres respuestas",
       "a": "Están en «Lo que contestaste (8 dic)». Como varía por compañía, ahora hay dos maneras y cada compañía escoge: asiento (el contable calcula, como Pedcon) u horas (QuickBooks calcula). Queda una pregunta: que el contable mire el asiento."
+    },
+    {
+      "round": 5,
+      "item": "Preguntas generales",
+      "q": "¿El Web Connector trabaja con QuickBooks 2018?",
+      "a": "Por lo que sabemos, sí: QuickBooks 2018 habla qbXML hasta la versión 13 y el Web Connector la sigue abriendo, aunque Intuit ya no le da soporte. Lo probamos en el servidor de BCPOS antes de construir."
     }
   ],
   "changes": {
@@ -82,6 +97,14 @@
       "Pantalla 4: lo que va y lo que se envió, como asiento.",
       "Arriba, «Nómina» cambia entre las dos maneras para ver cada una.",
       "Una sola pregunta queda en «Lo que falta saber»."
+    ],
+    "6": [
+      "Pantalla 1: paso nuevo — preguntarle al contable que, al pagar, cargue contra «Nómina por pagar» y no otra vez al gasto. Paso nuevo para que QuickBooks abra el archivo sin nadie frente a la pantalla, y la nota de QuickBooks 2018.",
+      "Pantalla 2: sueldo bruto, antes de retenciones; las retenciones y la parte del patrono son del contable. El salario fijo de los asalariados y los bonos van con la nómina, cada uno en su cuenta.",
+      "Pantalla 2: «Pagos aparte» es solo lo que no es sueldo — cada recibo a la cuenta de su código de costo y su obra, la gasolina y el millaje — contra «Reembolsos por pagar».",
+      "Pantalla 4: «Ver lo que va» abre los dos asientos, con fecha del último día del período y referencia con el período.",
+      "Pantalla 4: «Enviado» trae el cuadre; «Con problema» es ahora la fecha de cierre de libros; estado nuevo «Reabierto»: asiento que reversa y uno nuevo.",
+      "Por obra (apagado): al prenderlo, cada línea lleva Customer:Job y Class."
     ]
   }
 }
