@@ -1,0 +1,1501 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BildKor · Retenido de los subcontratistas — propuesta</title>
+<style>
+  :root { --hdr: 0px; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Plus Jakarta Sans", system-ui, -apple-system, Segoe UI, sans-serif; background: #e9ebef; color: #1d211c; }
+  .top { position: sticky; top: 0; z-index: 50; background: #1d211c; color: #f1efe9; padding: 10px 18px; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+  .top h1 { font-size: 14px; margin: 0 10px 0 0; font-weight: 700; }
+  .tabs { display: flex; gap: 4px; flex-wrap: wrap; }
+  .tabs button { background: transparent; color: #c9cbc2; border: 1px solid #3f433a; border-radius: 7px; padding: 5px 10px; font: inherit; font-size: 12.5px; cursor: pointer; }
+  .tabs button.on { background: #db5b23; border-color: #db5b23; color: #fff; }
+  .sub { position: sticky; z-index: 40; background: #f4f5f7; border-bottom: 1px solid #d9dde3; padding: 8px 18px; display: flex; gap: 18px; flex-wrap: wrap; align-items: center; font-size: 12.5px; }
+  .seg { display: inline-flex; border: 1px solid #d9dde3; border-radius: 7px; overflow: hidden; background: #fff; }
+  .seg button { border: 0; background: transparent; padding: 5px 11px; font: inherit; font-size: 12.5px; cursor: pointer; color: #555; }
+  .seg button.on { background: #1d211c; color: #fff; }
+  .seglabel { color: #76796e; margin-right: 6px; }
+  .pane { display: none; padding: 18px; }
+  .pane.on { display: block; }
+  .stage { display: flex; justify-content: center; }
+  .cap { text-align: center; font-size: 11.5px; color: #76796e; margin: 6px 0 0; }
+  .notes { max-width: 980px; margin: 26px auto 120px; background: #fff; border: 1px solid #d9dde3; border-radius: 10px; padding: 18px 22px; font-size: 13.5px; line-height: 1.55; }
+  .notes h3 { font-size: 14px; margin: 16px 0 6px; }
+  .notes h3:first-child { margin-top: 0; }
+  .notes ol { padding-left: 20px; }
+  .notes blockquote { margin: 6px 0; padding: 6px 12px; border-left: 3px solid #db5b23; background: #faf6f3; font-size: 12.5px; }
+  .new { outline: 2px dashed #db5b23; outline-offset: 3px; border-radius: 8px; }
+
+  /* ── the app, inside a frame ── */
+  .frame { --background:#f7f8fa; --foreground:#1d211c; --card:#fff; --primary:#db5b23; --secondary:#edf0f4; --muted:#e9ecf1; --border:#d9dde3; --ink2:#76796e;
+    --success:#3f7d58; --success-bg:#e7ede3; --success-text:#41684c; --warning-bg:#f5ecd6; --warning-text:#8a6d1f; --info-bg:#e4edf3; --info-text:#35576f; --danger:#c0503f; --danger-bg:#f6e3df;
+    background: var(--background); color: var(--foreground); border: 1px solid #c9ccd2; border-radius: 10px; overflow: hidden; font-size: 13px; box-shadow: 0 6px 24px rgba(0,0,0,.08); }
+  .frame.dark { --background:#1a1c19; --foreground:#f1efe9; --card:#282b26; --secondary:#2c2f2a; --muted:#2c2f2a; --border:#3f433a; --ink2:#a7a99f;
+    --success:#6fae86; --success-bg:#25302a; --success-text:#9cc7ab; --warning-bg:#332b18; --warning-text:#e6cf94; --info-bg:#1f2b34; --info-text:#a8c8de; --danger:#d2674f; --danger-bg:#3a2420; }
+  .computer { width: 1440px; min-height: 860px; display: grid; grid-template-columns: 232px 1fr; }
+  .phone { width: 390px; min-height: 844px; }
+  .side { background: var(--card); border-right: 1px solid var(--border); padding: 14px 10px; }
+  .brand { font-weight: 800; color: var(--primary); font-size: 19px; letter-spacing: -.3px; padding: 2px 8px 12px; }
+  .side .grp { font-size: 10.5px; text-transform: none; color: var(--ink2); font-weight: 700; padding: 10px 8px 4px; }
+  .side a { display: flex; gap: 8px; align-items: center; padding: 6px 8px; border-radius: 7px; color: var(--foreground); text-decoration: none; font-size: 13px; }
+  .side a.on { background: var(--secondary); font-weight: 600; }
+  .side svg { width: 15px; height: 15px; color: var(--ink2); }
+  .appbar { height: 51px; border-bottom: 1px solid var(--border); background: var(--card); display: flex; align-items: center; justify-content: space-between; padding: 0 18px; font-size: 12.5px; color: var(--ink2); }
+  .mbar { height: 52px; border-bottom: 1px solid var(--border); background: var(--card); display: flex; align-items: center; justify-content: space-between; padding: 0 14px; }
+  .mbar .brand { padding: 0; font-size: 17px; }
+  .main { padding: 22px; }
+  .wrap { max-width: 768px; margin: 0 auto; }
+  .wrap.wide { max-width: 1100px; }
+  .phone .main { padding: 14px; }
+  h2.t { margin: 0; display: flex; gap: 8px; align-items: center; font-size: 17px; font-weight: 600; }
+  h2.t svg { width: 18px; height: 18px; color: var(--primary); }
+  .intro { margin: 4px 0 14px; color: var(--ink2); font-size: 12.5px; line-height: 1.5; }
+  .ttabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border); margin-bottom: 14px; overflow-x: auto; }
+  .ttabs span { padding: 8px 12px; font-size: 13px; color: var(--ink2); border-bottom: 2px solid transparent; margin-bottom: -1px; white-space: nowrap; font-weight: 500; cursor: pointer; }
+  .ttabs span.on { color: var(--primary); border-color: var(--primary); }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 12px; }
+  .frame svg { width: 15px; height: 15px; flex-shrink: 0; }
+  .card h3 svg { width: 16px; height: 16px; color: var(--primary); }
+  .card h3 { margin: 0 0 4px; font-size: 14.5px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+  .muted { color: var(--ink2); }
+  .small { font-size: 12px; line-height: 1.5; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 13px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); color: var(--foreground); font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; }
+  .btn.pri { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .btn.ghost { border-color: transparent; background: transparent; }
+  .btn.danger { color: var(--danger); }
+  .btn svg { width: 15px; height: 15px; }
+  .steps { list-style: none; margin: 10px 0 0; padding: 0; }
+  .steps li { display: grid; grid-template-columns: 26px 1fr; gap: 10px; padding: 10px 0; border-top: 1px solid var(--border); }
+  .steps li:first-child { border-top: 0; }
+  .num { width: 24px; height: 24px; border-radius: 50%; background: var(--secondary); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px; }
+  .path { display: inline-block; background: var(--secondary); border-radius: 6px; padding: 2px 7px; font-weight: 600; font-size: 12px; margin: 2px 0; }
+  .note { border-radius: 8px; padding: 9px 11px; font-size: 12px; line-height: 1.5; display: flex; gap: 8px; align-items: flex-start; }
+  .note svg { width: 15px; height: 15px; flex-shrink: 0; margin-top: 1px; }
+  .note.info { background: var(--info-bg); color: var(--info-text); }
+  .note.warn { background: var(--warning-bg); color: var(--warning-text); }
+  .note.ok { background: var(--success-bg); color: var(--success-text); }
+  .note.bad { background: var(--danger-bg); color: var(--danger); }
+  .note.grey { background: var(--muted); color: var(--ink2); }
+  .pill { display: inline-flex; align-items: center; gap: 4px; border-radius: 999px; padding: 2px 8px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+  .pill svg { width: 12px; height: 12px; }
+  .pill.ok { background: var(--success-bg); color: var(--success-text); }
+  .pill.warn { background: var(--warning-bg); color: var(--warning-text); }
+  .pill.info { background: var(--info-bg); color: var(--info-text); }
+  .pill.grey { background: var(--muted); color: var(--ink2); }
+  .pill.bad { background: var(--danger-bg); color: var(--danger); }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .switch { width: 36px; height: 20px; border-radius: 999px; background: var(--muted); position: relative; cursor: pointer; flex-shrink: 0; border: 1px solid var(--border); }
+  .switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.3); transition: left .15s; }
+  .switch.on { background: var(--primary); border-color: var(--primary); }
+  .switch.on::after { left: 18px; }
+  table.tb { width: 100%; border-collapse: collapse; font-size: 13px; }
+  table.tb th { text-align: left; font-size: 11.5px; color: var(--ink2); font-weight: 600; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+  table.tb td { padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+  table.tb tr:last-child td { border-bottom: 0; }
+  .sel { position: relative; }
+  .sel > button { width: 100%; min-width: 230px; height: 34px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); color: var(--foreground); font: inherit; font-size: 13px; text-align: left; padding: 0 30px 0 10px; cursor: pointer; position: relative; }
+  .sel > button.empty { color: var(--ink2); border-color: var(--warning-text); }
+  .sel > button::after { content: ""; position: absolute; right: 11px; top: 13px; width: 6px; height: 6px; border-right: 1.5px solid var(--ink2); border-bottom: 1.5px solid var(--ink2); transform: rotate(45deg); }
+  .menu { position: absolute; top: 38px; left: 0; right: 0; z-index: 20; background: var(--card); border: 1px solid var(--border); border-radius: 9px; box-shadow: 0 10px 28px rgba(0,0,0,.18); padding: 6px; display: none; }
+  .menu.open { display: block; }
+  .menu input { width: 100%; height: 32px; border: 1px solid var(--border); border-radius: 7px; background: var(--background); color: var(--foreground); padding: 0 9px 0 28px; font: inherit; font-size: 12.5px; margin-bottom: 5px; }
+  .menu .srch { position: relative; }
+  .menu .srch svg { position: absolute; left: 8px; top: 8px; width: 14px; height: 14px; color: var(--ink2); }
+  .menu .opts { max-height: 210px; overflow: auto; }
+  .menu .opt { padding: 6px 9px; border-radius: 6px; cursor: pointer; font-size: 12.5px; display: flex; justify-content: space-between; gap: 8px; }
+  .menu .opt:hover, .menu .opt.cur { background: var(--secondary); }
+  .menu .opt small { color: var(--ink2); }
+  .menu .grp { font-size: 10.5px; color: var(--ink2); padding: 5px 9px 2px; font-weight: 700; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 12px; }
+  .phone .kpis { grid-template-columns: 1fr; }
+  .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 11px 13px; }
+  .kpi .l { font-size: 11.5px; color: var(--ink2); }
+  .kpi .v { font-size: 19px; font-weight: 700; font-variant-numeric: tabular-nums; margin-top: 2px; }
+  .search { position: relative; }
+  .search input { width: 100%; height: 34px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); color: var(--foreground); padding: 0 10px 0 30px; font: inherit; font-size: 13px; }
+  .search svg { position: absolute; left: 9px; top: 10px; width: 14px; height: 14px; color: var(--ink2); }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0; }
+  .chip { border: 1px solid var(--border); background: var(--card); border-radius: 999px; padding: 4px 10px; font-size: 12px; cursor: pointer; color: var(--foreground); }
+  .chip.on { background: var(--foreground); color: var(--background); border-color: var(--foreground); }
+  .mcard { border: 1px solid var(--border); background: var(--card); border-radius: 10px; padding: 11px 12px; margin-bottom: 8px; }
+  .mcard .lab { font-size: 11px; color: var(--ink2); margin: 7px 0 3px; }
+  .tabular { font-variant-numeric: tabular-nums; }
+  .periodhead { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+  .fakeselect { height: 36px; min-width: 256px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); padding: 0 10px; display: flex; align-items: center; justify-content: space-between; font-size: 13px; }
+  .lock { display: inline-flex; gap: 5px; align-items: center; font-size: 12px; color: var(--ink2); }
+  .lock svg { width: 13px; height: 13px; }
+  .qbline { display: grid; grid-template-columns: 1fr auto; gap: 8px 12px; align-items: center; }
+  .phone .qbline { grid-template-columns: 1fr; }
+  .phone table.tb.reg { display: none; }
+  .reglist { display: none; }
+  .phone .reglist { display: block; }
+  .bar { height: 6px; background: var(--muted); border-radius: 99px; overflow: hidden; margin-top: 7px; }
+  .bar i { display: block; height: 100%; background: var(--success); }
+  .frame { position: relative; }
+  .veil { position: absolute; inset: 0; background: rgba(0,0,0,.38); z-index: 30; }
+  .win { position: absolute; z-index: 31; left: 50%; top: 70px; transform: translateX(-50%); width: 820px; max-height: calc(100% - 100px); display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 18px 50px rgba(0,0,0,.3); }
+  .drawer { position: absolute; z-index: 31; left: 0; right: 0; bottom: 0; top: 60px; display: flex; flex-direction: column; background: var(--card); border-radius: 16px 16px 0 0; box-shadow: 0 -10px 30px rgba(0,0,0,.25); }
+  .wbody { padding: 4px 16px 12px; overflow: auto; flex: 1; }
+  .wbody .card { box-shadow: none; }
+  .wfoot { border-top: 1px solid var(--border); padding: 10px 16px; display: flex; justify-content: flex-end; }
+  .tabsrow { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .fb { max-width: 980px; margin: 14px auto 0; background: #fff; border: 1px solid #d9dde3; border-radius: 10px; padding: 14px 18px; font-size: 13px; }
+  .notes .fb { margin: 12px 0 0; padding: 12px 0 0; border: 0; border-top: 1px solid #d9dde3; border-radius: 0; }
+  .fb h4 { margin: 0 0 8px; font-size: 13.5px; }
+  .fb textarea { width: 100%; min-height: 84px; border: 1px solid #d9dde3; border-radius: 8px; padding: 8px 10px; font: inherit; font-size: 13px; resize: vertical; }
+  .fb .fbsend { margin-top: 8px; background: #db5b23; color: #fff; border: 0; border-radius: 8px; height: 34px; padding: 0 14px; font: inherit; font-weight: 600; cursor: pointer; }
+  .fb .fbsend:disabled { opacity: .5; cursor: default; }
+  .fbnote { color: #76796e; font-size: 11.5px; margin: 6px 0 0; }
+  .notes .qs li { margin-bottom: 4px; }
+.calcgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.frame.phone .calcgrid{grid-template-columns:1fr}
+.calcopt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--border);border-radius:9px;padding:10px 12px;cursor:pointer}
+.calcopt.on{border-color:var(--primary);box-shadow:0 0 0 1px var(--primary)}
+.calcopt .radio{flex:none;width:16px;height:16px;border-radius:50%;border:2px solid var(--border);margin-top:2px}
+.calcopt.on .radio{border:5px solid var(--primary)}
+</style>
+<style>
+  /* iPhone Safari enlarges text inside a shrunk frame (text autosizing): the computer frame read as giant, overlapping text. */
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  /* The bar stays at the bottom of the SCREEN, also over the notes under the screens. */
+  .rv-box{position:fixed !important;left:12px;right:12px;bottom:12px;margin:0 auto !important}
+  body{padding-bottom:96px}
+</style>
+</head>
+<body>
+<style>
+  .figs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
+  .phone .figs { grid-template-columns: 1fr; }
+  .fig { border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; min-width: 0; }
+  .fig.hl { border-color: rgba(219,91,35,.55); }
+  .fig .l { font-size: 11.5px; color: var(--ink2); }
+  .fig .v { font-size: 17px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .fig .s { font-size: 11px; color: var(--ink2); margin-top: 2px; }
+  .relbox { border: 1px solid rgba(219,91,35,.35); background: var(--card); border-radius: 10px; padding: 12px 16px; margin-top: 10px; }
+  .relhead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+  .relhead b { font-size: 13.5px; }
+  .relhead span { font-size: 12px; color: var(--ink2); }
+  .relrow { margin-top: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+  .mseg { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--card); }
+  .mseg button { border: 0; background: transparent; padding: 4px 10px; font: inherit; font-size: 12px; cursor: pointer; color: var(--foreground); }
+  .mseg button.on { background: var(--primary); color: #fff; }
+  .amt { position: relative; display: inline-flex; align-items: center; }
+  .amt input { height: 32px; width: 150px; border: 1px solid var(--border); border-radius: 6px; background: var(--muted); color: var(--foreground); padding: 0 8px 0 22px; text-align: right; font: inherit; font-size: 13px; font-variant-numeric: tabular-nums; }
+  .phone .amt input { width: 130px; }
+  .amt input.bad { border-color: var(--danger); }
+  .amt .pre { position: absolute; left: 9px; font-size: 13px; color: var(--ink2); }
+  .sbtn { height: 28px; border: 1px solid var(--border); background: var(--card); color: var(--foreground); border-radius: 6px; padding: 0 10px; font: inherit; font-size: 12px; cursor: pointer; }
+  .sbtn:disabled { opacity: .5; cursor: default; }
+  .link { color: var(--primary); cursor: pointer; font-weight: 600; text-decoration: none; display: inline-flex; gap: 4px; align-items: center; }
+  .radio { display: flex; gap: 9px; align-items: flex-start; font-size: 13px; padding: 7px 9px; border: 1px solid var(--border); border-radius: 8px; cursor: pointer; }
+  .radio.on { border-color: var(--primary); }
+  .radio .dot { flex: none; width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--border); margin-top: 1px; }
+  .radio.on .dot { border: 5px solid var(--primary); }
+  .radio small, .check small { display: block; font-size: 11.5px; color: var(--ink2); margin-top: 2px; line-height: 1.45; }
+  .check { display: flex; gap: 9px; align-items: flex-start; font-size: 13px; cursor: pointer; }
+  .box { flex: none; width: 16px; height: 16px; border-radius: 4px; border: 1.5px solid var(--border); margin-top: 1px; display: flex; align-items: center; justify-content: center; }
+  .box.on { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .box svg { width: 11px !important; height: 11px !important; }
+  .lab2 { font-size: 11.5px; font-weight: 600; color: var(--ink2); margin: 14px 0 6px; }
+  .ladder { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+  .phone .ladder { grid-template-columns: 1fr 1fr; }
+  .ladder div { font-size: 11px; color: var(--ink2); }
+  .ladder b { display: block; font-size: 14px; color: var(--foreground); font-variant-numeric: tabular-nums; margin-top: 1px; }
+  .subhead { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: flex-start; margin-bottom: 10px; }
+  .period { border: 1px solid var(--border); border-radius: 9px; padding: 10px 12px; margin-top: 10px; }
+  .phead { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .spill { border-radius: 999px; border: 1px solid var(--border); padding: 1px 8px; font-size: 10px; font-weight: 600; }
+  .tot { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 6px; }
+  .tot td { padding: 5px 8px; }
+  .tot td:last-child { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .tot tr.bt td { border-top: 1px solid var(--border); }
+  .green { color: var(--success-text); }
+  .greyed { color: var(--ink2); text-decoration: line-through; }
+  .pills { display: flex; gap: 6px; flex-wrap: wrap; }
+  .sublist { margin-top: 8px; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+  .sublist .r { display: flex; justify-content: space-between; gap: 10px; padding: 7px 10px; border-top: 1px solid var(--border); font-size: 12.5px; flex-wrap: wrap; }
+  .sublist .r:first-child { border-top: 0; }
+  .bars { display: flex; gap: 6px; justify-content: flex-end; flex-wrap: wrap; margin-top: 8px; }
+  .billtabs { display: inline-flex; gap: 2px; background: var(--secondary); border-radius: 8px; padding: 3px; flex-wrap: wrap; margin: 4px 0 14px; }
+  .billtabs span { padding: 5px 11px; border-radius: 6px; font-size: 12.5px; color: var(--ink2); }
+  .billtabs span.on { background: var(--card); color: var(--foreground); font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+  .plines { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  .plines th { font-size: 11px; color: var(--ink2); text-align: left; font-weight: 600; padding: 5px 8px; border-bottom: 1px solid var(--border); }
+  .plines td { padding: 6px 8px; border-bottom: 1px solid var(--border); }
+  .plines td.n, .plines th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  .hoyflag { font-size: 11.5px; background: #1d211c; color: #f1efe9; border-radius: 6px; padding: 2px 8px; }
+  .term { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; }
+  .term span { color: var(--ink2); }
+  .dateinp { height: 28px; border: 1px solid var(--border); border-radius: 6px; background: var(--muted); padding: 0 8px; font-size: 12px; display: inline-flex; align-items: center; color: var(--foreground); }
+  textarea.fake { width: 100%; height: 52px; border: 1px solid var(--border); border-radius: 6px; background: var(--muted); color: var(--ink2); padding: 6px 9px; font: inherit; font-size: 12px; resize: none; }
+</style>
+<div class="top" id="top">
+  <h1>BildKor · Retenido de los subcontratistas · propuesta para comentar</h1>
+  <div class="tabs" id="screens">
+    <button data-s="ajustes" class="on">1 · Ajustes › Empresa</button>
+    <button data-s="cliente">2 · El cliente libera</button>
+    <button data-s="subs">3 · Subcontratos</button>
+    <button data-s="terminacion">4 · Terminación</button>
+  </div>
+</div>
+<div class="sub" id="sub">
+  <span><span class="seglabel">Ver</span><span class="seg" id="mode"><button data-v="hoy">Hoy</button><button data-v="prop" class="on">Propuesta</button></span></span>
+  <span><span class="seglabel">Pantalla</span><span class="seg" id="dev"><button data-v="computer" class="on">Computadora</button><button data-v="phone">Teléfono</button></span></span>
+  <span><span class="seglabel">Tema</span><span class="seg" id="theme"><button data-v="light" class="on">Claro</button><button data-v="dark">Oscuro</button></span></span>
+  <span id="stateWrap"></span>
+</div>
+
+<section class="pane on" id="p-ajustes" data-review-section="1 · Ajustes › Empresa">
+  <div class="stage" id="st-ajustes"></div><p class="cap" id="cap-ajustes"></p>
+</section>
+<section class="pane" id="p-cliente" data-review-section="2 · El cliente libera">
+  <div class="stage" id="st-cliente"></div><p class="cap" id="cap-cliente"></p>
+</section>
+<section class="pane" id="p-subs" data-review-section="3 · Subcontratos">
+  <div class="stage" id="st-subs"></div><p class="cap" id="cap-subs"></p>
+</section>
+<section class="pane" id="p-terminacion" data-review-section="4 · Terminación">
+  <div class="stage" id="st-terminacion"></div><p class="cap" id="cap-terminacion"></p>
+</section>
+
+<div class="notes" id="notes">
+  <h3>1 · Quién lo pidió</h3>
+  <p><b>Rafito</b> (8 dic): al subcontratista se le paga su retenido cuando el cliente le paga el suyo al contratista. Cuando una certificación del cliente libera retenido, la app <b>sugiere</b> liberarle la misma parte a cada subcontratista de esa obra (el cliente liberó 50 % → 50 % de lo retenido de cada uno), y el contratista la cambia sub por sub, en dinero o en porciento, antes de pagarle. Si el contrato del sub pide algo más (por ejemplo, el relevo de gravamen final), ese pago espera a que llegue. Cada compañía escoge su manera.</p>
+  <p class="muted" style="font-size:12px">Los nombres de obras, compañías y cifras de esta página son inventados.</p>
+
+  <h3>2 · Cómo funciona hoy</h3>
+  <ul>
+    <li>A cada sub se le retiene <b>su porciento</b> («Retención que le retienes»), o el del trabajo si lo dejas en blanco.</li>
+    <li>Al <b>marcar la terminación sustancial</b> en el contrato del cliente, la retención de <b>todos</b> los subs de la obra pasa a la de «Al terminar» (normalmente 0 %). Su próximo periodo aprobado devuelve todo lo retenido como «+ Retención liberada», y se le paga con ese periodo.</li>
+    <li>Eso pasa <b>aunque el cliente no te haya liberado nada</b>: desde la versión .443, al cliente la terminación ya no le libera nada sola (se libera a mano en «Liberar retenido»), pero a los subs sí. Ese es el hueco: le pagas al sub dinero que el cliente todavía te aguanta.</li>
+    <li>Los relevos de gravamen se anotan, pero «no frenan ningún pago».</li>
+    <li>En una obra cerrada no se abren meses nuevos de los subcontratistas.</li>
+  </ul>
+
+  <h3>3 · Lo que proponemos</h3>
+  <ul>
+    <li><b>Ajustes › Empresa</b>, panel nuevo «Retenido de los subcontratistas»: tres maneras (igual que el cliente — de fábrica —, a mano, o al marcar la terminación como hoy) y «Pedir el relevo de gravamen final antes de pagarle el retenido», que cada subcontrato puede cambiar.</li>
+    <li><b>«Liberar retenido» del cliente</b> dice antes de enviar cuánto se le sugerirá a cada sub.</li>
+    <li><b>Subcontratos</b>: cada sub con su Retenido · Liberado · Falta, y en su periodo abierto una caja «Liberar retenido» igual a la del cliente, ya llena con la sugerencia. Se cambia, se quita, nunca pasa de lo que falta.</li>
+    <li>Lo liberado se le paga con el periodo, salvo dos esperas: <b>el pago del cliente</b> (la factura que liberó todavía sin pagar) y <b>el relevo final</b> si su subcontrato lo pide. Mientras espera, el periodo se aprueba por su trabajo y lo liberado queda apartado; cuando se cumple, pasa a «Le debes».</li>
+    <li><b>Terminación</b>: con la manera de fábrica, marcarla ya no le libera nada a los subs.</li>
+  </ul>
+
+  <h3>4 · Lo que NO cambia</h3>
+  <ul>
+    <li>El «Liberar retenido» del cliente (versión .443) funciona igual: solo gana la línea de los subs.</li>
+    <li>El porciento que se le retiene a cada sub, los relevos de gravamen, el seguro, Someter / Aprobar / Rechazar del periodo y «Le debes».</li>
+    <li>Lo que ya se le liberó a un sub con la regla de hoy se queda como está.</li>
+  </ul>
+
+  <h3>5 · Cómo probar esta página</h3>
+  <ol>
+    <li>Arriba: la pantalla (1 a 4), <b>Hoy | Propuesta</b>, <b>Computadora | Teléfono</b> y <b>Claro | Oscuro</b>. Lo nuevo tiene un borde naranja de rayas.</li>
+    <li><b>1</b>: escoge una de las tres maneras y marca o desmarca el relevo final.</li>
+    <li><b>2</b>: cambia lo que se libera al cliente (por ejemplo 25 %): la lista de los subs se ajusta.</li>
+    <li><b>3</b>: el «Estado» de arriba cambia entre «Lista para pagar», «Espera el pago del cliente», «Espera el relevo final» y «Más de lo que falta». Escribe otra cantidad, cambia a %, «Quitar la sugerencia», «Anotar un relevo».</li>
+    <li><b>4</b>: el «Manera de la compañía» de arriba cambia lo que dice la terminación.</li>
+    <li>Abajo de cada pantalla está la barra: <b>«Aprobar»</b> o <b>«Rechazar con comentario»</b>. Se abre GitHub con todo escrito: presiona <b>«Create»</b>.</li>
+  </ol>
+
+  <h3>6 · Lo que falta saber</h3>
+  <ol class="qs">
+    <li><b>¿Cuándo se le puede pagar al sub lo liberado: cuando el cliente aprueba la certificación, o cuando paga esa factura?</b> Dibujamos «cuando la paga» (tus palabras: «cuando el cliente le paga»).</li>
+    <li><b>El relevo final, ¿para cualquier pago de retenido o solo para el último</b> (el que deja «Falta» en $0)? Un relevo final antes de una liberación parcial no es lo usual. Dibujamos «cualquier pago».</li>
+    <li><b>¿Qué relevo vale: «Condicional · final» o solo «Incondicional · final»?</b> El incondicional se firma después de cobrar, así que pedirlo antes de pagar no cierra. Dibujamos «cualquiera de los dos finales».</li>
+    <li><b>Un sub con su propio porciento</b> (5 % mientras el trabajo es 10 %): la sugerencia es el mismo <b>porciento de lo suyo</b> (50 % de lo que se le retuvo), no los mismos dólares. ¿Así?</li>
+    <li><b>Obra cerrada</b>: hoy no se abren periodos de los subs en una obra cerrada. Proponemos dejar abrir uno que solo libere retenido, como ya se hace con el cliente. ¿De acuerdo?</li>
+  </ol>
+  <div class="fb" data-fb="Preguntas generales"><h4>Tu respuesta, o lo que falte</h4><textarea placeholder="…"></textarea><button class="fbsend">Enviar respuestas</button><p class="fbnote">Se abre GitHub con tu comentario ya escrito; solo presiona «Create». Necesitas entrar con tu cuenta de GitHub.</p></div>
+</div>
+
+<script>
+const S = { screen: sessionStorage.getItem('rs.s') || 'ajustes', dev: sessionStorage.getItem('rs.d') || (innerWidth < 700 ? 'phone' : 'computer'), theme: sessionStorage.getItem('rs.t') || 'light', mode: sessionStorage.getItem('rs.m') || 'prop',
+  opt: 'cliente', waiver: false, cliMode: '%', cliVal: '50', subState: 'ready', subMode: '%', subVal: null, removed: false, waiverIn: false }
+const I = {
+  users:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+  info:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>',
+  warn:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>',
+  slash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></svg>',
+  check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>',
+  clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>',
+  arrow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>',
+  x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>',
+  shield:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>',
+  file:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg>',
+  building:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/></svg>',
+  receipt:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/></svg>',
+  cog:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>',
+  menu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>',
+}
+const fm = (n) => (n < 0 ? '−' : '') + '$' + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+const pc = (n) => (Math.round(n * 100) / 100).toLocaleString('es-PR', { maximumFractionDigits: 2 }) + ' %'
+const isP = () => S.mode === 'prop'
+const NEW = () => isP() ? ' new' : ''
+
+// The client's contract and the job's subs (invented).
+const CLI = { retained: 40000, released: 0 }
+const SUBS = [
+  { name: 'Electricidad Vega Inc.', code: '16-000 Electricidad', scope: 'canalización y paneles', contract: 96000, certified: 80000, rate: 10, own: null, retained: 8000, released: 0, paid: 72000, waiver: false,
+    lines: [['Canalización, piso 4', 7000, 7000], ['Paneles y alimentadores', 5000, 5000]] },
+  { name: 'Plomería Ríos LLC', code: '15-400 Plomería', scope: 'sanitaria y pluvial', contract: 60000, certified: 54000, rate: 10, own: null, retained: 5400, released: 0, paid: 48600, waiver: true,
+    lines: [['Pluvial, techo', 3000, 3000]] },
+  { name: 'Techos del Norte Corp.', code: '07-500 Techos', scope: 'membrana', contract: 44000, certified: 40000, rate: 5, own: 5, retained: 2000, released: 0, paid: 38000, waiver: false, lines: [] },
+]
+function cliAmount() {
+  const v = Number(String(S.cliVal).replace(/,/g, ''))
+  if (!isFinite(v)) return 0
+  return S.cliMode === '%' ? Math.round(CLI.retained * v) / 100 : v
+}
+const cliShare = () => Math.min(1, Math.max(0, cliAmount() / CLI.retained))
+const suggest = (s) => Math.round(Math.min(s.retained - s.released, s.retained * cliShare() - s.released) * 100) / 100
+
+function shell(dev, active, body) {
+  if (dev === 'phone') return `<div class="mbar"><span class="brand">bildkor</span><span class="muted">${I.menu}</span></div><div class="main">${body}</div>`
+  const nav = [['Portafolio', 'building'], ['Facturación', 'receipt'], ['Ajustes › Empresa', 'cog']]
+  return `<div class="side"><div class="brand">bildkor</div><div class="grp">Obra · Edificio Las Brisas</div>${nav.map(([n, i]) => `<a class="${n === active ? 'on' : ''}">${I[i]}${n}</a>`).join('')}</div>
+    <div><div class="appbar"><span>Edificio Las Brisas</span><span>ES · EN</span></div><div class="main">${body}</div></div>`
+}
+function billHead(tab) {
+  const tabs = [['desglose', 'Desglose'], ['cert', 'Certificación'], ['inv', 'Factura'], ['avance', 'Avance'], ['subs', 'Subcontratos']]
+  return `<h2 class="t">Facturación</h2><p class="intro">El contrato del trabajo · desglose, certificaciones y facturas</p>
+    <div class="billtabs">${tabs.map(([k, n]) => `<span class="${k === tab ? 'on' : ''}">${n}</span>`).join('')}</div>`
+}
+const fig = (l, v, s, hl) => `<div class="fig${hl ? ' hl' : ''}"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s}</div></div>`
+const radio = (on, key, title, hint) => `<div class="radio${on ? ' on' : ''}" data-opt="${key}"><span class="dot"></span><span>${title}<small>${hint}</small></span></div>`
+const check = (on, id, title, hint) => `<div class="check" id="${id}"><span class="box${on ? ' on' : ''}">${on ? I.check : ''}</span><span>${title}<small>${hint}</small></span></div>`
+
+// ── 1 · Ajustes › Empresa ──
+function screenAjustes(dev) {
+  const ins = `<div class="card"><h3>Seguros de subcontratistas</h3><p class="intro" style="margin-bottom:8px">Qué le exiges a cada subcontratista antes de pagarle, y qué pasa si le falta o se le venció.</p>
+    <div class="lab2" style="margin-top:4px">Si un seguro exigido falta o venció</div>
+    <div style="display:grid;gap:6px">${radio(true, '', 'Solo avisar', 'Al aprobarle un periodo sale un aviso; se puede aprobar de todos modos. (Recomendado para empezar.)')}${radio(false, '', 'No dejar aprobar sus periodos ni registrar pagos', 'Hasta que entregue el certificado nuevo.')}</div>
+    <p class="small muted" style="margin:8px 0 0">(Sin cambios.)</p></div>`
+  const tax = `<div class="card"><h3>Impuestos en las facturas</h3><div class="lab2" style="margin-top:6px">Liberación del retenido</div>
+    <div style="display:grid;gap:6px">${radio(true, '', 'En la certificación que lo libera', 'Junto con el trabajo de ese período, en la misma factura.')}${radio(false, '', 'En una factura de retenido aparte', 'Cada liberación sale en su propia factura; la certificación factura solo el trabajo.')}</div>
+    <p class="small muted" style="margin:8px 0 0">Cuánto y cuándo se libera lo decide quien prepara cada certificación, en «Liberar retenido». Aquí solo se escoge dónde sale.</p>
+    <p class="small muted" style="margin:6px 0 0">(Sin cambios: es el retenido del cliente.)</p></div>`
+  let mid = ''
+  if (isP()) {
+    mid = `<div class="card new"><h3>${I.users}Retenido de los subcontratistas</h3>
+      <p class="intro" style="margin-bottom:6px">Cuándo se le libera a cada subcontratista lo que le retienes.</p>
+      <div style="display:grid;gap:6px">
+        ${radio(S.opt === 'cliente', 'cliente', 'Igual que el cliente <span class="pill info">Recomendado</span>', 'Cuando una certificación le libera retenido al cliente, se le sugiere a cada subcontratista de esa obra la misma parte de lo suyo. Se cambia sub por sub, en dinero o en porciento, antes de pagarle; se le paga cuando el cliente pague esa factura.')}
+        ${radio(S.opt === 'mano', 'mano', 'A mano, sin sugerencia', 'No se sugiere nada. Quien maneja los subcontratos escribe en el periodo de cada sub cuánto liberarle.')}
+        ${radio(S.opt === 'term', 'term', 'Al marcar la terminación sustancial (como hoy)', 'La retención de cada sub baja a la de «Al terminar» y su próximo periodo le devuelve lo retenido, aunque el cliente todavía no te haya liberado nada.')}
+      </div>
+      ${S.opt === 'term' ? `<div class="note warn" style="margin-top:8px">${I.warn}<span>Con esta manera puedes pagarle al sub dinero que el cliente todavía te retiene.</span></div>` : ''}
+      <div class="lab2">Antes de pagarle el retenido</div>
+      ${check(S.waiver, 'waiverCo', 'Pedir el relevo de gravamen final', 'Lo liberado queda apartado hasta que anotes en «Relevos de gravamen» uno «Condicional · final» o «Incondicional · final». Cada subcontrato puede cambiarlo.')}
+      <div style="margin-top:12px"><button class="btn pri">Guardar</button></div></div>`
+  }
+  const body = `<div class="wrap"><h2 class="t">Empresa</h2><p class="intro">Ajustes de la compañía. Solo el dueño los cambia.</p>${ins}${mid}${tax}</div>`
+  cap('ajustes', isP() ? 'Panel nuevo justo debajo de «Seguros de subcontratistas»; los otros dos paneles no cambian.' : 'Hoy no hay nada sobre el retenido de los subcontratistas: baja solo, al marcar la terminación sustancial.')
+  return shell(dev, 'Ajustes › Empresa', body)
+}
+
+// ── 2 · El cliente libera ──
+function screenCliente(dev) {
+  const a = cliAmount(), over = a > CLI.retained - CLI.released, left = CLI.retained - CLI.released
+  const conv = S.cliMode === '%' ? `= <b class="tabular">${fm(a)}</b>` : `= <b class="tabular">${pc(a / CLI.retained * 100)}</b> de lo retenido`
+  let subs = ''
+  if (isP()) {
+    if (S.opt === 'cliente' && a > 0 && !over) {
+      const rows = SUBS.map(s => `<div class="r"><span><b>${s.name}</b>${s.waiver ? ' <span class="pill warn">pide el relevo final</span>' : ''}</span><span class="tabular">${fm(suggest(s))} <span class="muted">de ${fm(s.retained - s.released)}</span></span></div>`).join('')
+      const tot = SUBS.reduce((x, s) => x + suggest(s), 0)
+      subs = `<div class="new" style="margin-top:12px"><div class="note info">${I.users}<span><b>Se sugiere liberar a ${SUBS.length} subcontratistas el ${pc(cliShare() * 100)} de su retenido: ${fm(tot)}.</b> Aparece en el periodo abierto de cada uno cuando apruebes esta certificación, y se les paga cuando el cliente pague su factura. Se cambia sub por sub. <a class="link" data-s="subs">Ver en Subcontratos ${I.arrow}</a></span></div>
+        <div class="sublist">${rows}</div></div>`
+    } else if (S.opt === 'mano') subs = `<div class="note grey new" style="margin-top:12px">${I.info}<span>A los subcontratistas no se les sugiere nada (Ajustes › Empresa: «A mano»).</span></div>`
+    else if (S.opt === 'term') subs = `<div class="note grey new" style="margin-top:12px">${I.info}<span>A los subcontratistas se les libera al marcar la terminación sustancial (Ajustes › Empresa).</span></div>`
+  }
+  const body = `<div class="wrap wide">${billHead('cert')}
+    <div class="card"><div class="phead"><b>Certificación #11</b><span class="spill">Borrador</span><span class="muted small">1 nov – 30 nov 2026</span></div>
+    <div class="figs">${fig('Retenido', fm(CLI.retained), '10 % de todo lo facturado, este período incluido')}${fig('Liberado', fm(0), 'nada todavía')}${fig('Falta', fm(left), 'lo único que se puede liberar', true)}</div>
+    <div class="relbox"><div class="relhead"><b>Liberar retenido</b><span>Lo que se le devuelve al cliente en esta certificación: la cantidad que quieras, en dinero o en porciento de lo retenido, sin pasarte de lo que falta.</span></div>
+      <div class="relrow"><span class="mseg"><button data-cm="$" class="${S.cliMode === '$' ? 'on' : ''}">$ Dinero</button><button data-cm="%" class="${S.cliMode === '%' ? 'on' : ''}">% de lo retenido</button></span>
+        <span class="amt">${S.cliMode === '$' ? '<span class="pre">$</span>' : ''}<input id="cliIn" class="${over ? 'bad' : ''}" value="${S.cliVal}" inputmode="decimal"></span>${S.cliMode === '%' ? '<span class="muted">%</span>' : ''}
+        <span class="small">${conv}</span><button class="sbtn" id="cliAll">Liberar todo lo que falta</button></div>
+      ${over ? `<div class="note bad" style="margin-top:10px">${I.slash}<span><b>No se puede liberar más de lo retenido.</b> Faltan ${fm(left)} y escribiste ${fm(a)}. Escribe ${fm(left)} o menos, o pulsa «Liberar todo lo que falta». «Enviar al cliente» queda apagado hasta corregirlo.</span></div>`
+        : `<p class="small muted" style="margin:8px 0 0">Después de esta certificación: liberado <b>${fm(a)}</b> · faltan <b>${fm(left - a)}</b>.</p>`}
+      ${subs}
+    </div>
+    <div class="bars"><button class="btn pri" ${over ? 'disabled style="opacity:.5"' : ''}>Enviar al cliente</button></div></div></div>`
+  cap('cliente', isP() ? 'La caja «Liberar retenido» de la versión .443 sin cambios; solo gana la línea de los subcontratistas (cambia con la manera de Ajustes › Empresa).' : 'Hoy la caja no dice nada de los subcontratistas.')
+  return shell(dev, 'Facturación', body)
+}
+
+// ── 3 · Subcontratos ──
+function subState() { return S.subState }
+function screenSubs(dev) {
+  const st = subState()
+  const s = SUBS[st === 'waiver' ? 1 : 0]
+  const share = 0.5
+  const sug = Math.round(s.retained * share * 100) / 100
+  const left = s.retained - s.released
+  let typed = S.subVal === null ? (S.subMode === '%' ? '50' : String(sug)) : S.subVal
+  if (st === 'over' && S.subVal === null) { S.subMode = '$'; typed = String(left + 1000) }
+  const amtRaw = Number(String(typed).replace(/,/g, '')) || 0
+  const amt = S.removed && S.subVal === null ? 0 : (S.subMode === '%' ? Math.round(s.retained * amtRaw) / 100 : amtRaw)
+  const over = amt > left
+  const work = s.lines.reduce((x, l) => x + l[2], 0)
+  const held = Math.round(work * s.rate) / 100
+  const waitClient = st === 'unpaid'
+  const waitWaiver = st === 'waiver' && !S.waiverIn
+  const waits = isP() && amt > 0 && !over && (waitClient || waitWaiver)
+  const ladder = `<div class="ladder">${[['Su contrato', s.contract], ['Todavía sin certificar', s.contract - s.certified], ['Certificado a la fecha', s.certified], ['Retenido hasta ahora', s.retained], ['Ya pagado', s.paid], ['Le debes', 0]].map(([l, v]) => `<div>${l}<b>${fm(v)}</b></div>`).join('')}</div>
+    <p class="small muted" style="margin:8px 0 0">Aprobarle un período es aprobarle el pago. ${isP() ? (S.opt === 'term' ? 'Lo retenido vuelve cuando se marque la terminación sustancial del trabajo.' : '<span>Lo retenido se le libera en su periodo, en «Liberar retenido»' + (S.opt === 'cliente' ? ', con la sugerencia de lo que el cliente te libere.' : '.') + '</span>') : 'Lo retenido vuelve cuando se marque la terminación sustancial del trabajo.'}</p>`
+  const strip = isP() ? `<div class="figs new">${fig('Retenido', fm(s.retained), `${s.rate} % de lo certificado${s.own ? ' (su propio porciento)' : ''}`)}${fig('Liberado', fm(s.released), 'nada todavía')}${fig('Falta', fm(left), 'lo que se le puede liberar', true)}</div>` : ''
+  const ret = `<div class="lab2">Retención que le retienes</div><div class="relrow" style="margin-top:0"><span class="amt"><input value="" placeholder="10" style="width:80px;padding-left:8px"></span><span class="muted">%</span><span class="small muted">igual que la del trabajo (10%)</span></div>
+    ${isP() ? `<div class="new" style="margin-top:10px">${check(s.waiver, 'waiverSub', 'Pedir el relevo de gravamen final antes de pagarle el retenido', s.waiver ? 'Su subcontrato lo pide (la compañía no lo pide de fábrica).' : 'Como la compañía: no se pide.')}</div>` : ''}`
+  const waivers = `<div class="lab2">Relevos de gravamen</div><div class="pills"><span class="pill ok">Relevado ${fm(s.paid - 6000)}</span><span class="pill grey">Condicionales, en camino ${fm(0)}</span><span class="pill warn">Pagado sin relevar ${fm(6000)}</span></div>
+    ${S.waiverIn && st === 'waiver' ? `<div class="mcard new" style="margin-top:8px"><b>Condicional · final</b><div class="small muted">Hasta el 30 nov 2026 · ${fm(s.contract)}</div></div>` : ''}
+    <p class="small muted" style="margin:6px 0 0">${isP() ? '<span>Esto no frena los pagos de su trabajo. Solo, si se pide, el pago de su retenido.</span>' : 'Esto no frena ningún pago: aprobarle el período es aprobarle el pago. El relevo es el recibo que recoges después.'}</p>
+    <div style="margin-top:8px"><button class="sbtn" id="addWaiver">+ Anotar un relevo</button></div>`
+  const lineRows = dev === 'phone'
+    ? s.lines.map(l => `<div class="mcard"><b>${l[0]}</b><div class="small muted tabular">Pidió ${fm(l[1])} · Le apruebo ${fm(l[2])}</div></div>`).join('')
+    : `<table class="plines"><thead><tr><th>Su línea</th><th class="n">Pidió</th><th class="n">Le apruebo</th><th>Por qué difiere</th></tr></thead><tbody>${s.lines.map(l => `<tr><td>${l[0]}</td><td class="n">${fm(l[1])}</td><td class="n">${fm(l[2])}</td><td class="muted">—</td></tr>`).join('')}</tbody></table>`
+  let box = ''
+  if (isP()) {
+    const sugLine = S.opt === 'mano' ? '' : S.removed
+      ? `<div class="note grey" style="margin-top:8px">${I.info}<span>Quitaste la sugerencia. <a class="link" id="restore">Volver a la sugerencia</a></span></div>`
+      : `<div class="note info" style="margin-top:8px;flex-wrap:wrap">${I.users}<span style="flex:1;min-width:180px">Sugerido: <b>50 % de lo retenido (${fm(sug)})</b>. El cliente liberó 50 % en la certificación #11${waitClient ? '; su factura todavía no está pagada' : ', pagada el 2 dic 2026'}.</span><a class="link" id="unsuggest" style="white-space:nowrap">${I.x}Quitar la sugerencia</a></div>`
+    const conv = S.subMode === '%' ? `= <b class="tabular">${fm(amt)}</b>` : `= <b class="tabular">${pc(amt / s.retained * 100)}</b> de lo retenido`
+    let wait = ''
+    if (waits && waitClient) wait = `<div class="note warn" style="margin-top:10px">${I.clock}<span><b>Espera el pago del cliente.</b> La factura de la certificación #11 todavía no está pagada. Puedes aprobar el periodo por su trabajo; lo liberado (${fm(amt)}) pasa a «Le debes» cuando el cliente la pague.</span></div>`
+    if (waits && waitWaiver) wait = `<div class="note warn" style="margin-top:10px">${I.shield}<span><b>Espera el relevo de gravamen final.</b> Su subcontrato lo pide antes de pagarle el retenido. Lo liberado (${fm(amt)}) queda apartado hasta que anotes uno «Condicional · final» o «Incondicional · final» en «Relevos de gravamen».</span></div>`
+    if (st === 'waiver' && S.waiverIn && !over) wait = `<div class="note ok" style="margin-top:10px">${I.check}<span>Relevo final anotado: lo liberado se le paga con este periodo.</span></div>`
+    box = `<div class="relbox new"><div class="relhead"><b>Liberar retenido</b><span>Lo que se le devuelve al subcontratista en este periodo, sin pasarte de lo que falta.</span></div>
+      ${sugLine}
+      <div class="relrow"><span class="mseg"><button data-sm="$" class="${S.subMode === '$' ? 'on' : ''}">$ Dinero</button><button data-sm="%" class="${S.subMode === '%' ? 'on' : ''}">% de lo retenido</button></span>
+        <span class="amt">${S.subMode === '$' ? '<span class="pre">$</span>' : ''}<input id="subIn" class="${over ? 'bad' : ''}" value="${S.removed && S.subVal === null ? '' : typed}" inputmode="decimal"></span>${S.subMode === '%' ? '<span class="muted">%</span>' : ''}
+        <span class="small">${conv}</span><button class="sbtn" id="subAll">Liberar todo lo que falta</button></div>
+      ${over ? `<div class="note bad" style="margin-top:10px">${I.slash}<span><b>No se puede liberar más de lo retenido.</b> Faltan ${fm(left)} y escribiste ${fm(amt)}. Escribe ${fm(left)} o menos, o pulsa «Liberar todo lo que falta». «Aprobar» queda apagado hasta corregirlo.</span></div>`
+        : amt > 0 ? `<p class="small muted" style="margin:8px 0 0">Después de este periodo: liberado <b>${fm(s.released + amt)}</b> · faltan <b>${fm(left - amt)}</b>.</p>`
+        : `<p class="small muted" style="margin:8px 0 0">En blanco, este periodo no le libera nada. Lo retenido sigue retenido.</p>`}
+      ${wait}</div>`
+  }
+  const rel = isP() && !over ? amt : 0
+  const pay = work - held + (waits ? 0 : rel)
+  const tot = `<table class="tot"><tr class="bt"><td class="muted">Aprobado este período</td><td><b>${fm(work)}</b></td></tr>
+    <tr><td class="muted">− Retención (${s.rate}%)</td><td>${fm(held)}</td></tr>
+    ${rel > 0 ? `<tr class="new"><td class="muted">+ Retención liberada ${waits ? '<span class="pill warn">apartada</span>' : ''}</td><td class="${waits ? 'greyed' : 'green'}">${fm(rel)}</td></tr>` : ''}
+    <tr class="bt"><td><b>A pagarle</b></td><td><b>${fm(pay)}</b></td></tr></table>`
+  const period = `<div class="period"><div class="phead"><b>Periodo 5</b><span class="spill">Sometida</span><span class="muted small">diciembre 2026</span></div>
+    <div style="margin-top:8px">${lineRows}</div>${box}${tot}
+    <div class="bars"><button class="sbtn">Rechazar…</button><button class="btn pri" ${over ? 'disabled style="opacity:.5"' : ''}>Aprobar</button></div></div>`
+  const head = `<div class="subhead"><div><b style="font-size:14.5px">${s.name}</b> <span class="pill ok">${I.shield}Seguros al día</span><div class="small muted">${s.code} · ${s.scope}</div></div>
+    ${dev === 'phone' ? '' : '<div class="relrow" style="margin-top:0"><span class="amt"><input placeholder="Nombre del periodo (opcional)" style="width:220px;text-align:left;padding-left:8px"></span><button class="sbtn">Abrir un periodo</button></div>'}</div>`
+  const body = `<div class="wrap wide">${billHead('subs')}<div class="card">${head}${ladder}${strip}${ret}${waivers}${period}</div>
+    <div class="card"><b>${SUBS[st === 'waiver' ? 0 : 1].name}</b> <span class="muted small">· ${SUBS[st === 'waiver' ? 0 : 1].code}</span>${isP() && S.opt === 'cliente' ? ` <span class="pill info new">Sugerido: ${fm(SUBS[st === 'waiver' ? 0 : 1].retained / 2)}</span>` : ''}</div></div>`
+  const caps = { ready: 'El cliente ya pagó la factura que liberó y este sub no pide relevo final: lo liberado se le paga con el periodo.', unpaid: 'La factura del cliente todavía no está pagada: el periodo se aprueba por su trabajo y lo liberado queda apartado.', waiver: 'Su subcontrato pide el relevo final. Pulsa «+ Anotar un relevo» para ver qué pasa al anotarlo.', over: 'Más de lo que falta: rojo y «Aprobar» apagado, igual que con el cliente.' }
+  cap('subs', isP() ? caps[st] : 'Hoy: sin caja de liberar; lo retenido vuelve solo cuando se marca la terminación sustancial en el contrato del cliente.')
+  return shell(dev, 'Facturación', body)
+}
+
+// ── 4 · Terminación ──
+function screenTerminacion(dev) {
+  const subLine = !isP() ? '' : S.opt === 'term'
+    ? ` <span>A los subcontratistas sí: su retención baja a 0 % y su próximo periodo les devuelve lo retenido (${fm(15400)}).</span>`
+    : ` <span>A los subcontratistas tampoco: ${S.opt === 'cliente' ? 'se les sugiere su parte cuando el cliente te libere la tuya' : 'se les libera a mano en su periodo'}.</span>`
+  const body = `<div class="wrap wide">${billHead('desglose')}
+    <div class="card"><h3>${I.file}Condiciones del contrato</h3>
+      <div class="term" style="margin-top:8px"><div><span>Retención</span> <b>10 %</b></div><div><span>Al terminar</span> <b>0 %</b></div></div>
+      <div style="border-top:1px solid var(--border);margin-top:10px;padding-top:10px">
+        <div class="relrow" style="margin-top:0;align-items:flex-end"><label style="display:flex;flex-direction:column;gap:4px"><span style="font-size:10px;font-weight:600;color:var(--ink2)">Fecha de terminación sustancial</span><span class="dateinp">12/15/2026</span></label><button class="btn pri" style="height:28px">Marcar terminación sustancial</button></div>
+        <textarea class="fake" style="margin-top:8px">Nota (opcional) — ej.: ocupable, falta punch list del piso 3.</textarea>
+        <div class="note warn" style="margin-top:8px"><span>Marcarla cambia la retención a 0 % para lo que se facture desde esa fecha. Lo ya retenido (${fm(40000)}) <b>no se libera solo</b>: se libera en Facturación › Certificación › «Liberar retenido», la cantidad que quieras, en una certificación o en varias. Se puede deshacer mientras no se haya enviado una certificación con la retención nueva.${subLine}</span></div>
+      </div></div>
+    <div class="card"><div class="small muted" style="margin-bottom:6px">En Subcontratos, debajo de «Le debes», de cada sub:</div>
+      <p class="small" style="margin:0">Aprobarle un período es aprobarle el pago. ${!isP() || S.opt === 'term' ? 'Lo retenido vuelve cuando se marque la terminación sustancial del trabajo.' : '<span>Lo retenido se le libera en su periodo, en «Liberar retenido»' + (S.opt === 'cliente' ? ', con la sugerencia de lo que el cliente te libere.' : '.') + '</span>'}</p></div></div>`
+  cap('terminacion', isP() ? 'Con la manera de fábrica, marcar la terminación ya no le libera nada a los subs. Cambia «Manera de la compañía» arriba.' : 'Hoy el aviso no lo dice, pero al marcarla la retención de cada sub baja a 0 % y su próximo periodo le devuelve todo lo retenido, aunque el cliente no haya liberado nada.')
+  return shell(dev, 'Facturación', body)
+}
+
+function cap(k, text) { S._cap = S._cap || {}; S._cap[k] = text }
+const SCREENS = { ajustes: screenAjustes, cliente: screenCliente, subs: screenSubs, terminacion: screenTerminacion }
+const OPTS = [['cliente', 'Igual que el cliente'], ['mano', 'A mano'], ['term', 'Al marcar la terminación']]
+const SUBSTATES = [['ready', 'Lista para pagar'], ['unpaid', 'Espera el pago del cliente'], ['waiver', 'Espera el relevo final'], ['over', 'Más de lo que falta']]
+
+function render() {
+  document.querySelectorAll('#screens button').forEach(b => b.classList.toggle('on', b.dataset.s === S.screen))
+  document.querySelectorAll('.pane').forEach(p => p.classList.toggle('on', p.id === 'p-' + S.screen))
+  document.querySelectorAll('#mode button').forEach(b => b.classList.toggle('on', b.dataset.v === S.mode))
+  document.querySelectorAll('#dev button').forEach(b => b.classList.toggle('on', b.dataset.v === S.dev))
+  document.querySelectorAll('#theme button').forEach(b => b.classList.toggle('on', b.dataset.v === S.theme))
+  let st = ''
+  if (isP() && (S.screen === 'terminacion' || S.screen === 'cliente')) st = `<span class="seglabel">Manera de la compañía</span><span class="seg">${OPTS.map(([k, n]) => `<button data-opt="${k}" class="${S.opt === k ? 'on' : ''}">${n}</button>`).join('')}</span>`
+  if (isP() && S.screen === 'subs') st = `<span class="seglabel">Estado</span><span class="seg">${SUBSTATES.map(([k, n]) => `<button data-ss="${k}" class="${S.subState === k ? 'on' : ''}">${n}</button>`).join('')}</span>`
+  document.getElementById('stateWrap').innerHTML = st
+  const host = document.getElementById('st-' + S.screen)
+  const frame = document.createElement('div')
+  frame.className = `frame ${S.dev} ${S.dev === 'computer' ? 'computer' : ''} ${S.theme === 'dark' ? 'dark' : ''}`
+  frame.innerHTML = SCREENS[S.screen](S.dev)
+  host.innerHTML = ''
+  host.appendChild(frame)
+  const capEl = document.getElementById('cap-' + S.screen)
+  let size = 'Teléfono 390 px, a tamaño real.'
+  if (S.dev === 'computer') {
+    const z = Math.min(1, (document.documentElement.clientWidth - 40) / 1440)
+    frame.style.zoom = z
+    size = z < 1 ? `Computadora 1440 px, mostrada al ${Math.round(z * 100)} %.` : 'Computadora 1440 px, a tamaño real.'
+  }
+  capEl.textContent = (isP() ? 'Propuesta · ' : 'Hoy · ') + S._cap[S.screen] + ' ' + size
+  sessionStorage.setItem('rs.s', S.screen); sessionStorage.setItem('rs.d', S.dev); sessionStorage.setItem('rs.t', S.theme); sessionStorage.setItem('rs.m', S.mode)
+  document.getElementById('sub').style.top = document.getElementById('top').offsetHeight + 'px'
+}
+
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('[data-s],[data-v],[data-opt],[data-ss],[data-cm],[data-sm],#waiverCo,#waiverSub,#cliAll,#subAll,#unsuggest,#restore,#addWaiver')
+  if (!t) return
+  if (t.dataset.s) S.screen = t.dataset.s
+  else if (t.closest('#mode')) S.mode = t.dataset.v
+  else if (t.closest('#dev')) S.dev = t.dataset.v
+  else if (t.closest('#theme')) S.theme = t.dataset.v
+  else if (t.dataset.opt) { if (!t.dataset.opt) return; S.opt = t.dataset.opt }
+  else if (t.dataset.ss) { S.subState = t.dataset.ss; S.subVal = null; S.subMode = '%'; S.removed = false; S.waiverIn = false }
+  else if (t.dataset.cm) { const a = cliAmount(); S.cliMode = t.dataset.cm; S.cliVal = S.cliMode === '%' ? String(Math.round(a / CLI.retained * 10000) / 100) : String(a) }
+  else if (t.dataset.sm) { S.subMode = t.dataset.sm; S.subVal = null }
+  else if (t.id === 'waiverCo') S.waiver = !S.waiver
+  else if (t.id === 'waiverSub') { const s = SUBS[S.subState === 'waiver' ? 1 : 0]; s.waiver = !s.waiver }
+  else if (t.id === 'cliAll') { S.cliMode = '$'; S.cliVal = String(CLI.retained - CLI.released) }
+  else if (t.id === 'subAll') { const s = SUBS[S.subState === 'waiver' ? 1 : 0]; S.subMode = '$'; S.subVal = String(s.retained - s.released); S.removed = false }
+  else if (t.id === 'unsuggest') { S.removed = true; S.subVal = null }
+  else if (t.id === 'restore') { S.removed = false; S.subVal = null; S.subMode = '%' }
+  else if (t.id === 'addWaiver') S.waiverIn = true
+  render()
+})
+document.addEventListener('change', (e) => {
+  if (e.target.id === 'cliIn') { S.cliVal = e.target.value; render() }
+  if (e.target.id === 'subIn') { S.subVal = e.target.value; S.removed = false; render() }
+})
+document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.target.id === 'cliIn' || e.target.id === 'subIn')) e.target.blur() })
+window.addEventListener('resize', render)
+render()
+
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('.fbsend'); if (!b) return
+  const box = b.closest('.fb'), text = box.querySelector('textarea').value.trim()
+  if (!text) { box.querySelector('textarea').focus(); return }
+  const url = 'https://github.com/almiroca111/roca-mockups/issues/new?title=' + encodeURIComponent('[Retenido subs] ' + box.dataset.fb) + '&body=' + encodeURIComponent(text)
+  window.open(url, '_blank', 'noopener')
+})
+</script>
+<script>
+// Public copy: the review bar's two doors go to GitHub instead of the local review server.
+(() => {
+  const REPO = 'almiroca111/roca-mockups', TAG = 'Retenido subs', HK = 'rv-public-history:' + location.pathname
+  const hist = () => { try { return JSON.parse(localStorage.getItem(HK) || '[]') } catch { return [] } }
+  const real = window.fetch.bind(window), pub = {}
+  window.fetch = async (url, opt) => {
+    const u = String(url)
+    if (u.endsWith('/__review/state')) {
+      // review-state.json is published with each new version (version, answers to his questions): read every 30 s.
+      if (!pub.at || Date.now() - pub.at > 30000) {
+        try { const r = await real('review-state.json?t=' + Date.now(), { cache: 'no-store' }); if (r.ok) pub.s = await r.json() } catch {}
+        pub.at = Date.now()
+      }
+      const st = pub.s || { version: 1, answers: [] }
+      return new Response(JSON.stringify({ mtime: st.version, bar: '', version: st.version, history: [...(st.history || []), ...hist().filter(h => !(st.history || []).some(x => x.item === h.item && x.version === h.version && x.verdict === h.verdict))], answers: st.answers || [], lane: '', branch: '' }), { status: 200 })
+    }
+    if (u.endsWith('/__review/submit')) {
+      const f = JSON.parse(opt.body), it = f.items[0]
+      const word = it.verdict === 'approve' ? 'Aprobado' : it.verdict === 'reject' ? 'Rechazado' : it.verdict === 'opinion' ? 'Pregunta' : 'Cambios'
+      const pics = (it.images || []).length
+      const body = (it.notes || (it.verdict === 'approve' ? 'Aprobado.' : it.verdict === 'opinion' ? 'Pregunta.' : 'Rechazado.')) +
+        (pics ? `\n\n(Tenía ${pics} imagen(es): pégalas aquí con ⌘V antes de enviar.)` : '') +
+        `\n\n— ${it.item}${it.option ? ' · opción ' + it.option : ''} · ${f.context || ''}`
+      const title = `[${TAG}] ${word} · ${it.item}${it.option ? ' (opción ' + it.option + ')' : ''}`
+      window.open(`https://github.com/${REPO}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`, '_blank', 'noopener')
+      const h = hist(); h.push({ ...it, images: [], version: (pub.s && pub.s.version) || 1 }); localStorage.setItem(HK, JSON.stringify(h))
+      return new Response('{"ok":true}', { status: 200 })
+    }
+    return real(url, opt)
+  }
+})()
+</script><script>// Injected by review-server.mjs into every mockup page: «Aprobar» · «Rechazar» · «Rechazar con comentario».
+// Vanilla, self-contained, one IIFE. Spanish copy: the PM reviews in the app's language.
+//
+// ONE SET OF BUTTONS PER TICKET, INSIDE ITS TAB (the PM, 2026-11-05: «all three tickets in different tabs but each tab
+// gets [its own] buttons»). A mockup with several tickets/options marks each one's PANE with
+// `data-review-section="#96 Iconos abren todo"`; the bar is appended inside that pane. Without marks, one bar for the page.
+//
+// THE BAR IS STICKY at the bottom of the screen while its tab scrolls (the PM, 2026-11-10: «aprobar and rechazar [should
+// be sticky]… rechazar should open a pop up for the note… three buttons, rechazar which asks you for confirmation in a
+// pop up, and rechazar con comentario which is the popup with commentary»):
+//   «Aprobar» sends at once · «Rechazar» asks «¿Seguro?» in a pop-up · «Rechazar con comentario» opens the comment pop-up
+//   (text + screen grabs: ⌘V anywhere while that tab is on screen, drop, «Adjuntar imagen»; a click on a picture opens
+//   the picture editor). Closing the pop-up keeps the draft. Each ticket is sent on its own; an approved one stays
+//   approved. A reload (the model saved a new version) keeps the open tab, the drafts and the pictures.
+// QUESTIONS ARE ANSWERED IN THE PAGE (the PM: «if in the comment I ask a question show me what I asked and your concise
+// answer»): the model appends `{"round": N, "item": "…", "q": "…", "a": "…"}` lines to `.review/answers.jsonl`; the
+// next version shows, above the bar, what was asked in round N and, under it, each question with its answer.
+;(() => {
+  // Which lane made the mockup, at the very top of the page and beside the version in the bar (the PM, 2026-11-20).
+  let lane = ''
+  let branch = ''
+  const showLane = () => {
+    if (!lane || document.querySelector('.rv-lane')) return
+    const strip = document.createElement('div')
+    strip.className = 'rv-lane'
+    strip.innerHTML = `Mockup hecho por la sesión <b>${esc(lane)}</b>${branch ? ` · rama <span>${esc(branch)}</span>` : ''}`
+    document.body.prepend(strip)
+  }
+  const css = `
+  .rv-lane{background:#1d211c;color:#f1efe9;font:12px/1.4 system-ui,-apple-system,'Segoe UI',sans-serif;padding:5px 14px;letter-spacing:.01em}
+  .rv-lane b{color:#ffb38a;font-weight:650} .rv-lane span{opacity:.75}
+  .rv-box [hidden],.rv-m [hidden]{display:none!important}
+  .rv-box{position:sticky;bottom:12px;z-index:2147483000;margin:16px auto 8px;border:1px solid #d9dde3;border-radius:12px;
+    background:rgba(255,255,255,.97);backdrop-filter:blur(6px);box-shadow:0 8px 28px rgba(0,0,0,.18);padding:10px 14px;
+    font:13px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif;color:#1d211c;max-width:1100px;
+    display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+  .rv-name{font-weight:700} .rv-ver{color:#76796e;font-size:12px}
+  .rv-st{font-size:12.5px;font-weight:600}
+  .rv-st.ok{color:#2f8a5f} .rv-st.redo{color:#c0581f} .rv-st.no{color:#c0503f}
+  .rv-draft{font-size:12px;color:#c0581f;cursor:pointer;text-decoration:underline}
+  .rv-btns{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap}
+  .rv-box button,.rv-m button{border:0;border-radius:7px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer}
+  .rv-ok{background:#2f8a5f;color:#fff} .rv-no{background:#db5b23;color:#fff}
+  .rv-rej{background:#fff;color:#c0503f;box-shadow:inset 0 0 0 1.5px #c0503f}
+  .rv-op{background:#fff;color:#1d211c;box-shadow:inset 0 0 0 1.5px #8a8a85}
+  .rv-ghost{background:#fff;color:#1d211c;box-shadow:inset 0 0 0 1px #d9dde3}
+  .rv-asked{margin:16px auto 0;max-width:1100px;padding:10px 12px;border-radius:9px;background:#fff7f2;border:1px solid #f0c2a8;
+    font:12.5px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif;color:#1d211c}
+  .rv-asked b{color:#c0581f} .rv-asked .rv-q{margin-top:8px;padding-top:8px;border-top:1px solid #f0c2a8}
+  .rv-asked .rv-q div{margin-top:4px} .rv-asked .rv-q i{color:#76796e;font-style:normal;font-weight:600}
+  .rv-asked .rv-q div+div{border-top:1px dashed #f0c2a8;padding-top:6px;margin-top:6px}
+  .rv-m{position:fixed;inset:0;z-index:2147483600;background:rgba(10,12,10,.5);display:flex;align-items:center;justify-content:center;
+    font:13px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif;color:#1d211c}
+  .rv-m-pop{background:#fff;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.35);width:min(680px,calc(100vw - 32px));max-height:calc(100vh - 48px);
+    display:flex;flex-direction:column;overflow:hidden}
+  .rv-m.rv-free{background:transparent;pointer-events:none;display:block}
+  .rv-m.rv-free .rv-m-pop{pointer-events:auto;position:fixed;box-shadow:0 18px 50px rgba(0,0,0,.38),0 0 0 1px rgba(0,0,0,.08)}
+  .rv-m.rv-free .rv-m-h{cursor:move;user-select:none}
+  .rv-m-h{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid #d9dde3;font-size:15px;font-weight:600}
+  .rv-m-h .rv-x{width:32px;height:32px;padding:0!important;border-radius:999px!important;background:#eceef1;color:#1d211c;font-size:16px}
+  .rv-m-b{padding:14px 18px;overflow-y:auto}
+  .rv-m-f{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;padding:12px 18px;border-top:1px solid #d9dde3}
+  .rv-hint{font-size:11.5px;color:#76796e;margin-bottom:6px}
+  .rv-m textarea{width:100%;min-height:120px;border:1px solid #d9dde3;border-radius:7px;padding:8px 10px;font:inherit;resize:vertical;box-sizing:border-box}
+  .rv-m textarea.drag{border-color:#db5b23;outline:2px dashed #db5b23}
+  .rv-pics{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+  .rv-pic{position:relative} .rv-pic img{height:84px;border-radius:6px;display:block;border:1px solid #d9dde3;cursor:zoom-in}
+  .rv-pic button{position:absolute;top:-7px;right:-7px;width:20px;height:20px;padding:0!important;border-radius:999px!important;background:#db5b23;color:#fff;font-size:12px;line-height:20px}
+  .rv-marked{position:absolute;left:4px;bottom:4px;background:#db5b23;color:#fff;font-size:10px;font-weight:700;padding:1px 5px;border-radius:4px}
+  .rv-ed{position:fixed;inset:0;z-index:2147483646;background:rgba(10,12,10,.62);font:13px/1.4 system-ui,-apple-system,'Segoe UI',sans-serif}
+  .rv-ed-pop{position:absolute;inset:24px;background:#16181a;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.5);display:flex;flex-direction:column;overflow:hidden}
+  .rv-ed .rv-ed-x{width:34px;height:34px;padding:0;border-radius:999px;font-size:18px;line-height:34px;background:#2f342d;color:#fff;margin-left:4px}
+  .rv-ed .rv-ed-x:hover{background:#db5b23}
+  .rv-ed-bar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:10px 14px;background:#1d211c;color:#fff;border-bottom:1px solid #2f342d}
+  .rv-ed-group{display:inline-flex;gap:4px;align-items:center}
+  .rv-ed-end{margin-left:auto;gap:8px}
+  .rv-ed button{border:0;border-radius:7px;padding:7px 11px;font:inherit;font-weight:600;cursor:pointer;background:#2f342d;color:#e6e7e2}
+  .rv-ed button.on{background:#db5b23;color:#fff}
+  .rv-ed button:disabled{opacity:.4;cursor:default}
+  .rv-ed .rv-ok{background:#2f8a5f;color:#fff} .rv-ed .rv-ghost{background:#fff;color:#1d211c}
+  .rv-ed-colors button{width:24px;height:24px;padding:0;border-radius:999px;border:2px solid #2f342d}
+  .rv-ed-colors button.on{outline:2px solid #fff;outline-offset:1px}
+  .rv-ed-title{color:#cfd2c9;font-size:12px;max-width:340px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  img[data-review-zoom]{cursor:zoom-in}
+  .rv-ed-zoom{min-width:52px;text-align:right;color:#cfd2c9;font-variant-numeric:tabular-nums}
+  .rv-ed-cv{flex:1;width:100%;min-height:0;touch-action:none;display:block}
+  .rv-ed-hint{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.6);color:#fff;font-size:12px;padding:5px 10px;border-radius:6px;pointer-events:none}
+  .rv-ed-text{position:fixed;z-index:2147483647;min-width:260px;min-height:44px;font:600 16px system-ui,sans-serif;border:2px solid currentColor;border-radius:6px;padding:6px 8px;background:#fff;resize:both}`
+  const st = document.createElement('style')
+  st.textContent = css
+  document.head.appendChild(st)
+
+  const KEY = 'rv-draft:' + location.pathname
+  let drafts = {}
+  // localStorage, not sessionStorage (the PM, 2026-11-19: «if i write something and close it to view something behind,
+  // i want what i wrote to persist»): a draft survives closing the pop-up, a reload, a new version opened in another
+  // tab and a closed tab. It is cleared only when it is sent.
+  try { drafts = JSON.parse(localStorage.getItem(KEY) || sessionStorage.getItem(KEY) || '{}') } catch {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(drafts)) } catch { try { sessionStorage.setItem(KEY, JSON.stringify(drafts)) } catch {} } }
+  const draft = (it) => (drafts[it] ??= { notes: '', pics: [], open: false })
+  let history = []
+  let answers = []
+  let version = 1
+
+  const marked = [...document.querySelectorAll('[data-review-section]')]
+  // `data-review-label` is what the bar SHOWS; `data-review-section` stays the key the history is filed under, so a
+  // renamed ticket keeps its earlier rounds.
+  const sections = marked.length
+    ? marked.map((el) => ({ el, item: el.dataset.reviewSection, label: el.dataset.reviewLabel || el.dataset.reviewSection }))
+    : [{ el: document.body, item: '', label: '' }]
+  const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
+
+  for (const s of sections) {
+    // What was asked in the last round (and the answers to its questions) — in the page, above the sticky bar.
+    const asked = document.createElement('div')
+    asked.className = 'rv-asked'
+    asked.hidden = true
+    s.el.appendChild(asked)
+    s.asked = asked
+    const box = document.createElement('div')
+    box.className = 'rv-box'
+    box.innerHTML = `
+      <span class="rv-name">${esc(s.label || 'Este mockup')}</span><span class="rv-ver"></span>
+      <span class="rv-st"></span>
+      <span class="rv-draft" hidden></span>
+      <span class="rv-btns"><button class="rv-op" title="Antes de aprobar: la sesión te da su opinión de esta versión y los huecos que vea, aquí en la página">Tu opinión antes de aprobar</button><button class="rv-ok">Aprobar</button><button class="rv-rej">Rechazar</button><button class="rv-no">Rechazar con comentario</button></span>`
+    s.el.appendChild(box)
+    s.box = box
+    // «Tu opinión antes de aprobar» (Allen, 2026-11-30: «a pre aprove button … that asks for your take on latest version
+    // before aproval along with any recommendations you have to cover gaps»). Sends OPINION; the buttons stay — the answer
+    // lands above the bar (answers.jsonl, shown without a reload) and he approves or comments after reading it.
+    box.querySelector('.rv-op').onclick = () => send(s, 'opinion', curOpt(s).key)
+    box.querySelector('.rv-ok').onclick = () => send(s, 'approve', curOpt(s).key)
+    box.querySelector('.rv-rej').onclick = () => confirmReject(s)
+    box.querySelector('.rv-no').onclick = () => openComment(s)
+    box.querySelector('.rv-draft').onclick = () => openComment(s, draft(s.item).option)
+  }
+
+  // ── Several options for the SAME problem (the PM, 2026-11-10: «multiple options for the same problem we are solving,
+  // so I can eliminate the ones I don't like and you can refresh it with only the options I am truly considering»).
+  // The mockup marks each option's switcher button with `data-review-option="A"` (Today is NOT marked). The buttons
+  // then act on the option on screen: «Aprobar A» · «Rechazar A» · «Rechazar A con comentario». On «Today» they wait
+  // for an option to be picked. Without marks the three buttons answer for the whole ticket, as before.
+  // `multi`: two or more options to choose between. Only then is there a plain «Rechazar» — it ELIMINATES the option on
+  // screen (the PM, 2026-11-10: «if I had to choose between A, B, C, D… the rechazar button would be used to reject the
+  // options I don't like, and then we remove it from the option tabs»). One proposal (or one option left): «Aprobar» and
+  // «Rechazar con comentario» only.
+  function curOpt(s) {
+    const n = s.el.querySelectorAll('[data-review-option]').length
+    const on = s.el.querySelector('[data-review-option].on, [data-review-option][aria-selected="true"], [data-review-option][aria-pressed="true"], [data-review-option].active')
+    const key = n >= 2 ? on?.dataset.reviewOption ?? '' : ''
+    return { has: n >= 1, multi: n >= 2, key, label: n >= 2 && on ? on.textContent.trim() : '' }
+  }
+  // Switching option (or tab) relabels the bar at once.
+  document.addEventListener('click', () => setTimeout(() => sections.forEach((x) => x.box && renderBar(x)), 0))
+
+  // ── The two pop-ups ──
+  let modal = null // { s, root, kind }
+  function closeModal() {
+    if (!modal) return
+    modal.root.remove()
+    const s = modal.s
+    modal = null
+    render(s)
+  }
+  function mountModal(s, kind, title, body, foot) {
+    closeModal()
+    const root = document.createElement('div')
+    root.className = 'rv-m'
+    root.innerHTML = `<div class="rv-m-pop" role="dialog" aria-label="${esc(title)}">
+      <div class="rv-m-h"><span>${esc(title)}</span><button class="rv-x" aria-label="Cerrar" title="Cerrar (Esc)">✕</button></div>
+      <div class="rv-m-b">${body}</div><div class="rv-m-f">${foot}</div></div>`
+    document.body.appendChild(root)
+    // The comment pop-up is a WINDOW, not a wall (the PM, 2026-11-19: «this prompt in which i am writing needs to be
+    // draggable»): the page behind stays visible and usable, and the pop-up is dragged by its title bar. Where it was
+    // left is remembered with the draft. The reject confirmation keeps the dimmed backdrop.
+    if (kind === 'comment') {
+      root.classList.add('rv-free')
+      const pop = root.querySelector('.rv-m-pop')
+      const d = draft(s.item)
+      const place = (x, y) => {
+        const w = pop.offsetWidth, h = pop.offsetHeight
+        x = Math.max(8 - w + 120, Math.min(innerWidth - 120, x)); y = Math.max(8, Math.min(innerHeight - 48, y))
+        pop.style.left = x + 'px'; pop.style.top = y + 'px'
+      }
+      requestAnimationFrame(() => {
+        if (d.pos) place(d.pos[0], d.pos[1])
+        else place((innerWidth - pop.offsetWidth) / 2, Math.max(24, (innerHeight - pop.offsetHeight) / 2))
+      })
+      const head = root.querySelector('.rv-m-h')
+      head.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0 || e.target.closest('button')) return
+        e.preventDefault()
+        const sx = e.clientX - pop.offsetLeft, sy = e.clientY - pop.offsetTop
+        head.setPointerCapture(e.pointerId)
+        const move = (ev) => place(ev.clientX - sx, ev.clientY - sy)
+        const up = () => {
+          head.removeEventListener('pointermove', move); head.removeEventListener('pointerup', up)
+          d.pos = [pop.offsetLeft, pop.offsetTop]; save()
+        }
+        head.addEventListener('pointermove', move); head.addEventListener('pointerup', up)
+      })
+    } else {
+      root.addEventListener('pointerdown', (e) => { if (e.target === root) closeModal() })
+    }
+    root.querySelector('.rv-x').onclick = closeModal
+    modal = { s, root, kind }
+    return root
+  }
+  function confirmReject(s) {
+    const o = curOpt(s)
+    const what = o.key ? `la opción ${o.key} de ${s.label || 'este mockup'}` : (s.label || 'este mockup')
+    const root = mountModal(s, 'reject', o.key ? `Rechazar la opción ${o.key} · ${s.label}` : `Rechazar · ${s.label || 'este mockup'}`,
+      `<p style="margin:0">¿Seguro que quieres rechazar <b>${esc(what)}</b> sin comentario?</p>
+       ${o.key ? `<p class="rv-hint" style="margin:8px 0 0">«${esc(o.label)}» sale de la próxima versión; las demás opciones se quedan.</p>` : ''}
+       <p class="rv-hint" style="margin:6px 0 0">Si quieres decir por qué, usa «Rechazar con comentario».</p>`,
+      `<button class="rv-ghost rv-m-no">No</button><button class="rv-rej rv-m-yes">Sí, rechazar</button>`)
+    root.querySelector('.rv-m-no').onclick = closeModal
+    root.querySelector('.rv-m-yes').onclick = async () => { const ok = await send(s, 'reject', o.key); if (ok) closeModal() }
+    root.querySelector('.rv-m-yes').focus()
+  }
+  function openComment(s, option) {
+    const d = draft(s.item)
+    const o = curOpt(s)
+    d.option = option ?? o.key ?? ''
+    d.open = true
+    save()
+    const root = mountModal(s, 'comment', d.option ? `Rechazar la opción ${d.option} con comentario · ${s.label}` : `Rechazar con comentario · ${s.label || 'este mockup'}`,
+      `<div class="rv-hint">Di qué cambiar — o pregunta: te respondo en la próxima versión. Pega capturas con ⌘V (⌘⇧⌃4 copia una), todas las que quieras, o arrástralas aquí; toca una para marcarla.</div>
+       <textarea placeholder="Qué está mal, qué cambiar, o qué quieres saber de ${esc(s.label || 'este mockup')}…"></textarea>
+       <div class="rv-pics"></div><input type="file" accept="image/*" multiple hidden>`,
+      `<button class="rv-ghost rv-attach">Adjuntar imagen</button><button class="rv-ghost rv-m-close">Cerrar (se guarda el borrador)</button><button class="rv-no rv-send">Enviar comentario</button>`)
+    const ta = root.querySelector('textarea')
+    ta.value = d.notes
+    ta.addEventListener('input', () => { d.notes = ta.value; save(); renderBar(s) })
+    ta.addEventListener('dragover', (e) => { e.preventDefault(); ta.classList.add('drag') })
+    ta.addEventListener('dragleave', () => ta.classList.remove('drag'))
+    ta.addEventListener('drop', (e) => { e.preventDefault(); ta.classList.remove('drag'); addFiles(s, e.dataTransfer.files) })
+    root.addEventListener('dragover', (e) => e.preventDefault())
+    root.addEventListener('drop', (e) => { e.preventDefault(); addFiles(s, e.dataTransfer.files) })
+    root.querySelector('.rv-attach').onclick = () => root.querySelector('input[type=file]').click()
+    root.querySelector('input[type=file]').onchange = (e) => { addFiles(s, e.target.files); e.target.value = '' }
+    root.querySelector('.rv-m-close').onclick = closeModal
+    root.querySelector('.rv-send').onclick = async () => {
+      if (!ta.value.trim() && !d.pics.length) return ta.focus()
+      const ok = await send(s, 'redo', d.option)
+      if (ok) closeModal()
+    }
+    renderPics(s)
+    setTimeout(() => ta.focus(), 0)
+  }
+  // Esc closes the pop-up (keeping the draft) — but not while the picture editor sits on top of it.
+  window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modal && !ed) { e.preventDefault(); e.stopPropagation(); closeModal() } }, true)
+
+  const lastVerdict = (it) => {
+    const mine = history.filter((h) => (h.item ?? '') === it)
+    return mine.length ? mine[mine.length - 1] : null
+  }
+  function renderPics(s) {
+    if (!modal || modal.s !== s || modal.kind !== 'comment') return
+    const d = draft(s.item)
+    const pics = modal.root.querySelector('.rv-pics')
+    pics.innerHTML = ''
+    d.pics.forEach((src, i) => {
+      const w = document.createElement('span')
+      w.className = 'rv-pic'
+      w.innerHTML = '<img alt="" title="Abrir en grande para marcar"><button title="Quitar">✕</button>'
+      w.querySelector('img').src = src
+      w.querySelector('img').onclick = () => openEditor(s, i)
+      w.querySelector('button').onclick = () => {
+        d.pics.splice(i, 1); (d.orig ??= []).splice(i, 1); (d.marks ??= []).splice(i, 1); save(); render(s)
+      }
+      if (d.marks?.[i]?.length) w.insertAdjacentHTML('beforeend', `<span class="rv-marked">${d.marks[i].length} marca(s)</span>`)
+      pics.appendChild(w)
+    })
+  }
+  function renderBar(s) {
+    const d = draft(s.item)
+    const box = s.box
+    const o = curOpt(s)
+    const mine = history.filter((h) => (h.item ?? '') === s.item)
+    // Approving any option approves the ticket. A reject/comment blocks only what it was about — the option it named
+    // (in this version), or the whole ticket when there are no options.
+    const appr = [...mine].reverse().find((h) => h.verdict === 'approve')
+    const approved = !!appr
+    const v = [...mine].reverse().find((h) => h.version >= version && (h.option ?? '') === (o.key || '') && h.verdict !== 'approve' && h.verdict !== 'opinion')
+    const askedOpinion = !approved && mine.some((h) => h.verdict === 'opinion' && h.version === version && (h.option ?? '') === (o.key || ''))
+      && !answers.some((x) => (x.item ?? '') === s.item && Number(x.round) === version && x.kind === 'opinion')
+    const waiting = !approved && !!v
+    const pickFirst = o.multi && !o.key && !approved
+    box.querySelector('.rv-ver').textContent = '· versión ' + version + (lane ? ' · ' + lane : '')
+    const stEl = box.querySelector('.rv-st')
+    stEl.className = 'rv-st ' + (approved ? 'ok' : waiting ? (v.verdict === 'reject' ? 'no' : 'redo') : '')
+    stEl.textContent = approved ? `✓ Aprobado${appr.option ? ` — la opción ${appr.option}` : ''} en la versión ${appr.version}`
+      : waiting ? (v.verdict === 'reject'
+        ? (o.key ? `✕ Opción ${o.key} rechazada — sale de la próxima versión` : '✕ Rechazado — te traigo otra propuesta')
+        : (o.key ? `⟳ Comentario sobre la opción ${o.key} enviado — esta página se recarga sola` : '⟳ Comentario enviado — esta página se recarga sola con los cambios'))
+      : pickFirst ? 'Para aprobar, escoge una opción arriba'
+      : askedOpinion ? '… pediste mi opinión — te la escribo aquí arriba en un momento' : ''
+    // The buttons never disappear on «Today» (Allen, 1 Dec 2026: «you keep building it without the approve reject
+    // buttons»): a comment on the whole ticket and «Tu opinión» are always there; only «Aprobar» / «Rechazar» of an
+    // option wait for one to be picked.
+    box.querySelector('.rv-btns').hidden = approved || waiting
+    box.querySelector('.rv-ok').hidden = pickFirst
+    box.querySelector('.rv-rej').hidden = !o.multi || pickFirst
+    const k = o.key ? ` ${o.key}` : ''
+    box.querySelector('.rv-ok').textContent = o.key ? `Aprobar la opción${k}` : 'Aprobar'
+    box.querySelector('.rv-rej').textContent = o.key ? `Rechazar la opción${k}` : 'Rechazar'
+    box.querySelector('.rv-no').textContent = o.key ? `Rechazar${k} con comentario` : 'Rechazar con comentario'
+    const dr = box.querySelector('.rv-draft')
+    const has = !approved && (d.notes.trim() || d.pics.length)
+    dr.hidden = !has
+    if (has) dr.textContent = `Borrador sin enviar${d.pics.length ? ` · ${d.pics.length} imagen(es)` : ''} — seguir`
+  }
+  function render(s) {
+    renderBar(s)
+    renderPics(s)
+    // What was asked for THIS ticket in the round this version answers, so the PM can check it was done — and the
+    // answer to every question he asked. Per ticket: its own last round, not the page's.
+    const v = lastVerdict(s.item)
+    const approved = v?.verdict === 'approve'
+    const mine = history.filter((h) => (h.item ?? '') === s.item)
+    const lastV = Math.max(0, ...mine.map((h) => h.version))
+    const asked = mine.filter((h) => h.version === lastV && (h.verdict === 'redo' || (h.verdict === 'reject' && h.option)))
+    // EVERY round's questions and answers, OLDEST first so the newest sits at the bottom (the PM, 2026-11-20: «make it
+    // from oldest question to newest so the newest is at the bottom») (the PM, 2026-11-20: «it should show question and answer for
+    // each version in the mockup») — not only the last round's.
+    const qa = answers
+      .filter((x) => (x.item ?? '') === s.item)
+      .sort((x, y) => Number(x.round) - Number(y.round))
+    // ONE timeline, every version, OLDEST first so the last request and its answer sit at the bottom, right above the bar
+    // (the PM, 2026-11-20: «all the questions or modification requests for each version should appear in the bottom
+    // from oldest to newest so that i can scroll all the way to the bottom to see my last question answered»): each round's
+    // request — his comment, the option it was about, its pictures, or the option he rejected — then my answers to it.
+    const rounds = mine
+      .filter((h) => h.verdict === 'redo' || h.verdict === 'reject' || h.verdict === 'opinion')
+      .sort((x, y) => x.version - y.version || String(x.at ?? '').localeCompare(String(y.at ?? '')))
+    const a = s.asked
+    if ((rounds.length || qa.length) && !approved) {
+      a.hidden = false
+      a.innerHTML = `<b>Versión ${version}</b> · lo que pediste en cada versión, de la primera a la última:`
+      const used = new Set()
+      const answerDiv = (x) => {
+        const d = document.createElement('div')
+        d.className = 'rv-q'
+        d.innerHTML = `<i>Preguntaste:</i> ${esc(x.q)}<br><i>Respuesta:</i> ${esc(x.a)}`
+        return d
+      }
+      for (const r of rounds) {
+        const div = document.createElement('div')
+        div.style.cssText = 'margin-top:8px;padding-top:6px;border-top:1px solid rgba(127,127,127,.25)'
+        const what = r.verdict === 'opinion'
+          ? `Pediste mi opinión antes de aprobar${r.option ? ` (opción ${r.option})` : ''}.`
+          : r.verdict === 'reject'
+          ? `Rechazaste la opción ${r.option}${r.notes ? `: ${r.notes}` : ' — ya no está en esta versión.'}`
+          : (r.option ? `(opción ${r.option}) ` : '') + (r.notes || '(solo imágenes)') + (r.images?.length ? ` · ${r.images.length} imagen(es)` : '')
+        div.innerHTML = `<span style="opacity:.7">Versión ${esc(String(r.version))}</span><br>`
+        div.appendChild(document.createTextNode(what))
+        qa.forEach((x, i) => { if (!used.has(i) && Number(x.round) === r.version) { used.add(i); div.appendChild(answerDiv(x)) } })
+        a.appendChild(div)
+      }
+      // An answer to a round with no request on record (asked in the chat, say) still shows, in its place by version.
+      qa.forEach((x, i) => {
+        if (used.has(i)) return
+        const div = document.createElement('div')
+        div.style.cssText = 'margin-top:8px;padding-top:6px;border-top:1px solid rgba(127,127,127,.25)'
+        div.innerHTML = `<span style="opacity:.7">Versión ${esc(String(x.round))}</span>`
+        div.appendChild(answerDiv(x))
+        a.appendChild(div)
+      })
+    } else a.hidden = true
+  }
+  const renderAll = () => sections.forEach(render)
+
+  // ── The picture editor (the PM, 2026-11-10: «When I attach a picture I want to be able to expand it full screen by
+  // clicking on it… zoom in or out with the mouse scroller, and drag it… mark boxes, circles, free draw or add
+  // textboxes. Then you will update the uploaded picture with my marks»).
+  // A click on an attached picture opens it over the whole screen. The wheel zooms around the pointer; the right button (or
+  // holding the space bar, or the middle button) drags it. Marks are kept as shapes in the picture's own pixels, so
+  // zooming never blurs them; the RIGHT mouse button (or the middle one, or the space bar) drags the picture, and
+  // «Deshacer» / «Rehacer» sit in the bar beside ⌘Z / ⇧⌘Z; «Guardar marcas» paints them onto the picture at its full size and that marked picture is
+  // what is sent. The original is kept beside it, so the picture can be reopened and its marks changed.
+  const COLORS = ['#e5322d', '#db5b23', '#f2c230', '#2f8a5f', '#2b6fd6', '#111111', '#ffffff']
+  let ed = null
+  const editorOpen = () => !!ed
+  // For the skill's own browser test: how many marks the open picture holds.
+  window.__rvMarks = () => (ed ? ed.marks.length : -1)
+  function openEditor(s, i) {
+    const d = draft(s.item)
+    d.orig ??= []
+    d.marks ??= []
+    const src = d.orig[i] ?? d.pics[i]
+    const img = new Image()
+    img.onload = () => mountEditor(s, i, img, JSON.parse(JSON.stringify(d.marks[i] ?? [])))
+    img.src = src
+  }
+  // ── The asker's own pictures (the PM, 2026-11-10: «if they attached a picture also upload it as a preview in my
+  // mockup, which I can expand»). The mockup puts the ticket's / chat's / PR's pictures in its «Who asked» block as
+  // `<img data-review-zoom src="…">`. A click opens it in this same viewer — wheel zoom, drag, «Ajustar» — starting on
+  // no tool picked, so a left click never draws by accident. Marking it and pressing «Adjuntar al comentario» attaches the marked
+  // copy to the comment of the ticket the picture belongs to; «Cerrar» just looks.
+  document.addEventListener('click', (e) => {
+    const im = e.target.closest?.('img[data-review-zoom]')
+    if (!im || ed) return
+    e.preventDefault()
+    e.stopPropagation()
+    const pane = im.closest('[data-review-section]')
+    const s = sections.find((x) => x.el === pane) ?? onScreen()
+    const img = new Image()
+    img.onload = () => mountEditor(s, -1, img, [], { evidence: im.currentSrc || im.src, title: im.alt || '' })
+    img.src = im.currentSrc || im.src
+  }, true)
+  function mountEditor(s, i, img, marks, opts = {}) {
+    const root = document.createElement('div')
+    root.className = 'rv-ed'
+    // A pop-up over the page (the PM, 2026-11-10: «I need a way to exit full screen… it should open in a full screen
+    // pop up»): the page stays dimmed behind it, ✕ in the corner, Esc or a click on the dimmed edge closes it.
+    root.innerHTML = `<div class="rv-ed-pop">
+      <div class="rv-ed-bar">
+        <span class="rv-ed-group">
+          <button data-tool="rect" title="Cuadro">▭ Cuadro</button>
+          <button data-tool="ellipse" title="Círculo">◯ Círculo</button>
+          <button data-tool="pen" title="Dibujo libre">✎ Lápiz</button>
+          <button data-tool="arrow" title="Flecha">➜ Flecha</button>
+          <button data-tool="text" title="Texto: toca donde va y escribe">T Texto</button>
+        </span>
+        <span class="rv-ed-group rv-ed-colors">${COLORS.map((c) => `<button data-color="${c}" title="${c}" style="background:${c}"></button>`).join('')}</span>
+        <span class="rv-ed-group">
+          <button data-act="undo" title="Deshacer (⌘Z)">↶ Deshacer</button>
+          <button data-act="redo" title="Rehacer (⇧⌘Z)">↷ Rehacer</button>
+          <button data-act="clear" title="Quitar todas las marcas">Borrar marcas</button>
+          <button data-act="fit" title="Ver la imagen entera">Ajustar</button>
+          <button data-act="copy" title="Copiar la imagen con sus marcas (⌘C) — pégala donde quieras con ⌘V">⧉ Copiar</button>
+          <span class="rv-ed-zoom"></span>
+        </span>
+        <span class="rv-ed-group rv-ed-end">
+          ${opts.title ? `<span class="rv-ed-title">${esc(opts.title)}</span>` : ''}
+          <button data-act="cancel" class="rv-ghost">${opts.evidence ? 'Cerrar' : 'Cerrar sin guardar'}</button>
+          <button data-act="save" class="rv-ok">${opts.evidence ? 'Adjuntar al comentario' : 'Guardar marcas'}</button>
+          <button data-act="cancel" class="rv-ed-x" title="Cerrar (Esc)" aria-label="Cerrar">✕</button>
+        </span>
+      </div>
+      <canvas class="rv-ed-cv"></canvas>
+      <div class="rv-ed-hint">La rueda acerca o aleja · mantén el clic derecho y arrastra para moverla · Esc o ✕ cierra</div></div>`
+    document.body.appendChild(root)
+    const cv = root.querySelector('canvas')
+    const cx = cv.getContext('2d')
+    ed = { s, i, img, marks, tool: opts.evidence ? null : 'rect', color: COLORS[0], scale: 1, ox: 0, oy: 0, draft: null, root, cv, space: false, redo: [] }
+    const dpr = window.devicePixelRatio || 1
+    const size = () => {
+      const r = cv.getBoundingClientRect()
+      cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr)
+      draw()
+    }
+    const fit = () => {
+      const r = cv.getBoundingClientRect()
+      ed.scale = Math.min((r.width - 40) / img.width, (r.height - 40) / img.height, 4)
+      ed.ox = (r.width - img.width * ed.scale) / 2
+      ed.oy = (r.height - img.height * ed.scale) / 2
+      draw()
+    }
+    const toImg = (e) => {
+      const r = cv.getBoundingClientRect()
+      return { x: (e.clientX - r.left - ed.ox) / ed.scale, y: (e.clientY - r.top - ed.oy) / ed.scale }
+    }
+    function paint(ctx, m, k) {
+      // `k` = how many canvas pixels one picture pixel is (the zoom on screen, 1 when saving).
+      ctx.save()
+      ctx.strokeStyle = ctx.fillStyle = m.color
+      ctx.lineWidth = m.w * k
+      ctx.lineCap = ctx.lineJoin = 'round'
+      const X = (v) => v * k
+      if (m.t === 'rect') ctx.strokeRect(X(m.x), X(m.y), X(m.w2), X(m.h))
+      else if (m.t === 'ellipse') {
+        ctx.beginPath()
+        ctx.ellipse(X(m.x + m.w2 / 2), X(m.y + m.h / 2), Math.abs(X(m.w2 / 2)), Math.abs(X(m.h / 2)), 0, 0, Math.PI * 2)
+        ctx.stroke()
+      } else if (m.t === 'pen') {
+        ctx.beginPath()
+        m.pts.forEach(([x, y], n) => (n ? ctx.lineTo(X(x), X(y)) : ctx.moveTo(X(x), X(y))))
+        ctx.stroke()
+      } else if (m.t === 'arrow') {
+        const [x1, y1, x2, y2] = [X(m.x), X(m.y), X(m.x + m.w2), X(m.y + m.h)]
+        const a = Math.atan2(y2 - y1, x2 - x1), hl = Math.max(10, m.w * k * 4)
+        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke()
+        ctx.beginPath(); ctx.moveTo(x2, y2)
+        ctx.lineTo(x2 - hl * Math.cos(a - 0.45), y2 - hl * Math.sin(a - 0.45))
+        ctx.lineTo(x2 - hl * Math.cos(a + 0.45), y2 - hl * Math.sin(a + 0.45))
+        ctx.closePath(); ctx.fill()
+      } else if (m.t === 'text') {
+        ctx.font = `600 ${m.size * k}px system-ui,-apple-system,sans-serif`
+        ctx.textBaseline = 'top'
+        const lines = m.text.split('\n')
+        const lh = m.size * k * 1.25
+        const wmax = Math.max(...lines.map((l) => ctx.measureText(l).width))
+        // A white box under the words, so they read on any part of a screenshot.
+        ctx.fillStyle = m.color === '#ffffff' ? 'rgba(0,0,0,.75)' : 'rgba(255,255,255,.9)'
+        ctx.fillRect(X(m.x) - 6 * k, X(m.y) - 4 * k, wmax + 12 * k, lh * lines.length + 8 * k)
+        ctx.strokeStyle = m.color; ctx.lineWidth = Math.max(1, 2 * k)
+        ctx.strokeRect(X(m.x) - 6 * k, X(m.y) - 4 * k, wmax + 12 * k, lh * lines.length + 8 * k)
+        ctx.fillStyle = m.color
+        lines.forEach((l, n) => ctx.fillText(l, X(m.x), X(m.y) + n * lh))
+      }
+      ctx.restore()
+    }
+    function draw() {
+      cx.setTransform(1, 0, 0, 1, 0, 0)
+      cx.fillStyle = '#16181a'; cx.fillRect(0, 0, cv.width, cv.height)
+      cx.setTransform(dpr, 0, 0, dpr, 0, 0)
+      cx.imageSmoothingQuality = 'high'
+      cx.drawImage(img, ed.ox, ed.oy, img.width * ed.scale, img.height * ed.scale)
+      cx.save(); cx.translate(ed.ox, ed.oy)
+      for (const m of [...ed.marks, ...(ed.draft ? [ed.draft] : [])]) paint(cx, m, ed.scale)
+      cx.restore()
+      root.querySelector('.rv-ed-zoom').textContent = Math.round(ed.scale * 100) + ' %'
+      root.querySelectorAll('[data-tool]').forEach((b) => b.classList.toggle('on', b.dataset.tool === ed.tool))
+      root.querySelectorAll('[data-act=undo]').forEach((b) => (b.disabled = !ed.marks.length))
+      root.querySelectorAll('[data-act=redo]').forEach((b) => (b.disabled = !ed.redo.length))
+      root.querySelectorAll('[data-color]').forEach((b) => b.classList.toggle('on', b.dataset.color === ed.color))
+      cv.style.cursor = ed.panning ? 'grabbing' : ed.space ? 'grab' : !ed.tool ? 'default' : ed.tool === 'text' ? 'text' : 'crosshair'
+    }
+    // Stroke width and text size are chosen in SCREEN pixels and stored in picture pixels, so a mark drawn zoomed in
+    // is as thin on screen as one drawn zoomed out.
+    const strokeW = () => 3 / ed.scale
+    cv.addEventListener('wheel', (e) => {
+      e.preventDefault()
+      const r = cv.getBoundingClientRect()
+      const px = e.clientX - r.left, py = e.clientY - r.top
+      const f = Math.exp(-e.deltaY * 0.0015)
+      const ns = Math.min(16, Math.max(0.05, ed.scale * f))
+      ed.ox = px - ((px - ed.ox) * ns) / ed.scale
+      ed.oy = py - ((py - ed.oy) * ns) / ed.scale
+      ed.scale = ns
+      draw()
+    }, { passive: false })
+    // ⚠️ A press on the picture must never move the keyboard focus: the text box opened by that same press would lose
+    // it, and what is typed next goes nowhere (found by the skill's own test: the second text mark was lost).
+    cv.addEventListener('mousedown', (e) => e.preventDefault())
+    // The right button drags the picture (the PM, 2026-11-10: «instead of a mover button I can drag it by keeping the
+    // right click pressed») — so the browser's own menu must not open over it.
+    cv.addEventListener('contextmenu', (e) => e.preventDefault())
+    cv.addEventListener('pointerdown', (e) => {
+      // A press elsewhere on the picture while a text box is open keeps what was typed, and does nothing else.
+      if (ed.textDone) return ed.textDone(true)
+      cv.setPointerCapture(e.pointerId)
+      const p = toImg(e)
+      if (e.button === 2 || e.button === 1 || ed.space) {
+        ed.panning = { x: e.clientX, y: e.clientY, ox: ed.ox, oy: ed.oy }; draw(); return
+      }
+      if (e.button !== 0 || !ed.tool) return
+      if (ed.tool === 'text') return askText(e, p)
+      if (ed.tool === 'pen') ed.draft = { t: 'pen', color: ed.color, w: strokeW(), pts: [[p.x, p.y]] }
+      else ed.draft = { t: ed.tool, color: ed.color, w: strokeW(), x: p.x, y: p.y, w2: 0, h: 0 }
+      draw()
+    })
+    cv.addEventListener('pointermove', (e) => {
+      if (ed.panning) {
+        ed.ox = ed.panning.ox + (e.clientX - ed.panning.x); ed.oy = ed.panning.oy + (e.clientY - ed.panning.y); draw(); return
+      }
+      if (!ed.draft) return
+      const p = toImg(e)
+      if (ed.draft.t === 'pen') ed.draft.pts.push([p.x, p.y])
+      else { ed.draft.w2 = p.x - ed.draft.x; ed.draft.h = p.y - ed.draft.y }
+      draw()
+    })
+    cv.addEventListener('pointerup', () => {
+      if (ed.panning) { ed.panning = null; draw(); return }
+      if (!ed.draft) return
+      const m = ed.draft
+      ed.draft = null
+      if (m.t === 'rect' || m.t === 'ellipse') { if (m.w2 < 0) { m.x += m.w2; m.w2 = -m.w2 } if (m.h < 0) { m.y += m.h; m.h = -m.h } }
+      const tiny = m.t === 'pen' ? m.pts.length < 2 : Math.hypot(m.w2, m.h) * ed.scale < 4
+      if (!tiny) { ed.marks.push(m); ed.redo = [] }
+      draw()
+    })
+    function askText(e, p) {
+      const box = document.createElement('textarea')
+      box.className = 'rv-ed-text'
+      box.placeholder = 'Escribe… (Enter guarda, ⇧ Enter otra línea, Esc cancela)'
+      box.style.left = e.clientX + 'px'; box.style.top = e.clientY + 'px'; box.style.color = ed.color
+      root.appendChild(box)
+      box.focus()
+      setTimeout(() => box.isConnected && box.focus(), 30)
+      let finished = false
+      const done = (keep) => {
+        // ⚠️ Removing a focused box fires its own blur, which calls this again — the flag stops the second pass.
+        if (finished) return
+        finished = true
+        ed.textDone = null
+        const text = box.value.trim()
+        box.remove()
+        if (keep && text) { ed.marks.push({ t: 'text', color: ed.color, size: 20 / ed.scale, x: p.x, y: p.y, text }); ed.redo = [] }
+        draw()
+      }
+      box.addEventListener('keydown', (k) => {
+        k.stopPropagation()
+        if (k.key === 'Enter' && !k.shiftKey) { k.preventDefault(); done(true) }
+        if (k.key === 'Escape') { k.preventDefault(); done(false) }
+      })
+      box.addEventListener('blur', () => done(true))
+      ed.textDone = done
+    }
+    // The picture with its marks, at the picture's own size — what is attached, sent and copied.
+    function composite() {
+      const out = document.createElement('canvas')
+      out.width = img.width; out.height = img.height
+      const o = out.getContext('2d')
+      o.drawImage(img, 0, 0)
+      for (const m of ed.marks) paint(o, m, 1)
+      return out
+    }
+    // «Copiar» (the PM, 2026-11-10): the marked picture to the clipboard, to paste anywhere with ⌘V.
+    async function copy() {
+      const btn = root.querySelector('[data-act=copy]')
+      try {
+        const blob = await new Promise((res) => composite().toBlob(res, 'image/png'))
+        await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })])
+        btn.textContent = '✓ Copiada'
+      } catch {
+        btn.textContent = 'No se pudo copiar'
+      }
+      setTimeout(() => btn.isConnected && (btn.textContent = '⧉ Copiar'), 1600)
+    }
+    function close(keep) {
+      if (keep) {
+        const out = composite()
+        const d = draft(s.item)
+        d.orig ??= []
+        d.marks ??= []
+        const marked = ed.marks.length ? out.toDataURL('image/png') : null
+        if (opts.evidence) {
+          // The asker's picture becomes one of the comment's attachments — marked if he marked it — and the comment
+          // box opens so he can say what it shows.
+          const plain = marked ? null : out.toDataURL('image/png')
+          d.pics.push(marked ?? plain)
+          d.orig.push(plain ?? (() => { const c = document.createElement('canvas'); c.width = img.width; c.height = img.height; c.getContext('2d').drawImage(img, 0, 0); return c.toDataURL('image/png') })())
+          d.marks.push(ed.marks)
+          d.open = true
+        } else {
+          d.orig[i] = d.orig[i] ?? d.pics[i]
+          d.marks[i] = ed.marks
+          d.pics[i] = marked ?? d.orig[i]
+        }
+        save()
+      }
+      window.removeEventListener('keydown', onKey, true)
+      window.removeEventListener('keyup', onKeyUp, true)
+      window.removeEventListener('resize', size)
+      root.remove()
+      ed = null
+      render(s)
+      // An asker's picture attached to the comment: show it in the comment pop-up, ready to say what it shows.
+      if (keep && opts.evidence && !(modal?.kind === 'comment' && modal.s === s)) openComment(s)
+    }
+    const onKey = (e) => {
+      if (e.target.classList?.contains('rv-ed-text')) return
+      if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(false) }
+      else if (e.key === ' ') { e.preventDefault(); if (!ed.space) { ed.space = true; draw() } }
+      else if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'c') { e.preventDefault(); copy() }
+      else if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z') {
+        e.preventDefault()
+        if (e.shiftKey) { const m = ed.redo.pop(); if (m) ed.marks.push(m) } else { const m = ed.marks.pop(); if (m) ed.redo.push(m) }
+        draw()
+      }
+      e.stopPropagation()
+    }
+    const onKeyUp = (e) => { if (e.key === ' ' && ed) { ed.space = false; draw() } }
+    window.addEventListener('keydown', onKey, true)
+    window.addEventListener('keyup', onKeyUp, true)
+    window.addEventListener('resize', size)
+    // A press on the dimmed edge outside the pop-up closes it, like «Cerrar».
+    root.addEventListener('pointerdown', (e) => { if (e.target === root) close(false) })
+    root.addEventListener('click', (e) => {
+      const t = e.target.closest('button')
+      if (!t) return
+      if (t.dataset.tool) ed.tool = t.dataset.tool
+      if (t.dataset.color) ed.color = t.dataset.color
+      const a = t.dataset.act
+      if (a === 'undo') { const m = ed.marks.pop(); if (m) ed.redo.push(m) }
+      if (a === 'redo') { const m = ed.redo.pop(); if (m) ed.marks.push(m) }
+      if (a === 'clear' && ed.marks.length && confirm('¿Quitar todas las marcas de esta imagen?')) { ed.redo = []; ed.marks = [] }
+      if (a === 'fit') return fit()
+      if (a === 'copy') return copy()
+      if (a === 'cancel') return close(false)
+      if (a === 'save') return close(true)
+      draw()
+    })
+    size(); fit()
+  }
+
+  function addFiles(s, files) {
+    const d = draft(s.item)
+    for (const f of files) {
+      if (!f.type.startsWith('image/')) continue
+      if (f.size > 8 * 1024 * 1024) { alert('Esa imagen pesa más de 8 MB.'); continue }
+      const r = new FileReader()
+      r.onload = () => { d.pics.push(r.result); d.open = true; save(); render(s) }
+      r.readAsDataURL(f)
+    }
+  }
+  // The ticket on screen: the marked pane that is visible (its tab selected).
+  const onScreen = () => sections.find((s) => s.el.offsetParent !== null || s.el === document.body) ?? sections[0]
+  document.addEventListener('paste', (e) => {
+    const files = [...(e.clipboardData?.files ?? [])].filter((f) => f.type.startsWith('image/'))
+    if (!files.length) return
+    if (ed) return
+    // Into the comment pop-up that is open, else the ticket on screen — opening its pop-up.
+    const s = modal?.kind === 'comment' ? modal.s : onScreen()
+    const v = lastVerdict(s.item)
+    if (v?.verdict === 'approve' || ((v?.verdict === 'redo' || v?.verdict === 'reject') && v.version >= version)) return
+    e.preventDefault()
+    if (!(modal?.kind === 'comment' && modal.s === s)) openComment(s)
+    addFiles(s, files)
+  })
+
+  const context = () =>
+    [...document.querySelectorAll('button.on, [aria-selected="true"], [aria-pressed="true"], .active')]
+      .filter((b) => !b.closest('.rv-box') && !b.closest('.rv-m')).map((b) => b.textContent.trim()).filter(Boolean).slice(0, 4).join(' · ')
+  // Returns whether it was sent. «reject» = rejected without a comment (after the «¿Seguro?» pop-up).
+  async function send(s, verdict, option = '') {
+    const d = draft(s.item)
+    const it = { item: s.item, option: option || '', verdict, notes: verdict === 'redo' ? d.notes.trim() : '', images: verdict === 'redo' ? d.pics : [] }
+    let r
+    try {
+      r = await fetch('/__review/submit', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ items: [it], context: context() }) })
+    } catch {}
+    if (!r?.ok) { alert('No se pudo enviar. Intenta otra vez.'); return false }
+    history.push({ ...it, version, images: it.images.map(() => '') })
+    drafts[s.item] = { notes: '', pics: [], open: false, pos: draft(s.item).pos }
+    save()
+    render(s)
+    return true
+  }
+
+  // Which tab was open, so a reload lands back on it.
+  const remember = () => { try { sessionStorage.setItem(KEY + ':tab', onScreen().item) } catch {} }
+  document.addEventListener('click', () => setTimeout(remember, 0), true)
+
+  let loaded = null
+  let barLoaded = null
+  const poll = async () => {
+    try {
+      const s = await (await fetch('/__review/state', { cache: 'no-store' })).json()
+      if (loaded === null) {
+        loaded = s.mtime
+        barLoaded = s.bar
+        history = s.history
+        answers = s.answers ?? []
+        version = s.version
+        lane = s.lane ?? ''
+        branch = s.branch ?? ''
+        showLane()
+        let back = null
+        try { back = sessionStorage.getItem(KEY + ':tab') } catch {}
+        // Back on the ticket that was open before the reload: click the tab that shows its pane.
+        const target = sections.find((x) => x.item === back)
+        if (target && target.el.offsetParent === null) {
+          const id = target.el.id
+          const tab = [...document.querySelectorAll('[data-t], [data-tab], [role=tab]')].find((t) =>
+            id && (id.endsWith(t.dataset.t ?? '#') || t.dataset.tab === id || t.getAttribute('aria-controls') === id))
+          tab?.click()
+        }
+        renderAll()
+      } else if (JSON.stringify(s.answers ?? []) !== JSON.stringify(answers) && s.mtime === loaded) {
+        // A new answer with no new version (an opinion asked before approving): show it in place, no reload.
+        answers = s.answers ?? []
+        renderAll()
+      } else if ((s.mtime !== loaded || (s.bar && s.bar !== barLoaded)) && !editorOpen() && !modal) {
+        // ⚠️ Never while a picture is being marked or a pop-up is open: a reload would throw that work away.
+        remember()
+        location.reload()
+        return
+      }
+    } catch {}
+    setTimeout(poll, 2000)
+  }
+
+  // ── «Instrucciones» (the PM, 2026-11-23: «add the instructions for the mockup to a sticky button on top that when you
+  // click it a popup with the instructions follows you as you scroll the screen, this pop up is draggable and can close
+  // it and reopen it at any time»). A button fixed at the top right; it opens a window fixed on the screen (it stays as the
+  // page scrolls), dragged by its title, closed with ✕ or the button again. Open/closed and where it was dragged survive
+  // a new version. What it shows: the element the mockup marks `data-review-instructions` (the one on screen, when each
+  // ticket has its own), else the «How to test» / «Cómo probar» section — its heading and everything up to the next heading.
+  ;(() => {
+    const IK = KEY + ':instr'
+    const st = (() => { try { return JSON.parse(sessionStorage.getItem(IK) || '{}') } catch { return {} } })()
+    const keep = () => { try { sessionStorage.setItem(IK, JSON.stringify(st)) } catch {} }
+    const source = () => {
+      const marked = [...document.querySelectorAll('[data-review-instructions]')]
+      const shown = marked.find((m) => m.offsetParent !== null) ?? marked[0]
+      if (shown) return shown.innerHTML
+      const h = [...document.querySelectorAll('h2,h3,h4')].find((x) => /how to test|cómo probar/i.test(x.textContent || ''))
+      if (!h) return ''
+      let html = '', n = h.nextElementSibling
+      while (n && !/^H[1-4]$/.test(n.tagName)) { html += n.outerHTML; n = n.nextElementSibling }
+      return html
+    }
+    if (!source()) return
+    const icss = document.createElement('style')
+    icss.textContent = `
+    .rv-ibtn{position:fixed;top:10px;right:14px;z-index:2147483001;display:inline-flex;align-items:center;gap:6px;border:0;border-radius:999px;
+      background:#db5b23;color:#fff;font:600 13px/1 system-ui,-apple-system,'Segoe UI',sans-serif;padding:9px 14px;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer}
+    .rv-ibtn.on{background:#1d211c}
+    .rv-iwin{position:fixed;z-index:2147483002;width:min(440px,calc(100vw - 24px));max-height:min(72vh,680px);display:flex;flex-direction:column;
+      background:#fff;color:#1d211c;border:1px solid #d9dde3;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.28);font:13px/1.55 system-ui,-apple-system,'Segoe UI',sans-serif}
+    .rv-iwin .h{display:flex;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid #e3e6ea;cursor:move;user-select:none;touch-action:none;background:#f7f8fa;border-radius:12px 12px 0 0}
+    .rv-iwin .h b{flex:1;font-size:13.5px}
+    .rv-iwin .h small{color:#76796e;font-size:11px}
+    .rv-iwin .h button{border:0;background:none;font-size:18px;line-height:1;cursor:pointer;color:#76796e;padding:2px 4px}
+    .rv-iwin .b{overflow:auto;min-height:0;flex:1;padding:10px 16px 14px}
+    .rv-iwin.shift,.rv-iwin.shift *{cursor:ew-resize!important}
+    .rv-iwin .b ol,.rv-iwin .b ul{padding-left:20px;margin:6px 0} .rv-iwin .b li{margin:5px 0}
+    .rv-iwin .b p{margin:6px 0} .rv-iwin .b h4,.rv-iwin .b h3{margin:10px 0 4px;font-size:13.5px}`
+    document.head.appendChild(icss)
+    const btn = document.createElement('button')
+    btn.type = 'button'; btn.className = 'rv-ibtn'
+    btn.innerHTML = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M11 11h1v6M10 17h4"/><circle cx="12" cy="7.5" r=".9" fill="currentColor" stroke="none"/></svg>Instrucciones'
+    document.body.appendChild(btn)
+    let win = null
+    const place = () => {
+      if (st.w) { win.style.width = st.w + 'px'; win.style.maxHeight = 'none'; win.style.height = st.h + 'px' }
+      const w = win.offsetWidth, h = win.offsetHeight
+      const x = Math.min(Math.max(8, st.x ?? innerWidth - w - 14), innerWidth - w - 8)
+      const y = Math.min(Math.max(8, st.y ?? 54), Math.max(8, innerHeight - h - 8))
+      win.style.left = x + 'px'; win.style.top = y + 'px'
+    }
+    const close = () => { win?.remove(); win = null; st.open = false; keep(); btn.classList.remove('on') }
+    const open = () => {
+      if (win) return
+      win = document.createElement('div')
+      win.className = 'rv-iwin'
+      win.innerHTML = '<div class="h"><b>Instrucciones</b><small>arrástrala por aquí</small><button type="button" aria-label="Cerrar">×</button></div><div class="b"></div>'
+      win.querySelector('.b').innerHTML = source()
+      win.querySelector('.h button').onclick = close
+      document.body.appendChild(win)
+      place()
+      const head = win.querySelector('.h')
+      let d = null
+      head.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('button') || e.shiftKey) return
+        d = { x: e.clientX - win.offsetLeft, y: e.clientY - win.offsetTop }
+        head.setPointerCapture(e.pointerId)
+      })
+      head.addEventListener('pointermove', (e) => {
+        if (!d) return
+        st.x = e.clientX - d.x; st.y = e.clientY - d.y; place()
+      })
+      head.addEventListener('pointerup', () => { if (d) { d = null; keep() } })
+      // Shift + left button held anywhere inside it resizes it (the PM, 2026-11-23: «if i drag the mouse to the left it
+      // gets bigger and if I drag the right it gets smaller it only happens while im hovering the pointer inside»). The
+      // right edge stays put, so it grows to the left, under the pointer; both sides grow by the same amount.
+      let r = null
+      win.addEventListener('pointerdown', (e) => {
+        if (!e.shiftKey || e.button !== 0) return
+        e.preventDefault()
+        r = { x: e.clientX, w: win.offsetWidth, h: win.offsetHeight, right: win.offsetLeft + win.offsetWidth }
+        win.setPointerCapture(e.pointerId)
+      }, true)
+      win.addEventListener('pointermove', (e) => {
+        if (!r) return
+        const grow = r.x - e.clientX
+        st.w = Math.round(Math.min(innerWidth - 16, Math.max(300, r.w + grow)))
+        st.h = Math.round(Math.min(innerHeight - 16, Math.max(180, r.h + grow * (r.h / r.w))))
+        st.x = r.right - st.w
+        place()
+      })
+      win.addEventListener('pointerup', () => { if (r) { r = null; keep() } })
+      win.addEventListener('pointermove', (e) => win.classList.toggle('shift', e.shiftKey))
+      win.addEventListener('pointerleave', () => win.classList.remove('shift'))
+      st.open = true; keep(); btn.classList.add('on')
+    }
+    btn.onclick = () => (win ? close() : open())
+    addEventListener('resize', () => win && place())
+    // Another ticket on screen: the window follows it when each ticket marks its own steps.
+    document.addEventListener('click', () => setTimeout(() => { const b = win?.querySelector('.b'); const h = source(); if (b && b.innerHTML !== h) b.innerHTML = h }, 0))
+    if (st.open) open()
+  })()
+  renderAll()
+  poll()
+})()
+</script></body>
+</html>
