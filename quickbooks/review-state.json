@@ -1,5 +1,5 @@
 {
-  "version": 9,
+  "version": 10,
   "history": [
     {
       "item": "1 · Conectar QuickBooks Desktop",
@@ -72,6 +72,15 @@
       "at": "2026-12-09T17:00:00Z",
       "images": [],
       "notes": "v9: los avisos de la pantalla 1 resaltados (Allen, 9 dic); la barra ya no dice «enviado» antes de «Create»"
+    },
+    {
+      "item": "1 · Conectar QuickBooks Desktop",
+      "option": "",
+      "verdict": "opinion",
+      "version": 9,
+      "at": "2026-12-09T20:00:00Z",
+      "images": [],
+      "notes": "v10: en una Mac no se ofrece el conector; se sube a mano, o el administrador del Windows (servidor o máquina virtual) lo instala con los pasos que se le envían (Allen, 9 dic)"
     }
   ],
   "answers": [
@@ -158,6 +167,11 @@
     "9": [
       "Pantalla 1: «Cambia de conector», «Sin conector para tu versión» y «No contesta» abren con un aviso de color, ícono y la frase principal grande y en negrita; «Todo listo», en verde.",
       "La barra de abajo ya no dice «enviado» al abrir GitHub: dice que presiones «Create» allí, dentro de tu cuenta."
+    ],
+    "10": [
+      "Pantalla 1: en una Mac (o iPhone / iPad) no se ofrece el conector: aviso de que solo existe para Windows y «Súbelo a mano» (File › Import › From IIF) como lo recomendado. Si QuickBooks está en un Windows de la compañía (servidor o máquina virtual), lo instala su administrador: «Enviarle los pasos al administrador» le manda el enlace, el archivo de conexión y los pasos.",
+      "Estado nuevo «Abierto en una Mac»; en una Mac la página abre en él.",
+      "Pantalla 4 en una Mac: solo el archivo del período, como «Sin conector»."
     ]
   }
 }

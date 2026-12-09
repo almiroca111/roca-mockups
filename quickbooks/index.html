@@ -18,11 +18,11 @@
   .seg { display: inline-flex; border: 1px solid #d9dde3; border-radius: 7px; overflow: hidden; background: #fff; flex-wrap: wrap; max-width: 100%; }
   .seg button { border: 0; background: transparent; padding: 5px 11px; font: inherit; font-size: 12.5px; cursor: pointer; color: #555; }
   .seg button.on { background: #1d211c; color: #fff; }
-  .seglabel { color: #76796e; margin-right: 6px; }
+  .seglabel { color: #5f6258; margin-right: 6px; }
   .pane { display: none; padding: 18px; }
   .pane.on { display: block; }
   .stage { display: flex; justify-content: center; }
-  .cap { text-align: center; font-size: 11.5px; color: #76796e; margin: 6px 0 0; }
+  .cap { text-align: center; font-size: 11.5px; color: #5f6258; margin: 6px 0 0; }
   .notes { max-width: 980px; margin: 26px auto 120px; background: #fff; border: 1px solid #d9dde3; border-radius: 10px; padding: 18px 22px; font-size: 13.5px; line-height: 1.55; }
   .notes h3 { font-size: 14px; margin: 16px 0 6px; }
   .notes h3:first-child { margin-top: 0; }
@@ -31,10 +31,10 @@
   .new { outline: 2px dashed #db5b23; outline-offset: 3px; border-radius: 8px; }
 
   /* ── the app, inside a frame ── */
-  .frame { --background:#f7f8fa; --foreground:#1d211c; --card:#fff; --primary:#db5b23; --secondary:#edf0f4; --muted:#e9ecf1; --border:#d9dde3; --ink2:#76796e;
-    --success:#3f7d58; --success-bg:#e7ede3; --success-text:#41684c; --warning-bg:#f5ecd6; --warning-text:#8a6d1f; --info-bg:#e4edf3; --info-text:#35576f; --danger:#c0503f; --danger-bg:#f6e3df;
+  .frame { --background:#f7f8fa; --foreground:#1d211c; --card:#fff; --primary:#b4481a; --secondary:#edf0f4; --muted:#e9ecf1; --border:#d9dde3; --ink2:#606359;
+    --success:#3f7d58; --success-bg:#e7ede3; --success-text:#41684c; --warning-bg:#f5ecd6; --warning-text:#6f5716; --info-bg:#e4edf3; --info-text:#35576f; --danger:#c0503f; --danger-bg:#f6e3df;
     background: var(--background); color: var(--foreground); border: 1px solid #c9ccd2; border-radius: 10px; overflow: hidden; font-size: 13px; box-shadow: 0 6px 24px rgba(0,0,0,.08); }
-  .frame.dark { --background:#1a1c19; --foreground:#f1efe9; --card:#282b26; --secondary:#2c2f2a; --muted:#2c2f2a; --border:#3f433a; --ink2:#a7a99f;
+  .frame.dark { --primary:#db5b23; --background:#1a1c19; --foreground:#f1efe9; --card:#282b26; --secondary:#2c2f2a; --muted:#2c2f2a; --border:#3f433a; --ink2:#a7a99f;
     --success:#6fae86; --success-bg:#25302a; --success-text:#9cc7ab; --warning-bg:#332b18; --warning-text:#e6cf94; --info-bg:#1f2b34; --info-text:#a8c8de; --danger:#d2674f; --danger-bg:#3a2420; }
   .computer { width: 1440px; min-height: 860px; display: grid; grid-template-columns: 232px 1fr; }
   .phone { width: 390px; min-height: 844px; }
@@ -143,6 +143,11 @@
   .bar { height: 6px; background: var(--muted); border-radius: 99px; overflow: hidden; margin-top: 7px; }
   .bar i { display: block; height: 100%; background: var(--success); }
   .frame { position: relative; }
+  .miniwin { position: absolute; z-index: 41; left: 50%; top: 120px; transform: translateX(-50%); width: 460px; max-width: calc(100% - 24px); background: var(--card); color: var(--foreground); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 18px 50px rgba(0,0,0,.3); }
+  .miniwin.phone { top: auto; bottom: 0; left: 0; right: 0; transform: none; width: auto; max-width: none; border-radius: 16px 16px 0 0; }
+  .minput { display: block; width: 100%; box-sizing: border-box; margin-top: 4px; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; background: var(--card); color: var(--foreground); font: inherit; font-size: 13px; resize: vertical; }
+  .minput::placeholder { color: var(--ink2); }
+  .merr { color: var(--danger); } .frame.dark .merr { color: #ff9488; } .frame.dark .miniwin .btn.pri { background: #c4501d; }
   .veil { position: absolute; inset: 0; background: rgba(0,0,0,.38); z-index: 30; }
   .win { position: absolute; z-index: 31; left: 50%; top: 70px; transform: translateX(-50%); width: 820px; max-height: calc(100% - 100px); display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 18px 50px rgba(0,0,0,.3); }
   .drawer { position: absolute; z-index: 31; left: 0; right: 0; bottom: 0; top: 60px; display: flex; flex-direction: column; background: var(--card); border-radius: 16px 16px 0 0; box-shadow: 0 -10px 30px rgba(0,0,0,.25); }
@@ -338,13 +343,21 @@ html:not(.rv-dark) .rv-m textarea::placeholder,html:not(.rv-dark) .rv-name-in::p
   <ol>
     <li><b>Allen, 9 dic:</b> en la pantalla 1, «Cambia de conector», «Sin conector para tu versión» y «No contesta» abren con un aviso de color, con su ícono y la frase principal en letra grande y negrita; «Todo listo» tiene el suyo, en verde. Y la barra de abajo ya no dice «enviado» al abrir GitHub: dice que presiones «Create» allí. (Más tarde ese mismo día la barra pasó a enviar directo, sin GitHub.)</li>
   </ol>
+  <h3>12 · Lo que cambió en la versión 10</h3>
+  <ol>
+    <li><b>Allen, 9 dic:</b> la página sabe si la abriste en una Mac (o un iPhone o iPad). Si es así, la pantalla 1 no ofrece el conector, ni el archivo de conexión, ni los pasos: dice en un aviso que el conector de QuickBooks solo existe para Windows, recomienda subir cada período a mano (en QuickBooks para Mac: File › Import › From IIF) y, si tu QuickBooks está en un Windows de la compañía (un servidor o una máquina virtual), dice que quien lo administra tiene que instalar el conector. «Enviarle los pasos al administrador» le manda por correo el enlace del conector, el archivo de conexión y los pasos; nada se descarga en la Mac.</li>
+    <li>Estado nuevo en la pantalla 1: <b>«Abierto en una Mac»</b>. Si estás en una Mac, la página abre en él, y lo dice debajo de la pantalla; las otras opciones muestran lo que ve alguien en Windows.</li>
+    <li>En una Mac, la pantalla 4 trae solo el archivo del período, como «Sin conector».</li>
+  </ol>
   <div class="fb" data-fb="Preguntas generales"><h4>Tu respuesta, o lo que falte</h4><textarea placeholder="…"></textarea><button class="fbsend">Enviar respuestas</button><input class="fbname" placeholder="Tu nombre (opcional)" maxlength="80"><p class="fbnote">Llega al momento; no necesitas cuenta.</p></div>
 </div>
 
 
 <script>
+// v10 (Allen, 9 dic): una Mac (o iPhone / iPad) no recibe el conector, que solo existe para Windows.
+const ON_MAC = (() => { const pl = (navigator.userAgentData && navigator.userAgentData.platform) || ''; return /mac|ios/i.test(pl) || /Macintosh|Mac OS X|iPhone|iPad/.test(navigator.userAgent) })()
 const S = { screen: sessionStorage.getItem('qbd.s') || 'conectar', dev: sessionStorage.getItem('qbd.d') || (innerWidth < 700 ? 'phone' : 'computer'), theme: sessionStorage.getItem('qbd.t') || 'light',
-  conn: 'off', porObra: false, sendState: 'queued', chip: 'all', accepted: false, peopleTab: 'people', downloaded: false, win: true,
+  conn: ON_MAC ? 'mac' : 'off', porObra: false, sendState: 'queued', chip: 'all', accepted: false, peopleTab: 'people', downloaded: false, win: true,
   map: { 'Trabajadas en una obra':'Hourly - Jobs', 'Trabajadas sin obra (oficina)':'Hourly - Office', 'Tiempo extra en una obra':'Overtime (x1.5) hourly-Jobs', 'Tiempo extra sin obra':'Overtime (x1.5) Hourly-Office', 'Doble tiempo':'Double-time hourly', 'Feriado pagado':'Holiday', 'Vacaciones':'Hourly Vacation', 'Enfermedad':'Hourly Sick', 'Cumpleaños':'', 'Licencia':'Hourly - Licencia', 'Paternidad':'Paternity', 'Desastre natural':'' },
   money: { 'Gasolina':'Gasto de Gasolina', 'Millaje / uso del vehículo':'Vehicle', 'Bonos':'', 'Recibos pagados con su dinero':'' },
   links: {},
@@ -393,6 +406,7 @@ const DET = {
 }
 const det = () => DET[S.conn] || null
 const noConnector = () => S.conn === 'none'
+const onMac = () => S.conn === 'mac'
 const answered = () => ['ok','change','none'].includes(S.conn)
 const reported = () => det()?.label || ''
 const fileKind = () => ({ name:'el archivo para QuickBooks (IIF)', how:'En QuickBooks: <span class="path">File › Utilities › Import › IIF Files</span>, y escoge el archivo.' })
@@ -491,8 +505,8 @@ function companyPage(dev) {
   b += panel('Programa de contabilidad', `
      <p class="muted small" style="margin:0 0 10px">Lo aprobado de cada período de nómina cerrado pasa solo a tu programa de contabilidad. Lo conectan y lo configuran el dueño o Contabilidad.</p>
      <div class="row" style="border:1px solid var(--border);border-radius:9px;padding:10px 12px;flex-wrap:wrap">
-       <div><b>QuickBooks Desktop</b><div class="muted small">${noConnector() ? `${reported()}: sin conector, se sube a mano al cerrar cada período.` : S.conn==='noanswer' ? 'El Web Connector no se ha conectado.' : connected ? `${reported()} · última conexión hoy, 8:14 a. m.` : 'Para QuickBooks instalado en una computadora con Windows.'}</div></div>
-       <div class="tabsrow">${noConnector() ? `<span class="pill grey">A mano</span>` : S.conn==='noanswer' ? `<span class="pill warn">${I.warn}No contesta</span>` : S.conn==='change' ? `<span class="pill warn">${I.refresh}Cambia de conector</span>` : connected ? `<span class="pill ok">${I.check}Conectado</span>` : `<span class="pill grey">Sin conectar</span>`}<button class="btn ${connected||noConnector()?'':'pri'}" id="openWin">${connected||noConnector() ? 'Configurar' : 'Conectar'}</button></div>
+       <div><b>QuickBooks Desktop</b><div class="muted small">${onMac() ? 'Sin conectar: el conector solo existe para Windows. Desde esta Mac se sube a mano al cerrar cada período.' : noConnector() ? `${reported()}: sin conector, se sube a mano al cerrar cada período.` : S.conn==='noanswer' ? 'El Web Connector no se ha conectado.' : connected ? `${reported()} · última conexión hoy, 8:14 a. m.` : 'Para QuickBooks instalado en una computadora con Windows.'}</div></div>
+       <div class="tabsrow">${noConnector() || onMac() ? `<span class="pill grey">A mano</span>` : S.conn==='noanswer' ? `<span class="pill warn">${I.warn}No contesta</span>` : S.conn==='change' ? `<span class="pill warn">${I.refresh}Cambia de conector</span>` : connected ? `<span class="pill ok">${I.check}Conectado</span>` : `<span class="pill grey">Sin conectar</span>`}<button class="btn ${connected||noConnector()?'':'pri'}" id="openWin">${connected||noConnector() ? 'Configurar' : 'Conectar'}</button></div>
      </div>
      <p class="muted small" style="margin:8px 0 0">Más programas se añadirán aquí.</p>`, 'new')
   b += panel('Logo', `<div class="muted small">logo-pedcon.png</div>`)
@@ -509,8 +523,37 @@ function qbWindow(dev, tab, body) {
   return shell(dev, 'empresa', `<div class="wrap">${companyPage(dev)}</div>`) + win
 }
 
+function macBlock() {
+  return `<div class="card new">${callout('bad', 'plugoff', 'Estás en una Mac. El conector de QuickBooks solo existe para Windows.', 'Desde esta computadora BildKor no le puede enviar nada a QuickBooks. Lo que se recomienda:')}
+    <div class="calcgrid" style="grid-template-columns:1fr">
+      <div class="calcopt on" style="cursor:default"><span><b>Súbelo a mano</b> <span class="pill ok" style="margin-left:4px">Recomendado</span><span class="muted small" style="display:block">Al cerrar cada período, en <b>Contabilidad › Nómina</b>, descargas el archivo del período (IIF) con lo aprobado, y Contabilidad lo importa. En QuickBooks para Mac: <span class="path">File › Import › From IIF</span>, y escoge el archivo.</span>
+        <span class="tabsrow" style="margin-top:8px;display:flex">${manualBtn()}</span></span></div>
+    </div>
+    <div class="note info" style="margin-top:10px">${I.info}<div>¿Tu QuickBooks está en un Windows de tu compañía (un servidor o una máquina virtual)? Quien administra esa computadora tiene que instalar el conector.
+      ${S.adminSent ? `<div class="small" style="margin-top:6px"><b>${I.check} Le enviamos los pasos y el archivo de conexión a ${esc2(S.adminSent)}.</b></div>` : ''}
+      <div class="tabsrow" style="margin-top:8px"><button class="btn" id="adminBtn">${I.send}${S.adminSent ? 'Enviárselos otra vez' : 'Enviarle los pasos al administrador'}</button></div></div></div></div>`
+}
+const esc2 = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' })[c])
+// «Enviarle los pasos al administrador» (Allen, 9 dic): una ventanita sobre la de QuickBooks. En la Mac no se descarga nada.
+function adminWin(dev) {
+  if (!S.adminOpen) return ''
+  const bad = S.adminTried && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(S.adminEmail || '')
+  return `<div class="veil" style="z-index:40"></div><div class="miniwin ${dev}" role="dialog" aria-label="Enviarle los pasos al administrador">
+    <div class="row" style="padding:14px 16px 0"><h3 style="margin:0;font-size:15px">Enviarle los pasos al administrador</h3><button class="btn ghost" id="adminClose" title="Cerrar">✕</button></div>
+    <div style="padding:10px 16px">
+      <p class="muted small" style="margin:0 0 10px">Le mandamos un correo con el enlace del Web Connector de Intuit, el archivo de conexión de BildKor y los pasos para instalarlo en ese Windows. Cuando se conecte por primera vez, BildKor lee qué versión de QuickBooks tienen y te dice si hace falta otro conector. En esta Mac no se descarga nada.</p>
+      <label class="small" for="adminEmail"><b>Correo del administrador</b></label>
+      <input id="adminEmail" class="minput" type="email" autocomplete="off" placeholder="nombre@compania.com" value="${esc2(S.adminEmail || '')}">
+      ${bad ? '<div class="small merr" style="margin-top:4px">Escribe un correo, como nombre@compania.com.</div>' : ''}
+      <label class="small" for="adminNote" style="display:block;margin-top:10px"><b>Nota</b> <span class="muted">(opcional)</span></label>
+      <textarea id="adminNote" class="minput" rows="3" placeholder="Por ejemplo: es para la computadora de contabilidad.">${esc2(S.adminNote || '')}</textarea>
+    </div>
+    <div class="wfoot" style="gap:8px"><button class="btn" id="adminClose2">Cancelar</button><button class="btn pri" id="adminSend">${I.send}Enviar</button></div></div>`
+}
+
 function screenConectar(dev) {
   let b = calcBlock()
+  if (onMac()) return qbWindow(dev, 'con', b + macBlock()) + adminWin(dev)
   if (S.conn === 'off' || S.conn === 'noanswer') {
     if (S.conn === 'noanswer') b += detectBlock()
     b += `<div class="card new"><h3>${I.link}Conectar QuickBooks Desktop</h3>
@@ -643,6 +686,7 @@ function verAsiento() {
 }
 
 function screenCerrar(dev) {
+  const ss = onMac() ? 'noconn' : S.sendState
   let b = `<div class="periodhead"><div><h2 class="t">${I.calc}Contabilidad</h2><p class="intro" style="margin:2px 0 0">Captura, aprobación y cierre del costo de cada período.</p></div>
     <div class="tabsrow"><div class="fakeselect"><span>15–28 nov 2026 <span class="pill grey" style="margin-left:6px">Cerrado</span></span><span class="muted">▾</span></div><button class="btn">+ Nuevo período</button></div></div>
     <div class="ttabs"><span class="on">Datos del período</span><span>Costo del período</span></div>
@@ -650,24 +694,24 @@ function screenCerrar(dev) {
     <div class="tabsrow" style="margin-bottom:12px"><span class="lock">${I.lock}Período cerrado — valores congelados</span></div>
     <div class="note info new">${I.info}<div>Solo se envían <b>horas aprobadas</b>: el período no se cierra mientras una línea esté en Borrador, Pendiente o En corrección, y la nómina cuenta solo los ponches aprobados.</div></div>`
   let qb = ''
-  if (S.sendState === 'queued') qb = `<div class="card new"><div class="qbline"><div><h3><span class="pill warn">${I.clock}En cola</span>QuickBooks Desktop</h3>
+  if (ss === 'queued') qb = `<div class="card new"><div class="qbline"><div><h3><span class="pill warn">${I.clock}En cola</span>QuickBooks Desktop</h3>
       <div class="muted small">Recursos Humanos lo cerró hoy a las 9:02 a. m. Sale en la próxima conexión de la computadora de contabilidad (la última fue a las 8:14 a. m.; se conecta cada 120 minutos).</div>
       <div class="muted small">${S.calc==='fuera'?'Va: un asiento de nómina de <b>$61,482.10</b> (sueldo bruto, en 4 cuentas), y otro de <b>$1,315.40</b> con los pagos aparte (recibos, gasolina, millaje). Los dos con fecha del 28 nov.':'Va: <b>44</b> personas · <b>3,452:40</b> horas en 11 partidas. Esperan: <b>2</b> personas sin enlazar (33:32 h).'}</div></div>
       <div class="tabsrow"><button class="btn" id="verbtn">${S.ver&&S.calc==='fuera'?'Ocultar lo que va':'Ver lo que va'}</button></div></div>${verAsiento()}</div>`
-  if (S.sendState === 'sent') qb = `<div class="card new"><div class="qbline"><div><h3><span class="pill ok">${I.check}Enviado a QuickBooks</span>hoy, 10:15 a. m.</h3>
+  if (ss === 'sent') qb = `<div class="card new"><div class="qbline"><div><h3><span class="pill ok">${I.check}Enviado a QuickBooks</span>hoy, 10:15 a. m.</h3>
       <div class="muted small">${S.calc==='fuera'?'Asiento de nómina <b>NOM-2026-11-28</b> y asiento de pagos aparte <b>REE-2026-11-28</b>, con fecha del 28 nov. Contabilidad recibió un aviso.':'<b>44</b> personas · <b>3,452:40</b> horas en 11 partidas, y 3 pagos que no son horas. Contabilidad recibió un aviso.'}</div>
       <div class="bar"><i style="width:100%"></i></div></div><div class="tabsrow"><button class="btn" id="verbtn">${S.ver&&S.calc==='fuera'?'Ocultar lo que se envió':'Ver lo que se envió'}</button></div></div>
       ${S.calc==='fuera'?`<div class="new" style="margin-top:12px;border-top:1px solid var(--border);padding-top:10px"><b>Cuadre</b>
         <div class="qbline small" style="margin-top:6px"><span>Enviado a «Nómina por pagar»</span><b class="tabular">$61,482.10</b><span>Enviado a «Reembolsos por pagar»</span><b class="tabular">$1,315.40</b></div>
         <p class="muted small" style="margin:8px 0 0">Cuando el contable pague la nómina contra «Nómina por pagar», esa cuenta debe quedar en cero para este período. Si no queda en cero, la diferencia es lo que no cuadra entre BildKor y su nómina.</p></div>`:''}${verAsiento()}</div>`
-  if (S.sendState === 'problem' && S.calc === 'fuera') qb = `<div class="card new"><div class="qbline"><div><h3><span class="pill bad">${I.warn}Con problema</span>QuickBooks Desktop · hoy, 10:15 a. m.</h3>
+  if (ss === 'problem' && S.calc === 'fuera') qb = `<div class="card new"><div class="qbline"><div><h3><span class="pill bad">${I.warn}Con problema</span>QuickBooks Desktop · hoy, 10:15 a. m.</h3>
       <div class="muted small">No entró ninguno de los dos asientos: el período (15–28 nov) cae antes de la <b>fecha de cierre de libros</b> de QuickBooks (30 nov 2026). Para que entren, el contable mueve esa fecha en QuickBooks (Company › Set Closing Date) y se reenvía.</div></div>
       <div class="tabsrow"><button class="btn pri">${I.send}Reenviar</button></div></div></div>`
-  if (S.sendState === 'reopened' && S.calc === 'fuera') qb = `<div class="card new"><div class="qbline"><div><h3><span class="pill warn">${I.clock}En cola · corrección</span>QuickBooks Desktop</h3>
+  if (ss === 'reopened' && S.calc === 'fuera') qb = `<div class="card new"><div class="qbline"><div><h3><span class="pill warn">${I.clock}En cola · corrección</span>QuickBooks Desktop</h3>
       <div class="muted small">Recursos Humanos reabrió el período (ya enviado el 28 nov) y lo volvió a cerrar. BildKor nunca cambia el asiento viejo: manda uno que lo <b>reversa</b> y uno nuevo.</div>
       <div class="qbline small" style="margin-top:8px"><span>Reversa de NOM-2026-11-28</span><b class="tabular">−$61,482.10</b><span>Nuevo NOM-2026-11-28-2</span><b class="tabular">$61,630.10</b></div>
       <div class="muted small" style="margin-top:6px">La diferencia, <b>$148.00</b>, es un ponche corregido de Ramón Torres Colón. Los pagos aparte no cambiaron: no se reenvían.</div></div></div></div>`
-  else if (S.sendState === 'problem') qb = `<div class="card new"><div class="qbline"><div><h3><span class="pill bad">${I.warn}2 líneas no entraron</span>QuickBooks Desktop · hoy, 10:15 a. m.</h3>
+  else if (ss === 'problem') qb = `<div class="card new"><div class="qbline"><div><h3><span class="pill bad">${I.warn}2 líneas no entraron</span>QuickBooks Desktop · hoy, 10:15 a. m.</h3>
       <div class="muted small">Entraron <b>42</b> personas · <b>3,371:05</b> horas. Lo demás espera aquí hasta que se arregle; no se envía dos veces lo que ya entró.</div></div>
       <div class="tabsrow"><button class="btn pri">${I.send}Reenviar lo que faltó</button></div></div>
       <div style="margin-top:10px;border-top:1px solid var(--border)">
@@ -676,10 +720,10 @@ function screenCerrar(dev) {
       </div></div>`
   const fk = fileKind()
   const what = S.calc==='fuera' ? 'los mismos asientos de «Ver lo que va»' : 'las mismas hojas de tiempo'
-  if (S.sendState === 'noconn') {
+  if (ss === 'noconn') {
     qb = `<div class="card new"><div class="qbline"><div><h3><span class="pill grey">A mano</span>Subirlo a QuickBooks</h3>
-      <div class="muted small">${noConnector() ? `No hay un conector para ${reported()}.` : 'Esta compañía no tiene QuickBooks conectado.'} Descarga ${fk.name} de este período: lleva ${what}, con fecha del 28 nov y la referencia del período.</div>
-      <div class="muted small" style="margin-top:4px">${fk.how}</div></div>
+      <div class="muted small">${onMac() ? 'Abriste BildKor en una Mac, y el conector de QuickBooks solo existe para Windows.' : noConnector() ? `No hay un conector para ${reported()}.` : 'Esta compañía no tiene QuickBooks conectado.'} Descarga ${fk.name} de este período: lleva ${what}, con fecha del 28 nov y la referencia del período.</div>
+      <div class="muted small" style="margin-top:4px">${onMac() ? 'En QuickBooks para Mac: <span class="path">File › Import › From IIF</span>, y escoge el archivo.' : fk.how}</div></div>
       <div class="tabsrow"><button class="btn pri">${I.dl}Descargar ${fk.name}</button><button class="btn">${I.dl}CSV para QuickBooks Online</button><button class="btn" id="verbtn">${S.ver&&S.calc==='fuera'?'Ocultar lo que va':'Ver lo que va'}</button></div></div>${verAsiento()}</div>`
   } else {
     qb += `<div class="card new"><div class="qbline"><div><h3>¿Prefieres subirlo a mano?</h3>
@@ -697,7 +741,7 @@ function screenCerrar(dev) {
 
 const SCREENS = { conectar: screenConectar, partidas: screenPartidas, enlazar: screenEnlazar, cerrar: screenCerrar }
 const STATES = {
-  conectar: [['conn','off','Sin conectar'],['conn','ok','Todo listo'],['conn','change','Cambia de conector'],['conn','none','Sin conector para tu versión'],['conn','noanswer','No contesta']],
+  conectar: [['conn','off','Sin conectar'],['conn','ok','Todo listo'],['conn','change','Cambia de conector'],['conn','none','Sin conector para tu versión'],['conn','noanswer','No contesta'],['conn','mac','Abierto en una Mac']],
   enlazar: [['peopleTab','people','Personas'],['peopleTab','jobs','Obras (si «por obra»)']],
   cerrar: [['sendState','queued','En cola'],['sendState','sent','Enviado'],['sendState','problem','Con problema'],['sendState','reopened','Reabierto'],['sendState','noconn','Sin conector']],
 }
@@ -708,7 +752,8 @@ function render() {
   document.querySelectorAll('.pane').forEach(p => p.classList.toggle('on', p.id === 'p-' + S.screen))
   document.querySelectorAll('#dev button').forEach(b => b.classList.toggle('on', b.dataset.v === S.dev))
   document.querySelectorAll('#theme button').forEach(b => b.classList.toggle('on', b.dataset.v === S.theme))
-  const st = STATES[S.screen]
+  const macOnly = S.screen === 'cerrar' && onMac()
+  const st = macOnly ? [['sendState', S.sendState, 'Sin conector (Mac)']] : STATES[S.screen]
   document.getElementById('stateWrap').innerHTML = `<span class="seglabel">Nómina</span><span class="seg"><button data-calc="fuera" class="${S.calc==='fuera'?'on':''}">La calcula el contable</button><button data-calc="qb" class="${S.calc==='qb'?'on':''}">La calcula QuickBooks</button></span>` + (st ? `<span class="seglabel">Estado</span><span class="seg">${st.map(([k,v,l]) => `<button data-st="${k}" data-v="${v}" class="${S[k]===v?'on':''}">${l}</button>`).join('')}</span>` : '')
   const host = document.getElementById('st-' + S.screen)
   const frame = document.createElement('div')
@@ -723,15 +768,21 @@ function render() {
     frame.style.zoom = z
     cap.textContent = z < 1 ? `Computadora 1440 px, mostrada al ${Math.round(z*100)} % para que quepa en tu ventana.` : 'Computadora 1440 px, a tamaño real.'
   } else cap.textContent = 'Teléfono 390 px, a tamaño real.'
+  if (onMac() && (S.screen === 'conectar' || S.screen === 'cerrar')) cap.textContent += ON_MAC
+    ? ' Detectamos que abriste esta página en una Mac: por eso abre en «Abierto en una Mac». Las otras opciones de Estado de la pantalla 1 muestran lo que ve alguien en Windows.'
+    : ' Estado «Abierto en una Mac» (pantalla 1): lo que ve alguien que abre BildKor en una Mac.'
   sessionStorage.setItem('qbd.s', S.screen); sessionStorage.setItem('qbd.d', S.dev); sessionStorage.setItem('qbd.t', S.theme); sessionStorage.setItem('qbd.c', S.calc); sessionStorage.setItem('qbd.v', S.qbv)
   const h = document.getElementById('top').offsetHeight
   document.getElementById('sub').style.top = h + 'px'
 }
 
 document.addEventListener('click', (e) => {
-  const t = e.target.closest('[data-calc],[data-s],[data-v],[data-st],[data-open],[data-pick],[data-chip],[data-accept],[data-qbsub],#verbtn,#dlbtn,#changedBtn,#poswitch,#acceptAll,#openWin,#closeWin,#closeWin2')
+  const t = e.target.closest('[data-calc],[data-s],[data-v],[data-st],[data-open],[data-pick],[data-chip],[data-accept],[data-qbsub],#verbtn,#dlbtn,#changedBtn,#poswitch,#acceptAll,#openWin,#closeWin,#closeWin2,#adminBtn,#adminClose,#adminClose2,#adminSend')
   if (!t) { document.querySelectorAll('.menu.open').forEach(m => m.classList.remove('open')); return }
-  if (t.id === 'verbtn') S.ver = !S.ver
+  if (t.id === 'adminBtn') { S.adminOpen = true; S.adminTried = false }
+  else if (t.id === 'adminClose' || t.id === 'adminClose2') S.adminOpen = false
+  else if (t.id === 'adminSend') { S.adminTried = true; if (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(S.adminEmail || '')) { S.adminSent = S.adminEmail.trim(); S.adminOpen = false } }
+  else if (t.id === 'verbtn') S.ver = !S.ver
   else if (t.dataset.calc) { S.calc = t.dataset.calc; if (S.calc==='fuera' && S.peopleTab==='jobs') S.peopleTab = 'people'; if (S.calc==='qb' && S.sendState==='reopened') S.sendState = 'queued' }
   else if (t.dataset.s) { S.screen = t.dataset.s; S.chip = 'all'; if (t.dataset.s !== 'cerrar') S.win = true; if (t.dataset.nc) S.sendState = 'noconn' }
   else if (t.dataset.st) { S[t.dataset.st] = t.dataset.v; if (t.dataset.st==='conn') S.changed = false; if (t.dataset.st==='peopleTab' && t.dataset.v==='jobs') S.porObra = true }
@@ -765,6 +816,7 @@ document.addEventListener('input', (e) => {
 })
 window.addEventListener('resize', render)
 render()
+document.addEventListener('input', (e) => { if (e.target.id === 'adminEmail') { S.adminEmail = e.target.value; if (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(S.adminEmail)) document.querySelector('.miniwin .merr')?.remove() } if (e.target.id === 'adminNote') S.adminNote = e.target.value })
 document.querySelectorAll('.fbname').forEach((i) => { i.value = window.__rvAuthor?.() || ''; i.addEventListener('change', () => window.__rvAuthor(i.value)) })
 
 document.addEventListener('click', async (e) => {
