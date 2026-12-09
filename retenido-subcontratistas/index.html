@@ -166,6 +166,40 @@
   .rv-box{position:fixed !important;left:12px;right:12px;bottom:12px;margin:0 auto !important}
   body{padding-bottom:96px}
 </style>
+<style id="rv-dark-css">
+/* «Tema › Oscuro» also darkens the review bar and its windows (Allen, 9 Dec 2026). Light stays as it was. */
+html.rv-dark .rv-box{background:rgba(31,35,32,.97);border-color:#3a3f39;color:#ecebe6;box-shadow:0 8px 28px rgba(0,0,0,.5)}
+html.rv-dark .rv-ver,html.rv-dark .rv-hint,html.rv-dark .fbnote{color:#b4b6ae}
+html.rv-dark .rv-st.ok{color:#6fd29e} html.rv-dark .rv-st.redo{color:#f5a06f} html.rv-dark .rv-st.no{color:#ff9488}
+html.rv-dark .rv-draft{color:#f5a06f}
+html.rv-dark .rv-rej{background:#262a26;color:#ff9488;box-shadow:inset 0 0 0 1.5px #ff9488}
+html.rv-dark .rv-op,html.rv-dark .rv-ghost{background:#262a26;color:#ecebe6;box-shadow:inset 0 0 0 1px #4a5048}
+html.rv-dark .rv-ok{background:#24784f;color:#fff} html.rv-dark .rv-no{background:#c4501d;color:#fff}
+html.rv-dark .rv-asked{background:#2b2420;border-color:#5a3d2c;color:#ecebe6}
+html.rv-dark .rv-asked b{color:#f5a06f} html.rv-dark .rv-asked .rv-q{border-color:#5a3d2c} html.rv-dark .rv-asked .rv-q div+div{border-color:#5a3d2c}
+html.rv-dark .rv-asked .rv-q i{color:#b4b6ae}
+html.rv-dark .rv-m{background:rgba(0,0,0,.6)}
+html.rv-dark .rv-m-pop{background:#1f2320;color:#ecebe6;box-shadow:0 20px 60px rgba(0,0,0,.6),0 0 0 1px #3a3f39}
+html.rv-dark .rv-m-h,html.rv-dark .rv-m-f{border-color:#3a3f39}
+html.rv-dark .rv-m-h .rv-x{background:#2f342d;color:#ecebe6}
+html.rv-dark .rv-m textarea,html.rv-dark .rv-name-in{background:#262a26;color:#ecebe6;border:1px solid #4a5048}
+html.rv-dark .rv-m textarea::placeholder,html.rv-dark .rv-name-in::placeholder,html.rv-dark .fb textarea::placeholder,html.rv-dark .fb .fbname::placeholder{color:#a3a59d}
+html.rv-dark .rv-pic img{border-color:#4a5048}
+html.rv-dark .rv-m-err{color:#ff9488}
+html.rv-dark .rv-ed .rv-ghost{background:#262a26;color:#ecebe6}
+html.rv-dark .rv-ed-text{background:#262a26}
+html.rv-dark .rv-pic button{background:#c4501d;color:#fff}
+html.rv-dark .rv-ed button.on{background:#c4501d;color:#fff}
+html.rv-dark .fb{background:#1f2320;border-color:#3a3f39;color:#ecebe6}
+html.rv-dark .fb textarea,html.rv-dark .fb .fbname{background:#262a26;color:#ecebe6;border-color:#4a5048}
+html.rv-dark .fb .fbsend{background:#c4501d}
+html.rv-dark .fbnote a{color:#f5a06f}
+html.rv-dark .rv-ibtn.on{background:#3a3f39}
+html.rv-dark .rv-iwin{background:#1f2320;color:#ecebe6;border-color:#3a3f39}
+html.rv-dark .rv-iwin .h{background:#262a26;border-color:#3a3f39}
+html.rv-dark .rv-iwin .h small,html.rv-dark .rv-iwin .h button{color:#b4b6ae}
+html.rv-dark .rv-iwin .b a{color:#f5a06f}
+</style>
 </head>
 <body>
 <style>
@@ -534,6 +568,7 @@ function render() {
   const host = document.getElementById('st-' + S.screen)
   const frame = document.createElement('div')
   frame.className = `frame ${S.dev} ${S.dev === 'computer' ? 'computer' : ''} ${S.theme === 'dark' ? 'dark' : ''}`
+  document.documentElement.classList.toggle('rv-dark', S.theme === 'dark')
   frame.innerHTML = SCREENS[S.screen](S.dev)
   host.innerHTML = ''
   host.appendChild(frame)
