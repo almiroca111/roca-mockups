@@ -110,6 +110,12 @@
       "item": "1 · Conectar QuickBooks Desktop",
       "q": "question, what if it is a mac computer?",
       "a": "QuickBooks for Mac has no connector: Intuit makes the Web Connector only for Windows. Screen 1 sends a Mac user to «súbelo a mano»: each closed period's file, imported in QuickBooks for Mac with File › Import › From IIF. Exception: a Mac running QuickBooks for Windows (inside Parallels, or on a remote Windows server like BCPOS's) — then the connector works, installed on that Windows side."
+    },
+    {
+      "round": 9,
+      "item": "1 · Conectar QuickBooks Desktop",
+      "q": "no veo el boton de pdir tu opinion antes de aprobar",
+      "a": "Tienes razón: al cambiar cómo llegan los comentarios ese botón se escondió por error. Ya vuelve en unos minutos, en la barra de abajo de cada pantalla; tu pregunta llega al momento y la contestamos aquí mismo en la página."
     }
   ],
   "changes": {
