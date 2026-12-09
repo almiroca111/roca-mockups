@@ -688,9 +688,9 @@ document.addEventListener('click', async (e) => {
   }
   // The old way, only offered after a failure.
   window.__rvGithub = ({ section, option, verdict, notes, images, context }) => {
-    const word = verdict === 'approve' ? 'Aprobado' : verdict === 'reject' ? 'Rechazado' : verdict === 'answers' ? 'Respuestas' : 'Cambios'
+    const word = verdict === 'approve' ? 'Aprobado' : verdict === 'reject' ? 'Rechazado' : verdict === 'answers' ? 'Respuestas' : verdict === 'opinion' ? 'Pregunta' : 'Cambios'
     const pics = (images || []).length
-    const body = (notes || (verdict === 'approve' ? 'Aprobado.' : 'Rechazado.')) +
+    const body = (notes || (verdict === 'approve' ? 'Aprobado.' : verdict === 'opinion' ? 'Pregunta.' : 'Rechazado.')) +
       (pics ? `\n\n(Tenía ${pics} imagen(es): pégalas aquí con ⌘V antes de enviar.)` : '') +
       `\n\n— ${section}${option ? ' · opción ' + option : ''}${context ? ' · ' + context : ''}`
     const title = `[${TAG}] ${word} · ${section}${option ? ' (opción ' + option + ')' : ''}`
@@ -852,7 +852,7 @@ document.addEventListener('click', async (e) => {
     // «Tu opinión antes de aprobar» (Allen, 2026-11-30: «a pre aprove button … that asks for your take on latest version
     // before aproval along with any recommendations you have to cover gaps»). Sends OPINION; the buttons stay — the answer
     // lands above the bar (answers.jsonl, shown without a reload) and he approves or comments after reading it.
-    box.querySelector('.rv-op').onclick = () => send(s, 'opinion', curOpt(s).key)
+    box.querySelector('.rv-op').onclick = () => window.__rvPublic ? askOpinion(s) : send(s, 'opinion', curOpt(s).key)
     box.querySelector('.rv-ok').onclick = () => send(s, 'approve', curOpt(s).key)
     box.querySelector('.rv-rej').onclick = () => confirmReject(s)
     box.querySelector('.rv-no').onclick = () => openComment(s)
@@ -930,6 +930,23 @@ document.addEventListener('click', async (e) => {
     root.querySelector('.rv-x').onclick = closeModal
     modal = { s, root, kind }
     return root
+  }
+  // Public pages: «Tu opinión antes de aprobar» asks what to look at (optional) and saves one 'opinion' row; the answer
+  // comes back above the bar through review-state.json, like the other answers.
+  function askOpinion(s) {
+    const o = curOpt(s)
+    const root = mountModal(s, 'reject', `Tu opinión antes de aprobar · ${s.label || 'este mockup'}`,
+      `<div class="rv-hint">Te doy mi opinión de esta versión y los huecos que vea, aquí arriba en la página. Si quieres, di qué te preocupa.</div>
+       <textarea class="rv-op-q" placeholder="Qué quieres que revise (opcional)…"></textarea>
+       <input class="rv-name-in" placeholder="Tu nombre (opcional)" maxlength="80">`,
+      `<button class="rv-ghost rv-m-no">Cancelar</button><button class="rv-no rv-m-yes">Pedir mi opinión</button>`)
+    root.querySelector('.rv-m-no').onclick = closeModal
+    root.querySelector('.rv-m-yes').onclick = async () => {
+      s.opq = root.querySelector('.rv-op-q').value.trim()
+      const ok = await send(s, 'opinion', o.key)
+      if (ok) closeModal()
+    }
+    setTimeout(() => root.querySelector('.rv-op-q').focus(), 0)
   }
   function confirmReject(s) {
     const o = curOpt(s)
@@ -1025,7 +1042,7 @@ document.addEventListener('click', async (e) => {
         : (o.key ? `⟳ Comentario sobre la opción ${o.key} enviado — esta página se recarga sola` : '⟳ Comentario enviado — esta página se recarga sola con los cambios'))
       : busy ? 'Enviando…'
       : bad ? 'No se pudo enviar — revisa la conexión y vuelve a intentarlo'
-      : sn ? `✓ Enviado${sn.verdict === 'approve' ? ' — aprobado' : sn.verdict === 'reject' ? ' — rechazado' : ' — tu comentario'}${sn.option ? ` (opción ${sn.option})` : ''}. Allen ya lo tiene.`
+      : sn ? (sn.verdict === 'opinion' ? '✓ Enviado — te contestamos aquí en la página' : `✓ Enviado${sn.verdict === 'approve' ? ' — aprobado' : sn.verdict === 'reject' ? ' — rechazado' : ' — tu comentario'}${sn.option ? ` (opción ${sn.option})` : ''}. Allen ya lo tiene.`)
       : pickFirst ? 'Para aprobar, escoge una opción arriba'
       : askedOpinion ? '… pediste mi opinión — te la escribo aquí arriba en un momento' : ''
     // The buttons never disappear on «Today» (Allen, 1 Dec 2026: «you keep building it without the approve reject
@@ -1033,7 +1050,6 @@ document.addEventListener('click', async (e) => {
     // option wait for one to be picked.
     box.querySelector('.rv-btns').hidden = approved || waiting
     if (window.__rvPublic) {
-      box.querySelector('.rv-op').hidden = true
       box.querySelectorAll('.rv-btns button').forEach((b) => { b.disabled = busy })
       let gl = box.querySelector('.rv-gh')
       if (bad) { if (!gl) { gl = document.createElement('a'); gl.className = 'rv-gh'; gl.target = '_blank'; gl.rel = 'noopener'; gl.textContent = '¿No funciona? Envíalo por GitHub'; stEl.after(gl) } gl.href = window.__rvGithub(bad) }
@@ -1457,7 +1473,7 @@ document.addEventListener('click', async (e) => {
   // Returns whether it was sent. «reject» = rejected without a comment (after the «¿Seguro?» pop-up).
   async function send(s, verdict, option = '') {
     const d = draft(s.item)
-    const it = { item: s.item, option: option || '', verdict, notes: verdict === 'redo' ? d.notes.trim() : '', images: verdict === 'redo' ? d.pics : [] }
+    const it = { item: s.item, option: option || '', verdict, notes: verdict === 'redo' ? d.notes.trim() : verdict === 'opinion' ? (s.opq || '') : '', images: verdict === 'redo' ? d.pics : [] }
     let r
     if (window.__rvPublic) { sending[s.item] = true; delete failed[s.item]; render(s) }
     try {
@@ -1481,7 +1497,7 @@ document.addEventListener('click', async (e) => {
       delete failed[s.item]
       opened[s.item] = { verdict, option: it.option, version }
       try { localStorage.setItem(OPK, JSON.stringify(opened)) } catch {}
-      drafts[s.item] = { notes: '', pics: [], open: false, pos: draft(s.item).pos }
+      if (verdict === 'redo') drafts[s.item] = { notes: '', pics: [], open: false, pos: draft(s.item).pos }
       save()
       render(s)
       return true
