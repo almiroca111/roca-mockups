@@ -104,6 +104,12 @@
       "item": "Preguntas generales",
       "q": "¿El Web Connector trabaja con QuickBooks 2018?",
       "a": "Por lo que sabemos, sí: QuickBooks 2018 habla qbXML hasta la versión 13 y el Web Connector la sigue abriendo, aunque Intuit ya no le da soporte. Lo probamos en el servidor de BCPOS antes de construir."
+    },
+    {
+      "round": 9,
+      "item": "1 · Conectar QuickBooks Desktop",
+      "q": "question, what if it is a mac computer?",
+      "a": "QuickBooks for Mac has no connector: Intuit makes the Web Connector only for Windows. Screen 1 sends a Mac user to «súbelo a mano»: each closed period's file, imported in QuickBooks for Mac with File › Import › From IIF. Exception: a Mac running QuickBooks for Windows (inside Parallels, or on a remote Windows server like BCPOS's) — then the connector works, installed on that Windows side."
     }
   ],
   "changes": {
