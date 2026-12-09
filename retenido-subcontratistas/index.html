@@ -299,7 +299,7 @@
     <li><b>2</b>: cambia lo que se libera al cliente (por ejemplo 25 %): la lista de los subs se ajusta.</li>
     <li><b>3</b>: el «Estado» de arriba cambia entre «Lista para pagar», «Espera el pago del cliente», «Espera el relevo final» y «Más de lo que falta». Escribe otra cantidad, cambia a %, «Quitar la sugerencia», «Anotar un relevo».</li>
     <li><b>4</b>: el «Manera de la compañía» de arriba cambia lo que dice la terminación.</li>
-    <li>Abajo de cada pantalla está la barra: <b>«Aprobar»</b> o <b>«Rechazar con comentario»</b>. Se abre GitHub con todo escrito: presiona <b>«Create»</b>.</li>
+    <li>Abajo de cada pantalla está la barra: <b>«Aprobar»</b> o <b>«Rechazar con comentario»</b>. Los dos abren GitHub en otra pestaña con todo escrito. <b>No llega nada hasta que presionas «Create» allí, dentro de tu cuenta de GitHub.</b></li>
   </ol>
 
   <h3>6 · Lo que falta saber</h3>
@@ -582,6 +582,7 @@ document.addEventListener('click', (e) => {
   if (!text) { box.querySelector('textarea').focus(); return }
   const url = 'https://github.com/almiroca111/roca-mockups/issues/new?title=' + encodeURIComponent('[Retenido subs] ' + box.dataset.fb) + '&body=' + encodeURIComponent(text)
   window.open(url, '_blank', 'noopener')
+  const n = box.querySelector('.fbnote'); if (n) n.innerHTML = '<b>Se abrió GitHub en otra pestaña: presiona «Create» para enviarlo (tienes que estar dentro de tu cuenta de GitHub)</b>. Hasta entonces no llega nada.'
 })
 </script>
 <script>
@@ -590,6 +591,7 @@ document.addEventListener('click', (e) => {
   const REPO = 'almiroca111/roca-mockups', TAG = 'Retenido subs', HK = 'rv-public-history:' + location.pathname
   const hist = () => { try { return JSON.parse(localStorage.getItem(HK) || '[]') } catch { return [] } }
   const real = window.fetch.bind(window), pub = {}
+  window.__rvPublic = true
   window.fetch = async (url, opt) => {
     const u = String(url)
     if (u.endsWith('/__review/state')) {
@@ -599,7 +601,7 @@ document.addEventListener('click', (e) => {
         pub.at = Date.now()
       }
       const st = pub.s || { version: 1, answers: [] }
-      return new Response(JSON.stringify({ mtime: st.version, bar: '', version: st.version, history: [...(st.history || []), ...hist().filter(h => !(st.history || []).some(x => x.item === h.item && x.version === h.version && x.verdict === h.verdict))], answers: st.answers || [], lane: '', branch: '' }), { status: 200 })
+      return new Response(JSON.stringify({ mtime: st.version, bar: '', version: st.version, history: [...(st.history || [])], answers: st.answers || [], lane: '', branch: '' }), { status: 200 })
     }
     if (u.endsWith('/__review/submit')) {
       const f = JSON.parse(opt.body), it = f.items[0]
@@ -610,7 +612,6 @@ document.addEventListener('click', (e) => {
         `\n\n— ${it.item}${it.option ? ' · opción ' + it.option : ''} · ${f.context || ''}`
       const title = `[${TAG}] ${word} · ${it.item}${it.option ? ' (opción ' + it.option + ')' : ''}`
       window.open(`https://github.com/${REPO}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`, '_blank', 'noopener')
-      const h = hist(); h.push({ ...it, images: [], version: (pub.s && pub.s.version) || 1 }); localStorage.setItem(HK, JSON.stringify(h))
       return new Response('{"ok":true}', { status: 200 })
     }
     return real(url, opt)
@@ -717,6 +718,9 @@ document.addEventListener('click', (e) => {
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(drafts)) } catch { try { sessionStorage.setItem(KEY, JSON.stringify(drafts)) } catch {} } }
   const draft = (it) => (drafts[it] ??= { notes: '', pics: [], open: false })
   let history = []
+  const OPK = 'rv-opened:' + location.pathname
+  let opened = {}
+  try { opened = JSON.parse(sessionStorage.getItem(OPK) || '{}') } catch {}
   let answers = []
   let version = 1
 
@@ -908,11 +912,13 @@ document.addEventListener('click', (e) => {
     const pickFirst = o.multi && !o.key && !approved
     box.querySelector('.rv-ver').textContent = '· versión ' + version + (lane ? ' · ' + lane : '')
     const stEl = box.querySelector('.rv-st')
-    stEl.className = 'rv-st ' + (approved ? 'ok' : waiting ? (v.verdict === 'reject' ? 'no' : 'redo') : '')
+    const gh = !approved && !waiting && !!opened[s.item]
+    stEl.className = 'rv-st ' + (approved ? 'ok' : waiting ? (v.verdict === 'reject' ? 'no' : 'redo') : gh ? 'redo' : '')
     stEl.textContent = approved ? `✓ Aprobado${appr.option ? ` — la opción ${appr.option}` : ''} en la versión ${appr.version}`
       : waiting ? (v.verdict === 'reject'
         ? (o.key ? `✕ Opción ${o.key} rechazada — sale de la próxima versión` : '✕ Rechazado — te traigo otra propuesta')
         : (o.key ? `⟳ Comentario sobre la opción ${o.key} enviado — esta página se recarga sola` : '⟳ Comentario enviado — esta página se recarga sola con los cambios'))
+      : gh ? '↗ Se abrió GitHub en otra pestaña: presiona «Create» para enviarlo (tienes que estar dentro de tu cuenta de GitHub)'
       : pickFirst ? 'Para aprobar, escoge una opción arriba'
       : askedOpinion ? '… pediste mi opinión — te la escribo aquí arriba en un momento' : ''
     // The buttons never disappear on «Today» (Allen, 1 Dec 2026: «you keep building it without the approve reject
@@ -1344,6 +1350,15 @@ document.addEventListener('click', (e) => {
         body: JSON.stringify({ items: [it], context: context() }) })
     } catch {}
     if (!r?.ok) { alert('No se pudo enviar. Intenta otra vez.'); return false }
+    if (window.__rvPublic) {
+      // Nothing arrives until «Create» is pressed on GitHub: keep the text, never say «enviado».
+      opened[s.item] = verdict
+      try { sessionStorage.setItem(OPK, JSON.stringify(opened)) } catch {}
+      drafts[s.item] = { ...draft(s.item), open: false }
+      save()
+      render(s)
+      return true
+    }
     history.push({ ...it, version, images: it.images.map(() => '') })
     drafts[s.item] = { notes: '', pics: [], open: false, pos: draft(s.item).pos }
     save()

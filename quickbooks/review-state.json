@@ -1,5 +1,5 @@
 {
-  "version": 8,
+  "version": 9,
   "history": [
     {
       "item": "1 · Conectar QuickBooks Desktop",
@@ -63,6 +63,15 @@
       "at": "2026-12-09T15:00:00Z",
       "images": [],
       "notes": "v8: un conector por defecto lee la versión; recomienda el correcto o el archivo a mano (Allen, 9 dic)"
+    },
+    {
+      "item": "1 · Conectar QuickBooks Desktop",
+      "option": "",
+      "verdict": "opinion",
+      "version": 8,
+      "at": "2026-12-09T17:00:00Z",
+      "images": [],
+      "notes": "v9: los avisos de la pantalla 1 resaltados (Allen, 9 dic); la barra ya no dice «enviado» antes de «Create»"
     }
   ],
   "answers": [
@@ -133,6 +142,10 @@
       "Pantalla 1: ya no pregunta la versión. Un conector por defecto (el general de Intuit) y el archivo de BildKor; en la primera conexión BildKor lee qué QuickBooks es.",
       "Pantalla 1, «Estado»: «Todo listo», «Cambia de conector» (el de ese año, con su descarga), «Sin conector para tu versión» (subir a mano, o actualizar a 2018–2024) y «No contesta».",
       "Online y Mac: una línea que lleva al archivo a mano. Pantalla 4: IIF y CSV para Online."
+    ],
+    "9": [
+      "Pantalla 1: «Cambia de conector», «Sin conector para tu versión» y «No contesta» abren con un aviso de color, ícono y la frase principal grande y en negrita; «Todo listo», en verde.",
+      "La barra de abajo ya no dice «enviado» al abrir GitHub: dice que presiones «Create» allí, dentro de tu cuenta."
     ]
   }
 }

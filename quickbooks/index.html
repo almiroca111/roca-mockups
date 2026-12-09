@@ -75,6 +75,13 @@
   .path { display: inline-block; background: var(--secondary); border-radius: 6px; padding: 2px 7px; font-weight: 600; font-size: 12px; margin: 2px 0; }
   .note { border-radius: 8px; padding: 9px 11px; font-size: 12px; line-height: 1.5; display: flex; gap: 8px; align-items: flex-start; }
   .note svg { width: 15px; height: 15px; flex-shrink: 0; margin-top: 1px; }
+  .callout { display:flex; gap:10px; align-items:flex-start; border-radius:10px; padding:12px 14px; margin:0 0 12px; border:1px solid; }
+  .callout svg { width:22px; height:22px; flex:none; margin-top:1px; }
+  .callout .ct { font-size:16.5px; font-weight:700; line-height:1.3; color:color-mix(in srgb, currentColor 65%, var(--foreground)); }
+  .callout .cs { font-size:13px; line-height:1.45; margin-top:4px; color:var(--foreground); }
+  .callout.warn { background:var(--warning-bg); color:var(--warning-text); border-color:color-mix(in srgb, var(--warning-text) 40%, transparent); }
+  .callout.bad { background:var(--danger-bg); color:var(--danger); border-color:color-mix(in srgb, var(--danger) 45%, transparent); }
+  .callout.ok { background:var(--success-bg); color:var(--success-text); border-color:color-mix(in srgb, var(--success-text) 40%, transparent); }
   .note.info { background: var(--info-bg); color: var(--info-text); }
   .note.warn { background: var(--warning-bg); color: var(--warning-text); }
   .note.ok { background: var(--success-bg); color: var(--success-text); }
@@ -226,7 +233,7 @@
     <li><b>2 · Cuentas</b> (o «Partidas de nómina» con QuickBooks): abre una lista (por ejemplo «Cumpleaños» o «Bonos») y escoge una. Las cuentas que ves son de ejemplo; salen de tu QuickBooks.</li>
     <li><b>3 · Personas y obras</b>: «Aceptar las 38 sugeridas», los filtros, y una persona «Sin pareja».</li>
     <li><b>4 · Al cerrar el período</b>: cambia entre «En cola», «Enviado», «Con problema» y «Reabierto». «Ver lo que va» abre los dos asientos con sus cuentas; «Enviado» trae el cuadre.</li>
-    <li>Abajo de cada pantalla está la barra: <b>«Aprobar»</b> si la pantalla está bien, o <b>«Rechazar con comentario»</b> para decir qué cambiar (puedes pegar capturas). Al enviar se abre GitHub con todo ya escrito: presiona <b>«Create»</b>. Necesitas entrar con tu cuenta de GitHub.</li>
+    <li>Abajo de cada pantalla está la barra: <b>«Aprobar»</b> si la pantalla está bien, o <b>«Rechazar con comentario»</b> para decir qué cambiar (puedes pegar capturas). Los dos abren GitHub en otra pestaña con todo ya escrito. <b>No llega nada hasta que presionas «Create» allí, dentro de tu cuenta de GitHub.</b></li>
   </ol>
 
   <h3>5 · Lo que contestaste (6 dic) y qué cambia</h3>
@@ -281,6 +288,10 @@
     <li><b>QuickBooks Online y Mac</b> no tienen Web Connector: una línea en la pantalla 1 lo dice y lleva al archivo a mano. En la pantalla 4, «Sin conector» trae el IIF y el CSV para Online.</li>
     <li>2018 a 2021 siguen «por probar» con el conector general; 2018 primero, en el servidor de BCPOS.</li>
   </ol>
+  <h3>11 · Lo que cambió en la versión 9</h3>
+  <ol>
+    <li><b>Allen, 9 dic:</b> en la pantalla 1, «Cambia de conector», «Sin conector para tu versión» y «No contesta» abren con un aviso de color, con su ícono y la frase principal en letra grande y negrita; «Todo listo» tiene el suyo, en verde. Y la barra de abajo ya no dice «enviado» al abrir GitHub: dice que presiones «Create» allí.</li>
+  </ol>
   <div class="fb" data-fb="Preguntas generales"><h4>Tu respuesta, o lo que falte</h4><textarea placeholder="…"></textarea><button class="fbsend">Enviar respuestas</button><p class="fbnote">Se abre GitHub con tu comentario ya escrito; solo presiona «Create». Necesitas entrar con tu cuenta de GitHub.</p></div>
 </div>
 
@@ -305,6 +316,10 @@ const I = {
   search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>',
   link:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>',
   lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+  plugoff:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 2 20 20"/><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 12.8V8H10.2"/><path d="M6 8v3a6 6 0 0 0 9.3 5"/></svg>',
+  wifioff:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h.01"/><path d="M8.5 16.4a5 5 0 0 1 7 0"/><path d="M5 12.9a10 10 0 0 1 5.2-2.8"/><path d="M19 12.9a10 10 0 0 0-2.2-1.6"/><path d="M2 8.8a15 15 0 0 1 4.2-2.6"/><path d="M22 8.8A15 15 0 0 0 10.7 5"/><path d="m2 2 20 20"/></svg>',
+  okc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>',
+  tri:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.7 18-8-14a2 2 0 0 0-3.4 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>',
   refresh:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>',
   send:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>',
   users:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>',
@@ -335,12 +350,12 @@ const noConnector = () => S.conn === 'none'
 const answered = () => ['ok','change','none'].includes(S.conn)
 const reported = () => det()?.label || ''
 const fileKind = () => ({ name:'el archivo para QuickBooks (IIF)', how:'En QuickBooks: <span class="path">File › Utilities › Import › IIF Files</span>, y escoge el archivo.' })
+const callout = (kind, icon, title, sub) => `<div class="callout ${kind}" role="status">${I[icon]}<div><div class="ct">${title}</div><div class="cs">${sub}</div></div></div>`
 const manualBtn = (t = 'Ver el archivo del período') => `<button class="btn" data-s="cerrar" data-nc="1">${I.dl}${t}</button>`
 
 function detectBlock() {
   const d = det()
-  if (S.conn === 'change') return `<div class="card new"><h3><span class="pill warn">${I.refresh}Cambia de conector</span>${d.label}</h3>
-    <p class="small" style="margin:0">El Web Connector se conectó y QuickBooks dijo que es <b>${d.label}</b> (qbXML ${d.qbxml}). Para esa versión Intuit publica su propio conector: <b>Web Connector ${d.want}</b>. Recomendamos cambiarlo: es el que Intuit prueba con QuickBooks ${d.year}.</p>
+  if (S.conn === 'change') return `<div class="card new">${callout('warn', 'tri', `Tienes ${d.label}. Cambia al conector de ${d.year}.`, `El Web Connector se conectó y QuickBooks dijo que es ${d.label} (qbXML ${d.qbxml}). Para esa versión Intuit publica su propio conector, el <b>Web Connector ${d.want}</b>: es el que Intuit prueba con QuickBooks ${d.year}.`)}
     <ol class="steps">
       <li><span class="num">1</span><div><b>Descarga el conector de ${d.year}</b><div style="margin-top:6px" class="tabsrow"><button class="btn pri">${I.dl}Descargar el Web Connector ${d.want}</button></div></div></li>
       <li><span class="num">2</span><div><b>Cierra el Web Connector que tienes</b> (en la barra de abajo, cerca del reloj: clic derecho › Exit) e instala el que descargaste. La conexión con BildKor se queda: no hay que añadir el archivo otra vez.</div></li>
@@ -349,15 +364,13 @@ function detectBlock() {
     <div class="tabsrow" style="margin-top:10px">${S.changed?`<span class="pill grey">${I.clock}Lo comprobamos en la próxima conexión, cerca de las 10:14 a. m.</span>`:`<button class="btn" id="changedBtn">${I.check}Ya lo cambié</button>`}</div>
     <div class="note info" style="margin-top:10px">${I.info}<div>BildKor no puede instalar programas en tu computadora: te da la descarga y los pasos. Hasta que lo cambies, el período se puede subir a mano.</div></div>
     <div class="tabsrow" style="margin-top:8px">${manualBtn()}</div></div>`
-  if (S.conn === 'none') return `<div class="card new"><h3><span class="pill bad">${I.warn}Sin conector para tu versión</span></h3>
-    <p class="small" style="margin:0">Tienes <b>${d.label}</b>. No hay un conector para esa versión: no lo probamos con ella, e Intuit ya no le da soporte. BildKor no le envía nada.</p>
-    <div class="calcgrid" style="margin-top:10px">
+  if (S.conn === 'none') return `<div class="card new">${callout('bad', 'plugoff', `Tienes ${d.label}. No hay un conector para esa versión.`, 'No lo probamos con ella, e Intuit ya no le da soporte. BildKor no le envía nada: escoge cómo seguir.')}
+    <div class="calcgrid">
       <div class="calcopt on" style="cursor:default"><span><b>Súbelo a mano</b> <span class="pill ok" style="margin-left:4px">Recomendado hoy</span><span class="muted small" style="display:block">Al cerrar cada período, en <b>Contabilidad › Nómina</b>, descargas ${fileKind().name} con lo aprobado, y Contabilidad lo importa. ${fileKind().how}</span>
         <span class="tabsrow" style="margin-top:8px;display:flex">${manualBtn()}</span></span></div>
       <div class="calcopt" style="cursor:default"><span><b>Para que envíe solo</b><span class="muted small" style="display:block">Estas versiones tienen conector: <b>QuickBooks Desktop ${WITH_CONNECTOR.join(', ').replace(/, (2024)$/, ' y $1')}</b>, en Windows. Si actualizas, te recomendamos la <b>2024</b>, la más nueva, que Intuit todavía apoya. Cuando actualices, el Web Connector se conecta otra vez y BildKor la lee sola.</span></span></div>
     </div></div>`
-  if (S.conn === 'noanswer') return `<div class="card new"><h3><span class="pill warn">${I.warn}No contesta</span>El Web Connector no se ha conectado</h3>
-    <p class="small" style="margin:0">Lo esperamos dos veces (8:14 y 10:14 a. m.) y no llegó. Revisa en la computadora de QuickBooks:</p>
+  if (S.conn === 'noanswer') return `<div class="card new">${callout('warn', 'wifioff', 'El Web Connector no contesta.', 'Lo esperamos dos veces (8:14 y 10:14 a. m.) y no llegó. Revisa en la computadora de QuickBooks:')}
     <ul class="small" style="margin:8px 0 0;padding-left:18px">
       <li>El Web Connector está abierto y minimizado, no cerrado.</li>
       <li>«BildKor» está en su lista con <b>Auto-Run</b> marcado.</li>
@@ -477,10 +490,10 @@ function screenConectar(dev) {
   if (S.conn === 'none') return qbWindow(dev, 'con', b + detectBlock())
   const d = det()
   b += detectBlock()
-  b += `<div class="card new"><div class="row" style="align-items:flex-start"><div><h3>${S.conn==='ok'?`<span class="pill ok">${I.check}Todo listo</span>`:`<span class="pill ok">${I.check}Conectado</span>`}${d.label}</h3>
+  b += `<div class="card new">${S.conn==='ok'?callout('ok', 'okc', `Todo listo: tienes ${d.label}.`, 'Tu versión trabaja con el conector que instalaste: no hace falta nada más.'):''}<div class="row" style="align-items:flex-start"><div><h3><span class="pill ok">${I.check}Conectado</span>${d.label}</h3>
       <div class="muted small">Última conexión: hoy, 8:14 a. m. · la próxima, cerca de las 10:14 a. m. (cada 120 minutos)</div>
       <div class="muted small">Leído de QuickBooks: <b>${d.label} · qbXML ${d.qbxml} · ${d.conn}</b> · ${S.calc==='fuera'?'<b>214</b> cuentas · <b>12</b> obras':'<b>46</b> empleados · <b>12</b> obras · <b>49</b> partidas de nómina'}</div>
-      ${S.conn==='ok'?`<div class="muted small">Tu versión trabaja con el conector que instalaste: no hace falta nada más.</div>`:''}</div>
+</div>
       <button class="btn danger">Desconectar</button></div>
     <div class="row" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border)"><div><b>Enviar las horas por obra</b>
       <div class="muted small" id="poline">${S.calc==='fuera'?(S.porObra?'Cada línea del asiento va con su obra (Customer:Job) y su clase (Class): el costo por obra sin hojas de tiempo.':'Apagado por ahora: el asiento va por cuenta, sin obra. Al prenderlo, cada línea lleva su obra (Customer:Job) y su clase (Class).'):(S.porObra?'Cada línea va con su obra, enlazada a la obra de QuickBooks (Customer:Job). Enlaza las obras en «Obras».':'Las horas van por persona y partida, sin obra. QuickBooks no reparte la mano de obra entre obras.')}</div></div>
@@ -714,6 +727,7 @@ document.addEventListener('click', (e) => {
   const ctx = where === 'Preguntas generales' ? '' : `\n\n— Pantalla: ${where} · ${S.dev === 'phone' ? 'Teléfono' : 'Computadora'} · ${S.theme === 'dark' ? 'Oscuro' : 'Claro'}`
   const url = 'https://github.com/almiroca111/roca-mockups/issues/new?labels=quickbooks&title=' + encodeURIComponent('QuickBooks · ' + where) + '&body=' + encodeURIComponent(text + ctx)
   window.open(url, '_blank', 'noopener')
+  const n = box.querySelector('.fbnote'); if (n) n.innerHTML = '<b>Se abrió GitHub en otra pestaña: presiona «Create» para enviarlo (tienes que estar dentro de tu cuenta de GitHub)</b>. Hasta entonces no llega nada.'
 })
 </script>
 <script>
@@ -722,6 +736,7 @@ document.addEventListener('click', (e) => {
   const REPO = 'almiroca111/roca-mockups', TAG = 'QuickBooks', HK = 'rv-public-history:' + location.pathname
   const hist = () => { try { return JSON.parse(localStorage.getItem(HK) || '[]') } catch { return [] } }
   const real = window.fetch.bind(window), pub = {}
+  window.__rvPublic = true
   window.fetch = async (url, opt) => {
     const u = String(url)
     if (u.endsWith('/__review/state')) {
@@ -731,7 +746,7 @@ document.addEventListener('click', (e) => {
         pub.at = Date.now()
       }
       const st = pub.s || { version: 1, answers: [] }
-      return new Response(JSON.stringify({ mtime: st.version, bar: '', version: st.version, history: [...(st.history || []), ...hist().filter(h => !(st.history || []).some(x => x.item === h.item && x.version === h.version && x.verdict === h.verdict))], answers: st.answers || [], lane: '', branch: '' }), { status: 200 })
+      return new Response(JSON.stringify({ mtime: st.version, bar: '', version: st.version, history: [...(st.history || [])], answers: st.answers || [], lane: '', branch: '' }), { status: 200 })
     }
     if (u.endsWith('/__review/submit')) {
       const f = JSON.parse(opt.body), it = f.items[0]
@@ -742,7 +757,6 @@ document.addEventListener('click', (e) => {
         `\n\n— ${it.item}${it.option ? ' · opción ' + it.option : ''} · ${f.context || ''}`
       const title = `[${TAG}] ${word} · ${it.item}${it.option ? ' (opción ' + it.option + ')' : ''}`
       window.open(`https://github.com/${REPO}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`, '_blank', 'noopener')
-      const h = hist(); h.push({ ...it, images: [], version: (pub.s && pub.s.version) || 1 }); localStorage.setItem(HK, JSON.stringify(h))
       return new Response('{"ok":true}', { status: 200 })
     }
     return real(url, opt)
@@ -849,6 +863,9 @@ document.addEventListener('click', (e) => {
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(drafts)) } catch { try { sessionStorage.setItem(KEY, JSON.stringify(drafts)) } catch {} } }
   const draft = (it) => (drafts[it] ??= { notes: '', pics: [], open: false })
   let history = []
+  const OPK = 'rv-opened:' + location.pathname
+  let opened = {}
+  try { opened = JSON.parse(sessionStorage.getItem(OPK) || '{}') } catch {}
   let answers = []
   let version = 1
 
@@ -1040,11 +1057,13 @@ document.addEventListener('click', (e) => {
     const pickFirst = o.multi && !o.key && !approved
     box.querySelector('.rv-ver').textContent = '· versión ' + version + (lane ? ' · ' + lane : '')
     const stEl = box.querySelector('.rv-st')
-    stEl.className = 'rv-st ' + (approved ? 'ok' : waiting ? (v.verdict === 'reject' ? 'no' : 'redo') : '')
+    const gh = !approved && !waiting && !!opened[s.item]
+    stEl.className = 'rv-st ' + (approved ? 'ok' : waiting ? (v.verdict === 'reject' ? 'no' : 'redo') : gh ? 'redo' : '')
     stEl.textContent = approved ? `✓ Aprobado${appr.option ? ` — la opción ${appr.option}` : ''} en la versión ${appr.version}`
       : waiting ? (v.verdict === 'reject'
         ? (o.key ? `✕ Opción ${o.key} rechazada — sale de la próxima versión` : '✕ Rechazado — te traigo otra propuesta')
         : (o.key ? `⟳ Comentario sobre la opción ${o.key} enviado — esta página se recarga sola` : '⟳ Comentario enviado — esta página se recarga sola con los cambios'))
+      : gh ? '↗ Se abrió GitHub en otra pestaña: presiona «Create» para enviarlo (tienes que estar dentro de tu cuenta de GitHub)'
       : pickFirst ? 'Para aprobar, escoge una opción arriba'
       : askedOpinion ? '… pediste mi opinión — te la escribo aquí arriba en un momento' : ''
     // The buttons never disappear on «Today» (Allen, 1 Dec 2026: «you keep building it without the approve reject
@@ -1476,6 +1495,15 @@ document.addEventListener('click', (e) => {
         body: JSON.stringify({ items: [it], context: context() }) })
     } catch {}
     if (!r?.ok) { alert('No se pudo enviar. Intenta otra vez.'); return false }
+    if (window.__rvPublic) {
+      // Nothing arrives until «Create» is pressed on GitHub: keep the text, never say «enviado».
+      opened[s.item] = verdict
+      try { sessionStorage.setItem(OPK, JSON.stringify(opened)) } catch {}
+      drafts[s.item] = { ...draft(s.item), open: false }
+      save()
+      render(s)
+      return true
+    }
     history.push({ ...it, version, images: it.images.map(() => '') })
     drafts[s.item] = { notes: '', pics: [], open: false, pos: draft(s.item).pos }
     save()
