@@ -149,6 +149,7 @@
   .fb textarea { width: 100%; min-height: 84px; border: 1px solid #d9dde3; border-radius: 8px; padding: 8px 10px; font: inherit; font-size: 13px; resize: vertical; }
   .fb .fbsend { margin-top: 8px; background: #db5b23; color: #fff; border: 0; border-radius: 8px; height: 34px; padding: 0 14px; font: inherit; font-weight: 600; cursor: pointer; }
   .fb .fbsend:disabled { opacity: .5; cursor: default; }
+  .fb .fbname { display:block; margin-top:8px; width:100%; max-width:260px; height:32px; padding:0 10px; border-radius:8px; border:1px solid var(--rv-line, #d6d3c8); background:transparent; color:inherit; font:inherit; font-size:13px; }
   .fbnote { color: #76796e; font-size: 11.5px; margin: 6px 0 0; }
   .notes .qs li { margin-bottom: 4px; }
 .calcgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -299,7 +300,7 @@
     <li><b>2</b>: cambia lo que se libera al cliente (por ejemplo 25 %): la lista de los subs se ajusta.</li>
     <li><b>3</b>: el «Estado» de arriba cambia entre «Lista para pagar», «Espera el pago del cliente», «Espera el relevo final» y «Más de lo que falta». Escribe otra cantidad, cambia a %, «Quitar la sugerencia», «Anotar un relevo».</li>
     <li><b>4</b>: el «Manera de la compañía» de arriba cambia lo que dice la terminación.</li>
-    <li>Abajo de cada pantalla está la barra: <b>«Aprobar»</b> o <b>«Rechazar con comentario»</b>. Los dos abren GitHub en otra pestaña con todo escrito. <b>No llega nada hasta que presionas «Create» allí, dentro de tu cuenta de GitHub.</b></li>
+    <li>Abajo de cada pantalla está la barra: <b>«Aprobar»</b> o <b>«Rechazar con comentario»</b>. <b>Llegan al momento</b>, sin cuenta y sin salir de esta página; la barra dice «✓ Enviado» cuando llegó. Si quieres, escribe tu nombre en la ventana.</li>
   </ol>
 
   <h3>6 · Lo que falta saber</h3>
@@ -310,7 +311,7 @@
     <li><b>Un sub con su propio porciento</b> (5 % mientras el trabajo es 10 %): la sugerencia es el mismo <b>porciento de lo suyo</b> (50 % de lo que se le retuvo), no los mismos dólares. ¿Así?</li>
     <li><b>Obra cerrada</b>: hoy no se abren periodos de los subs en una obra cerrada. Proponemos dejar abrir uno que solo libere retenido, como ya se hace con el cliente. ¿De acuerdo?</li>
   </ol>
-  <div class="fb" data-fb="Preguntas generales"><h4>Tu respuesta, o lo que falte</h4><textarea placeholder="…"></textarea><button class="fbsend">Enviar respuestas</button><p class="fbnote">Se abre GitHub con tu comentario ya escrito; solo presiona «Create». Necesitas entrar con tu cuenta de GitHub.</p></div>
+  <div class="fb" data-fb="Preguntas generales"><h4>Tu respuesta, o lo que falte</h4><textarea placeholder="…"></textarea><button class="fbsend">Enviar respuestas</button><input class="fbname" placeholder="Tu nombre (opcional)" maxlength="80"><p class="fbnote">Llega al momento; no necesitas cuenta.</p></div>
 </div>
 
 <script>
@@ -575,23 +576,80 @@ document.addEventListener('change', (e) => {
 document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.target.id === 'cliIn' || e.target.id === 'subIn')) e.target.blur() })
 window.addEventListener('resize', render)
 render()
+document.querySelectorAll('.fbname').forEach((i) => { i.value = window.__rvAuthor?.() || ''; i.addEventListener('change', () => window.__rvAuthor(i.value)) })
 
-document.addEventListener('click', (e) => {
+document.addEventListener('click', async (e) => {
   const b = e.target.closest('.fbsend'); if (!b) return
-  const box = b.closest('.fb'), text = box.querySelector('textarea').value.trim()
-  if (!text) { box.querySelector('textarea').focus(); return }
-  const url = 'https://github.com/almiroca111/roca-mockups/issues/new?title=' + encodeURIComponent('[Retenido subs] ' + box.dataset.fb) + '&body=' + encodeURIComponent(text)
-  window.open(url, '_blank', 'noopener')
-  const n = box.querySelector('.fbnote'); if (n) n.innerHTML = '<b>Se abrió GitHub en otra pestaña: presiona «Create» para enviarlo (tienes que estar dentro de tu cuenta de GitHub)</b>. Hasta entonces no llega nada.'
+  const box = b.closest('.fb'), ta = box.querySelector('textarea'), text = ta.value.trim()
+  if (!text) { ta.focus(); return }
+  const nm = box.querySelector('.fbname'); if (nm && nm.value.trim()) window.__rvAuthor(nm.value)
+  const where = box.dataset.fb
+  const row = { section: where, option: '', verdict: 'answers', notes: text, images: [], context: '' }
+  const n = box.querySelector('.fbnote')
+  b.disabled = true; if (n) n.textContent = 'Enviando…'
+  try {
+    await window.__rvSave(row)
+    ta.value = ''
+    if (n) n.innerHTML = '<b>✓ Enviado.</b> Allen ya lo tiene; la respuesta sale en la próxima versión.'
+  } catch {
+    if (n) { n.innerHTML = '<b>No se pudo enviar — revisa la conexión y vuelve a intentarlo.</b> Tu texto sigue aquí. <a target="_blank" rel="noopener"></a>'
+      const a = n.querySelector('a'); a.textContent = '¿No funciona? Envíalo por GitHub'; a.href = window.__rvGithub(row) }
+  } finally { b.disabled = false }
 })
 </script>
 <script>
-// Public copy: the review bar's two doors go to GitHub instead of the local review server.
+// Public copy: the review bar saves straight to Supabase (table public.feedback, insert only; pictures in the private
+// bucket «feedback»). Nobody signs in. The key below is the PUBLISHABLE one, meant to be in the page.
 (() => {
-  const REPO = 'almiroca111/roca-mockups', TAG = 'Retenido subs', HK = 'rv-public-history:' + location.pathname
-  const hist = () => { try { return JSON.parse(localStorage.getItem(HK) || '[]') } catch { return [] } }
+  const SB = "https://fbyahrsovvikagjoicua.supabase.co", SBK = "sb_publishable_HwsEinoNwZV6ofXm_C5p2w_5ySLeOQj", MOCKUP = "retenido-subcontratistas"
+  const REPO = 'almiroca111/roca-mockups', TAG = "Retenido subs"
   const real = window.fetch.bind(window), pub = {}
   window.__rvPublic = true
+  let sends = 0
+  const AK = 'rv-author'
+  window.__rvAuthor = (v) => { try { if (v !== undefined) localStorage.setItem(AK, String(v).slice(0, 80)); return localStorage.getItem(AK) || '' } catch { return '' } }
+  // Honeypot: off-screen, never seen by a person. Filled → pretend it went and send nothing.
+  const hp = document.createElement('input')
+  hp.className = 'rv-hp'; hp.name = 'website'; hp.tabIndex = -1; hp.autocomplete = 'off'; hp.setAttribute('aria-hidden', 'true')
+  hp.style.cssText = 'position:absolute;left:-9999px;top:auto;width:1px;height:1px;opacity:0'
+  document.addEventListener('DOMContentLoaded', () => document.body.appendChild(hp))
+  const day = () => new Date().toISOString().slice(0, 10)
+  const rid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2))
+  async function upload(dataUrl) {
+    const blob = await (await real(dataUrl)).blob()
+    const type = blob.type && blob.type.startsWith('image/') ? blob.type : 'image/png'
+    const ext = ({ 'image/jpeg': 'jpg', 'image/webp': 'webp', 'image/gif': 'gif' })[type] || 'png'
+    const path = `${MOCKUP}/${day()}/${rid()}.${ext}`
+    const r = await real(`${SB}/storage/v1/object/feedback/${path}`, { method: 'POST',
+      headers: { apikey: SBK, Authorization: 'Bearer ' + SBK, 'Content-Type': type }, body: blob })
+    if (r.status !== 200) throw new Error('picture ' + r.status)
+    return path
+  }
+  // One row. Pictures first; the row only after every picture answered 200. ok only on the row's 201.
+  window.__rvSave = async ({ section, option, verdict, notes, images, context }) => {
+    if (hp.value) return true
+    if (sends >= 20) throw new Error('limit')
+    sends++
+    const paths = []
+    for (const p of (images || []).slice(0, 10)) paths.push(await upload(p))
+    const row = { mockup: MOCKUP, section: String(section || '').slice(0, 200), option: String(option || '').slice(0, 20),
+      verdict, version: (pub.s && pub.s.version) || 1, context: String(context || '').slice(0, 300),
+      notes: String(notes || '').slice(0, 20000), author: window.__rvAuthor().trim().slice(0, 80) || null, images: paths }
+    const r = await real(`${SB}/rest/v1/feedback`, { method: 'POST',
+      headers: { apikey: SBK, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(row) })
+    if (r.status !== 201) throw new Error('row ' + r.status)
+    return true
+  }
+  // The old way, only offered after a failure.
+  window.__rvGithub = ({ section, option, verdict, notes, images, context }) => {
+    const word = verdict === 'approve' ? 'Aprobado' : verdict === 'reject' ? 'Rechazado' : verdict === 'answers' ? 'Respuestas' : 'Cambios'
+    const pics = (images || []).length
+    const body = (notes || (verdict === 'approve' ? 'Aprobado.' : 'Rechazado.')) +
+      (pics ? `\n\n(Tenía ${pics} imagen(es): pégalas aquí con ⌘V antes de enviar.)` : '') +
+      `\n\n— ${section}${option ? ' · opción ' + option : ''}${context ? ' · ' + context : ''}`
+    const title = `[${TAG}] ${word} · ${section}${option ? ' (opción ' + option + ')' : ''}`
+    return `https://github.com/${REPO}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`
+  }
   window.fetch = async (url, opt) => {
     const u = String(url)
     if (u.endsWith('/__review/state')) {
@@ -605,14 +663,10 @@ document.addEventListener('click', (e) => {
     }
     if (u.endsWith('/__review/submit')) {
       const f = JSON.parse(opt.body), it = f.items[0]
-      const word = it.verdict === 'approve' ? 'Aprobado' : it.verdict === 'reject' ? 'Rechazado' : it.verdict === 'opinion' ? 'Pregunta' : 'Cambios'
-      const pics = (it.images || []).length
-      const body = (it.notes || (it.verdict === 'approve' ? 'Aprobado.' : it.verdict === 'opinion' ? 'Pregunta.' : 'Rechazado.')) +
-        (pics ? `\n\n(Tenía ${pics} imagen(es): pégalas aquí con ⌘V antes de enviar.)` : '') +
-        `\n\n— ${it.item}${it.option ? ' · opción ' + it.option : ''} · ${f.context || ''}`
-      const title = `[${TAG}] ${word} · ${it.item}${it.option ? ' (opción ' + it.option + ')' : ''}`
-      window.open(`https://github.com/${REPO}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`, '_blank', 'noopener')
-      return new Response('{"ok":true}', { status: 200 })
+      try {
+        await window.__rvSave({ section: it.item, option: it.option, verdict: it.verdict, notes: it.notes, images: it.images, context: f.context })
+        return new Response('{"ok":true}', { status: 200 })
+      } catch (e) { return new Response(JSON.stringify({ ok: false, why: String(e.message) }), { status: 502 }) }
     }
     return real(url, opt)
   }
@@ -654,7 +708,7 @@ document.addEventListener('click', (e) => {
     font:13px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif;color:#1d211c;max-width:1100px;
     display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
   .rv-name{font-weight:700} .rv-ver{color:#76796e;font-size:12px}
-  .rv-st{font-size:12.5px;font-weight:600}
+  .rv-st{font-size:12.5px;font-weight:600}.rv-m-err{margin:10px 0 0;font-size:12.5px;color:#b3261e}.rv-m-err a{color:inherit}.rv-gh{font-size:12px;text-decoration:underline;color:inherit;opacity:.85}.rv-name-in{width:100%;max-width:260px;height:30px;margin-top:8px;padding:0 8px;border-radius:7px;border:1px solid currentColor;border-color:color-mix(in srgb,currentColor 25%,transparent);background:transparent;color:inherit;font:inherit;font-size:12.5px}
   .rv-st.ok{color:#2f8a5f} .rv-st.redo{color:#c0581f} .rv-st.no{color:#c0503f}
   .rv-draft{font-size:12px;color:#c0581f;cursor:pointer;text-decoration:underline}
   .rv-btns{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap}
@@ -718,9 +772,10 @@ document.addEventListener('click', (e) => {
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(drafts)) } catch { try { sessionStorage.setItem(KEY, JSON.stringify(drafts)) } catch {} } }
   const draft = (it) => (drafts[it] ??= { notes: '', pics: [], open: false })
   let history = []
-  const OPK = 'rv-opened:' + location.pathname
+  const OPK = 'rv-sent:' + location.pathname
   let opened = {}
-  try { opened = JSON.parse(sessionStorage.getItem(OPK) || '{}') } catch {}
+  try { opened = JSON.parse(localStorage.getItem(OPK) || '{}') } catch {}
+  const sending = {}, failed = {}
   let answers = []
   let version = 1
 
@@ -789,6 +844,7 @@ document.addEventListener('click', (e) => {
     closeModal()
     const root = document.createElement('div')
     root.className = 'rv-m'
+    setTimeout(() => { const n = root.querySelector('.rv-name-in'); if (n) { n.value = window.__rvAuthor() ; n.addEventListener('input', () => { window.__rvAuthor(n.value); document.querySelectorAll('.fbname').forEach((f) => { f.value = n.value }) }) } }, 0)
     root.innerHTML = `<div class="rv-m-pop" role="dialog" aria-label="${esc(title)}">
       <div class="rv-m-h"><span>${esc(title)}</span><button class="rv-x" aria-label="Cerrar" title="Cerrar (Esc)">✕</button></div>
       <div class="rv-m-b">${body}</div><div class="rv-m-f">${foot}</div></div>`
@@ -835,7 +891,8 @@ document.addEventListener('click', (e) => {
     const root = mountModal(s, 'reject', o.key ? `Rechazar la opción ${o.key} · ${s.label}` : `Rechazar · ${s.label || 'este mockup'}`,
       `<p style="margin:0">¿Seguro que quieres rechazar <b>${esc(what)}</b> sin comentario?</p>
        ${o.key ? `<p class="rv-hint" style="margin:8px 0 0">«${esc(o.label)}» sale de la próxima versión; las demás opciones se quedan.</p>` : ''}
-       <p class="rv-hint" style="margin:6px 0 0">Si quieres decir por qué, usa «Rechazar con comentario».</p>`,
+       <p class="rv-hint" style="margin:6px 0 0">Si quieres decir por qué, usa «Rechazar con comentario».</p>
+       ${window.__rvPublic ? '<input class="rv-name-in" placeholder="Tu nombre (opcional)" maxlength="80">' : ''}`,
       `<button class="rv-ghost rv-m-no">No</button><button class="rv-rej rv-m-yes">Sí, rechazar</button>`)
     root.querySelector('.rv-m-no').onclick = closeModal
     root.querySelector('.rv-m-yes').onclick = async () => { const ok = await send(s, 'reject', o.key); if (ok) closeModal() }
@@ -850,7 +907,8 @@ document.addEventListener('click', (e) => {
     const root = mountModal(s, 'comment', d.option ? `Rechazar la opción ${d.option} con comentario · ${s.label}` : `Rechazar con comentario · ${s.label || 'este mockup'}`,
       `<div class="rv-hint">Di qué cambiar — o pregunta: te respondo en la próxima versión. Pega capturas con ⌘V (⌘⇧⌃4 copia una), todas las que quieras, o arrástralas aquí; toca una para marcarla.</div>
        <textarea placeholder="Qué está mal, qué cambiar, o qué quieres saber de ${esc(s.label || 'este mockup')}…"></textarea>
-       <div class="rv-pics"></div><input type="file" accept="image/*" multiple hidden>`,
+       <div class="rv-pics"></div><input type="file" accept="image/*" multiple hidden>
+       ${window.__rvPublic ? '<input class="rv-name-in" placeholder="Tu nombre (opcional)" maxlength="80">' : ''}`,
       `<button class="rv-ghost rv-attach">Adjuntar imagen</button><button class="rv-ghost rv-m-close">Cerrar (se guarda el borrador)</button><button class="rv-no rv-send">Enviar comentario</button>`)
     const ta = root.querySelector('textarea')
     ta.value = d.notes
@@ -912,19 +970,29 @@ document.addEventListener('click', (e) => {
     const pickFirst = o.multi && !o.key && !approved
     box.querySelector('.rv-ver').textContent = '· versión ' + version + (lane ? ' · ' + lane : '')
     const stEl = box.querySelector('.rv-st')
-    const gh = !approved && !waiting && !!opened[s.item]
-    stEl.className = 'rv-st ' + (approved ? 'ok' : waiting ? (v.verdict === 'reject' ? 'no' : 'redo') : gh ? 'redo' : '')
+    const sn = !approved && !waiting && opened[s.item] && opened[s.item].version >= version ? opened[s.item] : null
+    const busy = !!sending[s.item], bad = !busy && failed[s.item]
+    stEl.className = 'rv-st ' + (approved ? 'ok' : waiting ? (v.verdict === 'reject' ? 'no' : 'redo') : bad ? 'no' : busy ? '' : sn ? 'ok' : '')
     stEl.textContent = approved ? `✓ Aprobado${appr.option ? ` — la opción ${appr.option}` : ''} en la versión ${appr.version}`
       : waiting ? (v.verdict === 'reject'
         ? (o.key ? `✕ Opción ${o.key} rechazada — sale de la próxima versión` : '✕ Rechazado — te traigo otra propuesta')
         : (o.key ? `⟳ Comentario sobre la opción ${o.key} enviado — esta página se recarga sola` : '⟳ Comentario enviado — esta página se recarga sola con los cambios'))
-      : gh ? '↗ Se abrió GitHub en otra pestaña: presiona «Create» para enviarlo (tienes que estar dentro de tu cuenta de GitHub)'
+      : busy ? 'Enviando…'
+      : bad ? 'No se pudo enviar — revisa la conexión y vuelve a intentarlo'
+      : sn ? `✓ Enviado${sn.verdict === 'approve' ? ' — aprobado' : sn.verdict === 'reject' ? ' — rechazado' : ' — tu comentario'}${sn.option ? ` (opción ${sn.option})` : ''}. Allen ya lo tiene.`
       : pickFirst ? 'Para aprobar, escoge una opción arriba'
       : askedOpinion ? '… pediste mi opinión — te la escribo aquí arriba en un momento' : ''
     // The buttons never disappear on «Today» (Allen, 1 Dec 2026: «you keep building it without the approve reject
     // buttons»): a comment on the whole ticket and «Tu opinión» are always there; only «Aprobar» / «Rechazar» of an
     // option wait for one to be picked.
     box.querySelector('.rv-btns').hidden = approved || waiting
+    if (window.__rvPublic) {
+      box.querySelector('.rv-op').hidden = true
+      box.querySelectorAll('.rv-btns button').forEach((b) => { b.disabled = busy })
+      let gl = box.querySelector('.rv-gh')
+      if (bad) { if (!gl) { gl = document.createElement('a'); gl.className = 'rv-gh'; gl.target = '_blank'; gl.rel = 'noopener'; gl.textContent = '¿No funciona? Envíalo por GitHub'; stEl.after(gl) } gl.href = window.__rvGithub(bad) }
+      else if (gl) gl.remove()
+    }
     box.querySelector('.rv-ok').hidden = pickFirst
     box.querySelector('.rv-rej').hidden = !o.multi || pickFirst
     const k = o.key ? ` ${o.key}` : ''
@@ -1345,20 +1413,34 @@ document.addEventListener('click', (e) => {
     const d = draft(s.item)
     const it = { item: s.item, option: option || '', verdict, notes: verdict === 'redo' ? d.notes.trim() : '', images: verdict === 'redo' ? d.pics : [] }
     let r
+    if (window.__rvPublic) { sending[s.item] = true; delete failed[s.item]; render(s) }
     try {
       r = await fetch('/__review/submit', { method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ items: [it], context: context() }) })
     } catch {}
-    if (!r?.ok) { alert('No se pudo enviar. Intenta otra vez.'); return false }
     if (window.__rvPublic) {
-      // Nothing arrives until «Create» is pressed on GitHub: keep the text, never say «enviado».
-      opened[s.item] = verdict
-      try { sessionStorage.setItem(OPK, JSON.stringify(opened)) } catch {}
-      drafts[s.item] = { ...draft(s.item), open: false }
+      sending[s.item] = false
+      if (!r?.ok) {
+        failed[s.item] = { section: it.item, option: it.option, verdict, notes: it.notes, images: it.images, context: context() }
+        render(s)
+        // The pop-up stays open with the text and pictures; it says what happened where he is looking.
+        if (modal && modal.s === s) {
+          let e = modal.root.querySelector('.rv-m-err')
+          if (!e) { e = document.createElement('p'); e.className = 'rv-m-err'; modal.root.querySelector('.rv-m-b').appendChild(e) }
+          e.innerHTML = '<b>No se pudo enviar — revisa la conexión y vuelve a intentarlo.</b> <a target="_blank" rel="noopener">¿No funciona? Envíalo por GitHub</a>'
+          e.querySelector('a').href = window.__rvGithub(failed[s.item])
+        }
+        return false
+      }
+      delete failed[s.item]
+      opened[s.item] = { verdict, option: it.option, version }
+      try { localStorage.setItem(OPK, JSON.stringify(opened)) } catch {}
+      drafts[s.item] = { notes: '', pics: [], open: false, pos: draft(s.item).pos }
       save()
       render(s)
       return true
     }
+    if (!r?.ok) { alert('No se pudo enviar. Intenta otra vez.'); return false }
     history.push({ ...it, version, images: it.images.map(() => '') })
     drafts[s.item] = { notes: '', pics: [], open: false, pos: draft(s.item).pos }
     save()
