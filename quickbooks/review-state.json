@@ -1,5 +1,5 @@
 {
-  "version": 6,
+  "version": 7,
   "history": [
     {
       "item": "1 · Conectar QuickBooks Desktop",
@@ -45,6 +45,15 @@
       "at": "2026-12-08T16:25:15Z",
       "images": [],
       "notes": "Chat #1: ocho cambios antes de aprobar — doble gasto, sueldo bruto, asalariados, bonos son sueldo, fecha y una sola vez, cuadre, QuickBooks 2018 y el Web Connector, por obra más adelante."
+    },
+    {
+      "item": "Preguntas generales",
+      "option": "",
+      "verdict": "opinion",
+      "version": 6,
+      "at": "2026-12-09T14:40:00Z",
+      "images": [],
+      "notes": "v7: conector según la versión de QuickBooks; sin conector, archivo para subir a mano (decisión de Allen, 9 dic)"
     }
   ],
   "answers": [
@@ -105,6 +114,11 @@
       "Pantalla 4: «Ver lo que va» abre los dos asientos, con fecha del último día del período y referencia con el período.",
       "Pantalla 4: «Enviado» trae el cuadre; «Con problema» es ahora la fecha de cierre de libros; estado nuevo «Reabierto»: asiento que reversa y uno nuevo.",
       "Por obra (apagado): al prenderlo, cada línea lleva Customer:Job y Class."
+    ],
+    "7": [
+      "Pantalla 1: «¿Qué QuickBooks Desktop tienes?» primero. Cada versión trae su conector recomendado y sus pasos; sin conector (más viejo que 2018, Online, Mac), «No hay un conector para tu versión» y la recomendación de subirlo a mano.",
+      "Pantalla 1, Estado «Versión distinta»: si QuickBooks dice otra versión al conectarse, BildKor cambia los pasos y el conector, y lo avisa.",
+      "Pantalla 4: cada período trae «Descargar el archivo para QuickBooks (IIF)»; Estado «Sin conector» lo hace lo principal."
     ]
   }
 }

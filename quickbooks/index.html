@@ -15,7 +15,7 @@
   .tabs button { background: transparent; color: #c9cbc2; border: 1px solid #3f433a; border-radius: 7px; padding: 5px 10px; font: inherit; font-size: 12.5px; cursor: pointer; }
   .tabs button.on { background: #db5b23; border-color: #db5b23; color: #fff; }
   .sub { position: sticky; z-index: 40; background: #f4f5f7; border-bottom: 1px solid #d9dde3; padding: 8px 18px; display: flex; gap: 18px; flex-wrap: wrap; align-items: center; font-size: 12.5px; }
-  .seg { display: inline-flex; border: 1px solid #d9dde3; border-radius: 7px; overflow: hidden; background: #fff; }
+  .seg { display: inline-flex; border: 1px solid #d9dde3; border-radius: 7px; overflow: hidden; background: #fff; flex-wrap: wrap; max-width: 100%; }
   .seg button { border: 0; background: transparent; padding: 5px 11px; font: inherit; font-size: 12.5px; cursor: pointer; color: #555; }
   .seg button.on { background: #1d211c; color: #fff; }
   .seglabel { color: #76796e; margin-right: 6px; }
@@ -259,6 +259,14 @@
   <ol class="qs">
     <li><b>Lo del contable de Pedcon</b> (se lo pasaste con los puntos 1 a 4): cómo registra hoy el pago de la nómina, qué cuentas usa, y si quiere el asiento así (pantalla 2 y «Ver lo que va» en la 4). Las cuentas de la página son de ejemplo.</li>
   </ol>
+  <h3>9 · Lo que cambió en la versión 7</h3>
+  <p><b>Allen, 9 dic:</b> el conector depende de la versión de QuickBooks que tenga cada compañía. Si para su versión no hay un conector, se le dice y se le recomienda subirlo a mano. BildKor recomienda y cambia según la versión.</p>
+  <ol>
+    <li><b>Pantalla 1 pregunta primero «¿Qué QuickBooks Desktop tienes?»</b> Para 2022, 2023 y 2024, el Web Connector de Intuit de ese año (Intuit los publica por año). Para 2019, 2020 y 2021, el general (2.3), marcado «Por probar» porque Intuit no publica uno de esos años. Para 2018, lo mismo, y lo probamos en el servidor de BCPOS. Más viejo que 2018, QuickBooks Online o QuickBooks para Mac: «No hay un conector para tu versión», y la recomendación de subirlo a mano. «No sé» dice dónde verlo (Help › About, o F2).</li>
+    <li><b>Si QuickBooks dice otra versión</b> al conectarse, BildKor cambia los pasos y el conector a los de esa versión y lo avisa (Estado «Versión distinta» en la pantalla 1).</li>
+    <li><b>Pantalla 4: cada período trae «Descargar el archivo para QuickBooks (IIF)»</b>, con lo mismo que manda el conector. Sin conector (Estado «Sin conector») es lo principal y no salen los estados del Web Connector. QuickBooks Online recibe un archivo CSV de asientos en vez del IIF.</li>
+  </ol>
+  <p class="muted small">Para probarlo: en la pantalla 1 abre la lista de versiones y escoge, por ejemplo, 2023, 2018 y «QuickBooks Online»; en «Estado», «Versión distinta». En la pantalla 4, «Sin conector».</p>
   <div class="fb" data-fb="Preguntas generales"><h4>Tu respuesta, o lo que falte</h4><textarea placeholder="…"></textarea><button class="fbsend">Enviar respuestas</button><p class="fbnote">Se abre GitHub con tu comentario ya escrito; solo presiona «Create». Necesitas entrar con tu cuenta de GitHub.</p></div>
 </div>
 
@@ -271,7 +279,8 @@ const S = { screen: sessionStorage.getItem('qbd.s') || 'conectar', dev: sessionS
   links: {},
   calc: sessionStorage.getItem('qbd.c') || 'fuera',
   acct: { 'Trabajadas en una obra':'6010 · Salarios de obra', 'Trabajadas sin obra (oficina)':'6020 · Salarios de oficina', 'Tiempo extra en una obra':'6010 · Salarios de obra', 'Tiempo extra sin obra':'6020 · Salarios de oficina', 'Doble tiempo':'6010 · Salarios de obra', 'Feriado pagado':'6030 · Vacaciones, enfermedad y feriados', 'Vacaciones':'6030 · Vacaciones, enfermedad y feriados', 'Enfermedad':'6030 · Vacaciones, enfermedad y feriados', 'Cumpleaños':'', 'Licencia':'6030 · Vacaciones, enfermedad y feriados', 'Paternidad':'6030 · Vacaciones, enfermedad y feriados', 'Desastre natural':'', 'Salario fijo (asalariados)':'6020 · Salarios de oficina', 'Bonos':'6040 · Bonos' },
-  macct: { 'Gasolina (contra recibo)':'6110 · Gasolina', 'Millaje (tarifa por milla)':'6120 · Uso de vehículo' }, ver: false }
+  macct: { 'Gasolina (contra recibo)':'6110 · Gasolina', 'Millaje (tarifa por milla)':'6120 · Uso de vehículo' }, ver: false,
+  qbv: sessionStorage.getItem('qbd.v') || '' }
 const I = {
   plug:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></svg>',
   dl:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>',
@@ -299,6 +308,53 @@ const ACCTS = {
   'Gastos': ['5200 · Materiales','6010 · Salarios de obra','6020 · Salarios de oficina','6030 · Vacaciones, enfermedad y feriados','6040 · Bonos','6110 · Gasolina','6120 · Uso de vehículo','6130 · Herramientas menores'],
   'Pasivo': ['2100 · Nómina por pagar','2120 · Reembolsos por pagar'],
 }
+// v7 (Allen, 9 dic): el conector depende de la versión de QuickBooks; sin conector, se sube a mano.
+const VERS = {
+  'QuickBooks Desktop 2024': { k:'year', year:'2024', build:'34.0.10010.76', path:'File › App Management › Update Web Services' },
+  'QuickBooks Desktop 2023': { k:'year', year:'2023', build:'33.0.10015.91', path:'File › App Management › Update Web Services', qbxml:16 },
+  'QuickBooks Desktop 2022': { k:'year', year:'2022', build:'32.0.10018.93', path:'File › App Management › Update Web Services', qbxml:15 },
+  'QuickBooks Desktop 2021': { k:'gen', year:'2021', path:'File › App Management › Update Web Services' },
+  'QuickBooks Desktop 2020': { k:'gen', year:'2020', path:'File › Update Web Services' },
+  'QuickBooks Desktop 2019': { k:'gen', year:'2019', path:'File › Update Web Services' },
+  'QuickBooks Desktop 2018': { k:'gen', year:'2018', path:'File › Update Web Services', qbxml:13 },
+  'Más viejo que 2018': { k:'none', why:'No tenemos un conector para versiones de QuickBooks Desktop anteriores a 2018.' },
+  'QuickBooks Online': { k:'none', online:true, why:'QuickBooks Online no usa el Web Connector: ese programa es solo para QuickBooks Desktop en Windows.' },
+  'QuickBooks para Mac': { k:'none', mac:true, why:'El Web Connector solo existe para Windows; QuickBooks para Mac no lo tiene.' },
+  'No sé': { k:'unknown' },
+}
+const VGROUPS = { 'Con conector': Object.keys(VERS).filter(v => ['year','gen'].includes(VERS[v].k)), 'Sin conector': Object.keys(VERS).filter(v => VERS[v].k==='none'), 'Ayuda': ['No sé'] }
+const vinfo = () => VERS[S.qbv] || null
+const noConnector = () => vinfo()?.k === 'none'
+// What QuickBooks reports on the first connection: the chosen year, or (Estado «Versión distinta») another one.
+const reported = () => S.conn === 'diff' ? (S.qbv === 'QuickBooks Desktop 2018' ? 'QuickBooks Desktop 2021' : 'QuickBooks Desktop 2018') : (vinfo()?.year ? S.qbv : 'QuickBooks Desktop 2018')
+const fileKind = () => vinfo()?.online ? { name:'el archivo para QuickBooks Online (CSV)', how:'En QuickBooks Online: <span class="path">Settings (engrane) › Import data › Journal entries</span>, y escoge el archivo.' }
+  : vinfo()?.mac ? { name:'el archivo para QuickBooks (IIF)', how:'En QuickBooks para Mac: <span class="path">File › Import › From IIF</span>, y escoge el archivo.' }
+  : { name:'el archivo para QuickBooks (IIF)', how:'En QuickBooks: <span class="path">File › Utilities › Import › IIF Files</span>, y escoge el archivo.' }
+
+function versionBlock() {
+  let v = vinfo()
+  let b = `<div class="card new"><h3>¿Qué QuickBooks Desktop tienes?</h3>
+    <p class="muted small" style="margin:0 0 8px">El conector depende de la versión. Escógela y te decimos qué instalar; si no hay un conector para ella, te decimos cómo subirlo a mano.</p>
+    <div style="max-width:360px">${sel('qv', S.qbv, VGROUPS, 'Escoge tu versión', 'Buscar la versión…')}</div>`
+  if (!v) b += `<p class="muted small" style="margin:8px 0 0">¿No sabes cuál es? En QuickBooks: <span class="path">Help › About QuickBooks Desktop</span>, o presiona <b>F2</b>. Arriba dice el año (por ejemplo, «QuickBooks Desktop Pro 2018»).</p>`
+  b += `</div>`
+  if (!v) return b
+  if (v.k === 'unknown') return b + `<div class="note info new">${I.help}<div><b>Para saber tu versión</b>, abre QuickBooks y ve a <span class="path">Help › About QuickBooks Desktop</span>, o presiona <b>F2</b>. Arriba dice el año (por ejemplo, «QuickBooks Desktop Pro 2018»). Escoge ese año en la lista de arriba. También puedes conectar con el de 2018: cuando se conecte, BildKor lee la versión y, si es otra, cambia los pasos solo.</div></div>`
+  if (v.k === 'none') return b + `<div class="card new"><h3><span class="pill bad">${I.warn}No hay un conector para tu versión</span></h3>
+      <p class="small" style="margin:0">${v.why}</p>
+      <div class="note info" style="margin-top:10px">${I.info}<div><b>Recomendado: súbelo a mano.</b> Al cerrar cada período, en <b>Contabilidad › Nómina</b>, descargas ${fileKind().name} con lo aprobado del período, y Contabilidad lo importa. ${fileKind().how}</div></div>
+      <div class="tabsrow" style="margin-top:10px"><button class="btn pri" data-s="cerrar" data-nc="1">${I.dl}Ver el archivo del período</button></div></div>`
+  const diff = S.conn === 'diff'
+  if (diff) v = VERS[reported()]
+  const conn = v.k === 'year'
+    ? `<b>Web Connector ${v.build}</b>, el de Intuit para QuickBooks Desktop ${v.year}.`
+    : `<b>Web Connector 2.3</b>, el general de Intuit: no hay uno propio de QuickBooks ${v.year}. <span class="pill warn" style="margin-left:4px">Por probar</span>`
+  return b + `<div class="card new"><h3><span class="pill ok">${I.check}${diff?'Cambiamos a':'Recomendado para tu versión'}</span>QuickBooks Desktop ${v.year}</h3>
+    <p class="small" style="margin:0">${conn}</p>
+    <div class="tabsrow" style="margin-top:8px"><button class="btn">${I.dl}Descargar el Web Connector de Intuit</button></div>
+    ${v.k==='gen'?`<p class="muted small" style="margin:8px 0 0">Antes de recomendártelo lo probamos con QuickBooks ${v.year}. Si en tu computadora ya hay un Web Connector 2.2 o más nuevo, sirve; uno más viejo no se puede conectar de forma segura.</p>`:''}</div>`
+}
+
 function calcBlock() {
   const o = (k, t, d) => `<label class="calcopt ${S.calc===k?'on':''}" data-calc="${k}"><span class="radio"></span><span><b>${t}</b><span class="muted small" style="display:block">${d}</span></span></label>`
   return `<div class="card new"><h3>¿Quién calcula la nómina de esta compañía?</h3>
@@ -320,13 +376,13 @@ const PEOPLE = [
 const QBPEOPLE = ['Luis M. Ortiz Vega','Ramon Torres','Marisol Diaz','Pedro Santana Ruiz','Hector Rivas','Javier Soto','Javier Soto Jr.','Carmen Velez','Angel Cruz','Angel D. Cruz','Lucia Figueroa','Wilfredo Ramos']
 const JOBS = [['Residencial Las Palmas','Las Palmas LLC:Fase 2','sug'],['Planta Industrial Norte','Industrias del Norte:Planta 3','sug'],['No job (overhead)','— Sin obra (no se envía obra) —','fixed']]
 
-function sel(id, value, groups, ph) {
+function sel(id, value, groups, ph, sph = 'Buscar en QuickBooks…') {
   const cur = value || ''
   let opts = ''
   for (const [g, list] of Object.entries(groups)) {
     opts += `<div class="grp">${g}</div>` + list.map(o => `<div class="opt ${o===cur?'cur':''}" data-pick="${id}" data-val="${o}"><span>${o}</span>${o===cur?I.check.replace('<svg','<svg width="13" height="13"'):''}</div>`).join('')
   }
-  return `<div class="sel"><button class="${cur?'':'empty'}" data-open="${id}">${cur || ph}</button><div class="menu" id="m-${id}"><div class="srch">${I.search}<input placeholder="Buscar en QuickBooks…" data-filter="${id}"></div><div class="opts">${opts}</div></div></div>`
+  return `<div class="sel"><button class="${cur?'':'empty'}" data-open="${id}">${cur || ph}</button><div class="menu" id="m-${id}"><div class="srch">${I.search}<input placeholder="${sph}" data-filter="${id}"></div><div class="opts">${opts}</div></div></div>`
 }
 
 function shell(dev, active, body) {
@@ -351,7 +407,7 @@ function subnav(which) {
 
 function companyPage(dev) {
   const owner = true
-  const connected = S.conn === 'on'
+  const connected = S.conn !== 'off' && !noConnector()
   const panel = (t, inner, cls='') => `<div class="card ${cls}"><h3>${t}</h3>${inner}</div>`
   let b = `<div class="row" style="justify-content:flex-start;gap:8px;margin-bottom:12px"><h2 class="t" style="font-size:15px">Identidad de la empresa</h2><span class="muted">${I.help}</span></div>`
   b += panel('Identidad', `<div class="muted small">Nombre de la compañía</div><div class="fakeselect" style="margin-top:4px;max-width:360px">Constructora Demo</div>`)
@@ -360,8 +416,8 @@ function companyPage(dev) {
   b += panel('Programa de contabilidad', `
      <p class="muted small" style="margin:0 0 10px">Lo aprobado de cada período de nómina cerrado pasa solo a tu programa de contabilidad. Lo conectan y lo configuran el dueño o Contabilidad.</p>
      <div class="row" style="border:1px solid var(--border);border-radius:9px;padding:10px 12px;flex-wrap:wrap">
-       <div><b>QuickBooks Desktop</b><div class="muted small">${connected ? 'QuickBooks 2018 · última conexión hoy, 8:14 a. m.' : 'Para QuickBooks instalado en una computadora con Windows.'}</div></div>
-       <div class="tabsrow">${connected ? `<span class="pill ok">${I.check}Conectado</span>` : `<span class="pill grey">Sin conectar</span>`}<button class="btn ${connected?'':'pri'}" id="openWin">${connected ? 'Configurar' : 'Conectar'}</button></div>
+       <div><b>QuickBooks Desktop</b><div class="muted small">${noConnector() ? `${S.qbv==='Más viejo que 2018'?'Anterior a 2018':S.qbv}: sin conector, se sube a mano al cerrar cada período.` : connected ? `${reported().replace('QuickBooks Desktop ','QuickBooks ')} · última conexión hoy, 8:14 a. m.` : 'Para QuickBooks instalado en una computadora con Windows.'}</div></div>
+       <div class="tabsrow">${noConnector() ? `<span class="pill grey">A mano</span>` : connected ? `<span class="pill ok">${I.check}Conectado</span>` : `<span class="pill grey">Sin conectar</span>`}<button class="btn ${connected||noConnector()?'':'pri'}" id="openWin">${connected||noConnector() ? 'Configurar' : 'Conectar'}</button></div>
      </div>
      <p class="muted small" style="margin:8px 0 0">Más programas se añadirán aquí.</p>`, 'new')
   b += panel('Logo', `<div class="muted small">logo-pedcon.png</div>`)
@@ -379,8 +435,10 @@ function qbWindow(dev, tab, body) {
 }
 
 function screenConectar(dev) {
-  let b = calcBlock()
-  if (S.conn === 'off') {
+  let b = calcBlock() + versionBlock()
+  const v = vinfo()
+  if (S.conn === 'off' || noConnector() || (!v && S.conn === 'off')) {
+    if (!v || v.k === 'none') return qbWindow(dev, 'con', b + (!v ? `<div class="note warn new">${I.clock}<div>Escoge tu versión arriba para ver los pasos.</div></div>` : ''))
     b += `<div class="card new"><h3>${I.link}Conectar QuickBooks Desktop</h3>
       <p class="muted small" style="margin:0">${S.calc==='fuera'?'Lo <b>aprobado</b> de cada período cerrado llega solo a QuickBooks como un asiento de nómina. Las retenciones y los cheques siguen como hoy.':'Las horas <b>aprobadas</b> de cada período cerrado llegan solas a QuickBooks como hojas de tiempo. QuickBooks sigue calculando la nómina y los impuestos como siempre.'}</p>
       <ol class="steps">
@@ -389,19 +447,20 @@ function screenConectar(dev) {
         ${S.calc==='fuera'?`<li class="new"><span class="num">2</span><div><b>Pregúntale al contable cómo registra el pago</b><div class="muted small">El asiento de BildKor ya carga el gasto de sueldos. Cuando el contable haga la nómina y los cheques, tiene que cargar el pago contra <b>«Nómina por pagar»</b>, no otra vez al gasto; si no, el gasto queda duplicado. Si hoy lo registra al gasto, hay que cambiar eso antes del primer envío.</div></div></li>`:''}
         <li><span class="num">${S.calc==='fuera'?3:2}</span><div><b>Abre QuickBooks</b> con el archivo de la compañía, entrando como Admin.</div></li>
         <li><span class="num">${S.calc==='fuera'?4:3}</span><div><b>Abre el Web Connector</b>
-          <div class="small" style="margin-top:4px">En QuickBooks 2018: <span class="path">File › Update Web Services</span></div></div></li>
+          <div class="small" style="margin-top:4px">En QuickBooks ${v.year || '2018'}: <span class="path">${v.path || 'File › Update Web Services'}</span></div></div></li>
         <li><span class="num">${S.calc==='fuera'?5:4}</span><div><b>Añade el archivo</b> con «Add an application», escoge el que descargaste, permite el acceso («Yes, always; allow access even if QuickBooks is not running») y escribe la contraseña que sale abajo. Marca <b>Auto-Run</b> cada <b>120</b> minutos y deja el Web Connector minimizado, no cerrado.
           <div class="note grey" style="margin-top:8px">${I.lock}<div>Contraseña de conexión: <b class="tabular">K7-MQ4T-29XP</b> · Se muestra una vez. Si la pierdes, «Desconectar» y empieza de nuevo.</div></div></div></li>
         <li class="new"><span class="num">${S.calc==='fuera'?6:5}</span><div><b>Que QuickBooks abra el archivo sin nadie frente a la pantalla</b><div class="muted small">En el servidor, el Web Connector abre el archivo de la compañía solo. Crea en QuickBooks un usuario para BildKor con permiso ${S.calc==='fuera'?'de asientos':'de hojas de tiempo'} (Company › Set Up Users and Passwords), y en <span class="path">Edit › Preferences › Integrated Applications</span> deja a BildKor entrar con ese usuario aunque QuickBooks esté cerrado.</div></div></li>
       </ol>
-      <div class="note grey new" style="margin-top:10px">${I.info}<div><b>QuickBooks 2018.</b> Intuit ya no le da soporte, pero el Web Connector todavía trabaja con ella (habla qbXML hasta la versión 13). Antes de construir lo probamos en el servidor de BCPOS.</div></div>
+      ${v.year==='2018'?`<div class="note grey new" style="margin-top:10px">${I.info}<div><b>QuickBooks 2018.</b> Intuit ya no le da soporte, pero el Web Connector todavía trabaja con ella (habla qbXML hasta la versión 13). Antes de construir lo probamos en el servidor de BCPOS.</div></div>`:''}
       <div class="note warn" style="margin-top:12px">${I.clock}<div>Esperando la primera conexión. Cuando el Web Connector se conecte, BildKor lee de QuickBooks su versión, ${S.calc==='fuera'?'las cuentas y las obras':'los empleados, las obras y las partidas de nómina'}.</div></div>
     </div>
     <div class="note info new">${I.info}<div><b>¿QuickBooks no está en Windows?</b> El Web Connector solo existe para Windows. Sigue usando <b>Descargar horas</b> en Ponches, como hasta ahora.</div></div>`
   } else {
-    b += `<div class="card new"><div class="row" style="align-items:flex-start"><div><h3><span class="pill ok">${I.check}Conectado</span>QuickBooks Desktop 2018</h3>
+    b += `<div class="card new"><div class="row" style="align-items:flex-start"><div><h3><span class="pill ok">${I.check}Conectado</span>${reported()}</h3>
+        ${S.conn==='diff'?`<div class="note warn new" style="margin:6px 0 8px">${I.refresh}<div><b>QuickBooks dijo otra versión.</b> Escogiste ${S.qbv}, pero al conectarse QuickBooks respondió que es <b>${reported()}</b>. Cambiamos a lo de ${reported().replace('QuickBooks Desktop ','')}: ${VERS[reported()].k==='year'?`el Web Connector ${VERS[reported()].build}`:'el Web Connector general (2.3)'} y el camino <span class="path">${VERS[reported()].path}</span>. No tienes que hacer nada si ya se conectó.</div></div>`:''}
         <div class="muted small">Última conexión: hoy, 8:14 a. m. · la próxima, cerca de las 10:14 a. m. (cada 120 minutos)</div>
-        <div class="muted small">Leído de QuickBooks: ${S.calc==='fuera'?'<b>214</b> cuentas · <b>12</b> obras':'<b>46</b> empleados · <b>12</b> obras · <b>49</b> partidas de nómina'}</div></div>
+        <div class="muted small">Leído de QuickBooks: <b>${reported()}${VERS[reported()].qbxml?` · qbXML ${VERS[reported()].qbxml}`:''}</b> · ${S.calc==='fuera'?'<b>214</b> cuentas · <b>12</b> obras':'<b>46</b> empleados · <b>12</b> obras · <b>49</b> partidas de nómina'}</div></div>
         <button class="btn danger">Desconectar</button></div>
       <div class="row" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border)"><div><b>Enviar las horas por obra</b>
         <div class="muted small" id="poline">${S.calc==='fuera'?(S.porObra?'Cada línea del asiento va con su obra (Customer:Job) y su clase (Class): el costo por obra sin hojas de tiempo.':'Apagado por ahora: el asiento va por cuenta, sin obra. Al prenderlo, cada línea lleva su obra (Customer:Job) y su clase (Class).'):(S.porObra?'Cada línea va con su obra, enlazada a la obra de QuickBooks (Customer:Job). Enlaza las obras en «Obras».':'Las horas van por persona y partida, sin obra. QuickBooks no reparte la mano de obra entre obras.')}</div></div>
@@ -537,6 +596,18 @@ function screenCerrar(dev) {
         <div class="row" style="padding:9px 0;border-bottom:1px solid var(--border);flex-wrap:wrap"><div><b>Ángel D. Cruz Méndez</b> · 64:00 h<div class="small" style="color:var(--danger)">No está enlazado a un empleado de QuickBooks.</div></div><button class="btn">${I.link}Enlazar</button></div>
         <div class="row" style="padding:9px 0;flex-wrap:wrap"><div><b>Cumpleaños</b> · 3 personas · 24:00 h<div class="small" style="color:var(--danger)">QuickBooks respondió: «Hourly Birthday» ya no existe en la lista de partidas.</div></div><button class="btn">Escoger partida</button></div>
       </div></div>`
+  const fk = fileKind()
+  const what = S.calc==='fuera' ? 'los mismos asientos de «Ver lo que va»' : 'las mismas hojas de tiempo'
+  if (S.sendState === 'noconn') {
+    qb = `<div class="card new"><div class="qbline"><div><h3><span class="pill grey">A mano</span>Subirlo a QuickBooks</h3>
+      <div class="muted small">${noConnector() ? `No hay un conector para ${S.qbv==='Más viejo que 2018'?'versiones anteriores a QuickBooks 2018':S.qbv}.` : 'Esta compañía no tiene QuickBooks conectado.'} Descarga ${fk.name} de este período: lleva ${what}, con fecha del 28 nov y la referencia del período.</div>
+      <div class="muted small" style="margin-top:4px">${fk.how}</div></div>
+      <div class="tabsrow"><button class="btn pri">${I.dl}Descargar ${fk.name}</button><button class="btn" id="verbtn">${S.ver&&S.calc==='fuera'?'Ocultar lo que va':'Ver lo que va'}</button></div></div>${verAsiento()}</div>`
+  } else {
+    qb += `<div class="card new"><div class="qbline"><div><h3>¿Prefieres subirlo a mano?</h3>
+      <div class="muted small">${fk.name[0].toUpperCase()+fk.name.slice(1)} de este período lleva ${what}. ${fk.how} Si ya se envió por el conector, no lo subas otra vez: entraría dos veces.</div></div>
+      <div class="tabsrow"><button class="btn">${I.dl}Descargar ${fk.name}</button></div></div></div>`
+  }
   b += qb
   b += `<div class="card"><h3>Registro de nómina</h3><table class="tb reg"><thead><tr><th>Empleado</th><th>Horas</th><th>Total</th><th>Estado</th></tr></thead><tbody>
     <tr><td>Luis M. Ortiz Vega</td><td class="tabular">80:00</td><td class="tabular">$1,440.00</td><td><span class="pill ok">Aprobado</span></td></tr>
@@ -548,9 +619,9 @@ function screenCerrar(dev) {
 
 const SCREENS = { conectar: screenConectar, partidas: screenPartidas, enlazar: screenEnlazar, cerrar: screenCerrar }
 const STATES = {
-  conectar: [['conn','off','Sin conectar'],['conn','on','Conectado']],
+  conectar: [['conn','off','Sin conectar'],['conn','on','Conectado'],['conn','diff','Versión distinta']],
   enlazar: [['peopleTab','people','Personas'],['peopleTab','jobs','Obras (si «por obra»)']],
-  cerrar: [['sendState','queued','En cola'],['sendState','sent','Enviado'],['sendState','problem','Con problema'],['sendState','reopened','Reabierto']],
+  cerrar: [['sendState','queued','En cola'],['sendState','sent','Enviado'],['sendState','problem','Con problema'],['sendState','reopened','Reabierto'],['sendState','noconn','Sin conector']],
 }
 
 function render() {
@@ -573,7 +644,7 @@ function render() {
     frame.style.zoom = z
     cap.textContent = z < 1 ? `Computadora 1440 px, mostrada al ${Math.round(z*100)} % para que quepa en tu ventana.` : 'Computadora 1440 px, a tamaño real.'
   } else cap.textContent = 'Teléfono 390 px, a tamaño real.'
-  sessionStorage.setItem('qbd.s', S.screen); sessionStorage.setItem('qbd.d', S.dev); sessionStorage.setItem('qbd.t', S.theme); sessionStorage.setItem('qbd.c', S.calc)
+  sessionStorage.setItem('qbd.s', S.screen); sessionStorage.setItem('qbd.d', S.dev); sessionStorage.setItem('qbd.t', S.theme); sessionStorage.setItem('qbd.c', S.calc); sessionStorage.setItem('qbd.v', S.qbv)
   const h = document.getElementById('top').offsetHeight
   document.getElementById('sub').style.top = h + 'px'
 }
@@ -583,8 +654,8 @@ document.addEventListener('click', (e) => {
   if (!t) { document.querySelectorAll('.menu.open').forEach(m => m.classList.remove('open')); return }
   if (t.id === 'verbtn') S.ver = !S.ver
   else if (t.dataset.calc) { S.calc = t.dataset.calc; if (S.calc==='fuera' && S.peopleTab==='jobs') S.peopleTab = 'people'; if (S.calc==='qb' && S.sendState==='reopened') S.sendState = 'queued' }
-  else if (t.dataset.s) { S.screen = t.dataset.s; S.chip = 'all'; if (t.dataset.s !== 'cerrar') S.win = true }
-  else if (t.dataset.st) { S[t.dataset.st] = t.dataset.v; if (t.dataset.st==='peopleTab' && t.dataset.v==='jobs') S.porObra = true }
+  else if (t.dataset.s) { S.screen = t.dataset.s; S.chip = 'all'; if (t.dataset.s !== 'cerrar') S.win = true; if (t.dataset.nc) S.sendState = 'noconn' }
+  else if (t.dataset.st) { S[t.dataset.st] = t.dataset.v; if (t.dataset.st==='conn' && t.dataset.v==='diff' && !VERS[S.qbv]?.year) S.qbv = 'QuickBooks Desktop 2021'; if (t.dataset.st==='peopleTab' && t.dataset.v==='jobs') S.porObra = true }
   else if (t.closest('#dev')) S.dev = t.dataset.v
   else if (t.closest('#theme')) S.theme = t.dataset.v
   else if (t.dataset.open) { const m = document.getElementById('m-' + t.dataset.open); const was = m.classList.contains('open'); document.querySelectorAll('.menu.open').forEach(x => x.classList.remove('open')); if (!was) { m.classList.add('open'); m.querySelector('input').focus() } return }
@@ -595,6 +666,7 @@ document.addEventListener('click', (e) => {
     else if (id[0]==='a') { const k = Object.keys(S.acct)[Number(id.slice(1))]; S.acct[k] = t.dataset.val }
     else if (id[0]==='b') { const k = Object.keys(S.macct)[Number(id.slice(1))]; S.macct[k] = t.dataset.val }
     else if (id==='cp' || id==='cq') {}
+    else if (id==='qv') { S.qbv = t.dataset.val; if (noConnector()) S.conn = 'off' }
     else { const row = t.closest('tr, .mcard'); const name = row.querySelector('td, b').textContent; S.links[name] = t.dataset.val }
   }
   else if (t.dataset.chip) S.chip = t.dataset.chip
