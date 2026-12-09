@@ -1,5 +1,5 @@
 {
-  "version": 7,
+  "version": 8,
   "history": [
     {
       "item": "1 · Conectar QuickBooks Desktop",
@@ -54,6 +54,15 @@
       "at": "2026-12-09T14:40:00Z",
       "images": [],
       "notes": "v7: conector según la versión de QuickBooks; sin conector, archivo para subir a mano (decisión de Allen, 9 dic)"
+    },
+    {
+      "item": "Preguntas generales",
+      "option": "",
+      "verdict": "opinion",
+      "version": 7,
+      "at": "2026-12-09T15:00:00Z",
+      "images": [],
+      "notes": "v8: un conector por defecto lee la versión; recomienda el correcto o el archivo a mano (Allen, 9 dic)"
     }
   ],
   "answers": [
@@ -119,6 +128,11 @@
       "Pantalla 1: «¿Qué QuickBooks Desktop tienes?» primero. Cada versión trae su conector recomendado y sus pasos; sin conector (más viejo que 2018, Online, Mac), «No hay un conector para tu versión» y la recomendación de subirlo a mano.",
       "Pantalla 1, Estado «Versión distinta»: si QuickBooks dice otra versión al conectarse, BildKor cambia los pasos y el conector, y lo avisa.",
       "Pantalla 4: cada período trae «Descargar el archivo para QuickBooks (IIF)»; Estado «Sin conector» lo hace lo principal."
+    ],
+    "8": [
+      "Pantalla 1: ya no pregunta la versión. Un conector por defecto (el general de Intuit) y el archivo de BildKor; en la primera conexión BildKor lee qué QuickBooks es.",
+      "Pantalla 1, «Estado»: «Todo listo», «Cambia de conector» (el de ese año, con su descarga), «Sin conector para tu versión» (subir a mano, o actualizar a 2018–2024) y «No contesta».",
+      "Online y Mac: una línea que lleva al archivo a mano. Pantalla 4: IIF y CSV para Online."
     ]
   }
 }
