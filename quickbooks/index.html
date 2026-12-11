@@ -846,6 +846,22 @@ document.addEventListener('click', async (e) => {
   const REPO = 'almiroca111/roca-mockups', TAG = "QuickBooks"
   const real = window.fetch.bind(window), pub = {}
   window.__rvPublic = true
+  // Who may comment: a personal key that arrives once in the link (?k=…), is kept in this browser and wiped from the
+  // address bar at once (never in a screenshot or a forwarded link). Supabase refuses comments and pictures without a
+  // valid one, so someone who only found the URL can look but not write.
+  const KK = 'rv-review-key'
+  try {
+    const q = new URLSearchParams(location.search), k = q.get('k')
+    if (k) { localStorage.setItem(KK, k); q.delete('k'); history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash) }
+  } catch {}
+  const key = () => { try { return localStorage.getItem(KK) || '' } catch { return '' } }
+  if (!key()) {
+    document.documentElement.classList.add('rv-nokey')
+    const st = document.createElement('style')
+    st.textContent = '.rv-nokey .rv-btns,.rv-nokey .rv-draft{display:none!important}' +
+      '.rv-nokey .rv-box::after{content:"Para comentar, abre el enlace que te envió el administrador.";font-size:12.5px;color:#7A7466;margin-left:auto}'
+    document.head.appendChild(st)
+  }
   let sends = 0
   const AK = 'rv-author'
   window.__rvAuthor = (v) => { try { if (v !== undefined) localStorage.setItem(AK, String(v).slice(0, 80)); return localStorage.getItem(AK) || '' } catch { return '' } }
@@ -862,14 +878,15 @@ document.addEventListener('click', async (e) => {
     const ext = ({ 'image/jpeg': 'jpg', 'image/webp': 'webp', 'image/gif': 'gif' })[type] || 'png'
     const path = `${MOCKUP}/${day()}/${rid()}.${ext}`
     const r = await real(`${SB}/storage/v1/object/feedback/${path}`, { method: 'POST',
-      headers: { apikey: SBK, Authorization: 'Bearer ' + SBK, 'Content-Type': type }, body: blob })
+      headers: { apikey: SBK, Authorization: 'Bearer ' + SBK, 'Content-Type': type, 'x-review-key': key() }, body: blob })
     if (r.status !== 200) throw new Error('picture ' + r.status)
     return path
   }
   // One row. Pictures first; the row only after every picture answered 200. ok only on the row's 201.
   window.__rvSave = async ({ section, option, verdict, notes, images, context }) => {
     if (hp.value) return true
-    if (sends >= 20) throw new Error('limit')
+    if (!key()) throw new Error('nokey')
+    if (sends >= 200) throw new Error('limit')
     sends++
     const paths = []
     for (const p of (images || []).slice(0, 10)) paths.push(await upload(p))
@@ -877,7 +894,7 @@ document.addEventListener('click', async (e) => {
       verdict, version: (pub.s && pub.s.version) || 1, context: String(context || '').slice(0, 300),
       notes: String(notes || '').slice(0, 20000), author: window.__rvAuthor().trim().slice(0, 80) || null, images: paths }
     const r = await real(`${SB}/rest/v1/feedback`, { method: 'POST',
-      headers: { apikey: SBK, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(row) })
+      headers: { apikey: SBK, 'Content-Type': 'application/json', Prefer: 'return=minimal', 'x-review-key': key() }, body: JSON.stringify(row) })
     if (r.status !== 201) throw new Error('row ' + r.status)
     return true
   }
