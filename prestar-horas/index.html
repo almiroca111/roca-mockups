@@ -230,14 +230,14 @@ html:not(.rv-dark) .rv-iwin .h small,html:not(.rv-dark) .rv-iwin .h button{color
    <p><b>A — quien aprueba escoge.</b> «Aprobar marcación» enseña lo que falta antes de apretar nada y pregunta: prestarle todo, prestarle una parte (el resto queda sin paga) o no prestar (se edita el ponche, como hoy). «Aprobar» espera la respuesta. Al aprobar muchos ponches de una vez, los que no alcanzan se saltan, porque prestar se decide persona por persona.</p>
    <p><b>B — se presta solo.</b> La ventana dice «Se le prestan 6 h» y el botón dice «Aprobar y prestar 6 h». Al aprobar muchos de una vez, se les presta a todos sin preguntar.</p>
    <p>Recomendamos <b>A</b>: un préstamo es una deuda del empleado (y podría descontarse de su pago), así que debe ser una decisión, no un efecto de marcar «todos». B ahorra un clic, pero aprobar 40 ponches juntos le prestaría horas a todo el que no alcanzaba sin que nadie lo note.</p>
-   <h2>Preguntas para ti</h2>
+   <h2>Lo que contestaste (17 dic)</h2>
    <ol>
-    <li><b>Contabilidad:</b> prestar horas es pagar por adelantado. ¿Contabilidad debe aprobar el préstamo (o poder ponerle un tope por presupuesto), o basta con que lo apruebe Recursos Humanos con el permiso «Aprobar con horas prestadas»?</li>
-    <li><b>Si la licencia se devuelve o termina antes:</b> ¿las horas prestadas que no se usaron se cancelan solas?</li>
-    <li><b>Enfermedad que dura más de lo estimado:</b> ¿los días de más se prestan solos (dentro del límite), o quedan sin paga hasta que Recursos Humanos decida prestar otra vez?</li>
-    <li><b>Otros tipos de licencia:</b> ¿se puede prestar también en vacaciones por horas y en los balances propios de la compañía (por ejemplo «otro día libre»), o solo en vacaciones y enfermedad por días?</li>
-    <li><b>Apagar el préstamo o bajar el límite de una persona:</b> ¿lo que ya se prestó se queda y se sigue reponiendo con lo que acumule, y solo se paran los préstamos nuevos?</li>
-    <li><b>Prestar una parte:</b> ¿Recursos Humanos puede prestar solo parte de las horas que faltan y dejar el resto sin paga? Así también se resuelve cuando el límite no alcanza para todo (prueba el caso «Llegó a su límite»).</li>
+    <li><b>Contabilidad:</b> no aprueba; basta con Recursos Humanos. Cada compañía puede encender una segunda aprobación (ver «3 · Ajustes»).</li>
+    <li><b>Lo prestado que no se usó</b> se cancela solo: el balance baja solo al aprobarse el ponche.</li>
+    <li><b>No se presta solo:</b> a quien confirma le llega un aviso y aprueba con un clic, dentro del límite.</li>
+    <li><b>Otros tipos de licencia:</b> cualquiera con balance, también los de la compañía; el interruptor va por tipo (ver «3 · Ajustes»).</li>
+    <li><b>Apagar o bajar el límite:</b> lo ya prestado se queda; solo aplica a lo nuevo.</li>
+    <li><b>Prestar una parte:</b> sí; lo que falta queda sin paga.</li>
    </ol>
    <p>Ya decidido: el supervisor que pre-aprueba solo decide los días; lo de prestar horas lo decide quien confirma.</p>
    <h2>Cómo probar</h2>
@@ -286,6 +286,7 @@ html:not(.rv-dark) .rv-iwin .h small,html:not(.rv-dark) .rv-iwin .h button{color
   <div class="xstage"><div class="app"></div></div><div class="xzoomnote"></div>
   <div class="xexp">
    <h2>De dónde viene</h2>
+   <p><b>Versión 2:</b> tus respuestas del 17 de diciembre. Contabilidad no aprueba, pero cada compañía puede encender una segunda aprobación; y el interruptor va por tipo de licencia, también las de la compañía.</p>
    <p>Tu punto 1: <q>cada compañía lo enciende si quiere (viene apagado). Al encenderlo pone un límite fijo (por ejemplo 40 h), y Recursos Humanos puede cambiárselo a una persona.</q></p>
    <h2>Qué queremos hacer</h2>
    <p>Una tarjeta nueva «Prestar horas» en Centro del equipo › Reglas, con el interruptor (apagado de fábrica) y el límite por persona. En «Saldos iniciales», cada persona enseña su límite y Recursos Humanos se lo puede cambiar.</p>
@@ -294,6 +295,7 @@ html:not(.rv-dark) .rv-iwin .h small,html:not(.rv-dark) .rv-iwin .h button{color
     <li><b>Hoy</b>: la página como está.</li>
     <li><b>Propuesta</b>: la tarjeta «Prestar horas». Enciéndela y cambia el número.</li>
     <li>Cambia a <b>Saldos iniciales</b>: la columna «Límite para prestar». Aprieta «Cambiar» en Pedro, y otra vez para volver al de la compañía.</li>
+    <li><b>Nuevo en la versión 2:</b> vuelve a <b>Reglas de acumulación</b> con la tarjeta encendida. «En qué licencias» tiene un interruptor por cada licencia con balance, también las de tu compañía (aquí «Días personales», apagado). En «Quién aprueba», marca «Pedir también una segunda aprobación de Contabilidad» para ver qué hace; viene apagado de fábrica.</li>
    </ol>
 
   </div>
@@ -333,7 +335,7 @@ html:not(.rv-dark) .rv-iwin .h small,html:not(.rv-dark) .rv-iwin .h button{color
 const saved=JSON.parse(sessionStorage.getItem('m182')||'{}');
 const S=Object.assign({tab:'punch',dev:'pc',thm:'light',
  v:{punch:'A',leave:'A',settings:'prop',mine:'prop',sep:'prop'},c:{punch:'short',leave:'short'},sub:'rules',
- pick:{},win:{punch:true,leave:true},toast:{},bulk:false,on:true,limit:40,personLimit:null,sepPick:null},saved,{pick:{},toast:{},win:{punch:true,leave:true,mine:true,sep:true},bulk:false,sepPick:null,open:null,dd:{},txt:{},rej:false,notify:true,addR:false,reasons:['Sin motivo','Certificado médico','Olvidó ponchar','Error del reloj'],chip:null,auto:true});
+ pick:{},win:{punch:true,leave:true},toast:{},bulk:false,on:true,limit:40,personLimit:null,types:{vac:true,sick:true,pers:false},second:false,sepPick:null},saved,{pick:{},toast:{},win:{punch:true,leave:true,mine:true,sep:true},bulk:false,sepPick:null,open:null,dd:{},txt:{},rej:false,notify:true,addR:false,reasons:['Sin motivo','Certificado médico','Olvidó ponchar','Error del reloj'],chip:null,auto:true});
 const save=()=>sessionStorage.setItem('m182',JSON.stringify({real:S.real,tab:S.tab,dev:S.dev,thm:S.thm,v:S.v,c:S.c,sub:S.sub}));
 const IC={x:'<path d="M18 6 6 18M6 6l12 12"/>',bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
  down:'<path d="m6 9 6 6 6-6"/>',plus:'<path d="M12 5v14M5 12h14"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
@@ -476,8 +478,13 @@ function settings(){
    ${rows.map(([n,va,si,g])=>`<tr><td>${n}</td><td class="hide-ph">Empleado</td><td>${va}</td><td>${si}</td>${col?`<td>${g?lim(S.personLimit):lim(null)} · <a style="color:var(--primary);font-weight:600;cursor:pointer" ${g?'data-chg':''}>${g&&S.personLimit!=null?'Volver al de la compañía':'Cambiar'}</a></td>`:''}<td><a style="color:var(--primary);font-weight:500;cursor:pointer" data-msg="«Corregir» abre su ventana de hoy; no cambia.">Corregir</a></td></tr>`).join('')}</table></div>`;
   return shell('Centro del equipo','Centro del equipo › Saldos iniciales',body,msgToast('settings'));
  }
- const card=prop?`<div class="xnew"><div class="panel" style="margin:0"><div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start"><div><h3>Prestar horas</h3><p class="ink2">Deja aprobar vacaciones o enfermedad aunque no alcancen. El balance queda en negativo y se repone con lo que la persona acumule.</p></div><button class="sw ${S.on?'on':''}" data-sw></button></div>
-  ${S.on?`<div style="display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13px;flex-wrap:wrap">Hasta <input class="num" data-lim value="${S.limit}"> horas por persona, en vacaciones y en enfermedad</div>
+ const card=prop?`<div class="xnew"><div class="panel" style="margin:0"><div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start"><div><h3>Prestar horas</h3><p class="ink2">Deja aprobar una licencia aunque el balance no alcance. El balance queda en negativo y se repone con lo que la persona acumule.</p></div><button class="sw ${S.on?'on':''}" data-sw></button></div>
+  ${S.on?`<div style="display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13px;flex-wrap:wrap">Hasta <input class="num" data-lim value="${S.limit}"> horas por persona</div>
+  <div style="margin-top:12px;font-size:13px;font-weight:600">En qué licencias</div>
+  ${[['vac','Vacaciones',''],['sick','Enfermedad',''],['pers','Días personales','de tu compañía']].map(([k,n,x])=>`<div style="display:flex;align-items:center;gap:10px;margin-top:8px;font-size:13px"><button class="sw ${S.types[k]?'on':''}" data-ty="${k}"></button>${n}${x?` <span class="pill">${x}</span>`:''}</div>`).join('')}
+  <p class="ink2" style="font-size:12px;margin-top:6px">Aparece cada licencia con balance, también las que creó tu compañía. Las que no tienen balance no se prestan.</p>
+  <div style="margin-top:12px;font-size:13px;font-weight:600">Quién aprueba</div>
+  <label style="display:flex;align-items:flex-start;gap:8px;margin-top:8px;font-size:13px;cursor:pointer" data-second><span class="cbx ${S.second?'on':''}" style="flex:none;margin-top:1px">${S.second?ic('ck'):''}</span><span>Pedir también una segunda aprobación de Contabilidad<br><span class="ink2" style="font-size:12px">${S.second?'Después de Recursos Humanos, Contabilidad aprueba las horas prestadas con un clic. Hasta entonces no cuentan.':'Apagado: basta con Recursos Humanos.'}</span></span></label>
   <p class="ink2" style="font-size:12px;margin-top:8px">Recursos Humanos le puede cambiar el límite a una persona en «Saldos iniciales». Solo prestan quienes tienen el permiso «Aprobar con horas prestadas» (Recursos Humanos y el dueño, de entrada).</p>`:`<p class="ink2" style="font-size:12px;margin-top:8px">Apagado: lo que no alcanza no se aprueba en un ponche y queda sin paga en una solicitud, como hoy.</p>`}</div></div><div style="height:14px"></div>`:'';
  const body=`<div class="h1">${ic('set')}Reglas</div><div class="sub">Breaks, licencias y amonestaciones de tu compañía.</div>
   <div class="panel"><h3>Breaks y hora de entrada</h3><p class="ink2">Cuánto puede durar un break, si el break es obligatorio, y a qué hora se espera que la gente haya ponchado.</p></div>
@@ -577,6 +584,8 @@ function wire(app,k){
  q('[data-tick]',()=>{S.bulk=!S.bulk;render()});
  q('[data-bulk]',()=>{const L=lendState('punch',6);S.toast.punch=(S.v.punch==='B'&&L.show&&L.can)?'bulkLent':'bulkSkip';S.bulk=false;render()});
  q('[data-sw]',()=>{S.on=!S.on;render()});
+ app.querySelectorAll('[data-ty]').forEach(e=>e.onclick=()=>{const k=e.dataset.ty;S.types[k]=!S.types[k];render()});
+ q('[data-second]',()=>{S.second=!S.second;render()});
  q('[data-chg]',()=>{S.personLimit=S.personLimit==null?24:null;render()});
  q('[data-sp]',e=>{S.sepPick=e.currentTarget.dataset.sp;render()});
  const lim=app.querySelector('[data-lim]');if(lim)lim.onchange=()=>{S.limit=Math.max(0,parseInt(lim.value)||0);render()};

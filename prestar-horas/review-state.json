@@ -1,5 +1,12 @@
 {
-  "version": 1,
+  "version": 2,
   "history": [],
-  "answers": []
+  "answers": [],
+  "changes": {
+    "2": [
+      "3 · Ajustes: un interruptor por cada tipo de licencia con balance, también las de la compañía (tu respuesta 4).",
+      "3 · Ajustes: «Pedir también una segunda aprobación de Contabilidad», apagada de fábrica (tu respuesta 1).",
+      "1 · Ponches: las seis preguntas ahora dicen lo que contestaste."
+    ]
+  }
 }
