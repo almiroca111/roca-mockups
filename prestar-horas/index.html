@@ -1,0 +1,1629 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>BildKor · Prestar horas (#182) — propuesta</title>
+<style>
+@font-face{font-family:PJS;src:url(pjs.woff2) format('woff2');font-weight:200 800}
+*{box-sizing:border-box}
+body{margin:0;font-family:PJS,system-ui,sans-serif;background:#eceae6;color:#1d211c}
+/* ── mockup chrome (prefixed x) ── */
+.xhead{position:sticky;top:0;z-index:80;background:#eceae6;border-bottom:1px solid #d6d3cc;padding:10px 20px}
+.xhead h1{font-size:15px;margin:0 0 8px}
+.xrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.xseg{display:inline-flex;background:#fff;border:1px solid #d9dde3;border-radius:9px;padding:2px}
+.xseg button{border:0;background:transparent;padding:6px 11px;border-radius:7px;font:inherit;font-size:12.5px;cursor:pointer;color:#55584f}
+.xseg button.on{background:#1d211c;color:#fff}
+.xfs{border:1px solid #d9dde3;background:#fff;border-radius:9px;padding:6px 11px;font:inherit;font-size:12.5px;cursor:pointer}
+.xpane{display:none}.xpane.show{display:block}
+.xsub{position:sticky;z-index:70;background:#eceae6;padding:8px 20px;border-bottom:1px solid #d6d3cc;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.xsub .xcap{font-size:12px;color:#55584f}
+.xstage{display:flex;justify-content:center;padding:16px 20px 24px;overflow-x:auto}.xstage.real{justify-content:flex-start}
+.xzoomnote{text-align:center;font-size:11.5px;color:#55584f;margin-top:-10px;padding-bottom:6px}
+.xnew{outline:2px dashed #2f7de1;outline-offset:3px;border-radius:8px}
+.xexp{max-width:1000px;margin:0 auto;padding:4px 24px 40px;font-size:13.5px;line-height:1.6;color:#2b2e29}
+.xexp h2{font-size:15px;margin:22px 0 6px}
+.xexp ol,.xexp ul{margin:0;padding-left:22px}.xexp li{margin:3px 0}
+.xexp q{font-style:italic}
+.xexp .xshot{height:140px;border:1px solid #d6d3cc;border-radius:6px;cursor:zoom-in;margin:6px 0}
+.xexp .xquote{background:#fff;border:1px solid #d6d3cc;border-radius:8px;padding:10px 12px;margin:6px 0;font-size:13px}
+/* ── the app ── */
+.app{--bg:#f7f8fa;--card:#fff;--fg:#1d211c;--ink2:#76796e;--border:#d9dde3;--muted:#e9ecf1;--inbg:#f8f9fb;--primary:#db5b23;--input:#8d8679;--sb:#fbfbfc;
+ --warn-bg:#fbf1dc;--warn:#8a5a00;--dan-bg:#fbe5e1;--dan:#b23a2e;--ok:#3f7d58;--red-btn:#b23a2e;
+ background:var(--bg);color:var(--fg);border-radius:10px;box-shadow:0 1px 12px rgba(0,0,0,.18);overflow:hidden;position:relative;font-size:14px}
+.app.dark{--bg:#1a1c19;--card:#282b26;--fg:#f1efe9;--ink2:#a7a99f;--border:#3f433a;--muted:#2c2f2a;--inbg:#22251f;--input:#5d6055;--sb:#1f211e;
+ --warn-bg:#3a2e14;--warn:#f0c76e;--dan-bg:#40201b;--dan:#f09a8c;--red-btn:#9c4334}
+.app.pc{width:1440px;height:900px}.app.ph{width:390px;height:800px}
+svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.shell{display:flex;height:100%}
+.side{width:248px;background:var(--sb);border-right:1px solid var(--border);padding:14px 10px;display:flex;flex-direction:column;gap:2px;font-size:13.5px;flex-shrink:0}
+.side .brand{font-weight:700;font-size:16px;padding:4px 10px 14px;display:flex;gap:8px;align-items:center}
+.side .brand span{width:22px;height:22px;border-radius:6px;background:#DB5B23;display:inline-block}
+.side a{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:7px;color:var(--fg)}
+.side a svg{font-size:16px;color:var(--ink2)}
+.side a.on{background:color-mix(in srgb,var(--primary) 12%,transparent);color:var(--primary);font-weight:600}.side a.on svg{color:var(--primary)}
+.side .badge{margin-left:auto;background:var(--primary);color:#fff;border-radius:9px;font-size:11px;padding:0 6px}
+.main{flex:1;min-width:0;display:flex;flex-direction:column;position:relative}
+.topbar{height:51px;border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 20px;gap:10px;font-size:13px;background:var(--card);flex-shrink:0}
+.topbar .co{display:flex;align-items:center;gap:6px;font-weight:600}.topbar .sp{margin-left:auto;display:flex;gap:14px;color:var(--ink2);font-size:17px}
+.trail{font-size:12px;color:var(--ink2);padding:10px 28px 0}
+.page{padding:14px 28px 28px;overflow:auto;flex:1}
+.ph .page{padding:12px 14px 20px}.ph .trail{padding:8px 14px 0}
+.h1{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:600;letter-spacing:-.01em}
+.h1 svg{color:var(--primary);font-size:20px}
+.sub{font-size:13px;color:var(--ink2);margin:2px 0 14px}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:14px}
+.panel h3{margin:0;font-size:15px;font-weight:600}.panel p{margin:4px 0 0;font-size:13px}
+.ink2{color:var(--ink2)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
+.chip{border:1px solid var(--border);border-radius:99px;padding:4px 11px;font-size:12px;background:var(--card)}
+.dates{display:flex;gap:10px}.date{height:34px;border:1px solid var(--input);border-radius:6px;padding:0 10px;display:flex;align-items:center;gap:18px;font-size:13px;background:var(--card)}
+.list{border:1px solid var(--border);border-radius:12px;background:var(--card);overflow:hidden}
+.list .lh{padding:10px 12px;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:10px}
+.search{height:36px;border:1px solid var(--input);border-radius:7px;display:flex;align-items:center;gap:8px;padding:0 10px;color:var(--ink2);font-size:13px;max-width:330px}
+.cbx{width:16px;height:16px;border:1.5px solid var(--input);border-radius:4px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;color:#fff;font-size:12px}
+.cbx.on{background:var(--primary);border-color:var(--primary)}
+.selall{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500}
+.showing{font-size:12px;color:var(--ink2);padding:8px 12px}
+.prow{margin:0 12px 12px;border:1px solid var(--border);border-radius:10px;padding:12px}
+.prow .l1{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.prow .nm{font-weight:600;text-decoration:underline dotted;text-underline-offset:3px}
+.pill{display:inline-flex;align-items:center;gap:4px;border-radius:6px;padding:1px 7px;font-size:11.5px;background:var(--muted);color:var(--ink2)}
+.pill.sick{background:var(--dan-bg);color:var(--dan)}.pill.mod{background:var(--dan-bg);color:var(--dan)}
+.pill.dan{background:var(--dan-bg);color:var(--dan)}.pill.warn{background:var(--warn-bg);color:var(--warn)}
+.prow .l2{font-size:12.5px;color:var(--ink2);margin-top:5px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pen{width:26px;height:26px;border:1px solid var(--border);border-radius:6px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;color:var(--fg)}
+.cc{font-size:12px;font-weight:600;color:var(--primary);margin-top:5px}
+.acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.btn{border-radius:7px;padding:7px 13px;font:inherit;font-size:13.5px;font-weight:500;border:0;display:inline-flex;align-items:center;gap:6px;cursor:pointer;color:var(--fg);background:transparent}
+.btn.pri{background:var(--primary);color:#fff}.btn.red{background:var(--red-btn);color:#fff}
+.btn.ol{background:var(--card);border:1px solid var(--border)}
+.btn.dis{opacity:.45;cursor:not-allowed}
+.btn.sm{padding:5px 11px;font-size:13px}
+/* windows */
+.ov{position:absolute;inset:0;background:rgba(0,0,0,.42);display:flex;justify-content:center;align-items:flex-start;padding:16px;padding-top:9%;z-index:20}
+.ph .ov{padding-top:12%}
+.win{background:var(--card);border:1px solid var(--border);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.25);width:100%;display:flex;flex-direction:column;max-height:88%;overflow:hidden;position:relative}
+.win.md{max-width:448px}.win.w470{max-width:470px}.win.sm{max-width:384px}.win.lg{max-width:620px}
+.wh{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--border);font-weight:600;font-size:14px;cursor:move;user-select:none}
+.wh .x{margin-left:auto;color:var(--ink2);font-size:16px;cursor:pointer}
+.wb{padding:12px 16px;overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:10px;font-size:13px}
+.wf{display:flex;justify-content:flex-end;gap:8px;padding:12px 16px;border-top:1px solid var(--border);flex-wrap:wrap}
+.rdlg{padding:20px}.rdlg .t{font-size:15px;font-weight:600;margin-bottom:14px}
+.lbl{font-size:12px;color:var(--ink2);margin-bottom:4px;display:block}
+.inp{min-height:36px;border:1px solid var(--input);border-radius:6px;padding:0 10px;display:flex;align-items:center;justify-content:space-between;font-size:13px;background:var(--card)}
+.ta{min-height:64px;border:1px solid var(--input);border-radius:6px;padding:8px 10px;font-size:13px}
+.sqbtn{width:36px;height:36px;border:1px solid var(--border);border-radius:6px;display:inline-flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.asked{display:flex;justify-content:space-between;gap:10px;border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-size:12.5px}
+.asked b{font-weight:600;text-align:right}
+.diff{border-radius:8px;background:var(--bg);padding:8px 10px;font-size:12px}
+.notice{border:1px solid var(--border);border-radius:10px;padding:9px 11px;background:var(--bg);font-size:12px;line-height:1.45}
+.notice .t{font-weight:600;font-size:12.5px;display:flex;gap:6px;align-items:center}
+/* the new lending box */
+.lend{border-radius:10px;background:var(--warn-bg);color:var(--warn);padding:10px 12px;font-size:12.5px;line-height:1.5}
+.lend b.h{display:block;font-size:13px;margin-bottom:2px}
+.opt{display:flex;gap:9px;align-items:flex-start;padding:8px 10px;border-radius:8px;border:1.5px solid transparent;cursor:pointer;color:var(--fg);background:var(--card);margin-top:6px}
+.opt.on{border-color:var(--primary)}
+.opt.off{opacity:.55;cursor:not-allowed}
+.opt .rd{width:16px;height:16px;border-radius:50%;border:2px solid var(--input);flex:none;margin-top:2px}
+.opt.on .rd{border-color:var(--primary);background:radial-gradient(var(--primary) 0 38%,transparent 44%)}
+.opt small{display:block;color:var(--ink2);font-size:12px;margin-top:2px;line-height:1.4}
+.oneline{border-radius:10px;background:var(--warn-bg);color:var(--warn);padding:9px 12px;font-size:12.5px;line-height:1.5}
+/* toasts */
+.toast{position:absolute;left:16px;bottom:16px;z-index:40;max-width:360px;border-radius:9px;padding:12px 14px 12px 36px;font-size:13px;line-height:1.45;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.ph .toast{left:12px;right:12px;top:12px;bottom:auto;max-width:none}
+.toast.err{background:#fde8e5;color:#a12f22;border:1px solid #f2c3bb}.toast.warn{background:#fff8e1;color:#b45309;border:1px solid #f5e0a3}.toast.ok{background:#e9f5ee;color:#2d6b47;border:1px solid #bfe0cc}
+.toast .tx{position:absolute;left:12px;top:13px;font-size:15px}
+/* bulk bar */
+.bulk{margin:0 12px 10px;border:1px solid var(--border);border-radius:10px;background:var(--inbg);padding:10px 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px}
+.bulk .inp{flex:1;min-width:200px}
+/* tables, switches */
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{font-weight:500;color:var(--ink2);font-size:12px;text-align:left;padding:8px 10px;border-bottom:1px solid var(--border)}
+.tbl td{padding:9px 10px;border-bottom:1px solid var(--border)}
+.sw{width:38px;height:21px;border-radius:12px;background:var(--border);position:relative;flex:none;cursor:pointer;border:0}
+.sw::after{content:'';position:absolute;top:2.5px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .15s}
+.sw.on{background:var(--primary)}.sw.on::after{left:19px}
+.num{width:64px;height:32px;border:1px solid var(--input);border-radius:6px;background:var(--card);color:var(--fg);font:inherit;padding:0 8px}
+.banner{border-radius:8px;background:var(--warn-bg);color:var(--warn);padding:9px 12px;font-size:12.5px;margin:8px 0}
+.rule{border:1px solid var(--border);border-radius:10px;padding:10px 12px;display:flex;justify-content:space-between;gap:10px;font-size:13px;margin-top:8px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--border);margin-bottom:12px;font-size:14px}
+.tabs span{padding:8px 12px;color:var(--ink2)}.tabs span.on{color:var(--fg);font-weight:500;border-bottom:2px solid var(--primary);margin-bottom:-1px}
+.bal{border-top:1px solid var(--border);padding-top:10px}.bal:first-child{border-top:0;padding-top:0}
+.bal .top{display:flex;justify-content:space-between;align-items:baseline}
+.bal .big{font-size:18px;font-weight:600}.bal .big.neg{color:var(--dan)}
+.bal .big span{font-size:12px;font-weight:400;color:var(--ink2)}
+.bal .sm{font-size:11px;color:var(--ink2);margin-top:2px}
+.bal .owe{font-size:11px;color:var(--warn);margin-top:6px;line-height:1.4}
+.sect{font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--ink2);margin-top:4px}
+.dd{position:relative}.ddt{cursor:pointer}
+.ddl{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:30;background:var(--card);border:1px solid var(--border);border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.16);overflow:hidden}
+.ddl .ds{display:flex;gap:8px;align-items:center;padding:8px 10px;border-bottom:1px solid var(--border);color:var(--ink2);font-size:13px}
+.ddl .do{padding:6px 10px;font-size:13px;display:flex;justify-content:space-between;cursor:pointer}.ddl .do:hover{background:var(--muted)}.ddl .do svg{color:var(--primary)}
+.chip{cursor:pointer}.chip.on{border-color:var(--primary);color:var(--primary);font-weight:600}
+[contenteditable]{outline:none}[contenteditable]:focus{border-color:var(--primary)}
+.toast.info{background:var(--card);color:var(--fg);border:1px solid var(--border)}
+.ph .side{display:none}
+.ph .two{grid-template-columns:1fr 1fr}
+.ph .tbl .hide-ph{display:none}
+</style><style>
+  /* iPhone Safari enlarges text inside a shrunk frame (text autosizing): the computer frame read as giant, overlapping text. */
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  /* The bar stays at the bottom of the SCREEN, also over the notes under the screens. */
+  .rv-box{position:fixed !important;left:12px;right:12px;bottom:12px;margin:0 auto !important}
+  body{padding-bottom:96px}
+</style>
+<style id="rv-dark-css">
+/* «Tema › Oscuro» also darkens the review bar and its windows (9 Dec 2026). Light stays as it was. */
+html.rv-dark .rv-box{background:rgba(31,35,32,.97);border-color:#3a3f39;color:#ecebe6;box-shadow:0 8px 28px rgba(0,0,0,.5)}
+html.rv-dark .rv-ver,html.rv-dark .rv-hint,html.rv-dark .fbnote{color:#b4b6ae}
+html.rv-dark .rv-st.ok{color:#6fd29e} html.rv-dark .rv-st.redo{color:#f5a06f} html.rv-dark .rv-st.no{color:#ff9488}
+html.rv-dark .rv-draft{color:#f5a06f}
+html.rv-dark .rv-rej{background:#262a26;color:#ff9488;box-shadow:inset 0 0 0 1.5px #ff9488}
+html.rv-dark .rv-op,html.rv-dark .rv-ghost{background:#262a26;color:#ecebe6;box-shadow:inset 0 0 0 1px #4a5048}
+html.rv-dark .rv-ok{background:#24784f;color:#fff} html.rv-dark .rv-no{background:#c4501d;color:#fff}
+html.rv-dark .rv-asked{background:#2b2420;border-color:#5a3d2c;color:#ecebe6}
+html.rv-dark .rv-asked b{color:#f5a06f} html.rv-dark .rv-asked .rv-q{border-color:#5a3d2c} html.rv-dark .rv-asked .rv-q div+div{border-color:#5a3d2c}
+html.rv-dark .rv-asked .rv-q i{color:#b4b6ae}
+html.rv-dark .rv-m{background:rgba(0,0,0,.6)}
+html.rv-dark .rv-m-pop{background:#1f2320;color:#ecebe6;box-shadow:0 20px 60px rgba(0,0,0,.6),0 0 0 1px #3a3f39}
+html.rv-dark .rv-m-h,html.rv-dark .rv-m-f{border-color:#3a3f39}
+html.rv-dark .rv-m-h .rv-x{background:#2f342d;color:#ecebe6}
+html.rv-dark .rv-m textarea,html.rv-dark .rv-name-in{background:#262a26;color:#ecebe6;border:1px solid #4a5048}
+html.rv-dark .rv-m textarea::placeholder,html.rv-dark .rv-name-in::placeholder,html.rv-dark .fb textarea::placeholder,html.rv-dark .fb .fbname::placeholder{color:#a3a59d}
+html.rv-dark .rv-pic img{border-color:#4a5048}
+html.rv-dark .rv-m-err{color:#ff9488}
+html.rv-dark .rv-ed .rv-ghost{background:#262a26;color:#ecebe6}
+html.rv-dark .rv-ed-text{background:#262a26}
+html.rv-dark .rv-pic button{background:#c4501d;color:#fff}
+html.rv-dark .rv-ed button.on{background:#c4501d;color:#fff}
+html.rv-dark .fb{background:#1f2320;border-color:#3a3f39;color:#ecebe6}
+html.rv-dark .fb textarea,html.rv-dark .fb .fbname{background:#262a26;color:#ecebe6;border-color:#4a5048}
+html.rv-dark .fb .fbsend{background:#c4501d}
+html.rv-dark .fbnote a{color:#f5a06f}
+html.rv-dark .rv-ibtn:not(.on){background:#c4501d}
+html.rv-dark .rv-ibtn.on{background:#3a3f39}
+html.rv-dark .rv-iwin{background:#1f2320;color:#ecebe6;border-color:#3a3f39}
+html.rv-dark .rv-iwin .h{background:#262a26;border-color:#3a3f39}
+html.rv-dark .rv-iwin .h small,html.rv-dark .rv-iwin .h button{color:#b4b6ae}
+html.rv-dark .rv-iwin .b a{color:#f5a06f}
+</style>
+<style id="rv-light-contrast">
+/* Light mode: every text in the bar and its windows at ≥4.5:1 (9 Dec 2026). Same clay and green, a shade deeper. */
+html:not(.rv-dark) .rv-ver,html:not(.rv-dark) .rv-hint,html:not(.rv-dark) .fbnote,html:not(.rv-dark) .rv-asked .rv-q i{color:#5f6258}
+html:not(.rv-dark) .rv-no,html:not(.rv-dark) .fb .fbsend,html:not(.rv-dark) .rv-pic button,html:not(.rv-dark) .rv-marked,
+html:not(.rv-dark) .rv-ed button.on,html:not(.rv-dark) .rv-ibtn:not(.on){background:#b4481a;color:#fff}
+html:not(.rv-dark) .rv-ok,html:not(.rv-dark) .rv-ed .rv-ok{background:#24784f;color:#fff}
+html:not(.rv-dark) .rv-st.ok{color:#24784f} html:not(.rv-dark) .rv-st.redo,html:not(.rv-dark) .rv-draft,html:not(.rv-dark) .rv-asked b{color:#a8461a}
+html:not(.rv-dark) .rv-iwin .h small,html:not(.rv-dark) .rv-iwin .h button{color:#5f6258}
+</style>
+</head>
+<body>
+<div class="xhead" id="xhead">
+  <h1>#182 — Aprobar licencias aunque no alcance el balance (prestar horas)</h1>
+  <div class="xrow">
+    <div class="xseg" id="tab">
+      <button data-v="punch">1 · Ponches</button>
+      <button data-v="leave">2 · Solicitudes de ausencia</button>
+      <button data-v="settings">3 · Ajustes</button>
+      <button data-v="mine">4 · Mis balances</button>
+      <button data-v="sep">5 · Separación</button>
+    </div>
+    <div class="xseg" id="dev"><button data-v="pc">Computadora</button><button data-v="ph">Teléfono</button></div>
+    <div class="xseg" id="thm"><button data-v="light">Claro</button><button data-v="dark">Oscuro</button></div>
+    <div class="xseg" id="real"><button data-v="fit">Ajustar a la ventana</button><button data-v="real">Tamaño real (100%)</button></div>
+    <button class="xfs" id="fs">⛶ Pantalla completa</button>
+  </div>
+</div>
+
+<!-- ───────── 1 · Ponches ───────── -->
+<section class="xpane" data-pane="punch" data-review-section="#182 · 1 Ponches">
+  <div class="xsub"><div class="xseg vsel"><button data-v="hoy">Hoy</button><button data-v="A" data-review-option="A">A · Escoger al aprobar</button><button data-v="B" data-review-option="B">B · Se presta solo</button></div>
+   <div class="xseg csel"><button data-v="short">Le faltan 6 h</button><button data-v="limit">Llegó a su límite</button><button data-v="noperm">Sin el permiso</button><button data-v="off">Préstamo apagado</button></div>
+   <span class="xcap">Caso: prueba cada uno en A y en B.</span></div>
+  <div class="xstage"><div class="app"></div></div><div class="xzoomnote"></div>
+  <div class="xexp">
+   <h2>De dónde viene</h2>
+   <p>Ticket #182 de Recursos Humanos: <q>En distintas ocasiones se les presta horas de vacaciones o enfermedad a empleados y quedan en negativo. Necesito que esto se pueda aprobar.</q> Hoy, en «Ponches del equipo», aprobar un ponche de enfermedad que pasa del saldo se rechaza. Tus respuestas del 16 de diciembre (límite por compañía, permiso «Aprobar con horas prestadas», se repone con lo que acumule, qué pasa al separarlo) son la base de este dibujo. Los nombres y las obras son inventados.</p>
+   <h2>Qué queremos hacer</h2>
+   <p>Cuando un ponche de vacaciones o enfermedad pide más horas de las que la persona tiene, quien tenga el permiso nuevo lo puede aprobar prestándole las horas que faltan. El saldo queda en negativo y lo que acumule cada mes lo devuelve a cero.</p>
+   <h2>Dos maneras (A y B) — recomendamos A</h2>
+   <p><b>A — quien aprueba escoge.</b> «Aprobar marcación» enseña lo que falta antes de apretar nada y pregunta: prestarle todo, prestarle una parte (el resto queda sin paga) o no prestar (se edita el ponche, como hoy). «Aprobar» espera la respuesta. Al aprobar muchos ponches de una vez, los que no alcanzan se saltan, porque prestar se decide persona por persona.</p>
+   <p><b>B — se presta solo.</b> La ventana dice «Se le prestan 6 h» y el botón dice «Aprobar y prestar 6 h». Al aprobar muchos de una vez, se les presta a todos sin preguntar.</p>
+   <p>Recomendamos <b>A</b>: un préstamo es una deuda del empleado (y podría descontarse de su pago), así que debe ser una decisión, no un efecto de marcar «todos». B ahorra un clic, pero aprobar 40 ponches juntos le prestaría horas a todo el que no alcanzaba sin que nadie lo note.</p>
+   <h2>Preguntas para ti</h2>
+   <ol>
+    <li><b>Contabilidad:</b> prestar horas es pagar por adelantado. ¿Contabilidad debe aprobar el préstamo (o poder ponerle un tope por presupuesto), o basta con que lo apruebe Recursos Humanos con el permiso «Aprobar con horas prestadas»?</li>
+    <li><b>Si la licencia se devuelve o termina antes:</b> ¿las horas prestadas que no se usaron se cancelan solas?</li>
+    <li><b>Enfermedad que dura más de lo estimado:</b> ¿los días de más se prestan solos (dentro del límite), o quedan sin paga hasta que Recursos Humanos decida prestar otra vez?</li>
+    <li><b>Otros tipos de licencia:</b> ¿se puede prestar también en vacaciones por horas y en los balances propios de la compañía (por ejemplo «otro día libre»), o solo en vacaciones y enfermedad por días?</li>
+    <li><b>Apagar el préstamo o bajar el límite de una persona:</b> ¿lo que ya se prestó se queda y se sigue reponiendo con lo que acumule, y solo se paran los préstamos nuevos?</li>
+    <li><b>Prestar una parte:</b> ¿Recursos Humanos puede prestar solo parte de las horas que faltan y dejar el resto sin paga? Así también se resuelve cuando el límite no alcanza para todo (prueba el caso «Llegó a su límite»).</li>
+   </ol>
+   <p>Ya decidido: el supervisor que pre-aprueba solo decide los días; lo de prestar horas lo decide quien confirma.</p>
+   <h2>Cómo probar</h2>
+   <ol data-review-instructions>
+    <li>En <b>Hoy</b>, la ventana «Aprobar marcación» está abierta sobre el ponche de enfermedad de Luis. Aprieta <b>Aprobar</b>: se cierra y sale el mensaje rojo de hoy (saldo 2 h, el ponche pide 8 h, 6 h de más).</li>
+    <li>Cambia a <b>A</b>: la ventana enseña «No le alcanzan 6 h de enfermedad» con tres opciones. «Aprobar» está gris hasta que escojas una.</li>
+    <li>Escoge <b>Prestarle las 6 h</b> y aprueba: mensaje verde «…se le prestaron 6 h». Con <b>Reiniciar</b> prueba <b>Prestarle una parte</b> (cambia el número) y <b>No prestar</b> (el botón dice «Editar el ponche»).</li>
+    <li>Cambia el caso arriba: <b>Llegó a su límite</b> (solo cabe una parte), <b>Sin el permiso</b> y <b>Préstamo apagado</b> (la pantalla queda como hoy).</li>
+    <li>Cierra la ventana, marca la casilla de Luis y aprueba desde la barra que aparece: en A se salta; en B se presta solo.</li>
+    <li>Cambia a <b>B</b> y repite. Prueba <b>Teléfono</b> y <b>Oscuro</b>.</li>
+   </ol>
+   <h2>Lo que no cambia</h2>
+   <ul><li>La lista de ponches, sus filtros y la fila; en la ventana, «Motivo», «Agregar motivo» y «Nota» (sigue obligatoria).</li><li>Rechazar, editar, los demás rechazos (período cerrado, tu propio ponche) y todo ponche que cabe en el saldo.</li><li>Con el préstamo apagado (así viene), todo queda como hoy.</li></ul>
+   <h2>Lo que no está dibujado</h2>
+   <ul><li>La casilla nueva en Perfiles, «Aprobar con horas prestadas».</li><li>La columna «Horas prestadas» en el archivo de nómina.</li><li>Descontar un préstamo de la nómina: espera la respuesta del contable (tu punto 3).</li></ul>
+
+  </div>
+</section>
+
+<!-- ───────── 2 · Solicitudes de ausencia ───────── -->
+<section class="xpane" data-pane="leave" data-review-section="#182 · 2 Solicitudes de ausencia">
+  <div class="xsub"><div class="xseg vsel"><button data-v="hoy">Hoy</button><button data-v="A" data-review-option="A">A · Escoger al confirmar</button><button data-v="B" data-review-option="B">B · Se presta solo</button></div>
+   <div class="xseg csel"><button data-v="short">Le faltan 16 h</button><button data-v="limit">Llegó a su límite</button><button data-v="noperm">Sin el permiso</button><button data-v="off">Préstamo apagado</button></div></div>
+  <div class="xstage"><div class="app"></div></div><div class="xzoomnote"></div>
+  <div class="xexp">
+   <h2>De dónde viene</h2>
+   <p>El mismo ticket #182. Esta es la ventana «Confirmar» de Recursos Humanos para una solicitud de vacaciones o enfermedad que pide más de lo que hay. Hoy se confirma igual y lo que no alcanza queda sin paga (la etiqueta roja «Quedaría en negativo» ya lo avisa en la fila).</p>
+   <h2>Qué queremos hacer</h2>
+   <p>Que Recursos Humanos pueda prestar esas horas (todas o una parte) en vez de dejarlas sin paga. Recomendamos <b>A</b>, igual que en la pestaña 1, para que prestar funcione igual en las dos pantallas. Arriba de la ventana, «Lo que pidió» ahora se lee como texto (Inicio, Fin, Días) en vez de un recuadro que parece para escribir.</p>
+   <p>Las preguntas para ti están en la pestaña 1.</p>
+   <h2>Cómo probar</h2>
+   <ol data-review-instructions>
+    <li><b>Hoy</b>: «Balance 16 h → quedaría en 0 h · 16 h sin paga».</li>
+    <li><b>A</b>: escoge «Prestarle las 16 h», «Prestarle una parte» o «Dejarlas sin paga». Mira cómo cambian la línea del balance y «Lo que le llega a Pedro».</li>
+    <li>Cambia el caso (límite, sin permiso, apagado), como en la pestaña 1.</li>
+    <li><b>B</b>: una línea y el botón «Confirmar y prestar 16 h».</li>
+   </ol>
+
+  </div>
+</section>
+
+<!-- ───────── 3 · Ajustes ───────── -->
+<section class="xpane" data-pane="settings" data-review-section="#182 · 3 Ajustes">
+  <div class="xsub"><div class="xseg vsel"><button data-v="hoy">Hoy</button><button data-v="prop">Propuesta</button></div>
+   <div class="xseg ssel"><button data-v="rules">Reglas de acumulación</button><button data-v="open">Saldos iniciales</button></div></div>
+  <div class="xstage"><div class="app"></div></div><div class="xzoomnote"></div>
+  <div class="xexp">
+   <h2>De dónde viene</h2>
+   <p>Tu punto 1: <q>cada compañía lo enciende si quiere (viene apagado). Al encenderlo pone un límite fijo (por ejemplo 40 h), y Recursos Humanos puede cambiárselo a una persona.</q></p>
+   <h2>Qué queremos hacer</h2>
+   <p>Una tarjeta nueva «Prestar horas» en Centro del equipo › Reglas, con el interruptor (apagado de fábrica) y el límite por persona. En «Saldos iniciales», cada persona enseña su límite y Recursos Humanos se lo puede cambiar.</p>
+   <h2>Cómo probar</h2>
+   <ol data-review-instructions>
+    <li><b>Hoy</b>: la página como está.</li>
+    <li><b>Propuesta</b>: la tarjeta «Prestar horas». Enciéndela y cambia el número.</li>
+    <li>Cambia a <b>Saldos iniciales</b>: la columna «Límite para prestar». Aprieta «Cambiar» en Pedro, y otra vez para volver al de la compañía.</li>
+   </ol>
+
+  </div>
+</section>
+
+<!-- ───────── 4 · Mis balances ───────── -->
+<section class="xpane" data-pane="mine" data-review-section="#182 · 4 Mis balances">
+  <div class="xsub"><div class="xseg vsel"><button data-v="hoy">Hoy</button><button data-v="prop">Propuesta</button></div></div>
+  <div class="xstage"><div class="app"></div></div><div class="xzoomnote"></div>
+  <div class="xexp">
+   <h2>De dónde viene</h2>
+   <p>Tu punto 3: el balance queda en negativo y cada acumulación lo sube hasta cero. El empleado tiene que poder ver lo que debe.</p>
+   <h2>Qué queremos hacer</h2>
+   <p>«Mis balances» (en Yo, en el Portal del empleado y en esta ventana) enseña el balance negativo en rojo, con una línea de cuántas horas debe y que se reponen solas.</p>
+   <h2>Cómo probar</h2>
+   <ol data-review-instructions><li><b>Hoy</b>: 0 días (hoy nunca baja de cero).</li><li><b>Propuesta</b>: −2 días en rojo y «Debes 16 h prestadas…».</li><li>Teléfono y Oscuro.</li></ol>
+
+  </div>
+</section>
+
+<!-- ───────── 5 · Separación ───────── -->
+<section class="xpane" data-pane="sep" data-review-section="#182 · 5 Separación">
+  <div class="xsub"><div class="xseg vsel"><button data-v="hoy">Hoy</button><button data-v="prop">Propuesta</button></div></div>
+  <div class="xstage"><div class="app"></div></div><div class="xzoomnote"></div>
+  <div class="xexp">
+   <h2>De dónde viene</h2>
+   <p>Tu punto 4: <q>el app lo enseña al separarlo y en el archivo de nómina. La compañía decide si lo descuenta o lo perdona, y el app guarda esa decisión.</q></p>
+   <h2>Qué queremos hacer</h2>
+   <p>En «Expediente de empleo», al poner el estatus en Separado y si la persona debe horas prestadas, la compañía escoge descontarlas de la última nómina o perdonarlas. «Guardar» espera la respuesta y la decisión queda en el historial.</p>
+   <h2>Cómo probar</h2>
+   <ol data-review-instructions><li><b>Hoy</b>: «La separación» con fecha, motivo y explicación.</li><li><b>Propuesta</b>: «Se va debiendo 16 h de vacaciones prestadas». Escoge una y guarda. Cambia el Estatus a otro: el recuadro desaparece.</li></ol>
+
+  </div>
+</section>
+
+<script>
+const saved=JSON.parse(sessionStorage.getItem('m182')||'{}');
+const S=Object.assign({tab:'punch',dev:'pc',thm:'light',
+ v:{punch:'A',leave:'A',settings:'prop',mine:'prop',sep:'prop'},c:{punch:'short',leave:'short'},sub:'rules',
+ pick:{},win:{punch:true,leave:true},toast:{},bulk:false,on:true,limit:40,personLimit:null,sepPick:null},saved,{pick:{},toast:{},win:{punch:true,leave:true,mine:true,sep:true},bulk:false,sepPick:null,open:null,dd:{},txt:{},rej:false,notify:true,addR:false,reasons:['Sin motivo','Certificado médico','Olvidó ponchar','Error del reloj'],chip:null,auto:true});
+const save=()=>sessionStorage.setItem('m182',JSON.stringify({real:S.real,tab:S.tab,dev:S.dev,thm:S.thm,v:S.v,c:S.c,sub:S.sub}));
+const IC={x:'<path d="M18 6 6 18M6 6l12 12"/>',bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+ down:'<path d="m6 9 6 6 6-6"/>',plus:'<path d="M12 5v14M5 12h14"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+ pen:'<path d="M17 3a2.8 2.8 0 0 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>',ck:'<path d="M20 6 9 17l-5-5"/>',steth:'<path d="M5 3v6a5 5 0 0 0 10 0V3M10 14v2a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="12" r="2"/>',
+ alert:'<path d="m21.7 18-8-14a2 2 0 0 0-3.4 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3Z"/><path d="M12 9v4M12 17h.01"/>',
+ xc:'<circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/>',ok:'<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
+ calc:'<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01M8 18h8"/>',
+ doc:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/>',
+ wrench:'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9Z"/>',
+ ware:'<path d="M22 8.35V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.35A2 2 0 0 1 3.26 6.5l8-3.2a2 2 0 0 1 1.48 0l8 3.2A2 2 0 0 1 22 8.35Z"/><path d="M6 18h12M6 14h12"/>',
+ team:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+ rep:'<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>',set:'<path d="M20 7h-9M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/>',
+ clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+ wallet:'<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>',
+ cal:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+ help:'<circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/>'};
+const ic=(k,c='')=>`<svg class="i ${c}" viewBox="0 0 24 24">${IC[k]}</svg>`;
+const N=(on,h)=>on?`<div class="xnew">${h}</div>`:h;
+function dd(key,opts,def){const v=S.dd[key]??def;const open=S.open===key;
+ return `<div class="dd"><div class="inp ddt" data-dd="${key}">${v} ${ic('down')}</div>${open?`<div class="ddl">${opts.length>5?`<div class="ds">${ic('search')}Buscar…</div>`:''}${opts.map(o=>`<div class="do" data-ddk="${key}" data-ddv="${o}">${o}${o===v?ic('ck'):''}</div>`).join('')}</div>`:''}</div>`}
+const ta=(key,def,ph='')=>`<div class="ta" contenteditable="true" data-ta="${key}" data-ph="${ph}">${S.txt[key]??def}</div>`;
+function msgToast(k){const T=S.toast[k];return typeof T==='string'&&T.startsWith('msg:')?`<div class="toast info"><span class="tx">${ic('ok')}</span>${T.slice(4)}</div>`:''}
+
+function shell(active,crumb,body,over=''){
+ const pc=S.dev==='pc';
+ const items=[['calc','Contabilidad'],['doc','Firmas y documentos'],['wrench','Mis herramientas'],['ware','Almacén de Herramientas'],['team','Centro del equipo','2'],['rep','Mis reportes'],['set','Ajustes']];
+ const side=`<nav class="side"><div class="brand"><span></span>BildKor</div>${items.map(([k,l,b])=>`<a class="${l===active?'on':''}">${ic(k)}${l}${b?`<span class="badge">${b}</span>`:''}</a>`).join('')}</nav>`;
+ const top=`<div class="topbar">${pc?'':ic('menu')}<span class="co">Constructora Demo ${ic('down')}</span><span class="sp">${ic('sun')}${ic('help')}${ic('bell')}${ic('user')}</span></div>`;
+ return `<div class="shell">${side}<div class="main">${top}<div class="trail">${crumb}</div><div class="page">${body}</div>${over}</div></div>`;
+}
+
+/* ── shared lending logic ── */
+const OWED_BEFORE={short:0,limit:36,noperm:0,off:0};
+function lendState(pane,missing){
+ const c=S.c[pane];const lim=S.personLimit??S.limit;
+ if(c==='off')return {show:false};
+ const owed=OWED_BEFORE[c];
+ if(c==='noperm')return {show:true,can:false,why:'Necesitas el permiso «Aprobar con horas prestadas». Pídeselo a Recursos Humanos o al dueño.',owed,lim};
+ const room=Math.max(0,lim-owed);
+ if(owed+missing>lim)return {show:true,can:false,canPart:room>0,room,why:`Ya debe ${owed} h de un límite de ${lim} h: solo caben ${room} h más.`,owed,lim};
+ return {show:true,can:true,canPart:true,room,owed,lim};
+}
+// hours lent by the choice on screen (A) or by itself (B)
+function lentH(k,missing,L){const v=S.v[k],p=S.pick[k];if(!L.show)return 0;
+ if(v==='B')return L.can?missing:(L.canPart?L.room:0);
+ if(v!=='A')return 0;if(p==='lend')return missing;if(p==='part')return partH(k,missing,L);return 0}
+function partH(k,missing,L){const max=Math.min(missing-1,L.room);return Math.max(1,Math.min(max,S.part?.[k]??Math.min(max,Math.round(missing/2))))}
+function lendBox(k,kind,head,missing,L,noneOpt){const p=S.pick[k];const ph=partH(k,missing,L);
+ return `<div class="xnew"><div class="lend"><b class="h">No le alcanzan ${missing} h de ${kind}</b>${head} ¿Qué hacemos con las ${missing} h que faltan?
+   <div class="opt ${p==='lend'?'on':''} ${L.can?'':'off'}" data-pick="lend"><span class="rd"></span><div><b>Prestarle las ${missing} h</b><small>${L.can?`Su balance queda en −${L.owed+missing} h y se repone con lo que acumule. Límite: ${L.lim} h${L.owed?`; ya debía ${L.owed} h`:''}.`:L.why}</small></div></div>
+   <div class="opt ${p==='part'?'on':''} ${L.canPart?'':'off'}" data-pick="part"><span class="rd"></span><div style="flex:1"><b>Prestarle una parte</b>${L.canPart?`<div style="display:flex;align-items:center;gap:6px;margin-top:5px;font-size:13px">Prestar <input class="num" data-part value="${ph}" style="width:56px;height:28px"> h de ${Math.min(missing-1,L.room)} posibles</div><small>Su balance queda en −${L.owed+ph} h; las otras ${missing-ph} h quedan sin paga.</small>`:`<small>${L.why}</small>`}</div></div>
+   ${noneOpt}</div></div>`}
+
+/* ── 1 · Ponches ── */
+function punch(){
+ const v=S.v.punch, P='punch', hours=8, ow=OWED_BEFORE[S.c.punch]||0, bal=ow?-ow:2, missing=ow?8:6;
+ const L=lendState(P,missing), pick=S.pick[P];
+ const prop=v!=='hoy'&&L.show;
+ let box='';
+ if(v==='A'&&L.show)box=lendBox(P,'enfermedad',(bal<0?`Ya debe ${-bal} h prestadas y el ponche pide ${hours} h.`:`Su saldo es ${bal} h y el ponche pide ${hours} h.`),missing,L,`<div class="opt ${pick==='edit'?'on':''}" data-pick="edit"><span class="rd"></span><div><b>No prestar</b><small>Edita el ponche: las ${missing} h de más se pagan como trabajo o quedan sin paga, como hoy.</small></div></div>`);
+ const lh=lentH(P,missing,L);
+ if(v==='B'&&L.show)box=`<div class="xnew"><div class="oneline">${lh?`<b>Se le prestan ${lh} h de enfermedad${lh<missing?' (lo que queda de su límite)':''}.</b> Su saldo queda en −${L.owed+lh} h y se repone con lo que acumule.${lh<missing?` Las otras ${missing-lh} h quedan sin paga.`:''}`:`<b>No le alcanzan ${missing} h y no se le pueden prestar.</b> ${L.why}`}</div></div>`;
+ let okLabel='Aprobar', okDis=false;
+ if(v==='A'&&L.show){okDis=!pick;if(pick==='edit')okLabel='Editar el ponche';}
+ if(v==='B'&&lh)okLabel=`Aprobar y prestar ${lh} h`;
+ const pc=S.dev==='pc';
+ const win=S.win[P]?`<div class="ov"><div class="win md"><div class="rdlg"><div class="t wh" style="border:0;padding:0;cursor:default">Aprobar marcación<span class="x" data-close>${ic('x')}</span></div>
+  <div style="display:flex;flex-direction:column;gap:12px">
+   ${reasonField('pm')}
+   <div><span class="lbl">Nota *</span>${ta('pnote','Certificado médico entregado.')}</div>
+   ${box}
+   <div style="display:flex;justify-content:flex-end;gap:8px;padding-top:4px">${v==='A'&&pick?'<button class="btn ol sm" data-reset>Reiniciar</button>':''}<button class="btn ol sm" data-close>Cancelar</button>${N(v==='B'&&lh>0,`<button class="btn pri sm ${okDis?'dis':''}" data-ok>${okLabel}</button>`)}</div>
+  </div></div></div></div>`:'';
+ const rej=S.rej?`<div class="ov"><div class="win md"><div class="rdlg"><div class="t wh" style="border:0;padding:0;cursor:default">Rechazar marcación<span class="x" data-rejx>${ic('x')}</span></div>
+  <div style="display:flex;flex-direction:column;gap:12px">${reasonField('rm')}<div><span class="lbl">Nota *</span>${ta('rnote','')}</div>
+  <label style="display:flex;gap:8px;align-items:flex-start;cursor:pointer" data-notify><span class="cbx ${S.notify?'on':''}" style="margin-top:2px">${S.notify?ic('ck'):''}</span><span><span style="display:block;font-size:13px">Avisarle a Luis</span><span class="ink2" style="font-size:11.5px">Le llega el motivo y tu nota.</span></span></label>
+  <div style="display:flex;justify-content:flex-end;gap:8px"><button class="btn ol sm" data-rejx>Cancelar</button><button class="btn red sm" data-rejok>Rechazar</button></div></div></div></div></div>`:'';
+ // toast
+ let t='';const T=S.toast[P];
+ t=msgToast(P);if(T==='refused')t=`<div class="toast err"><span class="tx">${ic('xc')}</span>Saldo de enfermedad: 2 h. Las horas adicionales no pueden clasificarse como enfermedad. Aquí hay 8 h, o sea 6 h de más.</div>`;
+ if(T==='lent'){const n=S.lastLent||missing;t=`<div class="toast ok"><span class="tx">${ic('ok')}</span>Aprobada. Se le prestaron ${n} h de enfermedad a Luis${n<missing?`; las otras ${missing-n} h quedan sin paga`:''}.</div>`}
+ if(T==='bulkSkip')t=`<div class="toast warn"><span class="tx">${ic('alert')}</span>1 no se aprobaron: pasan del saldo de vacaciones o enfermedad de la persona. Siguen por aprobar; ${v==='A'&&L.show?'ábrelos para prestar horas o corregirlos.':'ábrelos para corregirlos.'}</div>`;
+ if(T==='bulkLent')t=`<div class="toast ok"><span class="tx">${ic('ok')}</span>1 aprobado. Se prestaron 6 h de enfermedad (Luis Ortiz Rivera).</div>`;
+ const sel=S.bulk;
+ const bulkBar=sel?`<div class="bulk"><b>1 seleccionado</b><div class="inp" style="color:var(--fg)">Certificado médico entregado.</div><button class="btn pri sm" data-bulk>Aprobar</button><button class="btn red sm" data-rej>Rechazar</button></div>`:'';
+ const row=`<div class="prow"><div class="l1"><span class="cbx ${sel?'on':''}" data-tick>${sel?ic('ck'):''}</span><span class="nm">Luis Ortiz Rivera</span><span class="pill">Manual</span><span class="pill sick">${ic('steth')} Enfermedad</span><span class="pill mod">Modificado</span></div>
+   <div class="l2">Plaza Norte · 1 dic, 7:00 a. m. → 3:00 p. m. · 8h <span class="pen">${ic('pen')}</span></div><div class="cc">Horas-Obra</div>
+   <div class="acts"><button class="btn pri sm" data-open>Aprobar</button><button class="btn red sm" data-rej>Rechazar</button></div></div>`;
+ const body=`<div class="h1">${ic('clock')}Ponches del equipo</div><div class="sub">Revisa, edita y aprueba marcaciones.</div>
+  <div class="dates"><span class="date">12/01/2026 ${ic('cal')}</span><span class="date">12/01/2026 ${ic('cal')}</span></div>
+  <div class="chips">${['Todas las fechas','Esta quincena','Quincena pasada','Este mes','Mes pasado','Este año','Año pasado'].map(x=>`<span class="chip ${S.chip===x?'on':''}" data-chip="${x}">${x}</span>`).join('')}</div>
+  <div class="list"><div class="lh"><div class="search">${ic('search')}Nombre, obra o correo</div><div class="selall"><span class="cbx ${sel?'on':''}" data-tick>${sel?ic('ck'):''}</span>Seleccionar el que no está marcado</div></div>
+   ${bulkBar}<div class="showing">Mostrando 1 de 332</div>${row}</div>`;
+ return shell('Centro del equipo','Centro del equipo › Ponches',body,win+rej+t);
+}
+
+function reasonField(k){return `<div><span class="lbl">Motivo</span><div style="display:flex;gap:8px"><div style="flex:1">${dd(k,S.reasons,'Sin motivo')}</div><span class="sqbtn" data-addr style="cursor:pointer">${ic(S.addR?'x':'plus')}</span></div>
+  ${S.addR?`<div style="display:flex;gap:8px;margin-top:8px"><div class="inp" contenteditable="true" data-newr style="flex:1;justify-content:flex-start"></div><button class="btn ol sm" data-addok>Agregar motivo</button></div>`:''}</div>`}
+/* ── 2 · Solicitudes de ausencia ── */
+function leave(){
+ const v=S.v.leave,P='leave',ask=32, ow=OWED_BEFORE[S.c.leave]||0, bal=ow?-ow:16, missing=ow?32:16;
+ const L=lendState(P,missing),pick=S.pick[P];
+ let box='';
+ if(v==='A'&&L.show)box=lendBox(P,'vacaciones',`${bal<0?`Ya debe ${-bal} h prestadas y pidió ${ask} h.`:`Tiene ${bal} h y pidió ${ask} h.`}`,missing,L,`<div class="opt ${pick==='unpaid'?'on':''}" data-pick="unpaid"><span class="rd"></span><div><b>Dejarlas sin paga</b><small>Como hoy: ${bal>0?`salen ${bal} h del balance y las ${missing} h restantes no se pagan.`:`las ${missing} h no se pagan.`}</small></div></div>`);
+ const lh=lentH(P,missing,L),lent=lh>0,un=missing-lh;
+ if(v==='B'&&L.show)box=`<div class="xnew"><div class="oneline">${lh?`<b>Se le prestan ${lh} h de vacaciones${lh<missing?' (lo que queda de su límite)':''}.</b> Su balance queda en −${L.owed+lh} h y se repone con lo que acumule.${un?` Las otras ${un} h quedan sin paga.`:''}`:`<b>No se le pueden prestar las ${missing} h que faltan.</b> ${L.why} Quedan sin paga, como hoy.`}</div></div>`;
+ const fb=x=>x<0?`−${-x}`:`${x}`;const diff=lent?`Balance ${fb(bal)} h → quedaría en −${L.owed+lh} h (${lh} h prestadas)${un?` · ${un} h sin paga`:''}`:`Balance ${fb(bal)} h → quedaría en ${fb(Math.min(bal,0))} h · ${missing} h sin paga`;
+ const okDis=v==='A'&&L.show&&!pick;
+ const okLabel=v==='B'&&lh?`Confirmar y prestar ${lh} h`:'Confirmar';
+ const noticeBody=lent?`Del lun, 4 ene al vie, 8 ene. Se te prestaron ${lh} h de vacaciones: tu balance queda en −${L.owed+lh} h y se repone con lo que acumules.${un?` Las otras ${un} h quedan sin paga.`:''}`:'Del lun, 4 ene al vie, 8 ene.';
+ const win=S.win[P]?`<div class="ov"><div class="win w470"><div class="wh">Confirmar — Pedro<span class="x" data-close>${ic('x')}</span></div><div class="wb">
+   ${v==='hoy'?`<div class="asked"><span class="ink2">Pidió</span><b>lun, 4 ene a vie, 8 ene · 4 días</b></div>`
+    :`<div class="xnew"><div style="font-size:13px;line-height:1.55"><div class="ink2" style="font-size:12px;font-weight:600">Lo que pidió</div><div>Inicio: <b style="font-weight:600">lunes 4 de enero de 2027</b></div><div>Fin: <b style="font-weight:600">viernes 8 de enero de 2027</b></div><div>Días: <b style="font-weight:600">4</b></div></div></div>`}
+   <div class="two"><div><span class="lbl">Desde</span><div class="inp">01/04/2027 ${ic('cal')}</div></div><div><span class="lbl">Hasta</span><div class="inp">01/08/2027 ${ic('cal')}</div></div></div>
+   <div><span class="lbl">Tipo</span>${dd('ltype',['Vacaciones','Vacaciones sin paga'],'Vacaciones')}</div>
+   <div class="diff">${diff}</div>${box}
+   <div class="ink2" style="font-size:12px">Lo que le llega a Pedro</div>
+   <div class="notice"><div class="t">${ic('bell')} Tus vacaciones están aprobadas</div><div style="margin-top:3px">${noticeBody}</div></div>
+  </div><div class="wf">${v==='A'&&pick?'<button class="btn ol sm" data-reset>Reiniciar</button>':''}<button class="btn ol sm" data-close>Cancelar</button>${N(v==='B'&&lh>0,`<button class="btn pri sm ${okDis?'dis':''}" data-ok>${okLabel}</button>`)}</div></div></div>`:'';
+ const T=S.toast[P];const t=msgToast(P)||(T?`<div class="toast ok"><span class="tx">${ic('ok')}</span>${T==='lent'?`Confirmada. Se le prestaron ${S.lastLent} h de vacaciones a Pedro.`:'Confirmada.'}</div>`:'');
+ const body=`<div class="h1">${ic('cal')}Solicitudes de ausencia</div><div class="sub">Aprobadas por el supervisor. Aquí salen los días del balance.</div>
+  <div class="tabs"><span class="on">Por confirmar</span><span>Confirmadas</span><span>Historial</span></div>
+  <div class="panel"><div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between"><div style="min-width:0;flex:1;flex-basis:${S.dev==='pc'?'0':'100%'}">
+   <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><b style="font-size:13px;font-weight:500">Pedro Santos Vega</b><span class="pill">Vacaciones</span><span class="pill dan">Quedaría en negativo</span></div>
+   <p style="font-size:13px">lun, 4 ene a vie, 8 ene · 4 días · Oficina central</p><p class="ink2" style="font-size:12px">Aprobada por Carmen Díaz</p></div>
+   <div style="display:flex;gap:8px;align-items:flex-start"><button class="btn pri sm" data-open>Confirmar</button><button class="btn ol sm" data-msg="Devuelta a Carmen Díaz. (Devolver funciona como hoy; no cambia.)">Devolver</button></div></div></div>`;
+ return shell('Centro del equipo','Centro del equipo › Solicitudes de ausencia',body,win+t);
+}
+
+/* ── 3 · Ajustes ── */
+function settings(){
+ const prop=S.v.settings==='prop';
+ if(S.sub==='open'){
+  const col=prop&&S.on;
+  const lim=(p)=>p==null?`${S.limit} h <span class="ink2">(de la compañía)</span>`:`<b>${p} h</b>`;
+  const rows=[['Pedro Santos Vega','16 h','56 h',true],['Ana Torres','48 h','40 h',false],['José Morales','8 h','24 h',false]];
+  const body=`<div class="h1">${ic('wallet')}Saldos iniciales</div><div class="sub">Trae a tu gente con los días que ya tenían.</div>
+   <div class="panel" style="padding:0;overflow:auto"><table class="tbl"><tr><th>Persona</th><th class="hide-ph">Qué es</th><th>Vacaciones</th><th>Enfermedad</th>${col?'<th class="xnew">Límite para prestar</th>':''}<th></th></tr>
+   ${rows.map(([n,va,si,g])=>`<tr><td>${n}</td><td class="hide-ph">Empleado</td><td>${va}</td><td>${si}</td>${col?`<td>${g?lim(S.personLimit):lim(null)} · <a style="color:var(--primary);font-weight:600;cursor:pointer" ${g?'data-chg':''}>${g&&S.personLimit!=null?'Volver al de la compañía':'Cambiar'}</a></td>`:''}<td><a style="color:var(--primary);font-weight:500;cursor:pointer" data-msg="«Corregir» abre su ventana de hoy; no cambia.">Corregir</a></td></tr>`).join('')}</table></div>`;
+  return shell('Centro del equipo','Centro del equipo › Saldos iniciales',body,msgToast('settings'));
+ }
+ const card=prop?`<div class="xnew"><div class="panel" style="margin:0"><div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start"><div><h3>Prestar horas</h3><p class="ink2">Deja aprobar vacaciones o enfermedad aunque no alcancen. El balance queda en negativo y se repone con lo que la persona acumule.</p></div><button class="sw ${S.on?'on':''}" data-sw></button></div>
+  ${S.on?`<div style="display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13px;flex-wrap:wrap">Hasta <input class="num" data-lim value="${S.limit}"> horas por persona, en vacaciones y en enfermedad</div>
+  <p class="ink2" style="font-size:12px;margin-top:8px">Recursos Humanos le puede cambiar el límite a una persona en «Saldos iniciales». Solo prestan quienes tienen el permiso «Aprobar con horas prestadas» (Recursos Humanos y el dueño, de entrada).</p>`:`<p class="ink2" style="font-size:12px;margin-top:8px">Apagado: lo que no alcanza no se aprueba en un ponche y queda sin paga en una solicitud, como hoy.</p>`}</div></div><div style="height:14px"></div>`:'';
+ const body=`<div class="h1">${ic('set')}Reglas</div><div class="sub">Breaks, licencias y amonestaciones de tu compañía.</div>
+  <div class="panel"><h3>Breaks y hora de entrada</h3><p class="ink2">Cuánto puede durar un break, si el break es obligatorio, y a qué hora se espera que la gente haya ponchado.</p></div>
+  <div class="panel"><h3>Reglas de acumulación</h3><p class="ink2">Cuánta licencia gana cada empleado por mes.</p>
+   <div class="banner">Estas reglas las define tu compañía. Bildkor no conoce la ley laboral de tu país y no valida estas cifras contra ninguna ley…</div>
+   <div class="rule"><span><b style="font-weight:600">Vacaciones</b> · 1.25 días por mes · con 115 h trabajadas · todos</span><span style="color:var(--primary);font-weight:500;cursor:pointer" data-msg="«Editar» abre la regla como hoy; no cambia.">Editar</span></div>
+   <div class="rule"><span><b style="font-weight:600">Enfermedad</b> · 1 día por mes · con 115 h trabajadas · todos</span><span style="color:var(--primary);font-weight:500;cursor:pointer" data-msg="«Editar» abre la regla como hoy; no cambia.">Editar</span></div></div>
+  ${card}
+  <div class="panel"><h3>Amonestaciones</h3><p class="ink2">Cuándo deja de contar una amonestación escrita en el semáforo de conducta.</p></div>
+  <div class="panel"><h3>Aplicar las reglas</h3><p class="ink2">Acredita a cada empleado los meses completos que tiene pendientes, desde su fecha de corte.</p><div style="display:flex;gap:10px;align-items:center;margin-top:8px;font-size:13px"><button class="sw ${S.auto?'on':''}" data-auto></button>Acreditar automáticamente</div></div>`;
+ return shell('Centro del equipo','Centro del equipo › Reglas',body,msgToast('settings'));
+}
+
+/* ── 4 · Mis balances ── */
+function mine(){
+ const prop=S.v.mine==='prop';
+ const vac=prop?`<div class="bal"><div class="top"><span>Vacaciones</span><span class="big neg">−2 <span>días</span></span></div><div class="sm">−16 h · usadas: 96 h</div>
+   <div class="xnew" style="margin-top:6px"><div class="owe" style="margin:0">Debes 16 h prestadas. Se reponen solas con lo que acumules; hasta llegar a cero no tienes horas para usar.</div></div></div>`
+  :`<div class="bal"><div class="top"><span>Vacaciones</span><span class="big">0 <span>días</span></span></div><div class="sm">0 h · usadas: 80 h</div></div>`;
+ const win=!S.win.mine?'':`<div class="ov"><div class="win sm"><div class="wh">Mis balances<span class="x" data-close>${ic('x')}</span></div><div class="wb" style="gap:10px">${vac}
+  <div class="bal"><div class="top"><span>Enfermedad</span><span class="big">7 <span>días</span></span></div><div class="sm">56 h · usadas: 8 h</div></div></div>
+  <div class="wf"><button class="btn ol sm" data-close>Cerrar</button></div></div></div>`;
+ const body=`<div class="h1">${ic('user')}Portal del empleado</div><div class="sub">Tu reloj, tus solicitudes y tus balances.</div><div class="panel"><h3>Reloj</h3><p class="ink2">Sin turno abierto.</p></div><button class="btn ol sm" data-open>${ic('wallet')} Mis balances</button>`;
+ return shell('','Portal del empleado',body,win);
+}
+
+/* ── 5 · Separación ── */
+function sep(){
+ const prop=S.v.sep==='prop',p=S.sepPick;
+ const box=prop&&(S.dd.est??'Separado')==='Separado'?`<div class="xnew"><div class="lend"><b class="h">Se va debiendo 16 h de vacaciones prestadas</b>¿Qué hace la compañía con ellas?
+   <div class="opt ${p==='deduct'?'on':''}" data-sp="deduct"><span class="rd"></span><div><b>Descontarlas de la última nómina</b><small>Solo con la autorización escrita de Pedro. Salen en el archivo de nómina del período de la separación.</small></div></div>
+   <div class="opt ${p==='forgive'?'on':''}" data-sp="forgive"><span class="rd"></span><div><b>Perdonarlas</b><small>Su balance vuelve a cero. Queda en el historial quién lo decidió y cuándo.</small></div></div></div></div>`:'';
+ const win=!S.win.sep?'':`<div class="ov"><div class="win lg"><div class="wh">Expediente de empleo de Pedro Santos Vega<span class="x" data-close>${ic('x')}</span></div><div class="wb">
+   <div class="sect">El empleo</div>
+   <div class="two"><div><span class="lbl">Estatus</span>${dd('est',['Activo','Probatorio','De licencia','Suspendido','Separado'],'Separado')}</div><div><span class="lbl">Tipo</span>${dd('etype',['Por hora','Asalariado'],'Por hora')}</div></div>
+   <div class="sect" style="margin-top:6px">La separación</div>
+   <div class="two"><div><span class="lbl">Fecha de la separación</span><div class="inp">01/29/2027 ${ic('cal')}</div></div><div><span class="lbl">Motivo</span>${dd('smot',['Renuncia','Despido','Cesantía','Fin de contrato','Retiro','Fallecimiento'],'Renuncia')}</div></div>
+   <div><span class="lbl">Explicación</span>${ta('sexp','Se muda fuera de Puerto Rico.')}</div>
+   ${box}
+   <p class="ink2" style="font-size:12px;margin:0">Esto anota el hecho y nada más: no le quita el acceso al app, no cierra un ponche abierto ni calcula liquidación. Eso es otra pieza y todavía no está construida.</p>
+  </div><div class="wf"><button class="btn ol sm" data-close>Cancelar</button><button class="btn pri sm ${prop&&!p&&(S.dd.est??'Separado')==='Separado'?'dis':''}" data-sepsave>Guardar</button></div></div></div>`;
+ const body=`<div class="h1">${ic('user')}Pedro Santos Vega</div><div class="sub">Oficina central · Asistente administrativo</div><div class="panel"><h3>Empleo</h3><p class="ink2">Activo desde 3 mar 2025</p><button class="btn ol sm" data-open style="margin-top:8px">${ic('pen')} Editar el expediente</button></div>`;
+ return shell('Centro del equipo','Centro del equipo › Personas › Pedro Santos Vega',body,win+msgToast('sep'));
+}
+
+const DRAW={punch,leave,settings,mine,sep};
+function fit(pane){
+ const app=pane.querySelector('.app');const w=S.dev==='pc'?1440:390;
+ const z=S.dev==='pc'&&S.real!=='real'?(document.documentElement.clientWidth-40)/w:1;pane.querySelector('.xstage').classList.toggle('real',S.dev==='pc'&&S.real==='real');
+ app.style.zoom=z;
+ pane.querySelector('.xzoomnote').textContent=S.dev==='pc'?`Pantalla de computadora de 1440 px, al ${Math.round(z*100)} %${z<1?' para que quepa; la letra pequeña se ve borrosa: «Tamaño real (100%)» la enseña nítida':''}.`:'Teléfono de 390 px al 100 %.';
+}
+function render(){
+ document.querySelectorAll('#tab button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.tab));
+ document.querySelectorAll('#dev button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.dev));
+ document.querySelectorAll('#thm button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.thm));document.documentElement.classList.toggle('rv-dark',S.thm==='dark');document.querySelectorAll('#real button').forEach(b=>b.classList.toggle('on',b.dataset.v===(S.real||'fit')));
+ document.querySelectorAll('.xpane').forEach(p=>{
+  const k=p.dataset.pane,show=k===S.tab;p.classList.toggle('show',show);
+  p.querySelectorAll('.vsel button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.v[k]));
+  p.querySelectorAll('.csel button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.c[k]));
+  p.querySelectorAll('.ssel button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.sub));
+  if(!show)return;
+  const app=p.querySelector('.app');app.className=`app ${S.dev} ${S.thm==='dark'?'dark':''}`;
+  app.innerHTML=DRAW[k]();fit(p);wire(app,k);
+ });
+ const h=document.getElementById('xhead').offsetHeight;document.querySelectorAll('.xsub').forEach(s=>s.style.top=h+'px');
+ save();
+}
+function wire(app,k){
+ const q=(s,f)=>app.querySelectorAll(s).forEach(e=>e.onclick=f);
+ q('[data-pick]',e=>{const o=e.currentTarget;if(o.classList.contains('off'))return;S.pick[k]=o.dataset.pick;render()});
+ q('[data-reset]',()=>{S.pick[k]=null;render()});
+ q('[data-close]',()=>{S.win[k]=false;render()});
+ q('[data-open]',()=>{S.win[k]=true;S.toast[k]=null;S.pick[k]=null;render()});
+ q('[data-ok]',e=>{if(e.currentTarget.classList.contains('dis'))return;
+  const v=S.v[k];const L=lendState(k,k==='punch'?((OWED_BEFORE[S.c[k]]||0)?8:6):((OWED_BEFORE[S.c[k]]||0)?32:16));if(k==='mine'||k==='sep'){S.win[k]=false;render();return}
+  const ow2=OWED_BEFORE[S.c[k]]||0;const ms=k==='punch'?(ow2?8:6):(ow2?32:16);const lh=lentH(k,ms,L);S.lastLent=lh;
+  if(k==='punch'){
+   if(v==='A'&&S.pick[k]==='edit'){S.win[k]=false;S.toast[k]=null;render();return}
+   S.toast[k]=lh?'lent':'refused';
+  }else{S.toast[k]=lh?'lent':'ok'}
+  S.win[k]=false;render()});
+ q('[data-dd]',e=>{const k2=e.currentTarget.dataset.dd;S.open=S.open===k2?null:k2;render()});
+ q('[data-ddv]',e=>{const d=e.currentTarget.dataset;S.dd[d.ddk]=d.ddv;S.open=null;render()});
+ app.querySelectorAll('[data-ta]').forEach(el=>el.oninput=()=>{S.txt[el.dataset.ta]=el.innerText});
+ q('[data-addr]',()=>{S.addR=!S.addR;render()});
+ q('[data-addok]',()=>{const v=app.querySelector('[data-newr]').innerText.trim();if(v){S.reasons.push(v);S.dd.pm=v;S.dd.rm=v}S.addR=false;render()});
+ q('[data-rej]',()=>{S.rej=true;S.win.punch=false;S.toast.punch=null;render()});
+ q('[data-rejx]',()=>{S.rej=false;render()});
+ q('[data-notify]',()=>{S.notify=!S.notify;render()});
+ q('[data-rejok]',()=>{S.rej=false;S.toast.punch='msg:Rechazada.'+(S.notify?' Le avisamos a Luis.':'');render()});
+ q('[data-chip]',e=>{S.chip=e.currentTarget.dataset.chip;render()});
+ q('[data-msg]',e=>{S.toast[k]='msg:'+e.currentTarget.dataset.msg;render()});
+ q('[data-auto]',()=>{S.auto=!S.auto;render()});
+ q('[data-sepsave]',e=>{if(e.currentTarget.classList.contains('dis'))return;S.win.sep=false;S.toast.sep='msg:Se guardó el expediente de Pedro.'+(S.sepPick==='deduct'?' Las 16 h salen en su última nómina.':S.sepPick==='forgive'?' Se perdonaron las 16 h.':'');render()});
+ app.querySelectorAll('[data-part]').forEach(el=>{el.onclick=e=>e.stopPropagation();el.onchange=()=>{S.part=S.part||{};S.part[k]=parseInt(el.value)||1;S.pick[k]='part';render()}});
+ q('[data-tick]',()=>{S.bulk=!S.bulk;render()});
+ q('[data-bulk]',()=>{const L=lendState('punch',6);S.toast.punch=(S.v.punch==='B'&&L.show&&L.can)?'bulkLent':'bulkSkip';S.bulk=false;render()});
+ q('[data-sw]',()=>{S.on=!S.on;render()});
+ q('[data-chg]',()=>{S.personLimit=S.personLimit==null?24:null;render()});
+ q('[data-sp]',e=>{S.sepPick=e.currentTarget.dataset.sp;render()});
+ const lim=app.querySelector('[data-lim]');if(lim)lim.onchange=()=>{S.limit=Math.max(0,parseInt(lim.value)||0);render()};
+ // windows are draggable by their title, like the app's DraggableDialog
+ app.querySelectorAll('.win .wh').forEach(h=>{const w=h.closest('.win');let sx,sy,ox=0,oy=0;h.onmousedown=ev=>{if(ev.target.closest('[data-close]'))return;sx=ev.clientX;sy=ev.clientY;const m=e2=>{const z=parseFloat(app.style.zoom)||1;w.style.transform=`translate(${ox+(e2.clientX-sx)/z}px,${oy+(e2.clientY-sy)/z}px)`};const u=e2=>{const z=parseFloat(app.style.zoom)||1;ox+=(e2.clientX-sx)/z;oy+=(e2.clientY-sy)/z;removeEventListener('mousemove',m);removeEventListener('mouseup',u)};addEventListener('mousemove',m);addEventListener('mouseup',u)}});
+}
+const grp=(sel,f)=>document.querySelectorAll(sel).forEach(b=>b.onclick=()=>f(b));
+grp('#tab button',b=>{S.tab=b.dataset.v;render()});
+grp('#dev button',b=>{S.dev=b.dataset.v;render()});
+grp('#thm button',b=>{S.thm=b.dataset.v;render()});grp('#real button',b=>{S.real=b.dataset.v;render()});
+document.querySelectorAll('.xpane').forEach(p=>{const k=p.dataset.pane;
+ p.querySelectorAll('.vsel button').forEach(b=>b.onclick=()=>{S.v[k]=b.dataset.v;S.pick[k]=null;S.toast[k]=null;S.win[k]=true;render()});
+ p.querySelectorAll('.csel button').forEach(b=>b.onclick=()=>{S.c[k]=b.dataset.v;S.pick[k]=null;S.toast[k]=null;S.win[k]=true;render()});
+ p.querySelectorAll('.ssel button').forEach(b=>b.onclick=()=>{S.sub=b.dataset.v;render()});});
+document.getElementById('fs').onclick=()=>{const p=document.querySelector('.xpane.show .xstage');p.requestFullscreen?.()};
+addEventListener('resize',()=>{const p=document.querySelector('.xpane.show');if(p)fit(p)});
+render();
+</script>
+<script>
+// Public copy: the review bar saves straight to Supabase (table public.feedback, insert only; pictures in the private
+// bucket «feedback»). Nobody signs in. The key below is the PUBLISHABLE one, meant to be in the page.
+(() => {
+  const SB = "https://fbyahrsovvikagjoicua.supabase.co", SBK = "sb_publishable_HwsEinoNwZV6ofXm_C5p2w_5ySLeOQj", MOCKUP = "prestar-horas"
+  const REPO = 'almiroca111/roca-mockups', TAG = "Prestar horas"
+  const real = window.fetch.bind(window), pub = {}
+  window.__rvPublic = true
+  // Who may comment: a personal key that arrives once in the link (?k=…), is kept in this browser and wiped from the
+  // address bar at once (never in a screenshot or a forwarded link). Supabase refuses comments and pictures without a
+  // valid one, so someone who only found the URL can look but not write.
+  const KK = 'rv-review-key'
+  try {
+    const q = new URLSearchParams(location.search), k = q.get('k')
+    if (k) { localStorage.setItem(KK, k); q.delete('k'); history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash) }
+  } catch {}
+  const key = () => { try { return localStorage.getItem(KK) || '' } catch { return '' } }
+  if (!key()) {
+    document.documentElement.classList.add('rv-nokey')
+    const st = document.createElement('style')
+    st.textContent = '.rv-nokey .rv-btns,.rv-nokey .rv-draft{display:none!important}' +
+      '.rv-nokey .rv-box::after{content:"Para comentar, abre el enlace que te envió el administrador.";font-size:12.5px;color:#7A7466;margin-left:auto}'
+    document.head.appendChild(st)
+  }
+  let sends = 0
+  const AK = 'rv-author'
+  window.__rvAuthor = (v) => { try { if (v !== undefined) localStorage.setItem(AK, String(v).slice(0, 80)); return localStorage.getItem(AK) || '' } catch { return '' } }
+  // Honeypot: off-screen, never seen by a person. Filled → pretend it went and send nothing.
+  const hp = document.createElement('input')
+  hp.className = 'rv-hp'; hp.name = 'website'; hp.tabIndex = -1; hp.autocomplete = 'off'; hp.setAttribute('aria-hidden', 'true')
+  hp.style.cssText = 'position:absolute;left:-9999px;top:auto;width:1px;height:1px;opacity:0'
+  document.addEventListener('DOMContentLoaded', () => document.body.appendChild(hp))
+  const day = () => new Date().toISOString().slice(0, 10)
+  const rid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2))
+  async function upload(dataUrl) {
+    const blob = await (await real(dataUrl)).blob()
+    const type = blob.type && blob.type.startsWith('image/') ? blob.type : 'image/png'
+    const ext = ({ 'image/jpeg': 'jpg', 'image/webp': 'webp', 'image/gif': 'gif' })[type] || 'png'
+    const path = `${MOCKUP}/${day()}/${rid()}.${ext}`
+    const r = await real(`${SB}/storage/v1/object/feedback/${path}`, { method: 'POST',
+      headers: { apikey: SBK, Authorization: 'Bearer ' + SBK, 'Content-Type': type, 'x-review-key': key() }, body: blob })
+    if (r.status !== 200) throw new Error('picture ' + r.status)
+    return path
+  }
+  // One row. Pictures first; the row only after every picture answered 200. ok only on the row's 201.
+  window.__rvSave = async ({ section, option, verdict, notes, images, context }) => {
+    if (hp.value) return true
+    if (!key()) throw new Error('nokey')
+    if (sends >= 200) throw new Error('limit')
+    sends++
+    const paths = []
+    for (const p of (images || []).slice(0, 10)) paths.push(await upload(p))
+    const row = { mockup: MOCKUP, section: String(section || '').slice(0, 200), option: String(option || '').slice(0, 20),
+      verdict, version: (pub.s && pub.s.version) || 1, context: String(context || '').slice(0, 300),
+      notes: String(notes || '').slice(0, 20000), author: window.__rvAuthor().trim().slice(0, 80) || null, images: paths }
+    const r = await real(`${SB}/rest/v1/feedback`, { method: 'POST',
+      headers: { apikey: SBK, 'Content-Type': 'application/json', Prefer: 'return=minimal', 'x-review-key': key() }, body: JSON.stringify(row) })
+    if (r.status !== 201) throw new Error('row ' + r.status)
+    return true
+  }
+  // The old way, only offered after a failure.
+  window.__rvGithub = ({ section, option, verdict, notes, images, context }) => {
+    const word = verdict === 'approve' ? 'Aprobado' : verdict === 'reject' ? 'Rechazado' : verdict === 'answers' ? 'Respuestas' : verdict === 'opinion' ? 'Pregunta' : 'Cambios'
+    const pics = (images || []).length
+    const body = (notes || (verdict === 'approve' ? 'Aprobado.' : verdict === 'opinion' ? 'Pregunta.' : 'Rechazado.')) +
+      (pics ? `\n\n(Tenía ${pics} imagen(es): pégalas aquí con ⌘V antes de enviar.)` : '') +
+      `\n\n— ${section}${option ? ' · opción ' + option : ''}${context ? ' · ' + context : ''}`
+    const title = `[${TAG}] ${word} · ${section}${option ? ' (opción ' + option + ')' : ''}`
+    return `https://github.com/${REPO}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`
+  }
+  window.fetch = async (url, opt) => {
+    const u = String(url)
+    if (u.endsWith('/__review/state')) {
+      // review-state.json is published with each new version (version, answers to his questions): read every 30 s.
+      if (!pub.at || Date.now() - pub.at > 30000) {
+        try { const r = await real('review-state.json?t=' + Date.now(), { cache: 'no-store' }); if (r.ok) pub.s = await r.json() } catch {}
+        pub.at = Date.now()
+      }
+      const st = pub.s || { version: 1, answers: [] }
+      return new Response(JSON.stringify({ mtime: st.version, bar: '', version: st.version, history: [...(st.history || [])], answers: st.answers || [], lane: '', branch: '' }), { status: 200 })
+    }
+    if (u.endsWith('/__review/submit')) {
+      const f = JSON.parse(opt.body), it = f.items[0]
+      try {
+        await window.__rvSave({ section: it.item, option: it.option, verdict: it.verdict, notes: it.notes, images: it.images, context: f.context })
+        return new Response('{"ok":true}', { status: 200 })
+      } catch (e) { return new Response(JSON.stringify({ ok: false, why: String(e.message) }), { status: 502 }) }
+    }
+    return real(url, opt)
+  }
+})()
+</script><script>// Injected by review-server.mjs into every mockup page: «Aprobar» · «Rechazar» · «Rechazar con comentario».
+// Vanilla, self-contained, one IIFE. Spanish copy: the PM reviews in the app's language.
+//
+// ONE SET OF BUTTONS PER TICKET, INSIDE ITS TAB (the PM, 2026-11-05: «all three tickets in different tabs but each tab
+// gets [its own] buttons»). A mockup with several tickets/options marks each one's PANE with
+// `data-review-section="#96 Iconos abren todo"`; the bar is appended inside that pane. Without marks, one bar for the page.
+//
+// THE BAR IS STICKY at the bottom of the screen while its tab scrolls (the PM, 2026-11-10: «aprobar and rechazar [should
+// be sticky]… rechazar should open a pop up for the note… three buttons, rechazar which asks you for confirmation in a
+// pop up, and rechazar con comentario which is the popup with commentary»):
+//   «Aprobar» sends at once · «Rechazar» asks «¿Seguro?» in a pop-up · «Rechazar con comentario» opens the comment pop-up
+//   (text + screen grabs: ⌘V anywhere while that tab is on screen, drop, «Adjuntar imagen»; a click on a picture opens
+//   the picture editor). Closing the pop-up keeps the draft. Each ticket is sent on its own; an approved one stays
+//   approved. A reload (the model saved a new version) keeps the open tab, the drafts and the pictures.
+// QUESTIONS ARE ANSWERED IN THE PAGE (the PM: «if in the comment I ask a question show me what I asked and your concise
+// answer»): the model appends `{"round": N, "item": "…", "q": "…", "a": "…"}` lines to `.review/answers.jsonl`; the
+// next version shows, above the bar, what was asked in round N and, under it, each question with its answer.
+;(() => {
+  // Which lane made the mockup, at the very top of the page and beside the version in the bar (the PM, 2026-11-20).
+  let lane = ''
+  let branch = ''
+  const showLane = () => {
+    if (!lane || document.querySelector('.rv-lane')) return
+    const strip = document.createElement('div')
+    strip.className = 'rv-lane'
+    strip.innerHTML = `Mockup hecho por la sesión <b>${esc(lane)}</b>${branch ? ` · rama <span>${esc(branch)}</span>` : ''}`
+    document.body.prepend(strip)
+  }
+  const css = `
+  .rv-lane{background:#1d211c;color:#f1efe9;font:12px/1.4 system-ui,-apple-system,'Segoe UI',sans-serif;padding:5px 14px;letter-spacing:.01em}
+  .rv-lane b{color:#ffb38a;font-weight:650} .rv-lane span{opacity:.75}
+  .rv-box [hidden],.rv-m [hidden]{display:none!important}
+  .rv-box{position:sticky;bottom:12px;z-index:2147483000;margin:16px auto 8px;border:1px solid #d9dde3;border-radius:12px;
+    background:rgba(255,255,255,.97);backdrop-filter:blur(6px);box-shadow:0 8px 28px rgba(0,0,0,.18);padding:10px 14px;
+    font:13px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif;color:#1d211c;max-width:1100px;
+    display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+  .rv-name{font-weight:700} .rv-ver{color:#76796e;font-size:12px}
+  .rv-st{font-size:12.5px;font-weight:600}.rv-m-err{margin:10px 0 0;font-size:12.5px;color:#b3261e}.rv-m-err a{color:inherit}.rv-gh{font-size:12px;text-decoration:underline;color:inherit;opacity:.85}.rv-name-in{width:100%;max-width:260px;height:30px;margin-top:8px;padding:0 8px;border-radius:7px;border:1px solid currentColor;border-color:color-mix(in srgb,currentColor 25%,transparent);background:transparent;color:inherit;font:inherit;font-size:12.5px}
+  .rv-st.ok{color:#2f8a5f} .rv-st.redo{color:#c0581f} .rv-st.no{color:#c0503f}
+  .rv-draft{font-size:12px;color:#c0581f;cursor:pointer;text-decoration:underline}
+  .rv-btns{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap}
+  .rv-box button,.rv-m button{border:0;border-radius:7px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer}
+  .rv-ok{background:#2f8a5f;color:#fff} .rv-no{background:#db5b23;color:#fff}
+  .rv-rej{background:#fff;color:#c0503f;box-shadow:inset 0 0 0 1.5px #c0503f}
+  .rv-op{background:#fff;color:#1d211c;box-shadow:inset 0 0 0 1.5px #8a8a85}
+  .rv-ghost{background:#fff;color:#1d211c;box-shadow:inset 0 0 0 1px #d9dde3}
+  .rv-asked{margin:16px auto 0;max-width:1100px;padding:10px 12px;border-radius:9px;background:#fff7f2;border:1px solid #f0c2a8;
+    font:12.5px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif;color:#1d211c}
+  .rv-asked b{color:#c0581f} .rv-asked .rv-q{margin-top:8px;padding-top:8px;border-top:1px solid #f0c2a8}
+  .rv-asked .rv-q div{margin-top:4px} .rv-asked .rv-q i{color:#76796e;font-style:normal;font-weight:600}
+  .rv-asked .rv-q div+div{border-top:1px dashed #f0c2a8;padding-top:6px;margin-top:6px}
+  .rv-m{position:fixed;inset:0;z-index:2147483600;background:rgba(10,12,10,.5);display:flex;align-items:center;justify-content:center;
+    font:13px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif;color:#1d211c}
+  .rv-m-pop{background:#fff;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.35);width:min(680px,calc(100vw - 32px));max-height:calc(100vh - 48px);
+    display:flex;flex-direction:column;overflow:hidden}
+  .rv-m.rv-free{background:transparent;pointer-events:none;display:block}
+  .rv-m.rv-free .rv-m-pop{pointer-events:auto;position:fixed;box-shadow:0 18px 50px rgba(0,0,0,.38),0 0 0 1px rgba(0,0,0,.08)}
+  .rv-m.rv-free .rv-m-h{cursor:move;user-select:none}
+  .rv-m-h{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid #d9dde3;font-size:15px;font-weight:600}
+  .rv-m-h .rv-x{width:32px;height:32px;padding:0!important;border-radius:999px!important;background:#eceef1;color:#1d211c;font-size:16px}
+  .rv-m-b{padding:14px 18px;overflow-y:auto}
+  .rv-m-f{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;padding:12px 18px;border-top:1px solid #d9dde3}
+  .rv-hint{font-size:11.5px;color:#76796e;margin-bottom:6px}
+  .rv-m textarea{width:100%;min-height:120px;border:1px solid #d9dde3;border-radius:7px;padding:8px 10px;font:inherit;resize:vertical;box-sizing:border-box}
+  .rv-m textarea.drag{border-color:#db5b23;outline:2px dashed #db5b23}
+  .rv-pics{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+  .rv-pic{position:relative} .rv-pic img{height:84px;border-radius:6px;display:block;border:1px solid #d9dde3;cursor:zoom-in}
+  .rv-pic button{position:absolute;top:-7px;right:-7px;width:20px;height:20px;padding:0!important;border-radius:999px!important;background:#db5b23;color:#fff;font-size:12px;line-height:20px}
+  .rv-marked{position:absolute;left:4px;bottom:4px;background:#db5b23;color:#fff;font-size:10px;font-weight:700;padding:1px 5px;border-radius:4px}
+  .rv-ed{position:fixed;inset:0;z-index:2147483646;background:rgba(10,12,10,.62);font:13px/1.4 system-ui,-apple-system,'Segoe UI',sans-serif}
+  .rv-ed-pop{position:absolute;inset:24px;background:#16181a;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.5);display:flex;flex-direction:column;overflow:hidden}
+  .rv-ed .rv-ed-x{width:34px;height:34px;padding:0;border-radius:999px;font-size:18px;line-height:34px;background:#2f342d;color:#fff;margin-left:4px}
+  .rv-ed .rv-ed-x:hover{background:#db5b23}
+  .rv-ed-bar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:10px 14px;background:#1d211c;color:#fff;border-bottom:1px solid #2f342d}
+  .rv-ed-group{display:inline-flex;gap:4px;align-items:center}
+  .rv-ed-end{margin-left:auto;gap:8px}
+  .rv-ed button{border:0;border-radius:7px;padding:7px 11px;font:inherit;font-weight:600;cursor:pointer;background:#2f342d;color:#e6e7e2}
+  .rv-ed button.on{background:#db5b23;color:#fff}
+  .rv-ed button:disabled{opacity:.4;cursor:default}
+  .rv-ed .rv-ok{background:#2f8a5f;color:#fff} .rv-ed .rv-ghost{background:#fff;color:#1d211c}
+  .rv-ed-colors button{width:24px;height:24px;padding:0;border-radius:999px;border:2px solid #2f342d}
+  .rv-ed-colors button.on{outline:2px solid #fff;outline-offset:1px}
+  .rv-ed-title{color:#cfd2c9;font-size:12px;max-width:340px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  img[data-review-zoom]{cursor:zoom-in}
+  .rv-ed-zoom{min-width:52px;text-align:right;color:#cfd2c9;font-variant-numeric:tabular-nums}
+  .rv-ed-cv{flex:1;width:100%;min-height:0;touch-action:none;display:block}
+  .rv-ed-hint{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.6);color:#fff;font-size:12px;padding:5px 10px;border-radius:6px;pointer-events:none}
+  .rv-ed-text{position:fixed;z-index:2147483647;min-width:260px;min-height:44px;font:600 16px system-ui,sans-serif;border:2px solid currentColor;border-radius:6px;padding:6px 8px;background:#fff;resize:both}`
+  const st = document.createElement('style')
+  st.textContent = css
+  document.head.appendChild(st)
+
+  const KEY = 'rv-draft:' + location.pathname
+  let drafts = {}
+  // localStorage, not sessionStorage (the PM, 2026-11-19: «if i write something and close it to view something behind,
+  // i want what i wrote to persist»): a draft survives closing the pop-up, a reload, a new version opened in another
+  // tab and a closed tab. It is cleared only when it is sent.
+  try { drafts = JSON.parse(localStorage.getItem(KEY) || sessionStorage.getItem(KEY) || '{}') } catch {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(drafts)) } catch { try { sessionStorage.setItem(KEY, JSON.stringify(drafts)) } catch {} } }
+  const draft = (it) => (drafts[it] ??= { notes: '', pics: [], open: false })
+  let history = []
+  const OPK = 'rv-sent:' + location.pathname
+  let opened = {}
+  try { opened = JSON.parse(localStorage.getItem(OPK) || '{}') } catch {}
+  const sending = {}, failed = {}
+  let answers = []
+  let version = 1
+
+  const marked = [...document.querySelectorAll('[data-review-section]')]
+  // `data-review-label` is what the bar SHOWS; `data-review-section` stays the key the history is filed under, so a
+  // renamed ticket keeps its earlier rounds.
+  const sections = marked.length
+    ? marked.map((el) => ({ el, item: el.dataset.reviewSection, label: el.dataset.reviewLabel || el.dataset.reviewSection }))
+    : [{ el: document.body, item: '', label: '' }]
+  const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
+
+  for (const s of sections) {
+    // What was asked in the last round (and the answers to its questions) — in the page, above the sticky bar.
+    const asked = document.createElement('div')
+    asked.className = 'rv-asked'
+    asked.hidden = true
+    s.el.appendChild(asked)
+    s.asked = asked
+    const box = document.createElement('div')
+    box.className = 'rv-box'
+    box.innerHTML = `
+      <span class="rv-name">${esc(s.label || 'Este mockup')}</span><span class="rv-ver"></span>
+      <span class="rv-st"></span>
+      <span class="rv-draft" hidden></span>
+      <span class="rv-btns"><button class="rv-op" title="Antes de aprobar: la sesión te da su opinión de esta versión y los huecos que vea, aquí en la página">Tu opinión antes de aprobar</button><button class="rv-ok">Aprobar</button><button class="rv-rej">Rechazar</button><button class="rv-no">Rechazar con comentario</button></span>`
+    s.el.appendChild(box)
+    s.box = box
+    // «Tu opinión antes de aprobar» (2026-11-30: «a pre aprove button … that asks for your take on latest version
+    // before aproval along with any recommendations you have to cover gaps»). Sends OPINION; the buttons stay — the answer
+    // lands above the bar (answers.jsonl, shown without a reload) and he approves or comments after reading it.
+    box.querySelector('.rv-op').onclick = () => window.__rvPublic ? askOpinion(s) : send(s, 'opinion', curOpt(s).key)
+    box.querySelector('.rv-ok').onclick = () => send(s, 'approve', curOpt(s).key)
+    box.querySelector('.rv-rej').onclick = () => confirmReject(s)
+    box.querySelector('.rv-no').onclick = () => openComment(s)
+    box.querySelector('.rv-draft').onclick = () => openComment(s, draft(s.item).option)
+  }
+
+  // ── Several options for the SAME problem (the PM, 2026-11-10: «multiple options for the same problem we are solving,
+  // so I can eliminate the ones I don't like and you can refresh it with only the options I am truly considering»).
+  // The mockup marks each option's switcher button with `data-review-option="A"` (Today is NOT marked). The buttons
+  // then act on the option on screen: «Aprobar A» · «Rechazar A» · «Rechazar A con comentario». On «Today» they wait
+  // for an option to be picked. Without marks the three buttons answer for the whole ticket, as before.
+  // `multi`: two or more options to choose between. Only then is there a plain «Rechazar» — it ELIMINATES the option on
+  // screen (the PM, 2026-11-10: «if I had to choose between A, B, C, D… the rechazar button would be used to reject the
+  // options I don't like, and then we remove it from the option tabs»). One proposal (or one option left): «Aprobar» and
+  // «Rechazar con comentario» only.
+  function curOpt(s) {
+    const n = s.el.querySelectorAll('[data-review-option]').length
+    const on = s.el.querySelector('[data-review-option].on, [data-review-option][aria-selected="true"], [data-review-option][aria-pressed="true"], [data-review-option].active')
+    const key = n >= 2 ? on?.dataset.reviewOption ?? '' : ''
+    return { has: n >= 1, multi: n >= 2, key, label: n >= 2 && on ? on.textContent.trim() : '' }
+  }
+  // Switching option (or tab) relabels the bar at once.
+  document.addEventListener('click', () => setTimeout(() => sections.forEach((x) => x.box && renderBar(x)), 0))
+
+  // ── The two pop-ups ──
+  let modal = null // { s, root, kind }
+  function closeModal() {
+    if (!modal) return
+    modal.root.remove()
+    const s = modal.s
+    modal = null
+    render(s)
+  }
+  function mountModal(s, kind, title, body, foot) {
+    closeModal()
+    const root = document.createElement('div')
+    root.className = 'rv-m'
+    setTimeout(() => { const n = root.querySelector('.rv-name-in'); if (n) { n.value = window.__rvAuthor() ; n.addEventListener('input', () => { window.__rvAuthor(n.value); document.querySelectorAll('.fbname').forEach((f) => { f.value = n.value }) }) } }, 0)
+    root.innerHTML = `<div class="rv-m-pop" role="dialog" aria-label="${esc(title)}">
+      <div class="rv-m-h"><span>${esc(title)}</span><button class="rv-x" aria-label="Cerrar" title="Cerrar (Esc)">✕</button></div>
+      <div class="rv-m-b">${body}</div><div class="rv-m-f">${foot}</div></div>`
+    document.body.appendChild(root)
+    // The comment pop-up is a WINDOW, not a wall (the PM, 2026-11-19: «this prompt in which i am writing needs to be
+    // draggable»): the page behind stays visible and usable, and the pop-up is dragged by its title bar. Where it was
+    // left is remembered with the draft. The reject confirmation keeps the dimmed backdrop.
+    if (kind === 'comment') {
+      root.classList.add('rv-free')
+      const pop = root.querySelector('.rv-m-pop')
+      const d = draft(s.item)
+      const place = (x, y) => {
+        const w = pop.offsetWidth, h = pop.offsetHeight
+        x = Math.max(8 - w + 120, Math.min(innerWidth - 120, x)); y = Math.max(8, Math.min(innerHeight - 48, y))
+        pop.style.left = x + 'px'; pop.style.top = y + 'px'
+      }
+      requestAnimationFrame(() => {
+        if (d.pos) place(d.pos[0], d.pos[1])
+        else place((innerWidth - pop.offsetWidth) / 2, Math.max(24, (innerHeight - pop.offsetHeight) / 2))
+      })
+      const head = root.querySelector('.rv-m-h')
+      head.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0 || e.target.closest('button')) return
+        e.preventDefault()
+        const sx = e.clientX - pop.offsetLeft, sy = e.clientY - pop.offsetTop
+        head.setPointerCapture(e.pointerId)
+        const move = (ev) => place(ev.clientX - sx, ev.clientY - sy)
+        const up = () => {
+          head.removeEventListener('pointermove', move); head.removeEventListener('pointerup', up)
+          d.pos = [pop.offsetLeft, pop.offsetTop]; save()
+        }
+        head.addEventListener('pointermove', move); head.addEventListener('pointerup', up)
+      })
+    } else {
+      root.addEventListener('pointerdown', (e) => { if (e.target === root) closeModal() })
+    }
+    root.querySelector('.rv-x').onclick = closeModal
+    modal = { s, root, kind }
+    return root
+  }
+  // Public pages: «Tu opinión antes de aprobar» asks what to look at (optional) and saves one 'opinion' row; the answer
+  // comes back above the bar through review-state.json, like the other answers.
+  function askOpinion(s) {
+    const o = curOpt(s)
+    const root = mountModal(s, 'reject', `Tu opinión antes de aprobar · ${s.label || 'este mockup'}`,
+      `<div class="rv-hint">Te doy mi opinión de esta versión y los huecos que vea, aquí arriba en la página. Si quieres, di qué te preocupa.</div>
+       <textarea class="rv-op-q" placeholder="Qué quieres que revise (opcional)…"></textarea>
+       <input class="rv-name-in" placeholder="Tu nombre (opcional)" maxlength="80">`,
+      `<button class="rv-ghost rv-m-no">Cancelar</button><button class="rv-no rv-m-yes">Pedir mi opinión</button>`)
+    root.querySelector('.rv-m-no').onclick = closeModal
+    root.querySelector('.rv-m-yes').onclick = async () => {
+      s.opq = root.querySelector('.rv-op-q').value.trim()
+      const ok = await send(s, 'opinion', o.key)
+      if (ok) closeModal()
+    }
+    setTimeout(() => root.querySelector('.rv-op-q').focus(), 0)
+  }
+  function confirmReject(s) {
+    const o = curOpt(s)
+    const what = o.key ? `la opción ${o.key} de ${s.label || 'este mockup'}` : (s.label || 'este mockup')
+    const root = mountModal(s, 'reject', o.key ? `Rechazar la opción ${o.key} · ${s.label}` : `Rechazar · ${s.label || 'este mockup'}`,
+      `<p style="margin:0">¿Seguro que quieres rechazar <b>${esc(what)}</b> sin comentario?</p>
+       ${o.key ? `<p class="rv-hint" style="margin:8px 0 0">«${esc(o.label)}» sale de la próxima versión; las demás opciones se quedan.</p>` : ''}
+       <p class="rv-hint" style="margin:6px 0 0">Si quieres decir por qué, usa «Rechazar con comentario».</p>
+       ${window.__rvPublic ? '<input class="rv-name-in" placeholder="Tu nombre (opcional)" maxlength="80">' : ''}`,
+      `<button class="rv-ghost rv-m-no">No</button><button class="rv-rej rv-m-yes">Sí, rechazar</button>`)
+    root.querySelector('.rv-m-no').onclick = closeModal
+    root.querySelector('.rv-m-yes').onclick = async () => { const ok = await send(s, 'reject', o.key); if (ok) closeModal() }
+    root.querySelector('.rv-m-yes').focus()
+  }
+  function openComment(s, option) {
+    const d = draft(s.item)
+    const o = curOpt(s)
+    d.option = option ?? o.key ?? ''
+    d.open = true
+    save()
+    const root = mountModal(s, 'comment', d.option ? `Rechazar la opción ${d.option} con comentario · ${s.label}` : `Rechazar con comentario · ${s.label || 'este mockup'}`,
+      `<div class="rv-hint">Di qué cambiar — o pregunta: te respondo en la próxima versión. Pega capturas con ⌘V (⌘⇧⌃4 copia una), todas las que quieras, o arrástralas aquí; toca una para marcarla.</div>
+       <textarea placeholder="Qué está mal, qué cambiar, o qué quieres saber de ${esc(s.label || 'este mockup')}…"></textarea>
+       <div class="rv-pics"></div><input type="file" accept="image/*" multiple hidden>
+       ${window.__rvPublic ? '<input class="rv-name-in" placeholder="Tu nombre (opcional)" maxlength="80">' : ''}`,
+      `<button class="rv-ghost rv-attach">Adjuntar imagen</button><button class="rv-ghost rv-m-close">Cerrar (se guarda el borrador)</button><button class="rv-no rv-send">Enviar comentario</button>`)
+    const ta = root.querySelector('textarea')
+    ta.value = d.notes
+    ta.addEventListener('input', () => { d.notes = ta.value; save(); renderBar(s) })
+    ta.addEventListener('dragover', (e) => { e.preventDefault(); ta.classList.add('drag') })
+    ta.addEventListener('dragleave', () => ta.classList.remove('drag'))
+    ta.addEventListener('drop', (e) => { e.preventDefault(); ta.classList.remove('drag'); addFiles(s, e.dataTransfer.files) })
+    root.addEventListener('dragover', (e) => e.preventDefault())
+    root.addEventListener('drop', (e) => { e.preventDefault(); addFiles(s, e.dataTransfer.files) })
+    root.querySelector('.rv-attach').onclick = () => root.querySelector('input[type=file]').click()
+    root.querySelector('input[type=file]').onchange = (e) => { addFiles(s, e.target.files); e.target.value = '' }
+    root.querySelector('.rv-m-close').onclick = closeModal
+    root.querySelector('.rv-send').onclick = async () => {
+      if (!ta.value.trim() && !d.pics.length) return ta.focus()
+      const ok = await send(s, 'redo', d.option)
+      if (ok) closeModal()
+    }
+    renderPics(s)
+    setTimeout(() => ta.focus(), 0)
+  }
+  // Esc closes the pop-up (keeping the draft) — but not while the picture editor sits on top of it.
+  window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modal && !ed) { e.preventDefault(); e.stopPropagation(); closeModal() } }, true)
+
+  const lastVerdict = (it) => {
+    const mine = history.filter((h) => (h.item ?? '') === it)
+    return mine.length ? mine[mine.length - 1] : null
+  }
+  function renderPics(s) {
+    if (!modal || modal.s !== s || modal.kind !== 'comment') return
+    const d = draft(s.item)
+    const pics = modal.root.querySelector('.rv-pics')
+    pics.innerHTML = ''
+    d.pics.forEach((src, i) => {
+      const w = document.createElement('span')
+      w.className = 'rv-pic'
+      w.innerHTML = '<img alt="" title="Abrir en grande para marcar"><button title="Quitar">✕</button>'
+      w.querySelector('img').src = src
+      w.querySelector('img').onclick = () => openEditor(s, i)
+      w.querySelector('button').onclick = () => {
+        d.pics.splice(i, 1); (d.orig ??= []).splice(i, 1); (d.marks ??= []).splice(i, 1); save(); render(s)
+      }
+      if (d.marks?.[i]?.length) w.insertAdjacentHTML('beforeend', `<span class="rv-marked">${d.marks[i].length} marca(s)</span>`)
+      pics.appendChild(w)
+    })
+  }
+  function renderBar(s) {
+    const d = draft(s.item)
+    const box = s.box
+    const o = curOpt(s)
+    const mine = history.filter((h) => (h.item ?? '') === s.item)
+    // Approving any option approves the ticket. A reject/comment blocks only what it was about — the option it named
+    // (in this version), or the whole ticket when there are no options.
+    const appr = [...mine].reverse().find((h) => h.verdict === 'approve')
+    const approved = !!appr
+    const v = [...mine].reverse().find((h) => h.version >= version && (h.option ?? '') === (o.key || '') && h.verdict !== 'approve' && h.verdict !== 'opinion')
+    const askedOpinion = !approved && mine.some((h) => h.verdict === 'opinion' && h.version === version && (h.option ?? '') === (o.key || ''))
+      && !answers.some((x) => (x.item ?? '') === s.item && Number(x.round) === version && x.kind === 'opinion')
+    const waiting = !approved && !!v
+    const pickFirst = o.multi && !o.key && !approved
+    box.querySelector('.rv-ver').textContent = '· versión ' + version + (lane ? ' · ' + lane : '')
+    const stEl = box.querySelector('.rv-st')
+    const sn = !approved && !waiting && opened[s.item] && opened[s.item].version >= version ? opened[s.item] : null
+    const busy = !!sending[s.item], bad = !busy && failed[s.item]
+    stEl.className = 'rv-st ' + (approved ? 'ok' : waiting ? (v.verdict === 'reject' ? 'no' : 'redo') : bad ? 'no' : busy ? '' : sn ? 'ok' : '')
+    stEl.textContent = approved ? `✓ Aprobado${appr.option ? ` — la opción ${appr.option}` : ''} en la versión ${appr.version}`
+      : waiting ? (v.verdict === 'reject'
+        ? (o.key ? `✕ Opción ${o.key} rechazada — sale de la próxima versión` : '✕ Rechazado — te traigo otra propuesta')
+        : (o.key ? `⟳ Comentario sobre la opción ${o.key} enviado — esta página se recarga sola` : '⟳ Comentario enviado — esta página se recarga sola con los cambios'))
+      : busy ? 'Enviando…'
+      : bad ? 'No se pudo enviar — revisa la conexión y vuelve a intentarlo'
+      : sn ? (sn.verdict === 'opinion' ? '✓ Enviado — te contestamos aquí en la página' : `✓ Enviado${sn.verdict === 'approve' ? ' — aprobado' : sn.verdict === 'reject' ? ' — rechazado' : ' — tu comentario'}${sn.option ? ` (opción ${sn.option})` : ''}. El administrador ya lo tiene.`)
+      : pickFirst ? 'Para aprobar, escoge una opción arriba'
+      : askedOpinion ? '… pediste mi opinión — te la escribo aquí arriba en un momento' : ''
+    // The buttons never disappear on «Today» (1 Dec 2026: «you keep building it without the approve reject
+    // buttons»): a comment on the whole ticket and «Tu opinión» are always there; only «Aprobar» / «Rechazar» of an
+    // option wait for one to be picked.
+    box.querySelector('.rv-btns').hidden = approved || waiting
+    if (window.__rvPublic) {
+      box.querySelectorAll('.rv-btns button').forEach((b) => { b.disabled = busy })
+      let gl = box.querySelector('.rv-gh')
+      if (bad) { if (!gl) { gl = document.createElement('a'); gl.className = 'rv-gh'; gl.target = '_blank'; gl.rel = 'noopener'; gl.textContent = '¿No funciona? Envíalo por GitHub'; stEl.after(gl) } gl.href = window.__rvGithub(bad) }
+      else if (gl) gl.remove()
+    }
+    box.querySelector('.rv-ok').hidden = pickFirst
+    box.querySelector('.rv-rej').hidden = !o.multi || pickFirst
+    const k = o.key ? ` ${o.key}` : ''
+    box.querySelector('.rv-ok').textContent = o.key ? `Aprobar la opción${k}` : 'Aprobar'
+    box.querySelector('.rv-rej').textContent = o.key ? `Rechazar la opción${k}` : 'Rechazar'
+    box.querySelector('.rv-no').textContent = o.key ? `Rechazar${k} con comentario` : 'Rechazar con comentario'
+    const dr = box.querySelector('.rv-draft')
+    const has = !approved && (d.notes.trim() || d.pics.length)
+    dr.hidden = !has
+    if (has) dr.textContent = `Borrador sin enviar${d.pics.length ? ` · ${d.pics.length} imagen(es)` : ''} — seguir`
+  }
+  function render(s) {
+    renderBar(s)
+    renderPics(s)
+    // What was asked for THIS ticket in the round this version answers, so the PM can check it was done — and the
+    // answer to every question he asked. Per ticket: its own last round, not the page's.
+    const v = lastVerdict(s.item)
+    const approved = v?.verdict === 'approve'
+    const mine = history.filter((h) => (h.item ?? '') === s.item)
+    const lastV = Math.max(0, ...mine.map((h) => h.version))
+    const asked = mine.filter((h) => h.version === lastV && (h.verdict === 'redo' || (h.verdict === 'reject' && h.option)))
+    // EVERY round's questions and answers, OLDEST first so the newest sits at the bottom (the PM, 2026-11-20: «make it
+    // from oldest question to newest so the newest is at the bottom») (the PM, 2026-11-20: «it should show question and answer for
+    // each version in the mockup») — not only the last round's.
+    const qa = answers
+      .filter((x) => (x.item ?? '') === s.item)
+      .sort((x, y) => Number(x.round) - Number(y.round))
+    // ONE timeline, every version, OLDEST first so the last request and its answer sit at the bottom, right above the bar
+    // (the PM, 2026-11-20: «all the questions or modification requests for each version should appear in the bottom
+    // from oldest to newest so that i can scroll all the way to the bottom to see my last question answered»): each round's
+    // request — his comment, the option it was about, its pictures, or the option he rejected — then my answers to it.
+    const rounds = mine
+      .filter((h) => h.verdict === 'redo' || h.verdict === 'reject' || h.verdict === 'opinion')
+      .sort((x, y) => x.version - y.version || String(x.at ?? '').localeCompare(String(y.at ?? '')))
+    const a = s.asked
+    if ((rounds.length || qa.length) && !approved) {
+      a.hidden = false
+      a.innerHTML = `<b>Versión ${version}</b> · lo que pediste en cada versión, de la primera a la última:`
+      const used = new Set()
+      const answerDiv = (x) => {
+        const d = document.createElement('div')
+        d.className = 'rv-q'
+        d.innerHTML = `<i>Preguntaste:</i> ${esc(x.q)}<br><i>Respuesta:</i> ${esc(x.a)}`
+        return d
+      }
+      for (const r of rounds) {
+        const div = document.createElement('div')
+        div.style.cssText = 'margin-top:8px;padding-top:6px;border-top:1px solid rgba(127,127,127,.25)'
+        const what = r.verdict === 'opinion'
+          ? `Pediste mi opinión antes de aprobar${r.option ? ` (opción ${r.option})` : ''}.`
+          : r.verdict === 'reject'
+          ? `Rechazaste la opción ${r.option}${r.notes ? `: ${r.notes}` : ' — ya no está en esta versión.'}`
+          : (r.option ? `(opción ${r.option}) ` : '') + (r.notes || '(solo imágenes)') + (r.images?.length ? ` · ${r.images.length} imagen(es)` : '')
+        div.innerHTML = `<span style="opacity:.7">Versión ${esc(String(r.version))}</span><br>`
+        div.appendChild(document.createTextNode(what))
+        qa.forEach((x, i) => { if (!used.has(i) && Number(x.round) === r.version) { used.add(i); div.appendChild(answerDiv(x)) } })
+        a.appendChild(div)
+      }
+      // An answer to a round with no request on record (asked in the chat, say) still shows, in its place by version.
+      qa.forEach((x, i) => {
+        if (used.has(i)) return
+        const div = document.createElement('div')
+        div.style.cssText = 'margin-top:8px;padding-top:6px;border-top:1px solid rgba(127,127,127,.25)'
+        div.innerHTML = `<span style="opacity:.7">Versión ${esc(String(x.round))}</span>`
+        div.appendChild(answerDiv(x))
+        a.appendChild(div)
+      })
+    } else a.hidden = true
+  }
+  const renderAll = () => sections.forEach(render)
+
+  // ── The picture editor (the PM, 2026-11-10: «When I attach a picture I want to be able to expand it full screen by
+  // clicking on it… zoom in or out with the mouse scroller, and drag it… mark boxes, circles, free draw or add
+  // textboxes. Then you will update the uploaded picture with my marks»).
+  // A click on an attached picture opens it over the whole screen. The wheel zooms around the pointer; the right button (or
+  // holding the space bar, or the middle button) drags it. Marks are kept as shapes in the picture's own pixels, so
+  // zooming never blurs them; the RIGHT mouse button (or the middle one, or the space bar) drags the picture, and
+  // «Deshacer» / «Rehacer» sit in the bar beside ⌘Z / ⇧⌘Z; «Guardar marcas» paints them onto the picture at its full size and that marked picture is
+  // what is sent. The original is kept beside it, so the picture can be reopened and its marks changed.
+  const COLORS = ['#e5322d', '#db5b23', '#f2c230', '#2f8a5f', '#2b6fd6', '#111111', '#ffffff']
+  let ed = null
+  const editorOpen = () => !!ed
+  // For the skill's own browser test: how many marks the open picture holds.
+  window.__rvMarks = () => (ed ? ed.marks.length : -1)
+  function openEditor(s, i) {
+    const d = draft(s.item)
+    d.orig ??= []
+    d.marks ??= []
+    const src = d.orig[i] ?? d.pics[i]
+    const img = new Image()
+    img.onload = () => mountEditor(s, i, img, JSON.parse(JSON.stringify(d.marks[i] ?? [])))
+    img.src = src
+  }
+  // ── The asker's own pictures (the PM, 2026-11-10: «if they attached a picture also upload it as a preview in my
+  // mockup, which I can expand»). The mockup puts the ticket's / chat's / PR's pictures in its «Who asked» block as
+  // `<img data-review-zoom src="…">`. A click opens it in this same viewer — wheel zoom, drag, «Ajustar» — starting on
+  // no tool picked, so a left click never draws by accident. Marking it and pressing «Adjuntar al comentario» attaches the marked
+  // copy to the comment of the ticket the picture belongs to; «Cerrar» just looks.
+  document.addEventListener('click', (e) => {
+    const im = e.target.closest?.('img[data-review-zoom]')
+    if (!im || ed) return
+    e.preventDefault()
+    e.stopPropagation()
+    const pane = im.closest('[data-review-section]')
+    const s = sections.find((x) => x.el === pane) ?? onScreen()
+    const img = new Image()
+    img.onload = () => mountEditor(s, -1, img, [], { evidence: im.currentSrc || im.src, title: im.alt || '' })
+    img.src = im.currentSrc || im.src
+  }, true)
+  function mountEditor(s, i, img, marks, opts = {}) {
+    const root = document.createElement('div')
+    root.className = 'rv-ed'
+    // A pop-up over the page (the PM, 2026-11-10: «I need a way to exit full screen… it should open in a full screen
+    // pop up»): the page stays dimmed behind it, ✕ in the corner, Esc or a click on the dimmed edge closes it.
+    root.innerHTML = `<div class="rv-ed-pop">
+      <div class="rv-ed-bar">
+        <span class="rv-ed-group">
+          <button data-tool="rect" title="Cuadro">▭ Cuadro</button>
+          <button data-tool="ellipse" title="Círculo">◯ Círculo</button>
+          <button data-tool="pen" title="Dibujo libre">✎ Lápiz</button>
+          <button data-tool="arrow" title="Flecha">➜ Flecha</button>
+          <button data-tool="text" title="Texto: toca donde va y escribe">T Texto</button>
+        </span>
+        <span class="rv-ed-group rv-ed-colors">${COLORS.map((c) => `<button data-color="${c}" title="${c}" style="background:${c}"></button>`).join('')}</span>
+        <span class="rv-ed-group">
+          <button data-act="undo" title="Deshacer (⌘Z)">↶ Deshacer</button>
+          <button data-act="redo" title="Rehacer (⇧⌘Z)">↷ Rehacer</button>
+          <button data-act="clear" title="Quitar todas las marcas">Borrar marcas</button>
+          <button data-act="fit" title="Ver la imagen entera">Ajustar</button>
+          <button data-act="copy" title="Copiar la imagen con sus marcas (⌘C) — pégala donde quieras con ⌘V">⧉ Copiar</button>
+          <span class="rv-ed-zoom"></span>
+        </span>
+        <span class="rv-ed-group rv-ed-end">
+          ${opts.title ? `<span class="rv-ed-title">${esc(opts.title)}</span>` : ''}
+          <button data-act="cancel" class="rv-ghost">${opts.evidence ? 'Cerrar' : 'Cerrar sin guardar'}</button>
+          <button data-act="save" class="rv-ok">${opts.evidence ? 'Adjuntar al comentario' : 'Guardar marcas'}</button>
+          <button data-act="cancel" class="rv-ed-x" title="Cerrar (Esc)" aria-label="Cerrar">✕</button>
+        </span>
+      </div>
+      <canvas class="rv-ed-cv"></canvas>
+      <div class="rv-ed-hint">La rueda acerca o aleja · mantén el clic derecho y arrastra para moverla · Esc o ✕ cierra</div></div>`
+    document.body.appendChild(root)
+    const cv = root.querySelector('canvas')
+    const cx = cv.getContext('2d')
+    ed = { s, i, img, marks, tool: opts.evidence ? null : 'rect', color: COLORS[0], scale: 1, ox: 0, oy: 0, draft: null, root, cv, space: false, redo: [] }
+    const dpr = window.devicePixelRatio || 1
+    const size = () => {
+      const r = cv.getBoundingClientRect()
+      cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr)
+      draw()
+    }
+    const fit = () => {
+      const r = cv.getBoundingClientRect()
+      ed.scale = Math.min((r.width - 40) / img.width, (r.height - 40) / img.height, 4)
+      ed.ox = (r.width - img.width * ed.scale) / 2
+      ed.oy = (r.height - img.height * ed.scale) / 2
+      draw()
+    }
+    const toImg = (e) => {
+      const r = cv.getBoundingClientRect()
+      return { x: (e.clientX - r.left - ed.ox) / ed.scale, y: (e.clientY - r.top - ed.oy) / ed.scale }
+    }
+    function paint(ctx, m, k) {
+      // `k` = how many canvas pixels one picture pixel is (the zoom on screen, 1 when saving).
+      ctx.save()
+      ctx.strokeStyle = ctx.fillStyle = m.color
+      ctx.lineWidth = m.w * k
+      ctx.lineCap = ctx.lineJoin = 'round'
+      const X = (v) => v * k
+      if (m.t === 'rect') ctx.strokeRect(X(m.x), X(m.y), X(m.w2), X(m.h))
+      else if (m.t === 'ellipse') {
+        ctx.beginPath()
+        ctx.ellipse(X(m.x + m.w2 / 2), X(m.y + m.h / 2), Math.abs(X(m.w2 / 2)), Math.abs(X(m.h / 2)), 0, 0, Math.PI * 2)
+        ctx.stroke()
+      } else if (m.t === 'pen') {
+        ctx.beginPath()
+        m.pts.forEach(([x, y], n) => (n ? ctx.lineTo(X(x), X(y)) : ctx.moveTo(X(x), X(y))))
+        ctx.stroke()
+      } else if (m.t === 'arrow') {
+        const [x1, y1, x2, y2] = [X(m.x), X(m.y), X(m.x + m.w2), X(m.y + m.h)]
+        const a = Math.atan2(y2 - y1, x2 - x1), hl = Math.max(10, m.w * k * 4)
+        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke()
+        ctx.beginPath(); ctx.moveTo(x2, y2)
+        ctx.lineTo(x2 - hl * Math.cos(a - 0.45), y2 - hl * Math.sin(a - 0.45))
+        ctx.lineTo(x2 - hl * Math.cos(a + 0.45), y2 - hl * Math.sin(a + 0.45))
+        ctx.closePath(); ctx.fill()
+      } else if (m.t === 'text') {
+        ctx.font = `600 ${m.size * k}px system-ui,-apple-system,sans-serif`
+        ctx.textBaseline = 'top'
+        const lines = m.text.split('\n')
+        const lh = m.size * k * 1.25
+        const wmax = Math.max(...lines.map((l) => ctx.measureText(l).width))
+        // A white box under the words, so they read on any part of a screenshot.
+        ctx.fillStyle = m.color === '#ffffff' ? 'rgba(0,0,0,.75)' : 'rgba(255,255,255,.9)'
+        ctx.fillRect(X(m.x) - 6 * k, X(m.y) - 4 * k, wmax + 12 * k, lh * lines.length + 8 * k)
+        ctx.strokeStyle = m.color; ctx.lineWidth = Math.max(1, 2 * k)
+        ctx.strokeRect(X(m.x) - 6 * k, X(m.y) - 4 * k, wmax + 12 * k, lh * lines.length + 8 * k)
+        ctx.fillStyle = m.color
+        lines.forEach((l, n) => ctx.fillText(l, X(m.x), X(m.y) + n * lh))
+      }
+      ctx.restore()
+    }
+    function draw() {
+      cx.setTransform(1, 0, 0, 1, 0, 0)
+      cx.fillStyle = '#16181a'; cx.fillRect(0, 0, cv.width, cv.height)
+      cx.setTransform(dpr, 0, 0, dpr, 0, 0)
+      cx.imageSmoothingQuality = 'high'
+      cx.drawImage(img, ed.ox, ed.oy, img.width * ed.scale, img.height * ed.scale)
+      cx.save(); cx.translate(ed.ox, ed.oy)
+      for (const m of [...ed.marks, ...(ed.draft ? [ed.draft] : [])]) paint(cx, m, ed.scale)
+      cx.restore()
+      root.querySelector('.rv-ed-zoom').textContent = Math.round(ed.scale * 100) + ' %'
+      root.querySelectorAll('[data-tool]').forEach((b) => b.classList.toggle('on', b.dataset.tool === ed.tool))
+      root.querySelectorAll('[data-act=undo]').forEach((b) => (b.disabled = !ed.marks.length))
+      root.querySelectorAll('[data-act=redo]').forEach((b) => (b.disabled = !ed.redo.length))
+      root.querySelectorAll('[data-color]').forEach((b) => b.classList.toggle('on', b.dataset.color === ed.color))
+      cv.style.cursor = ed.panning ? 'grabbing' : ed.space ? 'grab' : !ed.tool ? 'default' : ed.tool === 'text' ? 'text' : 'crosshair'
+    }
+    // Stroke width and text size are chosen in SCREEN pixels and stored in picture pixels, so a mark drawn zoomed in
+    // is as thin on screen as one drawn zoomed out.
+    const strokeW = () => 3 / ed.scale
+    cv.addEventListener('wheel', (e) => {
+      e.preventDefault()
+      const r = cv.getBoundingClientRect()
+      const px = e.clientX - r.left, py = e.clientY - r.top
+      const f = Math.exp(-e.deltaY * 0.0015)
+      const ns = Math.min(16, Math.max(0.05, ed.scale * f))
+      ed.ox = px - ((px - ed.ox) * ns) / ed.scale
+      ed.oy = py - ((py - ed.oy) * ns) / ed.scale
+      ed.scale = ns
+      draw()
+    }, { passive: false })
+    // ⚠️ A press on the picture must never move the keyboard focus: the text box opened by that same press would lose
+    // it, and what is typed next goes nowhere (found by the skill's own test: the second text mark was lost).
+    cv.addEventListener('mousedown', (e) => e.preventDefault())
+    // The right button drags the picture (the PM, 2026-11-10: «instead of a mover button I can drag it by keeping the
+    // right click pressed») — so the browser's own menu must not open over it.
+    cv.addEventListener('contextmenu', (e) => e.preventDefault())
+    cv.addEventListener('pointerdown', (e) => {
+      // A press elsewhere on the picture while a text box is open keeps what was typed, and does nothing else.
+      if (ed.textDone) return ed.textDone(true)
+      cv.setPointerCapture(e.pointerId)
+      const p = toImg(e)
+      if (e.button === 2 || e.button === 1 || ed.space) {
+        ed.panning = { x: e.clientX, y: e.clientY, ox: ed.ox, oy: ed.oy }; draw(); return
+      }
+      if (e.button !== 0 || !ed.tool) return
+      if (ed.tool === 'text') return askText(e, p)
+      if (ed.tool === 'pen') ed.draft = { t: 'pen', color: ed.color, w: strokeW(), pts: [[p.x, p.y]] }
+      else ed.draft = { t: ed.tool, color: ed.color, w: strokeW(), x: p.x, y: p.y, w2: 0, h: 0 }
+      draw()
+    })
+    cv.addEventListener('pointermove', (e) => {
+      if (ed.panning) {
+        ed.ox = ed.panning.ox + (e.clientX - ed.panning.x); ed.oy = ed.panning.oy + (e.clientY - ed.panning.y); draw(); return
+      }
+      if (!ed.draft) return
+      const p = toImg(e)
+      if (ed.draft.t === 'pen') ed.draft.pts.push([p.x, p.y])
+      else { ed.draft.w2 = p.x - ed.draft.x; ed.draft.h = p.y - ed.draft.y }
+      draw()
+    })
+    cv.addEventListener('pointerup', () => {
+      if (ed.panning) { ed.panning = null; draw(); return }
+      if (!ed.draft) return
+      const m = ed.draft
+      ed.draft = null
+      if (m.t === 'rect' || m.t === 'ellipse') { if (m.w2 < 0) { m.x += m.w2; m.w2 = -m.w2 } if (m.h < 0) { m.y += m.h; m.h = -m.h } }
+      const tiny = m.t === 'pen' ? m.pts.length < 2 : Math.hypot(m.w2, m.h) * ed.scale < 4
+      if (!tiny) { ed.marks.push(m); ed.redo = [] }
+      draw()
+    })
+    function askText(e, p) {
+      const box = document.createElement('textarea')
+      box.className = 'rv-ed-text'
+      box.placeholder = 'Escribe… (Enter guarda, ⇧ Enter otra línea, Esc cancela)'
+      box.style.left = e.clientX + 'px'; box.style.top = e.clientY + 'px'; box.style.color = ed.color
+      root.appendChild(box)
+      box.focus()
+      setTimeout(() => box.isConnected && box.focus(), 30)
+      let finished = false
+      const done = (keep) => {
+        // ⚠️ Removing a focused box fires its own blur, which calls this again — the flag stops the second pass.
+        if (finished) return
+        finished = true
+        ed.textDone = null
+        const text = box.value.trim()
+        box.remove()
+        if (keep && text) { ed.marks.push({ t: 'text', color: ed.color, size: 20 / ed.scale, x: p.x, y: p.y, text }); ed.redo = [] }
+        draw()
+      }
+      box.addEventListener('keydown', (k) => {
+        k.stopPropagation()
+        if (k.key === 'Enter' && !k.shiftKey) { k.preventDefault(); done(true) }
+        if (k.key === 'Escape') { k.preventDefault(); done(false) }
+      })
+      box.addEventListener('blur', () => done(true))
+      ed.textDone = done
+    }
+    // The picture with its marks, at the picture's own size — what is attached, sent and copied.
+    function composite() {
+      const out = document.createElement('canvas')
+      out.width = img.width; out.height = img.height
+      const o = out.getContext('2d')
+      o.drawImage(img, 0, 0)
+      for (const m of ed.marks) paint(o, m, 1)
+      return out
+    }
+    // «Copiar» (the PM, 2026-11-10): the marked picture to the clipboard, to paste anywhere with ⌘V.
+    async function copy() {
+      const btn = root.querySelector('[data-act=copy]')
+      try {
+        const blob = await new Promise((res) => composite().toBlob(res, 'image/png'))
+        await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })])
+        btn.textContent = '✓ Copiada'
+      } catch {
+        btn.textContent = 'No se pudo copiar'
+      }
+      setTimeout(() => btn.isConnected && (btn.textContent = '⧉ Copiar'), 1600)
+    }
+    function close(keep) {
+      if (keep) {
+        const out = composite()
+        const d = draft(s.item)
+        d.orig ??= []
+        d.marks ??= []
+        const marked = ed.marks.length ? out.toDataURL('image/png') : null
+        if (opts.evidence) {
+          // The asker's picture becomes one of the comment's attachments — marked if he marked it — and the comment
+          // box opens so he can say what it shows.
+          const plain = marked ? null : out.toDataURL('image/png')
+          d.pics.push(marked ?? plain)
+          d.orig.push(plain ?? (() => { const c = document.createElement('canvas'); c.width = img.width; c.height = img.height; c.getContext('2d').drawImage(img, 0, 0); return c.toDataURL('image/png') })())
+          d.marks.push(ed.marks)
+          d.open = true
+        } else {
+          d.orig[i] = d.orig[i] ?? d.pics[i]
+          d.marks[i] = ed.marks
+          d.pics[i] = marked ?? d.orig[i]
+        }
+        save()
+      }
+      window.removeEventListener('keydown', onKey, true)
+      window.removeEventListener('keyup', onKeyUp, true)
+      window.removeEventListener('resize', size)
+      root.remove()
+      ed = null
+      render(s)
+      // An asker's picture attached to the comment: show it in the comment pop-up, ready to say what it shows.
+      if (keep && opts.evidence && !(modal?.kind === 'comment' && modal.s === s)) openComment(s)
+    }
+    const onKey = (e) => {
+      if (e.target.classList?.contains('rv-ed-text')) return
+      if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(false) }
+      else if (e.key === ' ') { e.preventDefault(); if (!ed.space) { ed.space = true; draw() } }
+      else if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'c') { e.preventDefault(); copy() }
+      else if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z') {
+        e.preventDefault()
+        if (e.shiftKey) { const m = ed.redo.pop(); if (m) ed.marks.push(m) } else { const m = ed.marks.pop(); if (m) ed.redo.push(m) }
+        draw()
+      }
+      e.stopPropagation()
+    }
+    const onKeyUp = (e) => { if (e.key === ' ' && ed) { ed.space = false; draw() } }
+    window.addEventListener('keydown', onKey, true)
+    window.addEventListener('keyup', onKeyUp, true)
+    window.addEventListener('resize', size)
+    // A press on the dimmed edge outside the pop-up closes it, like «Cerrar».
+    root.addEventListener('pointerdown', (e) => { if (e.target === root) close(false) })
+    root.addEventListener('click', (e) => {
+      const t = e.target.closest('button')
+      if (!t) return
+      if (t.dataset.tool) ed.tool = t.dataset.tool
+      if (t.dataset.color) ed.color = t.dataset.color
+      const a = t.dataset.act
+      if (a === 'undo') { const m = ed.marks.pop(); if (m) ed.redo.push(m) }
+      if (a === 'redo') { const m = ed.redo.pop(); if (m) ed.marks.push(m) }
+      if (a === 'clear' && ed.marks.length && confirm('¿Quitar todas las marcas de esta imagen?')) { ed.redo = []; ed.marks = [] }
+      if (a === 'fit') return fit()
+      if (a === 'copy') return copy()
+      if (a === 'cancel') return close(false)
+      if (a === 'save') return close(true)
+      draw()
+    })
+    size(); fit()
+  }
+
+  function addFiles(s, files) {
+    const d = draft(s.item)
+    for (const f of files) {
+      if (!f.type.startsWith('image/')) continue
+      if (f.size > 8 * 1024 * 1024) { alert('Esa imagen pesa más de 8 MB.'); continue }
+      const r = new FileReader()
+      r.onload = () => { d.pics.push(r.result); d.open = true; save(); render(s) }
+      r.readAsDataURL(f)
+    }
+  }
+  // The ticket on screen: the marked pane that is visible (its tab selected).
+  const onScreen = () => sections.find((s) => s.el.offsetParent !== null || s.el === document.body) ?? sections[0]
+  document.addEventListener('paste', (e) => {
+    const files = [...(e.clipboardData?.files ?? [])].filter((f) => f.type.startsWith('image/'))
+    if (!files.length) return
+    if (ed) return
+    // Into the comment pop-up that is open, else the ticket on screen — opening its pop-up.
+    const s = modal?.kind === 'comment' ? modal.s : onScreen()
+    const v = lastVerdict(s.item)
+    if (v?.verdict === 'approve' || ((v?.verdict === 'redo' || v?.verdict === 'reject') && v.version >= version)) return
+    e.preventDefault()
+    if (!(modal?.kind === 'comment' && modal.s === s)) openComment(s)
+    addFiles(s, files)
+  })
+
+  const context = () =>
+    [...document.querySelectorAll('button.on, [aria-selected="true"], [aria-pressed="true"], .active')]
+      .filter((b) => !b.closest('.rv-box') && !b.closest('.rv-m')).map((b) => b.textContent.trim()).filter(Boolean).slice(0, 4).join(' · ')
+  // Returns whether it was sent. «reject» = rejected without a comment (after the «¿Seguro?» pop-up).
+  async function send(s, verdict, option = '') {
+    const d = draft(s.item)
+    const it = { item: s.item, option: option || '', verdict, notes: verdict === 'redo' ? d.notes.trim() : verdict === 'opinion' ? (s.opq || '') : '', images: verdict === 'redo' ? d.pics : [] }
+    let r
+    if (window.__rvPublic) { sending[s.item] = true; delete failed[s.item]; render(s) }
+    try {
+      r = await fetch('/__review/submit', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ items: [it], context: context() }) })
+    } catch {}
+    if (window.__rvPublic) {
+      sending[s.item] = false
+      if (!r?.ok) {
+        failed[s.item] = { section: it.item, option: it.option, verdict, notes: it.notes, images: it.images, context: context() }
+        render(s)
+        // The pop-up stays open with the text and pictures; it says what happened where he is looking.
+        if (modal && modal.s === s) {
+          let e = modal.root.querySelector('.rv-m-err')
+          if (!e) { e = document.createElement('p'); e.className = 'rv-m-err'; modal.root.querySelector('.rv-m-b').appendChild(e) }
+          e.innerHTML = '<b>No se pudo enviar — revisa la conexión y vuelve a intentarlo.</b> <a target="_blank" rel="noopener">¿No funciona? Envíalo por GitHub</a>'
+          e.querySelector('a').href = window.__rvGithub(failed[s.item])
+        }
+        return false
+      }
+      delete failed[s.item]
+      opened[s.item] = { verdict, option: it.option, version }
+      try { localStorage.setItem(OPK, JSON.stringify(opened)) } catch {}
+      if (verdict === 'redo') drafts[s.item] = { notes: '', pics: [], open: false, pos: draft(s.item).pos }
+      save()
+      render(s)
+      return true
+    }
+    if (!r?.ok) { alert('No se pudo enviar. Intenta otra vez.'); return false }
+    history.push({ ...it, version, images: it.images.map(() => '') })
+    drafts[s.item] = { notes: '', pics: [], open: false, pos: draft(s.item).pos }
+    save()
+    render(s)
+    return true
+  }
+
+  // Which tab was open, so a reload lands back on it.
+  const remember = () => { try { sessionStorage.setItem(KEY + ':tab', onScreen().item) } catch {} }
+  document.addEventListener('click', () => setTimeout(remember, 0), true)
+
+  let loaded = null
+  let barLoaded = null
+  const poll = async () => {
+    try {
+      const s = await (await fetch('/__review/state', { cache: 'no-store' })).json()
+      if (loaded === null) {
+        loaded = s.mtime
+        barLoaded = s.bar
+        history = s.history
+        answers = s.answers ?? []
+        version = s.version
+        lane = s.lane ?? ''
+        branch = s.branch ?? ''
+        showLane()
+        let back = null
+        try { back = sessionStorage.getItem(KEY + ':tab') } catch {}
+        // Back on the ticket that was open before the reload: click the tab that shows its pane.
+        const target = sections.find((x) => x.item === back)
+        if (target && target.el.offsetParent === null) {
+          const id = target.el.id
+          const tab = [...document.querySelectorAll('[data-t], [data-tab], [role=tab]')].find((t) =>
+            id && (id.endsWith(t.dataset.t ?? '#') || t.dataset.tab === id || t.getAttribute('aria-controls') === id))
+          tab?.click()
+        }
+        renderAll()
+      } else if (JSON.stringify(s.answers ?? []) !== JSON.stringify(answers) && s.mtime === loaded) {
+        // A new answer with no new version (an opinion asked before approving): show it in place, no reload.
+        answers = s.answers ?? []
+        renderAll()
+      } else if ((s.mtime !== loaded || (s.bar && s.bar !== barLoaded)) && !editorOpen() && !modal) {
+        // ⚠️ Never while a picture is being marked or a pop-up is open: a reload would throw that work away.
+        remember()
+        location.reload()
+        return
+      }
+    } catch {}
+    setTimeout(poll, 2000)
+  }
+
+  // ── «Instrucciones» (the PM, 2026-11-23: «add the instructions for the mockup to a sticky button on top that when you
+  // click it a popup with the instructions follows you as you scroll the screen, this pop up is draggable and can close
+  // it and reopen it at any time»). A button fixed at the top right; it opens a window fixed on the screen (it stays as the
+  // page scrolls), dragged by its title, closed with ✕ or the button again. Open/closed and where it was dragged survive
+  // a new version. What it shows: the element the mockup marks `data-review-instructions` (the one on screen, when each
+  // ticket has its own), else the «How to test» / «Cómo probar» section — its heading and everything up to the next heading.
+  ;(() => {
+    const IK = KEY + ':instr'
+    const st = (() => { try { return JSON.parse(sessionStorage.getItem(IK) || '{}') } catch { return {} } })()
+    const keep = () => { try { sessionStorage.setItem(IK, JSON.stringify(st)) } catch {} }
+    const source = () => {
+      const marked = [...document.querySelectorAll('[data-review-instructions]')]
+      const shown = marked.find((m) => m.offsetParent !== null) ?? marked[0]
+      if (shown) return shown.innerHTML
+      const h = [...document.querySelectorAll('h2,h3,h4')].find((x) => /how to test|cómo probar/i.test(x.textContent || ''))
+      if (!h) return ''
+      let html = '', n = h.nextElementSibling
+      while (n && !/^H[1-4]$/.test(n.tagName)) { html += n.outerHTML; n = n.nextElementSibling }
+      return html
+    }
+    if (!source()) return
+    const icss = document.createElement('style')
+    icss.textContent = `
+    .rv-ibtn{position:fixed;top:10px;right:14px;z-index:2147483001;display:inline-flex;align-items:center;gap:6px;border:0;border-radius:999px;
+      background:#db5b23;color:#fff;font:600 13px/1 system-ui,-apple-system,'Segoe UI',sans-serif;padding:9px 14px;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer}
+    .rv-ibtn.on{background:#1d211c}
+    .rv-iwin{position:fixed;z-index:2147483002;width:min(440px,calc(100vw - 24px));max-height:min(72vh,680px);display:flex;flex-direction:column;
+      background:#fff;color:#1d211c;border:1px solid #d9dde3;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.28);font:13px/1.55 system-ui,-apple-system,'Segoe UI',sans-serif}
+    .rv-iwin .h{display:flex;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid #e3e6ea;cursor:move;user-select:none;touch-action:none;background:#f7f8fa;border-radius:12px 12px 0 0}
+    .rv-iwin .h b{flex:1;font-size:13.5px}
+    .rv-iwin .h small{color:#76796e;font-size:11px}
+    .rv-iwin .h button{border:0;background:none;font-size:18px;line-height:1;cursor:pointer;color:#76796e;padding:2px 4px}
+    .rv-iwin .b{overflow:auto;min-height:0;flex:1;padding:10px 16px 14px}
+    .rv-iwin.shift,.rv-iwin.shift *{cursor:ew-resize!important}
+    .rv-iwin .b ol,.rv-iwin .b ul{padding-left:20px;margin:6px 0} .rv-iwin .b li{margin:5px 0}
+    .rv-iwin .b p{margin:6px 0} .rv-iwin .b h4,.rv-iwin .b h3{margin:10px 0 4px;font-size:13.5px}`
+    document.head.appendChild(icss)
+    const btn = document.createElement('button')
+    btn.type = 'button'; btn.className = 'rv-ibtn'
+    btn.innerHTML = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M11 11h1v6M10 17h4"/><circle cx="12" cy="7.5" r=".9" fill="currentColor" stroke="none"/></svg>Instrucciones'
+    document.body.appendChild(btn)
+    let win = null
+    const place = () => {
+      if (st.w) { win.style.width = st.w + 'px'; win.style.maxHeight = 'none'; win.style.height = st.h + 'px' }
+      const w = win.offsetWidth, h = win.offsetHeight
+      const x = Math.min(Math.max(8, st.x ?? innerWidth - w - 14), innerWidth - w - 8)
+      const y = Math.min(Math.max(8, st.y ?? 54), Math.max(8, innerHeight - h - 8))
+      win.style.left = x + 'px'; win.style.top = y + 'px'
+    }
+    const close = () => { win?.remove(); win = null; st.open = false; keep(); btn.classList.remove('on') }
+    const open = () => {
+      if (win) return
+      win = document.createElement('div')
+      win.className = 'rv-iwin'
+      win.innerHTML = '<div class="h"><b>Instrucciones</b><small>arrástrala por aquí</small><button type="button" aria-label="Cerrar">×</button></div><div class="b"></div>'
+      win.querySelector('.b').innerHTML = source()
+      win.querySelector('.h button').onclick = close
+      document.body.appendChild(win)
+      place()
+      const head = win.querySelector('.h')
+      let d = null
+      head.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('button') || e.shiftKey) return
+        d = { x: e.clientX - win.offsetLeft, y: e.clientY - win.offsetTop }
+        head.setPointerCapture(e.pointerId)
+      })
+      head.addEventListener('pointermove', (e) => {
+        if (!d) return
+        st.x = e.clientX - d.x; st.y = e.clientY - d.y; place()
+      })
+      head.addEventListener('pointerup', () => { if (d) { d = null; keep() } })
+      // Shift + left button held anywhere inside it resizes it (the PM, 2026-11-23: «if i drag the mouse to the left it
+      // gets bigger and if I drag the right it gets smaller it only happens while im hovering the pointer inside»). The
+      // right edge stays put, so it grows to the left, under the pointer; both sides grow by the same amount.
+      let r = null
+      win.addEventListener('pointerdown', (e) => {
+        if (!e.shiftKey || e.button !== 0) return
+        e.preventDefault()
+        r = { x: e.clientX, w: win.offsetWidth, h: win.offsetHeight, right: win.offsetLeft + win.offsetWidth }
+        win.setPointerCapture(e.pointerId)
+      }, true)
+      win.addEventListener('pointermove', (e) => {
+        if (!r) return
+        const grow = r.x - e.clientX
+        st.w = Math.round(Math.min(innerWidth - 16, Math.max(300, r.w + grow)))
+        st.h = Math.round(Math.min(innerHeight - 16, Math.max(180, r.h + grow * (r.h / r.w))))
+        st.x = r.right - st.w
+        place()
+      })
+      win.addEventListener('pointerup', () => { if (r) { r = null; keep() } })
+      win.addEventListener('pointermove', (e) => win.classList.toggle('shift', e.shiftKey))
+      win.addEventListener('pointerleave', () => win.classList.remove('shift'))
+      st.open = true; keep(); btn.classList.add('on')
+    }
+    btn.onclick = () => (win ? close() : open())
+    addEventListener('resize', () => win && place())
+    // Another ticket on screen: the window follows it when each ticket marks its own steps.
+    document.addEventListener('click', () => setTimeout(() => { const b = win?.querySelector('.b'); const h = source(); if (b && b.innerHTML !== h) b.innerHTML = h }, 0))
+    if (st.open) open()
+  })()
+  renderAll()
+  poll()
+})()
+</script>
+</body></html>
