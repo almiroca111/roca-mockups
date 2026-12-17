@@ -53,7 +53,7 @@
       "version": 6,
       "at": "2026-12-09T14:40:00Z",
       "images": [],
-      "notes": "v7: conector según la versión de QuickBooks; sin conector, archivo para subir a mano (decisión de Allen, 9 dic)"
+      "notes": "v7: conector según la versión de QuickBooks; sin conector, archivo para subir a mano (decisión del administrador, 9 dic)"
     },
     {
       "item": "Preguntas generales",
@@ -62,7 +62,7 @@
       "version": 7,
       "at": "2026-12-09T15:00:00Z",
       "images": [],
-      "notes": "v8: un conector por defecto lee la versión; recomienda el correcto o el archivo a mano (Allen, 9 dic)"
+      "notes": "v8: un conector por defecto lee la versión; recomienda el correcto o el archivo a mano (9 dic)"
     },
     {
       "item": "1 · Conectar QuickBooks Desktop",
@@ -71,7 +71,7 @@
       "version": 8,
       "at": "2026-12-09T17:00:00Z",
       "images": [],
-      "notes": "v9: los avisos de la pantalla 1 resaltados (Allen, 9 dic); la barra ya no dice «enviado» antes de «Create»"
+      "notes": "v9: los avisos de la pantalla 1 resaltados (9 dic); la barra ya no dice «enviado» antes de «Create»"
     },
     {
       "item": "1 · Conectar QuickBooks Desktop",
@@ -80,7 +80,7 @@
       "version": 9,
       "at": "2026-12-09T20:00:00Z",
       "images": [],
-      "notes": "v10: en una Mac no se ofrece el conector; se sube a mano, o el administrador del Windows (servidor o máquina virtual) lo instala con los pasos que se le envían (Allen, 9 dic)"
+      "notes": "v10: en una Mac no se ofrece el conector; se sube a mano, o el administrador del Windows (servidor o máquina virtual) lo instala con los pasos que se le envían (9 dic)"
     }
   ],
   "answers": [
