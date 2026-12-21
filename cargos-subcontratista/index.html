@@ -1,0 +1,1768 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cargos al subcontratista</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:PJS,system-ui,sans-serif;background:#eceae6;color:#1d211c}
+/* ── mockup chrome (prefixed x) ── */
+.xhead{position:sticky;top:0;z-index:80;background:#eceae6;border-bottom:1px solid #d6d3cc;padding:10px 20px}
+.xhead h1{font-size:15px;margin:0 0 8px}
+.xrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.xseg{display:inline-flex;background:#fff;border:1px solid #d9dde3;border-radius:9px;padding:2px}
+.xseg button{border:0;background:transparent;padding:6px 11px;border-radius:7px;font:inherit;font-size:12.5px;cursor:pointer;color:#55584f}
+.xseg button.on{background:#1d211c;color:#fff}
+.xfs{border:1px solid #d9dde3;background:#fff;border-radius:9px;padding:6px 11px;font:inherit;font-size:12.5px;cursor:pointer}
+.xpane{display:none}.xpane.show{display:block}
+.xsub{position:sticky;z-index:70;background:#eceae6;padding:8px 20px;border-bottom:1px solid #d6d3cc;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.xsub .xcap{font-size:12px;color:#55584f}
+.xstage{display:flex;justify-content:center;padding:16px 20px 24px;overflow-x:auto}.xstage.real{justify-content:flex-start}
+.xzoomnote{text-align:center;font-size:11.5px;color:#55584f;margin-top:-10px;padding-bottom:6px}
+.xnew{outline:2px dashed #2f7de1;outline-offset:3px;border-radius:8px}
+.xv2{outline:2px dashed #a855d6;outline-offset:3px;border-radius:8px;display:block}
+span.xv2{display:inline-block;outline-offset:1px}
+.capbar{height:6px;border-radius:3px;background:var(--muted);margin-top:6px;overflow:hidden}.capbar i{display:block;height:100%;background:var(--warn)}
+.xexp{max-width:1000px;margin:0 auto;padding:4px 24px 140px;font-size:13.5px;line-height:1.6;color:#2b2e29}
+.xexp h2{font-size:15px;margin:22px 0 6px}
+.xexp ol,.xexp ul{margin:0;padding-left:22px}.xexp li{margin:3px 0}
+.xexp q{font-style:italic}
+.xexp .xshot{height:140px;border:1px solid #d6d3cc;border-radius:6px;cursor:zoom-in;margin:6px 0}
+.xexp .xquote{background:#fff;border:1px solid #d6d3cc;border-radius:8px;padding:10px 12px;margin:6px 0;font-size:13px}
+/* ── the app ── */
+.app{--bg:#f7f8fa;--card:#fff;--fg:#1d211c;--ink2:#76796e;--border:#d9dde3;--muted:#e9ecf1;--inbg:#f8f9fb;--primary:#db5b23;--input:#8d8679;--sb:#fbfbfc;
+ --warn-bg:#fbf1dc;--warn:#8a5a00;--dan-bg:#fbe5e1;--dan:#b23a2e;--ok:#3f7d58;--red-btn:#b23a2e;
+ background:var(--bg);color:var(--fg);border-radius:10px;box-shadow:0 1px 12px rgba(0,0,0,.18);overflow:hidden;position:relative;font-size:14px}
+.app.dark{--bg:#1a1c19;--card:#282b26;--fg:#f1efe9;--ink2:#a7a99f;--border:#3f433a;--muted:#2c2f2a;--inbg:#22251f;--input:#5d6055;--sb:#1f211e;
+ --warn-bg:#3a2e14;--warn:#f0c76e;--dan-bg:#40201b;--dan:#f09a8c;--red-btn:#9c4334}
+.app.pc{width:1440px;height:900px}.app.ph{width:390px;height:800px}
+svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.shell{display:flex;height:100%}
+.side{width:248px;background:var(--sb);border-right:1px solid var(--border);padding:14px 10px;display:flex;flex-direction:column;gap:2px;font-size:13.5px;flex-shrink:0}
+.side .brand{font-weight:700;font-size:16px;padding:4px 10px 14px;display:flex;gap:8px;align-items:center}
+.side .brand span{width:22px;height:22px;border-radius:6px;background:#DB5B23;display:inline-block}
+.side a{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:7px;color:var(--fg)}
+.side a svg{font-size:16px;color:var(--ink2)}
+.side a.on{background:color-mix(in srgb,var(--primary) 12%,transparent);color:var(--primary);font-weight:600}.side a.on svg{color:var(--primary)}
+.side .badge{margin-left:auto;background:var(--primary);color:#fff;border-radius:9px;font-size:11px;padding:0 6px}
+.main{flex:1;min-width:0;display:flex;flex-direction:column;position:relative}
+.topbar{height:51px;border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 20px;gap:10px;font-size:13px;background:var(--card);flex-shrink:0}
+.topbar .co{display:flex;align-items:center;gap:6px;font-weight:600}.topbar .sp{margin-left:auto;display:flex;gap:14px;color:var(--ink2);font-size:17px}
+.trail{font-size:12px;color:var(--ink2);padding:10px 28px 0}
+.page{padding:14px 28px 28px;overflow:auto;flex:1}
+.ph .page{padding:12px 14px 20px}.ph .trail{padding:8px 14px 0}
+.h1{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:600;letter-spacing:-.01em}
+.h1 svg{color:var(--primary);font-size:20px}
+.sub{font-size:13px;color:var(--ink2);margin:2px 0 14px}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:14px}
+.panel h3{margin:0;font-size:15px;font-weight:600}.panel p{margin:4px 0 0;font-size:13px}
+.ink2{color:var(--ink2)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
+.chip{border:1px solid var(--border);border-radius:99px;padding:4px 11px;font-size:12px;background:var(--card)}
+.dates{display:flex;gap:10px}.date{height:34px;border:1px solid var(--input);border-radius:6px;padding:0 10px;display:flex;align-items:center;gap:18px;font-size:13px;background:var(--card)}
+.list{border:1px solid var(--border);border-radius:12px;background:var(--card);overflow:hidden}
+.list .lh{padding:10px 12px;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:10px}
+.search{height:36px;border:1px solid var(--input);border-radius:7px;display:flex;align-items:center;gap:8px;padding:0 10px;color:var(--ink2);font-size:13px;max-width:330px}
+.cbx{width:16px;height:16px;border:1.5px solid var(--input);border-radius:4px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;color:#fff;font-size:12px}
+.cbx.on{background:var(--primary);border-color:var(--primary)}
+.selall{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500}
+.showing{font-size:12px;color:var(--ink2);padding:8px 12px}
+.prow{margin:0 12px 12px;border:1px solid var(--border);border-radius:10px;padding:12px}
+.prow .l1{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.prow .nm{font-weight:600;text-decoration:underline dotted;text-underline-offset:3px}
+.pill{display:inline-flex;align-items:center;gap:4px;border-radius:6px;padding:1px 7px;font-size:11.5px;background:var(--muted);color:var(--ink2)}
+.pill.sick{background:var(--dan-bg);color:var(--dan)}.pill.mod{background:var(--dan-bg);color:var(--dan)}
+.pill.dan{background:var(--dan-bg);color:var(--dan)}.pill.warn{background:var(--warn-bg);color:var(--warn)}
+.prow .l2{font-size:12.5px;color:var(--ink2);margin-top:5px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pen{width:26px;height:26px;border:1px solid var(--border);border-radius:6px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;color:var(--fg)}
+.cc{font-size:12px;font-weight:600;color:var(--primary);margin-top:5px}
+.acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.btn{border-radius:7px;padding:7px 13px;font:inherit;font-size:13.5px;font-weight:500;border:0;display:inline-flex;align-items:center;gap:6px;cursor:pointer;color:var(--fg);background:transparent}
+.btn.pri{background:var(--primary);color:#fff}.btn.red{background:var(--red-btn);color:#fff}
+.btn.ol{background:var(--card);border:1px solid var(--border)}
+.btn.dis{opacity:.45;cursor:not-allowed}
+.btn.sm{padding:5px 11px;font-size:13px}
+/* windows */
+.ov{position:absolute;inset:0;background:rgba(0,0,0,.42);display:flex;justify-content:center;align-items:flex-start;padding:16px;padding-top:9%;z-index:20}
+.ph .ov{padding-top:12%}
+.win{background:var(--card);border:1px solid var(--border);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.25);width:100%;display:flex;flex-direction:column;max-height:88%;overflow:hidden;position:relative}
+.win.md{max-width:448px}.win.w470{max-width:470px}.win.sm{max-width:384px}.win.lg{max-width:620px}
+.wh{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--border);font-weight:600;font-size:14px;cursor:move;user-select:none}
+.wh .x{margin-left:auto;color:var(--ink2);font-size:16px;cursor:pointer}
+.wb{padding:12px 16px;overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:10px;font-size:13px}
+.wf{display:flex;justify-content:flex-end;gap:8px;padding:12px 16px;border-top:1px solid var(--border);flex-wrap:wrap}
+.rdlg{padding:20px}.rdlg .t{font-size:15px;font-weight:600;margin-bottom:14px}
+.lbl{font-size:12px;color:var(--ink2);margin-bottom:4px;display:block}
+.inp{min-height:36px;border:1px solid var(--input);border-radius:6px;padding:0 10px;display:flex;align-items:center;justify-content:space-between;font-size:13px;background:var(--card)}
+.ta{min-height:64px;border:1px solid var(--input);border-radius:6px;padding:8px 10px;font-size:13px}
+.sqbtn{width:36px;height:36px;border:1px solid var(--border);border-radius:6px;display:inline-flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.asked{display:flex;justify-content:space-between;gap:10px;border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-size:12.5px}
+.asked b{font-weight:600;text-align:right}
+.diff{border-radius:8px;background:var(--bg);padding:8px 10px;font-size:12px}
+.notice{border:1px solid var(--border);border-radius:10px;padding:9px 11px;background:var(--bg);font-size:12px;line-height:1.45}
+.notice .t{font-weight:600;font-size:12.5px;display:flex;gap:6px;align-items:center}
+/* the new lending box */
+.lend{border-radius:10px;background:var(--warn-bg);color:var(--warn);padding:10px 12px;font-size:12.5px;line-height:1.5}
+.lend b.h{display:block;font-size:13px;margin-bottom:2px}
+.opt{display:flex;gap:9px;align-items:flex-start;padding:8px 10px;border-radius:8px;border:1.5px solid transparent;cursor:pointer;color:var(--fg);background:var(--card);margin-top:6px}
+.opt.on{border-color:var(--primary)}
+.opt.off{opacity:.55;cursor:not-allowed}
+.opt .rd{width:16px;height:16px;border-radius:50%;border:2px solid var(--input);flex:none;margin-top:2px}
+.opt.on .rd{border-color:var(--primary);background:radial-gradient(var(--primary) 0 38%,transparent 44%)}
+.opt small{display:block;color:var(--ink2);font-size:12px;margin-top:2px;line-height:1.4}
+.oneline{border-radius:10px;background:var(--warn-bg);color:var(--warn);padding:9px 12px;font-size:12.5px;line-height:1.5}
+/* toasts */
+.toast{position:absolute;left:16px;bottom:16px;z-index:40;max-width:360px;border-radius:9px;padding:12px 14px 12px 36px;font-size:13px;line-height:1.45;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.ph .toast{left:12px;right:12px;top:12px;bottom:auto;max-width:none}
+.toast.err{background:#fde8e5;color:#a12f22;border:1px solid #f2c3bb}.toast.warn{background:#fff8e1;color:#b45309;border:1px solid #f5e0a3}.toast.ok{background:#e9f5ee;color:#2d6b47;border:1px solid #bfe0cc}
+.toast .tx{position:absolute;left:12px;top:13px;font-size:15px}
+/* bulk bar */
+.bulk{margin:0 12px 10px;border:1px solid var(--border);border-radius:10px;background:var(--inbg);padding:10px 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px}
+.bulk .inp{flex:1;min-width:200px}
+/* tables, switches */
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{font-weight:500;color:var(--ink2);font-size:12px;text-align:left;padding:8px 10px;border-bottom:1px solid var(--border)}
+.tbl td{padding:9px 10px;border-bottom:1px solid var(--border)}
+.sw{width:38px;height:21px;border-radius:12px;background:var(--border);position:relative;flex:none;cursor:pointer;border:0}
+.sw::after{content:'';position:absolute;top:2.5px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .15s}
+.sw.on{background:var(--primary)}.sw.on::after{left:19px}
+.num{width:64px;height:32px;border:1px solid var(--input);border-radius:6px;background:var(--card);color:var(--fg);font:inherit;padding:0 8px}
+.banner{border-radius:8px;background:var(--warn-bg);color:var(--warn);padding:9px 12px;font-size:12.5px;margin:8px 0}
+.rule{border:1px solid var(--border);border-radius:10px;padding:10px 12px;display:flex;justify-content:space-between;gap:10px;font-size:13px;margin-top:8px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--border);margin-bottom:12px;font-size:14px}
+.tabs span{padding:8px 12px;color:var(--ink2)}.tabs span.on{color:var(--fg);font-weight:500;border-bottom:2px solid var(--primary);margin-bottom:-1px}
+.bal{border-top:1px solid var(--border);padding-top:10px}.bal:first-child{border-top:0;padding-top:0}
+.bal .top{display:flex;justify-content:space-between;align-items:baseline}
+.bal .big{font-size:18px;font-weight:600}.bal .big.neg{color:var(--dan)}
+.bal .big span{font-size:12px;font-weight:400;color:var(--ink2)}
+.bal .sm{font-size:11px;color:var(--ink2);margin-top:2px}
+.bal .owe{font-size:11px;color:var(--warn);margin-top:6px;line-height:1.4}
+.sect{font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--ink2);margin-top:4px}
+.dd{position:relative}.ddt{cursor:pointer}
+.ddl{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:30;background:var(--card);border:1px solid var(--border);border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.16);overflow:hidden}
+/* ── T&M additions ── */
+.app{--succ-bg:#e7ede3;--succ:#41684c;--bgsub:#e5e9ef}
+.app.dark{--succ-bg:#25302a;--succ:#9cc7ab;--bgsub:#383d33}
+.pill.ok{background:var(--succ-bg);color:var(--succ)}
+.pill.up{text-transform:uppercase;font-weight:700;font-size:10.5px;letter-spacing:.04em;border-radius:99px;padding:2px 9px}
+.pill.pri{background:color-mix(in srgb,var(--primary) 14%,transparent);color:var(--primary)}
+/* job sidebar */
+.side .grp{font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--ink2);padding:12px 10px 4px}
+.side .proj{font-weight:600;padding:6px 10px 8px;font-size:13.5px;display:flex;justify-content:space-between;align-items:center;border:1px solid var(--border);border-radius:8px;margin:2px 4px 8px;background:var(--card)}
+.side .back{color:var(--ink2);font-size:12.5px}
+/* phone field shell */
+.mshell{display:flex;flex-direction:column;height:100%;position:relative}
+.mtop{height:56px;border-bottom:1px solid var(--border);background:var(--card);display:flex;align-items:center;padding:0 14px;gap:10px;flex-shrink:0}
+.mtop .wm{display:flex;flex-direction:column;line-height:1.1}.mtop .wm b{font-size:16px;letter-spacing:-.02em;color:var(--primary)}.mtop .wm span{font-size:11px;color:var(--ink2)}
+.mtop .sp{margin-left:auto;display:flex;gap:14px;color:var(--ink2);font-size:18px}
+.mpage{flex:1;overflow:auto;padding:14px 14px 80px}
+.mnav{position:absolute;left:0;right:0;bottom:0;height:56px;border-top:1px solid var(--border);background:var(--card);display:flex;z-index:5}
+.mnav a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;color:var(--ink2)}
+.mnav a svg{font-size:20px}.mnav a.on{color:var(--primary)}
+.big{min-height:52px;border-radius:12px;border:2px solid color-mix(in srgb,var(--primary) 35%,transparent);background:color-mix(in srgb,var(--primary) 5%,transparent);color:var(--primary);display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:15px;cursor:pointer;margin-top:10px}
+.big.solid{background:var(--primary);color:#fff;border-color:var(--primary)}
+.big small{display:block;font-weight:400;font-size:12px;color:var(--ink2)}
+.shift{border:1px solid var(--border);border-radius:12px;background:var(--card);padding:10px 12px;display:flex;align-items:center;gap:10px;font-size:13px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--ok)}
+.entry{border:1px solid var(--border);border-radius:12px;background:var(--card);padding:10px 12px;font-size:13px;margin-top:8px}
+.entry .t{font-size:11.5px;color:var(--ink2);margin-bottom:3px}
+/* sheet */
+.sheetov{position:absolute;inset:0;background:rgba(0,0,0,.42);z-index:20;display:flex;align-items:flex-end}
+.sheet{background:var(--card);width:100%;max-height:93%;border-radius:16px 16px 0 0;display:flex;flex-direction:column;overflow:hidden}
+.sheet .grab{width:40px;height:4px;border-radius:2px;background:var(--border);margin:8px auto 2px}
+.sheet .wh{cursor:default}
+.ph .ov .win{max-height:92%}
+/* T&M form pieces */
+.blk{border:1px solid var(--border);border-radius:10px;padding:10px 12px}
+.blk .bh{display:flex;align-items:center;gap:8px;font-weight:600;font-size:13px;margin-bottom:6px}
+.blk .bh .ink2{font-weight:400;font-size:12px;margin-left:auto}
+.lrow{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--border);font-size:13px}
+.lrow:first-of-type{border-top:0}
+.lrow .nm{flex:1;min-width:0}
+.lrow .nm small{display:block;color:var(--ink2);font-size:11.5px}
+.hrs{width:58px;height:30px;border:1px solid var(--input);border-radius:6px;background:var(--card);color:var(--fg);font:inherit;font-size:13px;padding:0 6px;text-align:right;font-variant-numeric:tabular-nums}
+.addrow{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.addrow .btn{border:1px dashed var(--border);background:transparent;font-size:12.5px;padding:5px 10px}
+.tiles{display:flex;gap:8px;flex-wrap:wrap}
+.tile{width:64px;height:64px;border-radius:8px;background:linear-gradient(135deg,#9aa39a,#5f6b62);position:relative}
+.tile.b{background:linear-gradient(135deg,#b59b7c,#6f5a43)}
+.tile small{position:absolute;left:4px;bottom:3px;font-size:9.5px;color:#fff}
+.pad{height:150px;border:1.5px dashed var(--input);border-radius:10px;background:var(--inbg);display:flex;align-items:center;justify-content:center;color:var(--ink2);font-size:13px;cursor:crosshair;position:relative}
+.pad svg.sig{position:absolute;inset:10px 20px;width:calc(100% - 40px);height:calc(100% - 20px);stroke:var(--fg);fill:none;stroke-width:2.2}
+.money{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.ph .cards{grid-template-columns:1fr}
+.scard{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px 12px}
+.scard .k{font-size:12px;color:var(--ink2)}.scard .v{font-size:18px;font-weight:600;font-variant-numeric:tabular-nums;margin-top:2px}
+.lhd{background:color-mix(in srgb,var(--bgsub) 40%,transparent)}
+.lhd th{font-size:10px;text-transform:uppercase;letter-spacing:.05em;font-weight:600}
+.tbl tr.click{cursor:pointer}.tbl tr.click:hover td{background:var(--inbg)}
+.tbl tr.sel td{background:color-mix(in srgb,var(--primary) 6%,transparent)}
+.selbar{display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:10px;background:var(--inbg);padding:9px 12px;margin-bottom:10px;font-size:13px}
+.selbar .btn{margin-left:auto}
+.price td{padding:6px 8px}
+.protest{border-radius:10px;background:var(--warn-bg);color:var(--warn);padding:9px 12px;font-size:12.5px;line-height:1.5}
+.radio{display:flex;gap:9px;align-items:flex-start;padding:7px 0;cursor:pointer;font-size:13px}
+.radio .rd{width:16px;height:16px;border-radius:50%;border:2px solid var(--input);flex:none;margin-top:2px}
+.radio.on .rd{border-color:var(--primary);background:radial-gradient(var(--primary) 0 38%,transparent 44%)}
+.radio small{display:block;color:var(--ink2);font-size:12px}
+.field{display:flex;flex-direction:column;gap:3px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ph .fgrid{grid-template-columns:1fr}
+.ddl .ds{display:flex;gap:8px;align-items:center;padding:8px 10px;border-bottom:1px solid var(--border);color:var(--ink2);font-size:13px}
+.ddl .do{padding:6px 10px;font-size:13px;display:flex;justify-content:space-between;cursor:pointer}.ddl .do:hover{background:var(--muted)}.ddl .do svg{color:var(--primary)}
+.chip{cursor:pointer}.chip.on{border-color:var(--primary);color:var(--primary);font-weight:600}
+[contenteditable]{outline:none}[contenteditable]:focus{border-color:var(--primary)}
+.toast.info{background:var(--card);color:var(--fg);border:1px solid var(--border)}
+.ph .side{display:none}
+.ph .two{grid-template-columns:1fr 1fr}
+.ph .tbl .hide-ph{display:none}
+.ph .panel{overflow-x:auto}
+.big.two{flex-direction:column;gap:2px;padding:8px 16px;text-align:center}.big.two b{display:flex;align-items:center;gap:8px;font-weight:600}
+.xnew-sheet .sheet,.xnew-sheet .win{outline:2px dashed #2f7de1;outline-offset:-2px}
+.kd{flex:1;border:1px solid var(--border);border-radius:8px;padding:8px 6px;text-align:center;font-size:12.5px;font-weight:600;color:var(--ink2);background:var(--bg)}
+.kd.inc{background:var(--warn);border-color:var(--warn);color:#2a2007}
+.bigbtn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border:1px solid var(--border);border-radius:12px;font-size:13.5px;font-weight:600;cursor:pointer}
+.bigbtn.pri{border:2px solid color-mix(in srgb,var(--primary) 35%,transparent);color:var(--primary);background:color-mix(in srgb,var(--primary) 5%,transparent)}
+.ck{display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px}
+.bdtabs{display:inline-flex;flex-wrap:wrap;gap:4px;background:color-mix(in srgb,var(--bgsub) 60%,transparent);border-radius:10px;padding:4px;margin:4px 0 14px}
+.bdtabs span{padding:6px 16px;border-radius:7px;font-size:13px;font-weight:600;color:var(--ink2)}.bdtabs span.on{background:var(--card);color:var(--fg);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.info{border-left:2px solid #2f7de1;background:rgba(47,125,225,.07);padding:8px 12px;font-size:12px;border-radius:6px;margin-bottom:14px}
+.rung{display:flex;align-items:baseline;gap:8px;border-bottom:1px dashed var(--border);padding:6px 0;font-size:12px}.rung b{font-size:13px}.rung b.bigv{font-size:15px}
+.schead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;border-bottom:1px solid var(--border);padding:8px 12px}
+.srow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-top:1px solid var(--border);padding:8px 12px;font-size:12px}
+.guest{min-height:100%;background:var(--bg)}.gtop{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;border-bottom:1px solid var(--border);background:var(--card);font-size:13px}
+.gbody{max-width:640px;margin:0 auto;padding:18px}
+.xnote{background:#fff7d6;color:#5a4a00;font-size:12px;padding:8px 12px;border-bottom:1px solid #e6d58a}
+tr.nwrow td{background:rgba(47,125,225,.08)}tr.nwrow td:first-child{box-shadow:inset 3px 0 0 #2f7de1}
+tr.tot td{border-top:1px solid var(--border)}
+.tile .tx{position:absolute;top:2px;right:4px;color:#fff;font-weight:700;cursor:pointer}
+</style></head>
+<body>
+<div class="xhead" id="xhead">
+  <h1>Cargos al subcontratista</h1>
+  <div class="xrow">
+    <div class="xseg" id="tab">
+      <button data-v="report">1 · El reporte (capataz)</button>
+      <button data-v="office">2 · Oficina: precio y aprobación</button>
+      <button data-v="sub">3 · El aviso al subcontratista</button>
+      <button data-v="deduct">4 · El descuento</button>
+      <button data-v="settings">5 · Ajustes</button>
+    </div>
+    <div class="xseg" id="dev"><button data-v="pc">Computadora</button><button data-v="ph">Teléfono</button></div>
+    <div class="xseg" id="thm"><button data-v="light">Claro</button><button data-v="dark">Oscuro</button></div>
+    <div class="xseg" id="real"><button data-v="fit">Ajustar a la ventana</button><button data-v="real">Tamaño real (100%)</button></div>
+    <button class="xfs" id="fs">⛶ Pantalla completa</button>
+  </div>
+</div>
+
+<!-- ───────── 1 · El reporte ───────── -->
+<section class="xpane" data-pane="report" data-review-section="Cargos · 1 El reporte">
+  <div class="xsub"><div class="xseg vsel"><button data-v="hoy">Hoy</button><button data-v="prop">Propuesta</button></div>
+   <span class="xcap">El teléfono del capataz: «Anotar lo que hiciste» en «Bitácora». En computadora el mismo formulario abre en una ventana sobre «Reportes diarios».</span></div>
+  <div class="xstage"><div class="app"></div></div><div class="xzoomnote"></div>
+  <div class="xexp">
+   <h2>De dónde viene</h2>
+   <p>De tu estudio «Del Bid a la Llave» (cargos al subcontratista) y de tus respuestas del 21 dic en el chat. Esta pestaña es tu punto 1: <q>el capataz o el superintendente lo reporta desde la bitácora o un punch, con fotos y sin precio.</q></p>
+   <h2>Qué queremos hacer</h2>
+   <p>En «Nueva anotación», cuando es un <b>Incidente</b>, sale una caja nueva: «Lo tiene que pagar un subcontratista», y cuál (solo los subcontratistas de esa obra). Sin precio. Si la marca, hace falta al menos una foto o un archivo. El botón dice «Anotar incidente y cargo». El incidente se guarda como hoy, y a la oficina le sale un cargo «Por poner precio» a ese subcontratista (pestaña 2).</p>
+   <p>Es una caja en el incidente, y no un botón aparte, porque un cargo así es un incidente: algo salió mal y nos costó trabajo. El capataz lo escribe una sola vez, y las horas perdidas siguen contando donde cuentan hoy.</p>
+   <h2>Cómo probar</h2>
+   <ol data-review-instructions>
+    <li><b>Hoy</b>: la anotación como está hoy, en «Incidente».</li>
+    <li><b>Propuesta</b>: marca y desmarca «Lo tiene que pagar un subcontratista». Marcada, sale «¿Cuál?» y el botón cambia.</li>
+    <li>Abre «¿Cuál?»: solo los subcontratistas de esta obra.</li>
+    <li>Quita las dos fotos (×): el botón se apaga y dice que hace falta una foto o un archivo.</li>
+    <li>Pulsa «Anotar incidente y cargo»: la anotación sale en «Lo que anotaste hoy» con «Cargo a Plomería Montaña · Por poner precio».</li>
+   </ol>
+   <h2>Lo que no cambia</h2>
+   <ul><li>Trabajo / Incidente / Charla de seguridad, el texto, «Horas perdidas», «Se paró el trabajo», «¿Cuándo se hizo el trabajo?», los dos botones de foto y archivo, y «Anotar».</li></ul>
+   <h2>Lo que decidimos donde no dijiste (dinos si no)</h2>
+   <ul>
+    <li>Lo puede reportar quien puede escribir en la bitácora de la obra (capataz para arriba). El capataz nunca ve cuánto cuesta.</li>
+    <li>La lista es de los subcontratistas de la obra, no de todo el directorio.</li>
+   </ul>
+   <h2>Lo que no está dibujado</h2>
+   <ul><li>Desde un punch: la misma caja «Lo tiene que pagar un subcontratista» en la ventana de la partida, con sus fotos. Son los mismos campos.</li></ul>
+  </div>
+</section>
+
+<!-- ───────── 2 · Oficina ───────── -->
+<section class="xpane" data-pane="office" data-review-section="Cargos · 2 Oficina">
+  <div class="xsub"><div class="xseg vsel"><button data-v="hoy">Hoy</button><button data-v="prop">Propuesta</button></div>
+   <span class="xcap">Facturación › Subcontratos. Pulsa un cargo para abrirlo; la ventana pasa por sus estados.</span></div>
+  <div class="xstage"><div class="app"></div></div><div class="xzoomnote"></div>
+  <div class="xexp">
+   <h2>De dónde viene</h2>
+   <p>Tus puntos 1, 2, 3, 7 y 8: el gerente de proyecto o la oficina le pone el precio y lo formaliza en el subcontrato; un monto escrito o armado con horas, materiales y equipo; siempre una razón y al menos una foto o un documento; lo aprueba el gerente de proyecto, con una segunda aprobación opcional; el cargo administrativo apagado de fábrica; «pendiente de recuperar» hasta que se descuente; y nunca cobrar lo mismo al sub y al cliente sin un aviso.</p>
+   <h2>Qué queremos hacer</h2>
+   <p>En Facturación › Subcontratos, la tarjeta de cada subcontratista gana «Cargos al subcontratista»: cada cargo con su fecha, qué pasó, su estado y su monto, y «Nuevo cargo» para crearlo directo. La escalera de su dinero gana «− Cargos descontados».</p>
+   <p>Cada cargo abre en una ventana: lo que se reportó (texto, fotos, «Ver en la bitácora»), la razón, cómo se calcula (horas, materiales y equipo, o un monto con la factura de otro), la partida donde se cargó el arreglo, el cargo administrativo si la compañía lo tiene prendido, y el total. Pasa por estos estados: Por poner precio → Por aprobar → Aprobado → Avisado (con su plazo) → Aceptado, En disputa o sin contestar → Se descuenta → Descontado. O «Lo corrigió él» ($0) o «Quitado».</p>
+   <h2>Cómo probar</h2>
+   <ol data-review-instructions>
+    <li><b>Hoy</b>: la tarjeta del subcontratista como está hoy.</li>
+    <li><b>Propuesta</b>: «Cargos al subcontratista» en Plomería Montaña, cuatro cargos en cuatro estados, y «− Cargos descontados» en la escalera.</li>
+    <li>Pulsa CB-004 (Por poner precio — el que reportó el capataz en la pestaña 1): el reporte, «Razón», «Cómo se calcula» (cambia entre las dos) y «Partida». El aviso amarillo dice que al cliente ya se le cobró algo parecido en un boleto de Tiempo y materiales: marca «Lo sé» para seguir.</li>
+    <li>«Pedir la aprobación» → «Aprobar el cargo» (eres el gerente de proyecto) → «Enviar el aviso»: sale el plazo. Luego ve a la pestaña 3 a contestar como el subcontratista, y vuelve.</li>
+    <li>Pulsa CB-003 (En disputa): su razón, «Quitar el cargo» o «Cobrarlo de todos modos» (pide la razón).</li>
+    <li>En la pestaña 5 prende el cargo administrativo y la segunda aprobación, y vuelve a abrir CB-004.</li>
+   </ol>
+   <h2>Lo que no cambia</h2>
+   <ul><li>El resto de la tarjeta: los otros escalones, «Retención que le retienes», relevos de gravamen, fianzas, su alcance y sus periodos (aquí dibujados cortos).</li></ul>
+   <h2>Lo que decidimos donde no dijiste (dinos si no)</h2>
+   <ul>
+    <li>Numerados por obra: CB-001, CB-002…</li>
+    <li>Se calcula a nuestro costo (las tarifas de costo de la calculadora de mano de obra y los materiales como se pagaron), no a las tarifas de Tiempo y materiales del cliente: el cargo recupera lo que nos costó.</li>
+    <li>Le pone precio quien maneja el presupuesto de la obra; lo aprueba el gerente de proyecto de la obra.</li>
+    <li>El aviso de «cobrarlo dos veces» compara con los boletos de Tiempo y materiales y las órdenes de cambio de la misma obra y partida de los últimos 30 días. Nunca bloquea: pide confirmar.</li>
+    <li>«Pendiente de recuperar» es solo información en el Presupuesto: no se suma al costo, porque lo que costó el arreglo ya entró por el ponche, los recibos y las órdenes de compra. Cuando se descuenta, sale «− Recuperado».</li>
+    <li>«Crédito al cliente…» abre una orden de cambio que rebaja el contrato, en borrador, con ese monto. Nada se crea solo.</li>
+    <li>En una obra cerrada, un cargo se crea o se descuenta solo después de «Reabrir la obra», como todo lo demás que mueve dinero.</li>
+   </ul>
+   <h2>Lo que no está dibujado</h2>
+   <ul><li>«Pendiente de recuperar» y «− Recuperado» en la página del Presupuesto (la ventana dice lo que va a salir).</li><li>El aviso al gerente de proyecto cuando el subcontratista contesta.</li></ul>
+  </div>
+</section>
+
+<!-- ───────── 3 · El aviso ───────── -->
+<section class="xpane" data-pane="sub" data-review-section="Cargos · 3 El aviso">
+  <div class="xsub"><div class="xseg csel"><button data-v="normal">Plazo de 3 días</button><button data-v="emerg">Emergencia o seguridad</button></div>
+   <span class="xcap">Lo que abre el subcontratista desde el enlace del correo, sin cuenta, como una solicitud de cotización.</span></div>
+  <div class="xstage"><div class="app"></div></div><div class="xzoomnote"></div>
+  <div class="xexp">
+   <h2>De dónde viene</h2>
+   <p>Tu punto 4: <q>por escrito y antes de hacer el trabajo, con un plazo para corregirlo él mismo (sugiero 3 días, configurable). Si es una emergencia o seguridad, se avisa el mismo día. El sub puede aceptar o disputar con su razón. Su firma no es obligatoria.</q></p>
+   <h2>Qué queremos hacer</h2>
+   <p>«Enviar el aviso» le manda al subcontratista un enlace por correo, sin cuenta, como las solicitudes de cotización. La página dice qué pasó, con las fotos, la razón, lo que se le cobraría y el plazo para corregirlo él. Dos respuestas: «Acepto el cargo» o «No estoy de acuerdo», con su razón. No firma. Si no contesta en el plazo, se le puede descontar.</p>
+   <h2>Cómo probar</h2>
+   <ol data-review-instructions>
+    <li><b>Plazo de 3 días</b>: «Tienes hasta el 24 dic» y «Si lo corriges tú antes…».</li>
+    <li><b>Emergencia o seguridad</b>: «Se arregló el mismo día» en vez del plazo.</li>
+    <li>Pulsa «No estoy de acuerdo», escribe por qué y «Enviar»: en la pestaña 2 el cargo queda «En disputa» con sus palabras. O «Acepto el cargo»: en la pestaña 2 dice «Aceptado · se descuenta».</li>
+    <li>Prueba en <b>Teléfono</b>: la mayoría lo abre ahí.</li>
+   </ol>
+   <h2>Lo que decidimos donde no dijiste (dinos si no)</h2>
+   <ul>
+    <li>Puede cambiar su respuesta mientras la oficina no haya decidido.</li>
+    <li>El plazo cuenta días de calendario desde que se envía el aviso.</li>
+    <li>Si lo corrige él, se lo dice al gerente de proyecto (la página lo nombra, con su teléfono); el gerente marca «Lo corrigió él» y el cargo queda en $0.00.</li>
+    <li>El correo va al contacto del subcontrato, en su idioma.</li>
+   </ul>
+  </div>
+</section>
+
+<!-- ───────── 4 · El descuento ───────── -->
+<section class="xpane" data-pane="deduct" data-review-section="Cargos · 4 El descuento">
+  <div class="xsub"><div class="xseg vsel"><button data-v="hoy">Hoy</button><button data-v="prop">Propuesta</button></div>
+   <div class="xseg csel"><button data-v="fits">Alcanza</button><button data-v="short">No alcanza</button><button data-v="last">No quedan periodos</button></div>
+   <span class="xcap">Su próximo periodo en «Subcontratos».</span></div>
+  <div class="xstage"><div class="app"></div></div><div class="xzoomnote"></div>
+  <div class="xexp">
+   <h2>De dónde viene</h2>
+   <p>Tus puntos 5 y 6: <q>de su próxima certificación, como una línea aparte que él pueda ver. No se rebaja el subcontrato… El retenido es el último recurso y lo escoge la oficina.</q> y <q>el balance pasa a la próxima certificación, y nunca se le hace un pago negativo. Si ya no quedan certificaciones, se usa el retenido, y si todavía falta, se le factura.</q></p>
+   <h2>Qué queremos hacer</h2>
+   <p>Un cargo aceptado (o sin contestar en el plazo, o que el gerente decidió cobrar) entra en su próximo periodo como su propia línea, «− Cargo CB-002 · …», debajo de la retención. «A pagarle» nunca baja de $0.00: lo que no cabe dice «Pasa al próximo periodo». Sin periodos, la oficina escoge «Descontarlo del retenido», y si todavía falta, «Facturarle el resto».</p>
+   <h2>Cómo probar</h2>
+   <ol data-review-instructions>
+    <li><b>Alcanza</b>: Periodo 4 — aprobado $4,200.00, retención $420.00, «− Cargo CB-002» $1,364.00, «A pagarle» $2,416.00. CB-003 sale gris: «En disputa, no se descuenta».</li>
+    <li><b>No alcanza</b>: un periodo de $900.00 toma $810.00 del cargo; «Pasa al próximo periodo: $554.00»; «A pagarle» $0.00.</li>
+    <li><b>No quedan periodos</b>: los $554.00 que faltan, «Descontarlo del retenido» o «Facturarle el resto». Pulsa el primero: el retenido baja $554.00.</li>
+   </ol>
+   <h2>Lo que decidimos donde no dijiste (dinos si no)</h2>
+   <ul>
+    <li>Un cargo entra en el primer periodo que se apruebe después de que se pueda descontar; si hay varios, el más viejo primero.</li>
+    <li>Se resta después de la retención, así su retención sale de todo su trabajo, como dice su contrato.</li>
+    <li>Un periodo ya aprobado o pagado no cambia nunca; el cargo entra solo en su próximo periodo abierto.</li>
+    <li>Sacarlo del retenido no es liberarle retenido: no le pide el relevo de gravamen final, y no cuenta en lo que se le sugiere liberar cuando el cliente nos libera a nosotros.</li>
+    <li>«Facturarle el resto» es una factura de la compañía al subcontratista, nunca un pago negativo.</li>
+   </ul>
+  </div>
+</section>
+
+<!-- ───────── 5 · Ajustes ───────── -->
+<section class="xpane" data-pane="settings" data-review-section="Cargos · 5 Ajustes">
+  <div class="xsub"><div class="xseg vsel"><button data-v="hoy">Hoy</button><button data-v="prop">Propuesta</button></div>
+   <span class="xcap">Ajustes › Empresa, al lado de «Retenido de los subcontratistas» y «Seguros de los subcontratistas».</span></div>
+  <div class="xstage"><div class="app"></div></div><div class="xzoomnote"></div>
+  <div class="xexp">
+   <h2>De dónde viene</h2>
+   <p>Lo que dijiste que fuera configurable: la segunda aprobación sobre cierto monto (punto 3), el plazo de 3 días (punto 4) y el cargo administrativo, apagado de fábrica, con el % que diga el subcontrato (punto 7).</p>
+   <h2>Qué queremos hacer</h2>
+   <p>En Ajustes › Empresa, al lado de «Retenido de los subcontratistas» y «Seguros de los subcontratistas», un panel «Cargos a subcontratistas»: el plazo, la segunda aprobación opcional sobre un monto y quién la da, y el cargo administrativo. Prendido, la tarjeta de cada subcontratista pide el % de su subcontrato.</p>
+   <h2>Cómo probar</h2>
+   <ol data-review-instructions>
+    <li>Cambia los días, marca la segunda aprobación y el cargo administrativo. Luego vuelve a abrir CB-004 en la pestaña 2.</li>
+   </ol>
+   <h2>Lo que decidimos donde no dijiste (dinos si no)</h2>
+   <ul><li>Marcada la segunda aprobación, de fábrica es el Gerente general, sobre $5,000.00.</li><li>El % del cargo administrativo va en la tarjeta de cada subcontratista; en blanco, a ese no se le cobra.</li></ul>
+  </div>
+</section>
+<script>
+const IC={x:'<path d="M18 6 6 18M6 6l12 12"/>',bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+ down:'<path d="m6 9 6 6 6-6"/>',plus:'<path d="M12 5v14M5 12h14"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+ pen:'<path d="M17 3a2.8 2.8 0 0 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>',ck:'<path d="M20 6 9 17l-5-5"/>',steth:'<path d="M5 3v6a5 5 0 0 0 10 0V3M10 14v2a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="12" r="2"/>',
+ alert:'<path d="m21.7 18-8-14a2 2 0 0 0-3.4 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3Z"/><path d="M12 9v4M12 17h.01"/>',
+ xc:'<circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/>',ok:'<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
+ calc:'<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01M8 18h8"/>',
+ doc:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/>',
+ wrench:'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9Z"/>',
+ ware:'<path d="M22 8.35V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.35A2 2 0 0 1 3.26 6.5l8-3.2a2 2 0 0 1 1.48 0l8 3.2A2 2 0 0 1 22 8.35Z"/><path d="M6 18h12M6 14h12"/>',
+ team:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+ rep:'<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>',set:'<path d="M20 7h-9M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/>',
+ clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+ wallet:'<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>',
+ cal:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+ help:'<circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/>'};
+const ic=(k,c='')=>`<svg class="i ${c}" viewBox="0 0 24 24">${IC[k]}</svg>`;
+const N=(on,h)=>on?`<div class="xnew">${h}</div>`:h;
+function dd(key,opts,def){const v=S.dd[key]??def;const open=S.open===key;
+ return `<div class="dd"><div class="inp ddt" data-dd="${key}">${v} ${ic('down')}</div>${open?`<div class="ddl">${opts.length>5?`<div class="ds">${ic('search')}Buscar…</div>`:''}${opts.map(o=>`<div class="do" data-ddk="${key}" data-ddv="${o}">${o}${o===v?ic('ck'):''}</div>`).join('')}</div>`:''}</div>`}
+const ta=(key,def,ph='')=>`<div class="ta" contenteditable="true" data-ta="${key}" data-ph="${ph}">${S.txt[key]??def}</div>`;
+function msgToast(k){const T=S.toast[k];return typeof T==='string'&&T.startsWith('msg:')?`<div class="toast info"><span class="tx">${ic('ok')}</span>${T.slice(4)}</div>`:''}
+
+Object.assign(IC,{note:'<path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4"/><path d="M2 6h4M2 10h4M2 14h4M2 18h4"/><path d="M21.4 5.6a2.1 2.1 0 1 0-3-3L12.6 8.4a2 2 0 0 0-.5.9l-.8 3 3-.8a2 2 0 0 0 .9-.5Z"/>',
+ list:'<path d="m3 17 2 2 4-4M3 7l2 2 4-4M13 6h8M13 12h8M13 18h8"/>',rec:'<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8M12 17.5v-11"/>',
+ ucirc:'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="3"/><path d="M7 20.7V19a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v1.7"/>',
+ cam:'<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3Z"/><circle cx="12" cy="13" r="3"/>',
+ tm:'<path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 17v2M13 11v2"/>',
+ mail:'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/>',sign:'<path d="M3 17c3-3 5-9 7-9s-1 9 2 9 3-4 5-4 2 3 4 3"/><path d="M3 21h18"/>',
+ diff:'<path d="M12 3v14M5 10h14M5 21h14"/>',dash:'<rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/>',
+ map:'<path d="M14.1 5.9 9 3.5 3.6 5.8A1 1 0 0 0 3 6.7v13.1a1 1 0 0 0 1.4.9L9 18.5l6 2.5 5.4-2.3a1 1 0 0 0 .6-.9V4.7a1 1 0 0 0-1.4-.9Z"/><path d="M9 3.5v15M15 6v15"/>',
+ back:'<path d="m15 18-6-6 6-6"/>',alertc:'<circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/>',monitor:'<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>'});
+const $=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+
+/* ── shells ── */
+function mshell(body,over=''){
+ const nav=[['clock','Ponche'],['note','Bitácora'],['list','Tareas'],['team','Cuadrilla'],['rec','Recibos'],['ucirc','Yo']];
+ return `<div class="mshell"><div class="mtop"><div class="wm"><b>bildkor</b><span>Constructora Demo</span></div><span class="sp">${ic('sun')}${ic('monitor')}</span></div>
+  <div class="mpage">${body}</div><nav class="mnav">${nav.map(([k,l])=>`<a class="${l==='Bitácora'?'on':''}">${ic(k)}${l}</a>`).join('')}</nav>${over}</div>`;
+}
+function jshell(active,crumb,body,over='',newItem=false){
+ const pc=S.dev==='pc';
+ const it=(k,l,n)=>{const a=`<a class="${l===active?'on':''}">${ic(k)}${l}</a>`;return n?`<div class="xnew">${a}</div>`:a};
+ const side=`<nav class="side"><div class="brand"><span></span>BildKor</div><a class="back">${ic('back')}Todos los proyectos</a>
+  <div class="proj">Plaza Norte ${ic('down')}</div>${it('dash','Resumen')}${it('map','Plano')}
+  <div class="grp">Gestión del proyecto</div>${it('doc','RFI')}${it('cal','Reuniones')}${it('doc','Documentos')}
+  <div class="grp">Campo</div>${it('note','Reportes diarios')}${newItem?it('tm','Tiempo y materiales',true):''}${it('list','Punch list')}${it('wrench','Gestión de herramientas')}
+  <div class="grp">Finanzas</div>${it('calc','Presupuesto')}${it('doc','Facturación')}${it('diff','Órdenes de cambio')}${it('ware','Órdenes de compra')}
+  <div class="grp">Equipo</div>${it('team','Jerarquía')}${it('set','Editar proyecto')}</nav>`;
+ const top=`<div class="topbar">${pc?'':ic('menu')}<span class="co">Constructora Demo ${ic('down')}</span><span class="sp">${ic('sun')}${ic('help')}${ic('bell')}${ic('user')}</span></div>`;
+ return `<div class="shell">${side}<div class="main">${top}<div class="trail">${crumb}</div><div class="page">${body}</div>${over}</div></div>`;
+}
+function cshell(active,crumb,body,over=''){ // company settings shell
+ const items=[['calc','Contabilidad'],['doc','Firmas y documentos'],['team','Centro del equipo'],['rep','Mis reportes'],['set','Ajustes']];
+ const side=`<nav class="side"><div class="brand"><span></span>BildKor</div>${items.map(([k,l])=>`<a class="${l===active?'on':''}">${ic(k)}${l}</a>`).join('')}</nav>`;
+ const top=`<div class="topbar">${S.dev==='pc'?'':ic('menu')}<span class="co">Constructora Demo ${ic('down')}</span><span class="sp">${ic('sun')}${ic('help')}${ic('bell')}${ic('user')}</span></div>`;
+ return `<div class="shell">${side}<div class="main">${top}<div class="trail">${crumb}</div><div class="page">${body}</div>${over}</div></div>`;
+}
+// a form that is a bottom sheet on the phone and a window on the computer
+function holder(title,body,foot,wide=false){
+ if(S.dev==='ph')return `<div class="sheetov"><div class="sheet"><div class="grab"></div><div class="wh">${title}<span class="x" data-close>${ic('x')}</span></div><div class="wb">${body}</div><div class="wf">${foot}</div></div></div>`;
+ return `<div class="ov"><div class="win ${wide?'lg':'w470'}"><div class="wh">${title}<span class="x" data-close>${ic('x')}</span></div><div class="wb">${body}</div><div class="wf">${foot}</div></div></div>`;
+}
+function toast(k){const T=S.toast[k];return T?`<div class="toast ${T[0]}"><span class="tx">${ic(T[0]==='ok'?'ok':T[0]==='warn'?'alert':'ok')}</span>${T[1]}</div>`:''}
+
+
+/* ── state ── */
+const saved=JSON.parse(sessionStorage.getItem('m017')||'{}');
+const S=Object.assign({tab:'report',dev:'ph',thm:'light',v:{report:'prop',office:'prop',deduct:'prop',settings:'prop'},c:{sub:'normal',deduct:'fits'}},saved,
+ {dd:{},txt:{},open:null,toast:{},sheet:true,toSub:true,files:2,saved:false,
+  win:null,how:'parts',ack:false,adminOn:false,adminPct:'10',second:false,secondAmt:'5,000.00',days:3,
+  st:{'004':'report'},ans:null,fromRet:false});
+const save=()=>sessionStorage.setItem('m017',JSON.stringify({real:S.real,tab:S.tab,dev:S.dev,thm:S.thm,v:S.v,c:S.c}));
+const SUBS=['Plomería Montaña','Instalaciones Yauco','Pinturas del Este'];
+const CB=[{id:'001',d:'9 dic',w:'Escombro de su trabajo en el pasillo del piso 2; lo recogió nuestra gente',amt:380,fixed:'done'},
+ {id:'002',d:'12 dic',w:'Rompieron la tubería de agua fría del baño 2B; hubo que resanar y pintar la pared',amt:1364,fixed:'accepted'},
+ {id:'003',d:'15 dic',w:'Tapón de la tubería sanitaria del piso 3 sin poner; se mojó el plafón del piso 2',amt:520,fixed:'disputed'},
+ {id:'004',d:'21 dic',w:'Rompieron la pared del baño 3A al mover la tubería',amt:null}];
+const cbState=id=>CB.find(c=>c.id===id).fixed||S.st[id];
+const PARTS=[['Albañil · 3 h × $42.00 (costo)',126],['Pintor · 2 h × $40.00 (costo)',80],['Cemento de resane y pintura (recibo #1131)',64.5]];
+function cbAmt(id){const c=CB.find(x=>x.id===id);if(c.amt!=null)return c.amt;const base=S.how==='parts'?PARTS.reduce((a,p)=>a+p[1],0):1240;return base}
+function cbAdmin(id){return S.adminOn&&id==='004'?Math.round(cbAmt(id)*parseFloat(S.adminPct||0))/100:0}
+const STATE={report:['','Por poner precio'],priced:['warn','Por aprobar'],second:['warn','Falta la segunda aprobación'],approved:['ok','Aprobado'],notified:['','Avisado · hasta el 24 dic'],
+ accepted:['ok','Aceptado · se descuenta'],disputed:['dan','En disputa'],charge:['ok','Se descuenta'],done:['ok','Descontado en Periodo 3'],fixedHim:['','Lo corrigió él · $0.00'],removed:['','Quitado']};
+const stPill=s=>`<span class="pill ${STATE[s][0]}">${STATE[s][1]}</span>`;
+Object.assign(IC,{trash:'<path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/>',undo:'<path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>',paper:'<path d="m21.4 11.6-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"/>'});
+
+/* ── 1 · El reporte ── */
+function composer(prop){
+ const kinds=`<div style="display:flex;gap:6px;margin-bottom:8px"><div class="kd">Trabajo</div><div class="kd inc">Incidente</div><div class="kd" style="flex:1.55">Charla de seguridad</div></div>`;
+ const box=prop?`<div class="xnew" style="margin-top:10px"><div class="blk" style="margin:0">
+   <label class="ck" data-tosub><span class="cbx ${S.toSub?'on':''}">${S.toSub?ic('ck'):''}</span><b>Lo tiene que pagar un subcontratista</b></label>
+   ${S.toSub?`<div class="field" style="margin-top:8px"><span class="lbl">¿Cuál?</span>${dd('sub',SUBS,'Plomería Montaña')}</div>
+   <div class="ink2" style="font-size:12px">Sin precio. La oficina le pone el precio y le avisa al subcontratista.</div>`:''}</div></div>`:'';
+ const need=prop&&S.toSub&&S.files===0;
+ const tiles=S.files?`<div class="tiles" style="margin-top:10px">${S.files>0?'<div class="tile"><small>10:12</small><span class="tx" data-rmfile>×</span></div>':''}${S.files>1?'<div class="tile b"><small>10:13</small><span class="tx" data-rmfile>×</span></div>':''}</div>`:'';
+ const label=prop&&S.toSub?'Anotar incidente y cargo':'Anotar incidente';
+ return `${kinds}<div class="ta" style="min-height:96px">Al mover la tubería del baño 3A, la gente de Plomería Montaña rompió la pared de gypsum. Hubo que parar y resanar antes de seguir con la electricidad.</div>
+  <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px;font-size:12.5px"><div>Horas perdidas <input class="num" value="2"> <span class="ink2" style="font-size:11.5px">si sabes</span></div><label class="ck"><span class="cbx on">${ic('ck')}</span>Se paró el trabajo</label></div>
+  ${box}
+  <div class="field" style="margin-top:12px"><span class="lbl">¿Cuándo se hizo el trabajo?</span><div class="inp" style="max-width:320px">21/12/2026, 10:05 a. m.</div></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px"><div class="bigbtn pri" data-addfile>${ic('cam')} Tomar una foto</div><div class="bigbtn" data-addfile>${ic('paper')} Adjuntar un archivo</div></div>
+  ${tiles}
+  ${need?`<div class="xnew" style="margin-top:8px"><div class="notice" style="border-color:var(--warn)"><div class="t" style="color:var(--warn)">${ic('alert')} Hace falta una foto o un archivo</div>Un cargo a un subcontratista lleva al menos uno.</div></div>`:''}
+  <div style="display:flex;gap:8px;align-items:center;margin-top:10px">${S.files?`<span class="ink2" style="font-size:12px">${S.files} archivo${S.files>1?'s':''} · 3.1 MB</span>`:''}<button class="btn pri" style="flex:1" ${need?'disabled':''} data-savelog>${prop&&S.toSub?`<span class="xnew" style="outline-offset:1px">${label}</span>`:label}</button></div>
+  <div class="ink2" style="font-size:11px;margin-top:8px">Cada foto sale sellada con la fecha, la hora y las coordenadas. Los documentos se guardan tal cual.</div>`;
+}
+function logPage(prop){
+ const saved=S.saved?`<div class="entry"><div class="t">Incidente · 10:05 a. m.</div>Al mover la tubería del baño 3A, la gente de Plomería Montaña rompió la pared de gypsum…${prop&&S.toSub?`<div class="xnew" style="margin-top:6px"><span class="pill warn">Cargo a ${S.dd.sub||'Plomería Montaña'} · Por poner precio</span></div>`:''}</div>`:'';
+ return `<div class="h1">${ic('note')}Mi reporte diario</div>
+  <div class="shift" style="margin-top:12px"><span class="dot"></span><div><b>En turno</b> · Plaza Norte<div class="ink2" style="font-size:12px">Entraste 7:02 a. m.</div></div></div>
+  <div class="big solid">${ic('pen')} Anotar lo que hiciste</div><div class="big">${ic('cam')} Tomar una foto</div>
+  <div class="sect" style="margin-top:18px">Lo que anotaste hoy</div>${saved}
+  <div class="entry"><div class="t">Trabajo · 9:40 a. m.</div>Tiramos la tubería del segundo piso, ala este. Faltan 6 salidas.</div>`;
+}
+function report(){
+ const prop=S.v.report==='prop';
+ const over=S.sheet?holder(`${ic('pen')} Nueva anotación`,composer(prop),'',true).replace('<div class="wf"></div>',''):'';
+ if(S.dev==='ph')return mshell(logPage(prop),over+toast('report'));
+ const body=`<div class="h1">${ic('note')}Reportes diarios</div><div class="sub">Plaza Norte · Lo que tu gente anotó cada día.</div>
+  <div style="display:flex;gap:8px;margin-bottom:12px"><button class="btn pri" data-opensheet>${ic('pen')} Anotar</button></div>
+  <div class="panel"><h3>Lunes, 21 dic 2026</h3>${S.saved?`<div class="entry"><div class="t">José Díaz · Incidente · 10:05 a. m.</div>Al mover la tubería del baño 3A… ${prop&&S.toSub?`<span class="xnew" style="display:inline-block;outline-offset:1px"><span class="pill warn">Cargo a ${S.dd.sub||'Plomería Montaña'} · Por poner precio</span></span>`:''}</div>`:''}
+  <div class="entry"><div class="t">José Díaz · Trabajo · 9:40 a. m.</div>Tiramos la tubería del segundo piso, ala este. Faltan 6 salidas.</div></div>`;
+ return jshell('Reportes diarios','Plaza Norte › Campo › Reportes diarios',body,over+toast('report'));
+}
+
+/* ── 2 · Oficina ── */
+function bdTabs(){return `<div class="bdtabs">${['Avance','Certificación','Factura','Subcontratos'].map(x=>`<span class="${x==='Subcontratos'?'on':''}">${x}</span>`).join('')}</div>`}
+function ladder(prop,extraDeduct=0){
+ const rung=(l,v,op,tot,nw)=>{const r=`<div class="rung">${op?`<span class="ink2" style="margin-right:6px">${op}</span>`:''}<span style="flex:1">${tot?`<b>${l}</b>`:l}</span><b class="${tot?'bigv':''}">${$(v)}</b></div>`;return nw?`<div class="xnew">${r}</div>`:r};
+ const ded=prop?380+extraDeduct:0;
+ return `<div style="padding:4px 12px 8px">${rung('Su contrato',48000)}${rung('Todavía sin certificar',26400,'−')}${rung('Certificado a la fecha',21600)}${rung('Retenido hasta ahora',2160,'−')}${rung('Ya pagado',16440,'−')}${prop?rung('Cargos descontados',ded,'−',false,true):''}${rung('Le debes',21600-2160-16440-ded,'',true)}
+  <div class="ink2" style="font-size:11px;padding-top:4px">Aprobarle un período es aprobarle el pago. Lo retenido vuelve cuando se marque la terminación sustancial del trabajo.</div></div>`;
+}
+function subCardHead(){return `<div class="schead"><div><b style="font-size:13px">Plomería Montaña</b><div class="ink2" style="font-size:11px">22 00 00 · Plomería</div></div>
+ <div style="display:flex;gap:6px;flex-wrap:wrap"><div class="inp" style="width:176px;height:32px;font-size:12px;color:var(--ink2)">Nombre del periodo (opcional)</div><button class="btn sm ol">Abrir un periodo</button></div></div>`}
+function cbList(){
+ const rows=CB.map(c=>{const s=cbState(c.id);const a=c.id==='004'&&s==='report'?'<span class="ink2">—</span>':$(cbAmt(c.id)+cbAdmin(c.id));
+  return S.dev==='ph'?`<div class="entry" data-cb="${c.id}" style="cursor:pointer;margin:6px 0"><div style="display:flex;gap:6px;align-items:center"><b>CB-${c.id}</b><span class="ink2">${c.d}</span><span style="margin-left:auto">${stPill(s)}</span></div><div style="margin-top:3px">${c.w}</div><div style="text-align:right;margin-top:4px">${a}</div></div>`
+  :`<tr class="click" data-cb="${c.id}"><td>CB-${c.id}</td><td>${c.d}</td><td>${c.w}</td><td>${stPill(s)}</td><td class="money">${a}</td></tr>`}).join('');
+ return `<div class="xnew" style="margin:8px 12px 12px"><div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><b style="font-size:12.5px">Cargos al subcontratista</b><span class="ink2" style="font-size:11.5px">Lo que le cobras por daños o trabajo que hizo otro</span><button class="btn sm" style="margin-left:auto" data-msg="«Nuevo cargo» abre la misma ventana vacía: qué pasó, fotos o documentos, la razón y el precio.">${ic('plus')} Nuevo cargo</button></div>
+  ${S.dev==='ph'?rows:`<table class="tbl"><tr class="lhd"><th>#</th><th>Fecha</th><th>Qué pasó</th><th>Estado</th><th class="money">Monto</th></tr>${rows}</table>`}
+  ${S.adminOn?`<div style="display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12px">Cargo administrativo de su subcontrato <input class="num" value="${S.adminPct}" data-adminpct> % <span class="ink2">en blanco, no se le cobra</span></div>`:''}</div>`;
+}
+function restOfCard(){return `<div class="srow">Retención que le retienes <input class="num" value="10"> % <span class="ink2">igual que la del trabajo (10%)</span></div>
+  <div class="srow"><b>Relevos de gravamen</b><span class="ink2" style="margin-left:auto">Condicional · parcial hasta el 30 nov</span></div>
+  <div class="srow"><b>Fianzas de este subcontrato</b><span class="ink2" style="margin-left:auto">Fianza de cumplimiento · $48,000.00</span></div>
+  <div class="srow" style="flex-direction:column;align-items:stretch"><span class="ink2" style="font-size:10px;text-transform:uppercase;letter-spacing:.04em">Su línea · Contrato · Certificado · Falta</span><div style="display:flex;justify-content:space-between"><span>Tubería sanitaria y de agua 1 LS</span><span class="ink2">$48,000.00 · $21,600.00 · $26,400.00</span></div></div>`}
+function cbWin(id){
+ const c=CB.find(x=>x.id===id),s=cbState(id),ed=s==='report';
+ const amt=cbAmt(id),adm=cbAdmin(id),tot=amt+adm;
+ const rep=`<div class="blk"><div class="bh">${ic('note')} Lo que se reportó <span class="ink2">José Díaz · Incidente · ${c.d}, 10:05 a. m.</span></div><div style="font-size:13px">${c.w}.</div>
+   <div class="tiles" style="margin-top:6px"><div class="tile"><small>10:12</small></div><div class="tile b"><small>10:13</small></div></div><div class="addrow"><button class="btn sm" data-msg="«Ver en la bitácora» abre la anotación del 21 dic en «Reportes diarios», en otra pestaña.">Ver en la bitácora</button></div></div>`;
+ const reason=`<div class="field"><span class="lbl">Razón *</span>${ed?ta('why','Daño a trabajo terminado: la pared del baño 3A estaba lista para pintar. Lo arregló nuestra gente.'):`<div class="ta" style="background:transparent">Daño a trabajo terminado: la pared del baño 3A estaba lista para pintar. Lo arregló nuestra gente.</div>`}</div>
+   ${ed?`<label class="ck" style="font-size:12.5px" data-emerg><span class="cbx ${S.emerg?'on':''}">${S.emerg?ic('ck'):''}</span>Emergencia o seguridad: se arregló el mismo día</label>`:''}`;
+ const how=ed?`<div class="field"><span class="lbl">Cómo se calcula</span><div style="display:flex;gap:6px"><span class="chip ${S.how==='parts'?'on':''}" data-how="parts">Horas, materiales y equipo</span><span class="chip ${S.how==='amount'?'on':''}" data-how="amount">Un monto</span></div></div>`:'';
+ const lines=S.how==='parts'||!ed&&id!=='004'?PARTS:[['Factura de Resanes Rivera #2207 (adjunta)',1240]];
+ const price=`<table class="tbl price">${(id==='004'?lines:[['Lo que costó arreglarlo',amt]]).map(([a,v])=>`<tr><td>${a}</td><td class="money">${$(v)}</td></tr>`).join('')}
+   ${adm?`<tr><td>Cargo administrativo ${S.adminPct} % (su subcontrato)</td><td class="money">${$(adm)}</td></tr>`:''}<tr><td><b>Cargo</b></td><td class="money"><b>${$(tot)}</b></td></tr></table>
+   ${ed&&S.how==='parts'?`<div class="addrow"><button class="btn sm">${ic('plus')} Persona</button><button class="btn sm">${ic('plus')} Material</button><button class="btn sm">${ic('plus')} Equipo</button></div><div class="ink2" style="font-size:11.5px">A costo: las tarifas de la calculadora de mano de obra y los materiales como se pagaron.</div>`:''}
+   ${ed&&S.how==='amount'?`<div class="addrow"><button class="btn sm">${ic('paper')} Factura de Resanes Rivera #2207</button></div>`:''}`;
+ const line=`<div class="field"><span class="lbl">Partida donde se cargó el arreglo</span>${ed?dd('line',['09 21 16 · Gypsum','09 91 00 · Pintura','01 74 00 · Limpieza'],'09 21 16 · Gypsum'):`<div class="inp">09 21 16 · Gypsum</div>`}
+   <div class="ink2" style="font-size:11.5px;margin-top:4px">En el Presupuesto, esa partida muestra ${$(tot)} «Pendiente de recuperar» solo como información: no se suma a su costo. Cuando se le descuente, sale «− Recuperado».</div></div>`;
+ const dbl=id==='004'&&ed?`<div class="notice" style="border-color:var(--warn)"><div class="t" style="color:var(--warn)">${ic('alert')} ¿Se le cobró al cliente?</div>El Boleto 008 de Tiempo y materiales (20 dic) le cobró al cliente «Resanar pared baño 3A», en la misma partida. Cobrarlo al subcontratista y al cliente es cobrarlo dos veces.
+   <label class="ck" style="margin-top:6px" data-ack><span class="cbx ${S.ack?'on':''}">${S.ack?ic('ck'):''}</span>Lo sé: son trabajos distintos, o se va a corregir el boleto</label></div>`:'';
+ const steps={report:'',priced:`<div class="notice"><div class="t">${ic('alertc')} Por aprobar</div>Lo aprueba el gerente de proyecto de la obra, José Ramos.</div>`,
+  second:`<div class="notice"><div class="t">${ic('alertc')} Falta la segunda aprobación</div>Pasa de $${S.secondAmt}: lo aprueba también el Gerente general.</div>`,
+  approved:`<div class="notice"><div class="t">${ic('ok')} Aprobado por José Ramos · 21 dic</div>Falta avisarle al subcontratista. El aviso le da ${S.emerg?'el mismo día':S.days+' días'} para corregirlo él.</div>`,
+  notified:`<div class="notice"><div class="t">${ic('mail')} Avisado · 21 dic, 2:10 p. m.</div>Se le envió a oficina@plomeriamontana.com. ${S.emerg?'Emergencia: ya se arregló.':`Tiene hasta el <b>24 dic</b> para corregirlo él o contestar.`} Si no contesta, después se puede descontar.</div>`,
+  accepted:`<div class="notice"><div class="t">${ic('ok')} Aceptado</div>Lo aceptó el ${id==='004'?'21':'13'} dic. Se descuenta en su próximo periodo.</div>`,
+  disputed:`<div class="protest"><b>No está de acuerdo</b> · ${id==='004'?'21 dic':'16 dic'}<br>«${id==='004'?(S.txt.disp||'La pared ya estaba rota cuando llegamos.'):'El plafón lo tocó otro sub; nuestro tapón estaba puesto.'}»<br><span style="font-size:12px">No se descuenta hasta que el gerente de proyecto lo resuelva.</span></div>
+   ${S.resolving?`<div class="field"><span class="lbl">¿Por qué se cobra de todos modos? *</span>${ta('res','','La razón queda en el cargo y él la ve')}</div>`:''}`,
+  charge:`<div class="notice"><div class="t">${ic('ok')} Se descuenta</div>José Ramos decidió cobrarlo: «${S.txt.res||'Las fotos de la inspección del 14 dic muestran el tapón sin poner.'}»</div>`,
+  fixedHim:`<div class="notice"><div class="t">${ic('ok')} Lo corrigió él</div>No se le cobra nada.</div>`,removed:`<div class="notice"><div class="t">Quitado</div>No se le cobra.</div>`,
+  done:`<div class="notice"><div class="t">${ic('ok')} Descontado en el Periodo 3</div>La partida 01 74 00 · Limpieza muestra «− Recuperado $380.00».</div>`};
+ const credit=`<button class="btn" style="margin-right:auto" data-msg="«Crédito al cliente…» abre una orden de cambio que rebaja el contrato, en borrador, con este monto. No se crea nada sola.">Crédito al cliente…</button>`;
+ const foot={report:`${credit}<button class="btn" data-x>Cancelar</button><button class="btn pri ${id==='004'&&!S.ack?'dis':''}" data-go="priced">Pedir la aprobación</button>`,
+  priced:`<button class="btn" data-go="report">Volver a editar</button><button class="btn pri" data-go="${S.second&&tot>5000?'second':'approved'}">Aprobar el cargo</button>`,
+  second:`<button class="btn pri" data-go="approved">Aprobar (Gerente general)</button>`,
+  approved:`<button class="btn" data-x>Cerrar</button><button class="btn pri" data-go="notified">${ic('mail')} Enviar el aviso</button>`,
+  notified:`<button class="btn" data-go="fixedHim">Lo corrigió él</button><button class="btn" data-x>Cerrar</button>`,
+  accepted:`${credit}<button class="btn" data-x>Cerrar</button>`,
+  disputed:S.resolving?`<button class="btn" data-resx>Volver</button><button class="btn pri ${S.txt.res?'':'dis'}" data-go="charge">Cobrarlo de todos modos</button>`:`<button class="btn" data-go="removed">Quitar el cargo</button><button class="btn pri" data-res>Cobrarlo de todos modos…</button>`,
+  charge:`<button class="btn" data-x>Cerrar</button>`,fixedHim:`<button class="btn" data-x>Cerrar</button>`,removed:`<button class="btn" data-x>Cerrar</button>`,done:`${credit}<button class="btn" data-x>Cerrar</button>`}[s];
+ const body=rep+steps[s]+dbl+reason+how+`<div class="blk"><div class="bh">Precio <span class="ink2">lo ve la oficina; el capataz no</span></div>${price}</div>`+line;
+ return holder(`${ic('alert')} Cargo CB-${id} · Plomería Montaña ${stPill(s)}`,body,foot,true);
+}
+function office(){
+ const prop=S.v.office==='prop';
+ const body=`<div class="h1">${ic('doc')}Facturación</div><div class="sub">Plaza Norte · Lo que le cobras al cliente y lo que le pagas a cada subcontratista.</div>${bdTabs()}
+  <div class="info">Mientras los subcontratistas no tengan su propio acceso, las dos columnas se llenan acá: tú anotas lo que pidió y lo que le apruebas.</div>
+  <div class="panel" style="padding:0">${subCardHead()}${ladder(prop)}${prop?cbList():''}${restOfCard()}
+   <div class="srow"><b>Periodo 3</b><span class="pill ok">Aprobada</span><span style="margin-left:auto"><b>$3,940.00</b> <span class="ink2">neto</span></span></div></div>
+  <div class="panel" style="padding:10px 12px"><b style="font-size:13px">Instalaciones Yauco</b><div class="ink2" style="font-size:11px">26 05 00 · Electricidad</div></div>`;
+ return jshell('Facturación','Plaza Norte › Finanzas › Facturación',body,(S.win?cbWin(S.win):'')+toast('office'));
+}
+
+/* ── 3 · El aviso al subcontratista ── */
+function subPage(){
+ const em=S.c.sub==='emerg',id='004',tot=cbAmt(id)+cbAdmin(id);
+ const a=S.ans;
+ const done=a?`<div class="notice"><div class="t">${ic('ok')} ${a==='yes'?'Aceptaste el cargo':'Enviamos tu respuesta'}</div>${a==='yes'?'Se te descuenta en tu próximo periodo de pago, como una línea aparte.':'José Ramos la ve ahora. El cargo no se descuenta hasta que él lo resuelva.'} Puedes cambiar tu respuesta mientras no se decida.</div><div class="addrow"><button class="btn" data-ansx>Cambiar mi respuesta</button></div>`:'';
+ const ask=!a?(S.disputing?`<div class="field"><span class="lbl">¿Por qué no estás de acuerdo? *</span>${ta('disp','','Dilo con tus palabras. Puedes añadir fotos.')}</div><div class="addrow"><button class="btn">${ic('cam')} Añadir fotos</button></div>
+   <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px"><button class="btn" data-dispx>Volver</button><button class="btn pri" data-ans="no">Enviar</button></div>`
+  :`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn pri" style="flex:1" data-ans="yes">Acepto el cargo</button><button class="btn ol" style="flex:1" data-disp>No estoy de acuerdo</button></div>
+   <div class="ink2" style="font-size:11.5px;margin-top:6px">No hace falta firmar.</div>`):'';
+ return `<div class="guest"><div class="gtop"><b>Constructora Demo</b><span class="ink2">Plaza Norte</span></div><div class="gbody">
+  <div class="h1" style="font-size:18px">${ic('alert')}Aviso de cargo CB-${id}</div><div class="sub">Para: Plomería Montaña · De: José Ramos, gerente de proyecto · 21 dic 2026</div>
+  <div class="blk"><div class="bh">Qué pasó <span class="ink2">21 dic, 10:05 a. m.</span></div><div style="font-size:13px">Al mover la tubería del baño 3A, se rompió la pared de gypsum. Hubo que parar y resanar antes de seguir con la electricidad.</div>
+   <div class="tiles" style="margin-top:6px"><div class="tile"><small>10:12</small></div><div class="tile b"><small>10:13</small></div></div></div>
+  <div class="blk"><div class="bh">Razón</div><div style="font-size:13px">Daño a trabajo terminado: la pared del baño 3A estaba lista para pintar. Lo arregló nuestra gente.</div></div>
+  <div class="blk"><div class="bh">Lo que se te cobraría</div><table class="tbl price">${(S.how==='parts'?PARTS:[['Factura de Resanes Rivera #2207',1240]]).map(([x,v])=>`<tr><td>${x}</td><td class="money">${$(v)}</td></tr>`).join('')}${cbAdmin(id)?`<tr><td>Cargo administrativo ${S.adminPct} % (tu subcontrato)</td><td class="money">${$(cbAdmin(id))}</td></tr>`:''}<tr><td><b>Total</b></td><td class="money"><b>${$(tot)}</b></td></tr></table></div>
+  ${em?`<div class="notice"><div class="t">${ic('alert')} Se arregló el mismo día</div>Era una emergencia o un asunto de seguridad, así que nuestra gente lo arregló enseguida. Puedes aceptar el cargo o decir por qué no estás de acuerdo.</div>`
+   :`<div class="notice"><div class="t">${ic('clock')} Tienes hasta el 24 dic</div>Si lo corriges tú antes de esa fecha, avísale a José Ramos (787-555-0142) y no se te cobra. Si no contestas para esa fecha, se te puede descontar de tu próximo pago.</div>`}
+  ${done}${ask}</div></div>`;
+}
+function sub(){
+ const pre=['report','priced','second','approved'].includes(S.st['004'])?`<div class="xnote">En el mockup: este es el aviso que recibe cuando se pulsa «Enviar el aviso» en la pestaña 2. Lo puedes contestar aquí de todos modos.</div>`:'';
+ return `<div class="xnew-sheet" style="height:100%">${pre}${subPage()}</div>`;
+}
+
+/* ── 4 · El descuento ── */
+function period(){
+ const prop=S.v.deduct==='prop',c=S.c.deduct;
+ const appr=c==='fits'?4200:c==='short'?900:0;const ret=appr*0.1;
+ const take=prop?Math.min(1364,Math.max(appr-ret,0)):0;const left=prop?1364-take:0;
+ const r=(l,v,cl='',nw)=>{const x=`<tr><td class="ink2" colspan="3">${l}</td><td class="money ${cl}">${v}</td></tr>`;return nw?x.replace('<tr>','<tr class="nwrow">'):x};
+ let rows='';
+ if(c!=='last'){
+  rows=`<tr class="lhd"><th>Su línea</th><th class="money">Pidió</th><th class="money">Le apruebo</th><th class="money">Monto</th></tr>
+   <tr><td>Tubería sanitaria y de agua</td><td class="money ink2">${c==='fits'?'8.75 %':'1.88 %'}</td><td class="money">${c==='fits'?'8.75 %':'1.88 %'}</td><td class="money">${$(appr)}</td></tr>
+   ${r('Aprobado este período',`<b>${$(appr)}</b>`)}${r('− Retención (10%)',$(ret))}
+   ${prop?r(`− Cargo CB-002 · Pared del baño 2B${left?` <span class="ink2">(${$(take)} de ${$(1364)})</span>`:''}`,$(take),'',true):''}
+   ${prop?r(`<span style="opacity:.6">CB-003 · Plafón del piso 2 — En disputa, no se descuenta</span>`,'<span class="ink2">—</span>','',true):''}
+   ${prop&&left?r(`<b style="color:var(--warn)">Pasa al próximo periodo: ${$(left)}</b>`,'','',true):''}
+   <tr class="tot"><td colspan="3"><b>A pagarle</b></td><td class="money"><b>${$(appr-ret-take)}</b></td></tr>`;
+ }
+ const last=c==='last'&&prop?`<div class="xnew" style="margin-top:8px"><div class="notice" style="border-color:var(--warn)"><div class="t" style="color:var(--warn)">${ic('alert')} Quedan ${$(554)} del CB-002 y no quedan periodos</div>Su contrato está certificado completo. Lo que falta sale de su retenido, si lo escoges, y si todavía falta, se le factura. Sacarlo del retenido no es liberarle retenido: no pide su relevo de gravamen.</div>
+   ${S.fromRet?`<table class="tbl price" style="margin-top:8px"><tr><td>Retenido hasta ahora</td><td class="money">${$(4800)}</td></tr><tr class="nwrow"><td>− Del retenido: CB-002</td><td class="money">${$(554)}</td></tr><tr><td><b>Retenido que le queda</b></td><td class="money"><b>${$(4246)}</b></td></tr></table>`
+   :`<div class="addrow"><button class="btn pri" data-fromret>Descontarlo del retenido</button><button class="btn" data-msg="«Facturarle el resto» hace una factura de Constructora Demo a Plomería Montaña por lo que falta. Nunca un pago negativo.">Facturarle el resto</button></div>`}</div>`:c==='last'?'<div class="ink2" style="margin-top:8px">Su contrato está certificado completo. No hay periodo abierto.</div>':'';
+ const head=c==='last'?`<div class="srow"><b>Periodo 6</b><span class="pill ok">Aprobada</span><span style="margin-left:auto"><b>${$(0)}</b> <span class="ink2">neto</span></span></div>`
+  :`<div class="srow"><b>Periodo 4</b><span class="pill warn">Sometida</span><span style="margin-left:auto"><b>${$(appr-ret-take)}</b> <span class="ink2">neto</span></span></div>`;
+ const body=`<div class="h1">${ic('doc')}Facturación</div><div class="sub">Plaza Norte · Lo que le cobras al cliente y lo que le pagas a cada subcontratista.</div>${bdTabs()}
+  <div class="panel" style="padding:0">${subCardHead()}${ladder(prop,0)}
+   ${head}<div style="padding:0 12px 12px"><table class="tbl">${rows}</table>${last}
+   ${c!=='last'?`<div style="display:flex;justify-content:flex-end;gap:8px;margin-top:8px"><button class="btn">Rechazar…</button><button class="btn pri">Aprobar</button></div>
+   <div class="ink2" style="font-size:11px;border-left:2px solid var(--info,#2f7de1);padding-left:8px;margin-top:6px">Aprobar esto NO toca tu contrato con el cliente. Propone un candidato en el desglose, y ahí lo decides tú.</div>`:''}</div></div>`;
+ return jshell('Facturación','Plaza Norte › Finanzas › Facturación',body,toast('deduct'));
+}
+function deduct(){return period()}
+
+/* ── 5 · Ajustes ── */
+function settings(){
+ const prop=S.v.settings==='prop';
+ const card=prop?`<div class="xnew"><div class="panel" style="margin:0"><h3>Cargos a subcontratistas</h3><p class="ink2">Lo que se le cobra a un subcontratista por daños o por trabajo suyo que hizo otro.</p>
+  <div class="field" style="margin-top:10px"><span class="lbl">Plazo para que lo corrija él</span><div style="display:flex;align-items:center;gap:8px;font-size:13px"><input class="num" value="${S.days}" data-days> días <span class="ink2">Emergencia o seguridad: se avisa el mismo día.</span></div></div>
+  <label class="ck" style="margin-top:10px" data-second><span class="cbx ${S.second?'on':''}">${S.second?ic('ck'):''}</span><span>Pedir una segunda aprobación cuando pase de un monto</span></label>
+  ${S.second?`<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:6px 0 0 26px;font-size:13px">Más de <input class="num" style="width:90px" value="${S.secondAmt}"> la aprueba también ${dd('who',['Gerente general','Gerencia de Proyectos','Dueño'],'Gerente general')}</div>`:''}
+  <label class="ck" style="margin-top:10px" data-admin><span class="cbx ${S.adminOn?'on':''}">${S.adminOn?ic('ck'):''}</span><span>Cobrar el cargo administrativo que diga cada subcontrato</span></label>
+  <div class="ink2" style="font-size:12px;margin:4px 0 0 26px">${S.adminOn?'Cada subcontratista lo lleva en su tarjeta de «Subcontratos» (Facturación). Va en una línea aparte del costo.':'Apagado. Se cobra solo lo que costó.'}</div></div></div><div style="height:14px"></div>`:'';
+ const body=`<div class="h1">${ic('set')}Empresa</div><div class="sub">Datos de tu compañía y cómo trabaja.</div>
+  <div class="panel"><h3>Retenido de los subcontratistas</h3><p class="ink2">Igual que el cliente (de fábrica) · Pedir el relevo de gravamen final antes de pagarle el retenido.</p></div>
+  <div class="panel"><h3>Seguros de los subcontratistas</h3><p class="ink2">Responsabilidad pública y CFSE obligatorios · avisar 30 días antes · Solo avisar.</p></div>${card}`;
+ return cshell('Ajustes','Ajustes › Empresa',body,toast('settings'));
+}
+
+/* ── frame ── */
+const DRAW={report,office,sub,deduct,settings};
+function fit(pane){
+ const app=pane.querySelector('.app');const w=S.dev==='pc'?1440:390;
+ const z=S.dev==='pc'&&S.real!=='real'?(document.documentElement.clientWidth-40)/w:1;pane.querySelector('.xstage').classList.toggle('real',S.dev==='pc'&&S.real==='real');
+ app.style.zoom=z;
+ pane.querySelector('.xzoomnote').textContent=S.dev==='pc'?`Pantalla de computadora de 1440 px, al ${Math.round(z*100)} %${z<1?' para que quepa; la letra pequeña se ve borrosa: «Tamaño real (100%)» la enseña nítida':''}.`:'Teléfono de 390 px al 100 %.';
+}
+function render(){
+ document.querySelectorAll('#tab button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.tab));
+ document.querySelectorAll('#dev button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.dev));
+ document.querySelectorAll('#thm button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.thm));document.querySelectorAll('#real button').forEach(b=>b.classList.toggle('on',b.dataset.v===(S.real||'fit')));
+ document.querySelectorAll('.xpane').forEach(p=>{
+  const k=p.dataset.pane,show=k===S.tab;p.classList.toggle('show',show);
+  p.querySelectorAll('.vsel button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.v[k]));
+  p.querySelectorAll('.csel button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.c[k]));
+  p.querySelectorAll('.ssel button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.sub));
+  if(!show)return;
+  const app=p.querySelector('.app');app.className=`app ${S.dev} ${S.thm==='dark'?'dark':''}`;
+  app.innerHTML=DRAW[k]();fit(p);wire(app,k);
+ });
+ const h=document.getElementById('xhead').offsetHeight;document.querySelectorAll('.xsub').forEach(s=>s.style.top=h+'px');
+ save();
+}
+function wire(app,k){
+ const q=(s,f)=>app.querySelectorAll(s).forEach(e=>e.onclick=f);
+ q('[data-dd]',e=>{const k2=e.currentTarget.dataset.dd;S.open=S.open===k2?null:k2;render()});
+ q('[data-ddv]',e=>{const d=e.currentTarget.dataset;S.dd[d.ddk]=d.ddv;S.open=null;render()});
+ app.querySelectorAll('[data-ta]').forEach(el=>el.oninput=()=>{S.txt[el.dataset.ta]=el.innerText;if(el.dataset.ta==='res'){const b=app.querySelector('[data-go="charge"]');if(b)b.classList.toggle('dis',!el.innerText.trim())}});
+ q('[data-msg]',e=>{S.toast[k]=['info',e.currentTarget.dataset.msg];render()});
+ q('[data-close]',()=>{if(k==='report')S.sheet=false;else S.win=null;S.resolving=false;render()});
+ q('[data-x]',()=>{S.win=null;S.resolving=false;render()});
+ q('[data-opensheet]',()=>{S.sheet=true;render()});
+ q('[data-tosub]',()=>{S.toSub=!S.toSub;render()});
+ q('[data-rmfile]',e=>{e.stopPropagation();S.files=Math.max(0,S.files-1);render()});
+ q('[data-addfile]',()=>{S.files=Math.min(2,S.files+1);render()});
+ q('[data-savelog]',e=>{if(e.currentTarget.disabled)return;S.saved=true;S.sheet=false;S.st['004']='report';S.toast.report=['ok',S.v.report==='prop'&&S.toSub?`Se anotó el incidente. La oficina le pone precio al cargo a ${S.dd.sub||'Plomería Montaña'}.`:'Se anotó el incidente.'];render()});
+ q('[data-cb]',e=>{S.win=e.currentTarget.dataset.cb;S.resolving=false;S.toast.office=null;render()});
+ q('[data-how]',e=>{S.how=e.currentTarget.dataset.how;render()});
+ q('[data-ack]',()=>{S.ack=!S.ack;render()});
+ q('[data-emerg]',()=>{S.emerg=!S.emerg;S.c.sub=S.emerg?'emerg':'normal';render()});
+ q('[data-go]',e=>{if(e.currentTarget.classList.contains('dis'))return;const to=e.currentTarget.dataset.go,id=S.win;
+  if(id==='004')S.st['004']=to;else{CB.find(c=>c.id===id).fixed=to}
+  const msg={priced:'Se pidió la aprobación a José Ramos.',approved:'Cargo aprobado. Falta avisarle.',second:'Aprobado por el gerente de proyecto. Falta la segunda aprobación.',notified:'Se le envió el aviso a Plomería Montaña.',fixedHim:'El cargo quedó en $0.00: lo corrigió él.',removed:'Se quitó el cargo.',charge:'Se descuenta en su próximo periodo. Él ve tu razón.'}[to];
+  S.resolving=false;if(msg)S.toast.office=['ok',msg];render()});
+ q('[data-res]',()=>{S.resolving=true;render()});
+ q('[data-resx]',()=>{S.resolving=false;render()});
+ q('[data-ans]',e=>{S.ans=e.currentTarget.dataset.ans;S.disputing=false;S.st['004']=S.ans==='yes'?'accepted':'disputed';render()});
+ q('[data-ansx]',()=>{S.ans=null;S.st['004']='notified';render()});
+ q('[data-disp]',()=>{S.disputing=true;render()});
+ q('[data-dispx]',()=>{S.disputing=false;render()});
+ q('[data-fromret]',()=>{S.fromRet=true;S.toast.deduct=['ok','Se descontaron $554.00 de su retenido. El CB-002 quedó en $0.00.'];render()});
+ q('[data-second]',()=>{S.second=!S.second;render()});
+ q('[data-admin]',()=>{S.adminOn=!S.adminOn;render()});
+ app.querySelectorAll('[data-days]').forEach(el=>el.onchange=()=>{S.days=parseInt(el.value)||3});
+ app.querySelectorAll('[data-adminpct]').forEach(el=>el.onchange=()=>{S.adminPct=el.value;render()});
+ app.querySelectorAll('.win .wh').forEach(h=>{const w=h.closest('.win');let sx,sy,ox=0,oy=0;h.onmousedown=ev=>{if(ev.target.closest('[data-close]'))return;sx=ev.clientX;sy=ev.clientY;const m=e2=>{const z=parseFloat(app.style.zoom)||1;w.style.transform=`translate(${ox+(e2.clientX-sx)/z}px,${oy+(e2.clientY-sy)/z}px)`};const u=e2=>{const z=parseFloat(app.style.zoom)||1;ox+=(e2.clientX-sx)/z;oy+=(e2.clientY-sy)/z;removeEventListener('mousemove',m);removeEventListener('mouseup',u)};addEventListener('mousemove',m);addEventListener('mouseup',u)}});
+}
+
+const grp=(sel,f)=>document.querySelectorAll(sel).forEach(b=>b.onclick=()=>f(b));
+grp('#tab button',b=>{S.tab=b.dataset.v;if(S.tab==='report')S.sheet=true;render()});
+grp('#dev button',b=>{S.dev=b.dataset.v;render()});
+grp('#thm button',b=>{S.thm=b.dataset.v;render()});grp('#real button',b=>{S.real=b.dataset.v;render()});
+document.querySelectorAll('.xpane').forEach(p=>{const k=p.dataset.pane;
+ p.querySelectorAll('.vsel button').forEach(b=>b.onclick=()=>{S.v[k]=b.dataset.v;S.toast[k]=null;if(k==='report')S.sheet=true;render()});
+ p.querySelectorAll('.csel button').forEach(b=>b.onclick=()=>{S.c[k]=b.dataset.v;S.toast[k]=null;S.emerg=S.c.sub==='emerg';render()});
+ p.querySelectorAll('.ssel button').forEach(b=>b.onclick=()=>{S.sub=b.dataset.v;render()});});
+document.getElementById('fs').onclick=()=>{const p=document.querySelector('.xpane.show .xstage');p.requestFullscreen?.()};
+addEventListener('resize',()=>{const p=document.querySelector('.xpane.show');if(p)fit(p)});
+render();
+</script>
+<script>
+// Public copy: the review bar saves straight to Supabase (table public.feedback, insert only; pictures in the private
+// bucket «feedback»). Nobody signs in. The key below is the PUBLISHABLE one, meant to be in the page.
+(() => {
+  const SB = "https://fbyahrsovvikagjoicua.supabase.co", SBK = "sb_publishable_HwsEinoNwZV6ofXm_C5p2w_5ySLeOQj", MOCKUP = "cargos-subcontratista"
+  const REPO = 'almiroca111/roca-mockups', TAG = "Cargos al subcontratista"
+  const real = window.fetch.bind(window), pub = {}
+  window.__rvPublic = true
+  // Who may comment: a personal key that arrives once in the link (?k=…), is kept in this browser and wiped from the
+  // address bar at once (never in a screenshot or a forwarded link). Supabase refuses comments and pictures without a
+  // valid one, so someone who only found the URL can look but not write.
+  const KK = 'rv-review-key'
+  try {
+    const q = new URLSearchParams(location.search), k = q.get('k')
+    if (k) { localStorage.setItem(KK, k); q.delete('k'); history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash) }
+  } catch {}
+  const key = () => { try { return localStorage.getItem(KK) || '' } catch { return '' } }
+  if (!key()) {
+    document.documentElement.classList.add('rv-nokey')
+    const st = document.createElement('style')
+    st.textContent = '.rv-nokey .rv-btns,.rv-nokey .rv-draft{display:none!important}' +
+      '.rv-nokey .rv-box::after{content:"Para comentar, abre el enlace que te envió el administrador.";font-size:12.5px;color:#7A7466;margin-left:auto}'
+    document.head.appendChild(st)
+  }
+  let sends = 0
+  const AK = 'rv-author'
+  window.__rvAuthor = (v) => { try { if (v !== undefined) localStorage.setItem(AK, String(v).slice(0, 80)); return localStorage.getItem(AK) || '' } catch { return '' } }
+  // Honeypot: off-screen, never seen by a person. Filled → pretend it went and send nothing.
+  const hp = document.createElement('input')
+  hp.className = 'rv-hp'; hp.name = 'website'; hp.tabIndex = -1; hp.autocomplete = 'off'; hp.setAttribute('aria-hidden', 'true')
+  hp.style.cssText = 'position:absolute;left:-9999px;top:auto;width:1px;height:1px;opacity:0'
+  document.addEventListener('DOMContentLoaded', () => document.body.appendChild(hp))
+  const day = () => new Date().toISOString().slice(0, 10)
+  const rid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2))
+  async function upload(dataUrl) {
+    const blob = await (await real(dataUrl)).blob()
+    const type = blob.type && blob.type.startsWith('image/') ? blob.type : 'image/png'
+    const ext = ({ 'image/jpeg': 'jpg', 'image/webp': 'webp', 'image/gif': 'gif' })[type] || 'png'
+    const path = `${MOCKUP}/${day()}/${rid()}.${ext}`
+    const r = await real(`${SB}/storage/v1/object/feedback/${path}`, { method: 'POST',
+      headers: { apikey: SBK, Authorization: 'Bearer ' + SBK, 'Content-Type': type, 'x-review-key': key() }, body: blob })
+    if (r.status !== 200) throw new Error('picture ' + r.status)
+    return path
+  }
+  // One row. Pictures first; the row only after every picture answered 200. ok only on the row's 201.
+  window.__rvSave = async ({ section, option, verdict, notes, images, context }) => {
+    if (hp.value) return true
+    if (!key()) throw new Error('nokey')
+    if (sends >= 200) throw new Error('limit')
+    sends++
+    const paths = []
+    for (const p of (images || []).slice(0, 10)) paths.push(await upload(p))
+    const row = { mockup: MOCKUP, section: String(section || '').slice(0, 200), option: String(option || '').slice(0, 20),
+      verdict, version: (pub.s && pub.s.version) || 1, context: String(context || '').slice(0, 300),
+      notes: String(notes || '').slice(0, 20000), author: window.__rvAuthor().trim().slice(0, 80) || null, images: paths }
+    const r = await real(`${SB}/rest/v1/feedback`, { method: 'POST',
+      headers: { apikey: SBK, 'Content-Type': 'application/json', Prefer: 'return=minimal', 'x-review-key': key() }, body: JSON.stringify(row) })
+    if (r.status !== 201) throw new Error('row ' + r.status)
+    return true
+  }
+  // The old way, only offered after a failure.
+  window.__rvGithub = ({ section, option, verdict, notes, images, context }) => {
+    const word = verdict === 'approve' ? 'Aprobado' : verdict === 'reject' ? 'Rechazado' : verdict === 'answers' ? 'Respuestas' : verdict === 'opinion' ? 'Pregunta' : 'Cambios'
+    const pics = (images || []).length
+    const body = (notes || (verdict === 'approve' ? 'Aprobado.' : verdict === 'opinion' ? 'Pregunta.' : 'Rechazado.')) +
+      (pics ? `\n\n(Tenía ${pics} imagen(es): pégalas aquí con ⌘V antes de enviar.)` : '') +
+      `\n\n— ${section}${option ? ' · opción ' + option : ''}${context ? ' · ' + context : ''}`
+    const title = `[${TAG}] ${word} · ${section}${option ? ' (opción ' + option + ')' : ''}`
+    return `https://github.com/${REPO}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`
+  }
+  window.fetch = async (url, opt) => {
+    const u = String(url)
+    if (u.endsWith('/__review/state')) {
+      // review-state.json is published with each new version (version, answers to his questions): read every 30 s.
+      if (!pub.at || Date.now() - pub.at > 30000) {
+        try { const r = await real('review-state.json?t=' + Date.now(), { cache: 'no-store' }); if (r.ok) pub.s = await r.json() } catch {}
+        pub.at = Date.now()
+      }
+      const st = pub.s || { version: 1, answers: [] }
+      return new Response(JSON.stringify({ mtime: st.version, bar: '', version: st.version, history: [...(st.history || [])], answers: st.answers || [], lane: '', branch: '' }), { status: 200 })
+    }
+    if (u.endsWith('/__review/submit')) {
+      const f = JSON.parse(opt.body), it = f.items[0]
+      try {
+        await window.__rvSave({ section: it.item, option: it.option, verdict: it.verdict, notes: it.notes, images: it.images, context: f.context })
+        return new Response('{"ok":true}', { status: 200 })
+      } catch (e) { return new Response(JSON.stringify({ ok: false, why: String(e.message) }), { status: 502 }) }
+    }
+    return real(url, opt)
+  }
+})()
+</script><script>// Injected by review-server.mjs into every mockup page: «Aprobar» · «Rechazar» · «Rechazar con comentario».
+// Vanilla, self-contained, one IIFE. Spanish copy: the PM reviews in the app's language.
+//
+// ONE SET OF BUTTONS PER TICKET, INSIDE ITS TAB (the PM, 2026-11-05: «all three tickets in different tabs but each tab
+// gets [its own] buttons»). A mockup with several tickets/options marks each one's PANE with
+// `data-review-section="#96 Iconos abren todo"`; the bar is appended inside that pane. Without marks, one bar for the page.
+//
+// THE BAR IS STICKY at the bottom of the screen while its tab scrolls (the PM, 2026-11-10: «aprobar and rechazar [should
+// be sticky]… rechazar should open a pop up for the note… three buttons, rechazar which asks you for confirmation in a
+// pop up, and rechazar con comentario which is the popup with commentary»):
+//   «Aprobar» sends at once · «Rechazar» asks «¿Seguro?» in a pop-up · «Rechazar con comentario» opens the comment pop-up
+//   (text + screen grabs: ⌘V anywhere while that tab is on screen, drop, «Adjuntar imagen»; a click on a picture opens
+//   the picture editor). Closing the pop-up keeps the draft. Each ticket is sent on its own; an approved one stays
+//   approved. A reload (the model saved a new version) keeps the open tab, the drafts and the pictures.
+// QUESTIONS ARE ANSWERED IN THE PAGE (the PM: «if in the comment I ask a question show me what I asked and your concise
+// answer»): the model appends `{"round": N, "item": "…", "q": "…", "a": "…"}` lines to `.review/answers.jsonl`; the
+// next version shows, above the bar, what was asked in round N and, under it, each question with its answer.
+;(() => {
+  // Which lane made the mockup, at the very top of the page and beside the version in the bar (the PM, 2026-11-20).
+  let lane = ''
+  let branch = ''
+  const showLane = () => {
+    if (!lane || document.querySelector('.rv-lane')) return
+    const strip = document.createElement('div')
+    strip.className = 'rv-lane'
+    strip.innerHTML = `Mockup hecho por la sesión <b>${esc(lane)}</b>${branch ? ` · rama <span>${esc(branch)}</span>` : ''}`
+    document.body.prepend(strip)
+  }
+  const css = `
+  .rv-lane{background:#1d211c;color:#f1efe9;font:12px/1.4 system-ui,-apple-system,'Segoe UI',sans-serif;padding:5px 14px;letter-spacing:.01em}
+  .rv-lane b{color:#ffb38a;font-weight:650} .rv-lane span{opacity:.75}
+  .rv-box [hidden],.rv-m [hidden]{display:none!important}
+  .rv-box{position:sticky;bottom:12px;z-index:2147483000;margin:16px auto 8px;border:1px solid #d9dde3;border-radius:12px;
+    background:rgba(255,255,255,.97);backdrop-filter:blur(6px);box-shadow:0 8px 28px rgba(0,0,0,.18);padding:10px 14px;
+    font:13px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif;color:#1d211c;max-width:1100px;
+    display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+  .rv-name{font-weight:700} .rv-ver{color:#76796e;font-size:12px}
+  .rv-st{font-size:12.5px;font-weight:600}.rv-m-err{margin:10px 0 0;font-size:12.5px;color:#b3261e}.rv-m-err a{color:inherit}.rv-gh{font-size:12px;text-decoration:underline;color:inherit;opacity:.85}.rv-name-in{width:100%;max-width:260px;height:30px;margin-top:8px;padding:0 8px;border-radius:7px;border:1px solid currentColor;border-color:color-mix(in srgb,currentColor 25%,transparent);background:transparent;color:inherit;font:inherit;font-size:12.5px}
+  .rv-st.ok{color:#2f8a5f} .rv-st.redo{color:#c0581f} .rv-st.no{color:#c0503f}
+  .rv-draft{font-size:12px;color:#c0581f;cursor:pointer;text-decoration:underline}
+  .rv-btns{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap}
+  .rv-box button,.rv-m button{border:0;border-radius:7px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer}
+  .rv-ok{background:#2f8a5f;color:#fff} .rv-no{background:#db5b23;color:#fff}
+  .rv-rej{background:#fff;color:#c0503f;box-shadow:inset 0 0 0 1.5px #c0503f}
+  .rv-op{background:#fff;color:#1d211c;box-shadow:inset 0 0 0 1.5px #8a8a85}
+  .rv-ghost{background:#fff;color:#1d211c;box-shadow:inset 0 0 0 1px #d9dde3}
+  .rv-asked{margin:16px auto 0;max-width:1100px;padding:10px 12px;border-radius:9px;background:#fff7f2;border:1px solid #f0c2a8;
+    font:12.5px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif;color:#1d211c}
+  .rv-asked b{color:#c0581f} .rv-asked .rv-q{margin-top:8px;padding-top:8px;border-top:1px solid #f0c2a8}
+  .rv-asked .rv-q div{margin-top:4px} .rv-asked .rv-q i{color:#76796e;font-style:normal;font-weight:600}
+  .rv-asked .rv-q div+div{border-top:1px dashed #f0c2a8;padding-top:6px;margin-top:6px}
+  .rv-m{position:fixed;inset:0;z-index:2147483600;background:rgba(10,12,10,.5);display:flex;align-items:center;justify-content:center;
+    font:13px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif;color:#1d211c}
+  .rv-m-pop{background:#fff;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.35);width:min(680px,calc(100vw - 32px));max-height:calc(100vh - 48px);
+    display:flex;flex-direction:column;overflow:hidden}
+  .rv-m.rv-free{background:transparent;pointer-events:none;display:block}
+  .rv-m.rv-free .rv-m-pop{pointer-events:auto;position:fixed;box-shadow:0 18px 50px rgba(0,0,0,.38),0 0 0 1px rgba(0,0,0,.08)}
+  .rv-m.rv-free .rv-m-h{cursor:move;user-select:none}
+  .rv-m-h{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid #d9dde3;font-size:15px;font-weight:600}
+  .rv-m-h .rv-x{width:32px;height:32px;padding:0!important;border-radius:999px!important;background:#eceef1;color:#1d211c;font-size:16px}
+  .rv-m-b{padding:14px 18px;overflow-y:auto}
+  .rv-m-f{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;padding:12px 18px;border-top:1px solid #d9dde3}
+  .rv-hint{font-size:11.5px;color:#76796e;margin-bottom:6px}
+  .rv-m textarea{width:100%;min-height:120px;border:1px solid #d9dde3;border-radius:7px;padding:8px 10px;font:inherit;resize:vertical;box-sizing:border-box}
+  .rv-m textarea.drag{border-color:#db5b23;outline:2px dashed #db5b23}
+  .rv-pics{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+  .rv-pic{position:relative} .rv-pic img{height:84px;border-radius:6px;display:block;border:1px solid #d9dde3;cursor:zoom-in}
+  .rv-pic button{position:absolute;top:-7px;right:-7px;width:20px;height:20px;padding:0!important;border-radius:999px!important;background:#db5b23;color:#fff;font-size:12px;line-height:20px}
+  .rv-marked{position:absolute;left:4px;bottom:4px;background:#db5b23;color:#fff;font-size:10px;font-weight:700;padding:1px 5px;border-radius:4px}
+  .rv-ed{position:fixed;inset:0;z-index:2147483646;background:rgba(10,12,10,.62);font:13px/1.4 system-ui,-apple-system,'Segoe UI',sans-serif}
+  .rv-ed-pop{position:absolute;inset:24px;background:#16181a;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.5);display:flex;flex-direction:column;overflow:hidden}
+  .rv-ed .rv-ed-x{width:34px;height:34px;padding:0;border-radius:999px;font-size:18px;line-height:34px;background:#2f342d;color:#fff;margin-left:4px}
+  .rv-ed .rv-ed-x:hover{background:#db5b23}
+  .rv-ed-bar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:10px 14px;background:#1d211c;color:#fff;border-bottom:1px solid #2f342d}
+  .rv-ed-group{display:inline-flex;gap:4px;align-items:center}
+  .rv-ed-end{margin-left:auto;gap:8px}
+  .rv-ed button{border:0;border-radius:7px;padding:7px 11px;font:inherit;font-weight:600;cursor:pointer;background:#2f342d;color:#e6e7e2}
+  .rv-ed button.on{background:#db5b23;color:#fff}
+  .rv-ed button:disabled{opacity:.4;cursor:default}
+  .rv-ed .rv-ok{background:#2f8a5f;color:#fff} .rv-ed .rv-ghost{background:#fff;color:#1d211c}
+  .rv-ed-colors button{width:24px;height:24px;padding:0;border-radius:999px;border:2px solid #2f342d}
+  .rv-ed-colors button.on{outline:2px solid #fff;outline-offset:1px}
+  .rv-ed-title{color:#cfd2c9;font-size:12px;max-width:340px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  img[data-review-zoom]{cursor:zoom-in}
+  .rv-ed-zoom{min-width:52px;text-align:right;color:#cfd2c9;font-variant-numeric:tabular-nums}
+  .rv-ed-cv{flex:1;width:100%;min-height:0;touch-action:none;display:block}
+  .rv-ed-hint{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.6);color:#fff;font-size:12px;padding:5px 10px;border-radius:6px;pointer-events:none}
+  .rv-ed-text{position:fixed;z-index:2147483647;min-width:260px;min-height:44px;font:600 16px system-ui,sans-serif;border:2px solid currentColor;border-radius:6px;padding:6px 8px;background:#fff;resize:both}`
+  const st = document.createElement('style')
+  st.textContent = css
+  document.head.appendChild(st)
+
+  const KEY = 'rv-draft:' + location.pathname
+  let drafts = {}
+  // localStorage, not sessionStorage (the PM, 2026-11-19: «if i write something and close it to view something behind,
+  // i want what i wrote to persist»): a draft survives closing the pop-up, a reload, a new version opened in another
+  // tab and a closed tab. It is cleared only when it is sent.
+  try { drafts = JSON.parse(localStorage.getItem(KEY) || sessionStorage.getItem(KEY) || '{}') } catch {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(drafts)) } catch { try { sessionStorage.setItem(KEY, JSON.stringify(drafts)) } catch {} } }
+  const draft = (it) => (drafts[it] ??= { notes: '', pics: [], open: false })
+  let history = []
+  const OPK = 'rv-sent:' + location.pathname
+  let opened = {}
+  try { opened = JSON.parse(localStorage.getItem(OPK) || '{}') } catch {}
+  const sending = {}, failed = {}
+  let answers = []
+  let version = 1
+
+  const marked = [...document.querySelectorAll('[data-review-section]')]
+  // `data-review-label` is what the bar SHOWS; `data-review-section` stays the key the history is filed under, so a
+  // renamed ticket keeps its earlier rounds.
+  const sections = marked.length
+    ? marked.map((el) => ({ el, item: el.dataset.reviewSection, label: el.dataset.reviewLabel || el.dataset.reviewSection }))
+    : [{ el: document.body, item: '', label: '' }]
+  const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
+
+  for (const s of sections) {
+    // What was asked in the last round (and the answers to its questions) — in the page, above the sticky bar.
+    const asked = document.createElement('div')
+    asked.className = 'rv-asked'
+    asked.hidden = true
+    s.el.appendChild(asked)
+    s.asked = asked
+    const box = document.createElement('div')
+    box.className = 'rv-box'
+    box.innerHTML = `
+      <span class="rv-name">${esc(s.label || 'Este mockup')}</span><span class="rv-ver"></span>
+      <span class="rv-st"></span>
+      <span class="rv-draft" hidden></span>
+      <span class="rv-btns"><button class="rv-op" title="Antes de aprobar: la sesión te da su opinión de esta versión y los huecos que vea, aquí en la página">Tu opinión antes de aprobar</button><button class="rv-ok">Aprobar</button><button class="rv-rej">Rechazar</button><button class="rv-no">Rechazar con comentario</button></span>`
+    s.el.appendChild(box)
+    s.box = box
+    // «Tu opinión antes de aprobar» (2026-11-30: «a pre aprove button … that asks for your take on latest version
+    // before aproval along with any recommendations you have to cover gaps»). Sends OPINION; the buttons stay — the answer
+    // lands above the bar (answers.jsonl, shown without a reload) and he approves or comments after reading it.
+    box.querySelector('.rv-op').onclick = () => window.__rvPublic ? askOpinion(s) : send(s, 'opinion', curOpt(s).key)
+    box.querySelector('.rv-ok').onclick = () => send(s, 'approve', curOpt(s).key)
+    box.querySelector('.rv-rej').onclick = () => confirmReject(s)
+    box.querySelector('.rv-no').onclick = () => openComment(s)
+    box.querySelector('.rv-draft').onclick = () => openComment(s, draft(s.item).option)
+  }
+
+  // ── Several options for the SAME problem (the PM, 2026-11-10: «multiple options for the same problem we are solving,
+  // so I can eliminate the ones I don't like and you can refresh it with only the options I am truly considering»).
+  // The mockup marks each option's switcher button with `data-review-option="A"` (Today is NOT marked). The buttons
+  // then act on the option on screen: «Aprobar A» · «Rechazar A» · «Rechazar A con comentario». On «Today» they wait
+  // for an option to be picked. Without marks the three buttons answer for the whole ticket, as before.
+  // `multi`: two or more options to choose between. Only then is there a plain «Rechazar» — it ELIMINATES the option on
+  // screen (the PM, 2026-11-10: «if I had to choose between A, B, C, D… the rechazar button would be used to reject the
+  // options I don't like, and then we remove it from the option tabs»). One proposal (or one option left): «Aprobar» and
+  // «Rechazar con comentario» only.
+  function curOpt(s) {
+    const n = s.el.querySelectorAll('[data-review-option]').length
+    const on = s.el.querySelector('[data-review-option].on, [data-review-option][aria-selected="true"], [data-review-option][aria-pressed="true"], [data-review-option].active')
+    const key = n >= 2 ? on?.dataset.reviewOption ?? '' : ''
+    return { has: n >= 1, multi: n >= 2, key, label: n >= 2 && on ? on.textContent.trim() : '' }
+  }
+  // Switching option (or tab) relabels the bar at once.
+  document.addEventListener('click', () => setTimeout(() => sections.forEach((x) => x.box && renderBar(x)), 0))
+
+  // ── The two pop-ups ──
+  let modal = null // { s, root, kind }
+  function closeModal() {
+    if (!modal) return
+    modal.root.remove()
+    const s = modal.s
+    modal = null
+    render(s)
+  }
+  function mountModal(s, kind, title, body, foot) {
+    closeModal()
+    const root = document.createElement('div')
+    root.className = 'rv-m'
+    setTimeout(() => { const n = root.querySelector('.rv-name-in'); if (n) { n.value = window.__rvAuthor() ; n.addEventListener('input', () => { window.__rvAuthor(n.value); document.querySelectorAll('.fbname').forEach((f) => { f.value = n.value }) }) } }, 0)
+    root.innerHTML = `<div class="rv-m-pop" role="dialog" aria-label="${esc(title)}">
+      <div class="rv-m-h"><span>${esc(title)}</span><button class="rv-x" aria-label="Cerrar" title="Cerrar (Esc)">✕</button></div>
+      <div class="rv-m-b">${body}</div><div class="rv-m-f">${foot}</div></div>`
+    document.body.appendChild(root)
+    // The comment pop-up is a WINDOW, not a wall (the PM, 2026-11-19: «this prompt in which i am writing needs to be
+    // draggable»): the page behind stays visible and usable, and the pop-up is dragged by its title bar. Where it was
+    // left is remembered with the draft. The reject confirmation keeps the dimmed backdrop.
+    if (kind === 'comment') {
+      root.classList.add('rv-free')
+      const pop = root.querySelector('.rv-m-pop')
+      const d = draft(s.item)
+      const place = (x, y) => {
+        const w = pop.offsetWidth, h = pop.offsetHeight
+        x = Math.max(8 - w + 120, Math.min(innerWidth - 120, x)); y = Math.max(8, Math.min(innerHeight - 48, y))
+        pop.style.left = x + 'px'; pop.style.top = y + 'px'
+      }
+      requestAnimationFrame(() => {
+        if (d.pos) place(d.pos[0], d.pos[1])
+        else place((innerWidth - pop.offsetWidth) / 2, Math.max(24, (innerHeight - pop.offsetHeight) / 2))
+      })
+      const head = root.querySelector('.rv-m-h')
+      head.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0 || e.target.closest('button')) return
+        e.preventDefault()
+        const sx = e.clientX - pop.offsetLeft, sy = e.clientY - pop.offsetTop
+        head.setPointerCapture(e.pointerId)
+        const move = (ev) => place(ev.clientX - sx, ev.clientY - sy)
+        const up = () => {
+          head.removeEventListener('pointermove', move); head.removeEventListener('pointerup', up)
+          d.pos = [pop.offsetLeft, pop.offsetTop]; save()
+        }
+        head.addEventListener('pointermove', move); head.addEventListener('pointerup', up)
+      })
+    } else {
+      root.addEventListener('pointerdown', (e) => { if (e.target === root) closeModal() })
+    }
+    root.querySelector('.rv-x').onclick = closeModal
+    modal = { s, root, kind }
+    return root
+  }
+  // Public pages: «Tu opinión antes de aprobar» asks what to look at (optional) and saves one 'opinion' row; the answer
+  // comes back above the bar through review-state.json, like the other answers.
+  function askOpinion(s) {
+    const o = curOpt(s)
+    const root = mountModal(s, 'reject', `Tu opinión antes de aprobar · ${s.label || 'este mockup'}`,
+      `<div class="rv-hint">Te doy mi opinión de esta versión y los huecos que vea, aquí arriba en la página. Si quieres, di qué te preocupa.</div>
+       <textarea class="rv-op-q" placeholder="Qué quieres que revise (opcional)…"></textarea>
+       <input class="rv-name-in" placeholder="Tu nombre (opcional)" maxlength="80">`,
+      `<button class="rv-ghost rv-m-no">Cancelar</button><button class="rv-no rv-m-yes">Pedir mi opinión</button>`)
+    root.querySelector('.rv-m-no').onclick = closeModal
+    root.querySelector('.rv-m-yes').onclick = async () => {
+      s.opq = root.querySelector('.rv-op-q').value.trim()
+      const ok = await send(s, 'opinion', o.key)
+      if (ok) closeModal()
+    }
+    setTimeout(() => root.querySelector('.rv-op-q').focus(), 0)
+  }
+  function confirmReject(s) {
+    const o = curOpt(s)
+    const what = o.key ? `la opción ${o.key} de ${s.label || 'este mockup'}` : (s.label || 'este mockup')
+    const root = mountModal(s, 'reject', o.key ? `Rechazar la opción ${o.key} · ${s.label}` : `Rechazar · ${s.label || 'este mockup'}`,
+      `<p style="margin:0">¿Seguro que quieres rechazar <b>${esc(what)}</b> sin comentario?</p>
+       ${o.key ? `<p class="rv-hint" style="margin:8px 0 0">«${esc(o.label)}» sale de la próxima versión; las demás opciones se quedan.</p>` : ''}
+       <p class="rv-hint" style="margin:6px 0 0">Si quieres decir por qué, usa «Rechazar con comentario».</p>
+       ${window.__rvPublic ? '<input class="rv-name-in" placeholder="Tu nombre (opcional)" maxlength="80">' : ''}`,
+      `<button class="rv-ghost rv-m-no">No</button><button class="rv-rej rv-m-yes">Sí, rechazar</button>`)
+    root.querySelector('.rv-m-no').onclick = closeModal
+    root.querySelector('.rv-m-yes').onclick = async () => { const ok = await send(s, 'reject', o.key); if (ok) closeModal() }
+    root.querySelector('.rv-m-yes').focus()
+  }
+  function openComment(s, option) {
+    const d = draft(s.item)
+    const o = curOpt(s)
+    d.option = option ?? o.key ?? ''
+    d.open = true
+    save()
+    const root = mountModal(s, 'comment', d.option ? `Rechazar la opción ${d.option} con comentario · ${s.label}` : `Rechazar con comentario · ${s.label || 'este mockup'}`,
+      `<div class="rv-hint">Di qué cambiar — o pregunta: te respondo en la próxima versión. Pega capturas con ⌘V (⌘⇧⌃4 copia una), todas las que quieras, o arrástralas aquí; toca una para marcarla.</div>
+       <textarea placeholder="Qué está mal, qué cambiar, o qué quieres saber de ${esc(s.label || 'este mockup')}…"></textarea>
+       <div class="rv-pics"></div><input type="file" accept="image/*" multiple hidden>
+       ${window.__rvPublic ? '<input class="rv-name-in" placeholder="Tu nombre (opcional)" maxlength="80">' : ''}`,
+      `<button class="rv-ghost rv-attach">Adjuntar imagen</button><button class="rv-ghost rv-m-close">Cerrar (se guarda el borrador)</button><button class="rv-no rv-send">Enviar comentario</button>`)
+    const ta = root.querySelector('textarea')
+    ta.value = d.notes
+    ta.addEventListener('input', () => { d.notes = ta.value; save(); renderBar(s) })
+    ta.addEventListener('dragover', (e) => { e.preventDefault(); ta.classList.add('drag') })
+    ta.addEventListener('dragleave', () => ta.classList.remove('drag'))
+    ta.addEventListener('drop', (e) => { e.preventDefault(); ta.classList.remove('drag'); addFiles(s, e.dataTransfer.files) })
+    root.addEventListener('dragover', (e) => e.preventDefault())
+    root.addEventListener('drop', (e) => { e.preventDefault(); addFiles(s, e.dataTransfer.files) })
+    root.querySelector('.rv-attach').onclick = () => root.querySelector('input[type=file]').click()
+    root.querySelector('input[type=file]').onchange = (e) => { addFiles(s, e.target.files); e.target.value = '' }
+    root.querySelector('.rv-m-close').onclick = closeModal
+    root.querySelector('.rv-send').onclick = async () => {
+      if (!ta.value.trim() && !d.pics.length) return ta.focus()
+      const ok = await send(s, 'redo', d.option)
+      if (ok) closeModal()
+    }
+    renderPics(s)
+    setTimeout(() => ta.focus(), 0)
+  }
+  // Esc closes the pop-up (keeping the draft) — but not while the picture editor sits on top of it.
+  window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modal && !ed) { e.preventDefault(); e.stopPropagation(); closeModal() } }, true)
+
+  const lastVerdict = (it) => {
+    const mine = history.filter((h) => (h.item ?? '') === it)
+    return mine.length ? mine[mine.length - 1] : null
+  }
+  function renderPics(s) {
+    if (!modal || modal.s !== s || modal.kind !== 'comment') return
+    const d = draft(s.item)
+    const pics = modal.root.querySelector('.rv-pics')
+    pics.innerHTML = ''
+    d.pics.forEach((src, i) => {
+      const w = document.createElement('span')
+      w.className = 'rv-pic'
+      w.innerHTML = '<img alt="" title="Abrir en grande para marcar"><button title="Quitar">✕</button>'
+      w.querySelector('img').src = src
+      w.querySelector('img').onclick = () => openEditor(s, i)
+      w.querySelector('button').onclick = () => {
+        d.pics.splice(i, 1); (d.orig ??= []).splice(i, 1); (d.marks ??= []).splice(i, 1); save(); render(s)
+      }
+      if (d.marks?.[i]?.length) w.insertAdjacentHTML('beforeend', `<span class="rv-marked">${d.marks[i].length} marca(s)</span>`)
+      pics.appendChild(w)
+    })
+  }
+  function renderBar(s) {
+    const d = draft(s.item)
+    const box = s.box
+    const o = curOpt(s)
+    const mine = history.filter((h) => (h.item ?? '') === s.item)
+    // Approving any option approves the ticket. A reject/comment blocks only what it was about — the option it named
+    // (in this version), or the whole ticket when there are no options.
+    const appr = [...mine].reverse().find((h) => h.verdict === 'approve')
+    const approved = !!appr
+    const v = [...mine].reverse().find((h) => h.version >= version && (h.option ?? '') === (o.key || '') && h.verdict !== 'approve' && h.verdict !== 'opinion')
+    const askedOpinion = !approved && mine.some((h) => h.verdict === 'opinion' && h.version === version && (h.option ?? '') === (o.key || ''))
+      && !answers.some((x) => (x.item ?? '') === s.item && Number(x.round) === version && x.kind === 'opinion')
+    const waiting = !approved && !!v
+    const pickFirst = o.multi && !o.key && !approved
+    box.querySelector('.rv-ver').textContent = '· versión ' + version + (lane ? ' · ' + lane : '')
+    const stEl = box.querySelector('.rv-st')
+    const sn = !approved && !waiting && opened[s.item] && opened[s.item].version >= version ? opened[s.item] : null
+    const busy = !!sending[s.item], bad = !busy && failed[s.item]
+    stEl.className = 'rv-st ' + (approved ? 'ok' : waiting ? (v.verdict === 'reject' ? 'no' : 'redo') : bad ? 'no' : busy ? '' : sn ? 'ok' : '')
+    stEl.textContent = approved ? `✓ Aprobado${appr.option ? ` — la opción ${appr.option}` : ''} en la versión ${appr.version}`
+      : waiting ? (v.verdict === 'reject'
+        ? (o.key ? `✕ Opción ${o.key} rechazada — sale de la próxima versión` : '✕ Rechazado — te traigo otra propuesta')
+        : (o.key ? `⟳ Comentario sobre la opción ${o.key} enviado — esta página se recarga sola` : '⟳ Comentario enviado — esta página se recarga sola con los cambios'))
+      : busy ? 'Enviando…'
+      : bad ? 'No se pudo enviar — revisa la conexión y vuelve a intentarlo'
+      : sn ? (sn.verdict === 'opinion' ? '✓ Enviado — te contestamos aquí en la página' : `✓ Enviado${sn.verdict === 'approve' ? ' — aprobado' : sn.verdict === 'reject' ? ' — rechazado' : ' — tu comentario'}${sn.option ? ` (opción ${sn.option})` : ''}. El administrador ya lo tiene.`)
+      : pickFirst ? 'Para aprobar, escoge una opción arriba'
+      : askedOpinion ? '… pediste mi opinión — te la escribo aquí arriba en un momento' : ''
+    // The buttons never disappear on «Today» (1 Dec 2026: «you keep building it without the approve reject
+    // buttons»): a comment on the whole ticket and «Tu opinión» are always there; only «Aprobar» / «Rechazar» of an
+    // option wait for one to be picked.
+    box.querySelector('.rv-btns').hidden = approved || waiting
+    if (window.__rvPublic) {
+      box.querySelectorAll('.rv-btns button').forEach((b) => { b.disabled = busy })
+      let gl = box.querySelector('.rv-gh')
+      if (bad) { if (!gl) { gl = document.createElement('a'); gl.className = 'rv-gh'; gl.target = '_blank'; gl.rel = 'noopener'; gl.textContent = '¿No funciona? Envíalo por GitHub'; stEl.after(gl) } gl.href = window.__rvGithub(bad) }
+      else if (gl) gl.remove()
+    }
+    box.querySelector('.rv-ok').hidden = pickFirst
+    box.querySelector('.rv-rej').hidden = !o.multi || pickFirst
+    const k = o.key ? ` ${o.key}` : ''
+    box.querySelector('.rv-ok').textContent = o.key ? `Aprobar la opción${k}` : 'Aprobar'
+    box.querySelector('.rv-rej').textContent = o.key ? `Rechazar la opción${k}` : 'Rechazar'
+    box.querySelector('.rv-no').textContent = o.key ? `Rechazar${k} con comentario` : 'Rechazar con comentario'
+    const dr = box.querySelector('.rv-draft')
+    const has = !approved && (d.notes.trim() || d.pics.length)
+    dr.hidden = !has
+    if (has) dr.textContent = `Borrador sin enviar${d.pics.length ? ` · ${d.pics.length} imagen(es)` : ''} — seguir`
+  }
+  function render(s) {
+    renderBar(s)
+    renderPics(s)
+    // What was asked for THIS ticket in the round this version answers, so the PM can check it was done — and the
+    // answer to every question he asked. Per ticket: its own last round, not the page's.
+    const v = lastVerdict(s.item)
+    const approved = v?.verdict === 'approve'
+    const mine = history.filter((h) => (h.item ?? '') === s.item)
+    const lastV = Math.max(0, ...mine.map((h) => h.version))
+    const asked = mine.filter((h) => h.version === lastV && (h.verdict === 'redo' || (h.verdict === 'reject' && h.option)))
+    // EVERY round's questions and answers, OLDEST first so the newest sits at the bottom (the PM, 2026-11-20: «make it
+    // from oldest question to newest so the newest is at the bottom») (the PM, 2026-11-20: «it should show question and answer for
+    // each version in the mockup») — not only the last round's.
+    const qa = answers
+      .filter((x) => (x.item ?? '') === s.item)
+      .sort((x, y) => Number(x.round) - Number(y.round))
+    // ONE timeline, every version, OLDEST first so the last request and its answer sit at the bottom, right above the bar
+    // (the PM, 2026-11-20: «all the questions or modification requests for each version should appear in the bottom
+    // from oldest to newest so that i can scroll all the way to the bottom to see my last question answered»): each round's
+    // request — his comment, the option it was about, its pictures, or the option he rejected — then my answers to it.
+    const rounds = mine
+      .filter((h) => h.verdict === 'redo' || h.verdict === 'reject' || h.verdict === 'opinion')
+      .sort((x, y) => x.version - y.version || String(x.at ?? '').localeCompare(String(y.at ?? '')))
+    const a = s.asked
+    if ((rounds.length || qa.length) && !approved) {
+      a.hidden = false
+      a.innerHTML = `<b>Versión ${version}</b> · lo que pediste en cada versión, de la primera a la última:`
+      const used = new Set()
+      const answerDiv = (x) => {
+        const d = document.createElement('div')
+        d.className = 'rv-q'
+        d.innerHTML = `<i>Preguntaste:</i> ${esc(x.q)}<br><i>Respuesta:</i> ${esc(x.a)}`
+        return d
+      }
+      for (const r of rounds) {
+        const div = document.createElement('div')
+        div.style.cssText = 'margin-top:8px;padding-top:6px;border-top:1px solid rgba(127,127,127,.25)'
+        const what = r.verdict === 'opinion'
+          ? `Pediste mi opinión antes de aprobar${r.option ? ` (opción ${r.option})` : ''}.`
+          : r.verdict === 'reject'
+          ? `Rechazaste la opción ${r.option}${r.notes ? `: ${r.notes}` : ' — ya no está en esta versión.'}`
+          : (r.option ? `(opción ${r.option}) ` : '') + (r.notes || '(solo imágenes)') + (r.images?.length ? ` · ${r.images.length} imagen(es)` : '')
+        div.innerHTML = `<span style="opacity:.7">Versión ${esc(String(r.version))}</span><br>`
+        div.appendChild(document.createTextNode(what))
+        qa.forEach((x, i) => { if (!used.has(i) && Number(x.round) === r.version) { used.add(i); div.appendChild(answerDiv(x)) } })
+        a.appendChild(div)
+      }
+      // An answer to a round with no request on record (asked in the chat, say) still shows, in its place by version.
+      qa.forEach((x, i) => {
+        if (used.has(i)) return
+        const div = document.createElement('div')
+        div.style.cssText = 'margin-top:8px;padding-top:6px;border-top:1px solid rgba(127,127,127,.25)'
+        div.innerHTML = `<span style="opacity:.7">Versión ${esc(String(x.round))}</span>`
+        div.appendChild(answerDiv(x))
+        a.appendChild(div)
+      })
+    } else a.hidden = true
+  }
+  const renderAll = () => sections.forEach(render)
+
+  // ── The picture editor (the PM, 2026-11-10: «When I attach a picture I want to be able to expand it full screen by
+  // clicking on it… zoom in or out with the mouse scroller, and drag it… mark boxes, circles, free draw or add
+  // textboxes. Then you will update the uploaded picture with my marks»).
+  // A click on an attached picture opens it over the whole screen. The wheel zooms around the pointer; the right button (or
+  // holding the space bar, or the middle button) drags it. Marks are kept as shapes in the picture's own pixels, so
+  // zooming never blurs them; the RIGHT mouse button (or the middle one, or the space bar) drags the picture, and
+  // «Deshacer» / «Rehacer» sit in the bar beside ⌘Z / ⇧⌘Z; «Guardar marcas» paints them onto the picture at its full size and that marked picture is
+  // what is sent. The original is kept beside it, so the picture can be reopened and its marks changed.
+  const COLORS = ['#e5322d', '#db5b23', '#f2c230', '#2f8a5f', '#2b6fd6', '#111111', '#ffffff']
+  let ed = null
+  const editorOpen = () => !!ed
+  // For the skill's own browser test: how many marks the open picture holds.
+  window.__rvMarks = () => (ed ? ed.marks.length : -1)
+  function openEditor(s, i) {
+    const d = draft(s.item)
+    d.orig ??= []
+    d.marks ??= []
+    const src = d.orig[i] ?? d.pics[i]
+    const img = new Image()
+    img.onload = () => mountEditor(s, i, img, JSON.parse(JSON.stringify(d.marks[i] ?? [])))
+    img.src = src
+  }
+  // ── The asker's own pictures (the PM, 2026-11-10: «if they attached a picture also upload it as a preview in my
+  // mockup, which I can expand»). The mockup puts the ticket's / chat's / PR's pictures in its «Who asked» block as
+  // `<img data-review-zoom src="…">`. A click opens it in this same viewer — wheel zoom, drag, «Ajustar» — starting on
+  // no tool picked, so a left click never draws by accident. Marking it and pressing «Adjuntar al comentario» attaches the marked
+  // copy to the comment of the ticket the picture belongs to; «Cerrar» just looks.
+  document.addEventListener('click', (e) => {
+    const im = e.target.closest?.('img[data-review-zoom]')
+    if (!im || ed) return
+    e.preventDefault()
+    e.stopPropagation()
+    const pane = im.closest('[data-review-section]')
+    const s = sections.find((x) => x.el === pane) ?? onScreen()
+    const img = new Image()
+    img.onload = () => mountEditor(s, -1, img, [], { evidence: im.currentSrc || im.src, title: im.alt || '' })
+    img.src = im.currentSrc || im.src
+  }, true)
+  function mountEditor(s, i, img, marks, opts = {}) {
+    const root = document.createElement('div')
+    root.className = 'rv-ed'
+    // A pop-up over the page (the PM, 2026-11-10: «I need a way to exit full screen… it should open in a full screen
+    // pop up»): the page stays dimmed behind it, ✕ in the corner, Esc or a click on the dimmed edge closes it.
+    root.innerHTML = `<div class="rv-ed-pop">
+      <div class="rv-ed-bar">
+        <span class="rv-ed-group">
+          <button data-tool="rect" title="Cuadro">▭ Cuadro</button>
+          <button data-tool="ellipse" title="Círculo">◯ Círculo</button>
+          <button data-tool="pen" title="Dibujo libre">✎ Lápiz</button>
+          <button data-tool="arrow" title="Flecha">➜ Flecha</button>
+          <button data-tool="text" title="Texto: toca donde va y escribe">T Texto</button>
+        </span>
+        <span class="rv-ed-group rv-ed-colors">${COLORS.map((c) => `<button data-color="${c}" title="${c}" style="background:${c}"></button>`).join('')}</span>
+        <span class="rv-ed-group">
+          <button data-act="undo" title="Deshacer (⌘Z)">↶ Deshacer</button>
+          <button data-act="redo" title="Rehacer (⇧⌘Z)">↷ Rehacer</button>
+          <button data-act="clear" title="Quitar todas las marcas">Borrar marcas</button>
+          <button data-act="fit" title="Ver la imagen entera">Ajustar</button>
+          <button data-act="copy" title="Copiar la imagen con sus marcas (⌘C) — pégala donde quieras con ⌘V">⧉ Copiar</button>
+          <span class="rv-ed-zoom"></span>
+        </span>
+        <span class="rv-ed-group rv-ed-end">
+          ${opts.title ? `<span class="rv-ed-title">${esc(opts.title)}</span>` : ''}
+          <button data-act="cancel" class="rv-ghost">${opts.evidence ? 'Cerrar' : 'Cerrar sin guardar'}</button>
+          <button data-act="save" class="rv-ok">${opts.evidence ? 'Adjuntar al comentario' : 'Guardar marcas'}</button>
+          <button data-act="cancel" class="rv-ed-x" title="Cerrar (Esc)" aria-label="Cerrar">✕</button>
+        </span>
+      </div>
+      <canvas class="rv-ed-cv"></canvas>
+      <div class="rv-ed-hint">La rueda acerca o aleja · mantén el clic derecho y arrastra para moverla · Esc o ✕ cierra</div></div>`
+    document.body.appendChild(root)
+    const cv = root.querySelector('canvas')
+    const cx = cv.getContext('2d')
+    ed = { s, i, img, marks, tool: opts.evidence ? null : 'rect', color: COLORS[0], scale: 1, ox: 0, oy: 0, draft: null, root, cv, space: false, redo: [] }
+    const dpr = window.devicePixelRatio || 1
+    const size = () => {
+      const r = cv.getBoundingClientRect()
+      cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr)
+      draw()
+    }
+    const fit = () => {
+      const r = cv.getBoundingClientRect()
+      ed.scale = Math.min((r.width - 40) / img.width, (r.height - 40) / img.height, 4)
+      ed.ox = (r.width - img.width * ed.scale) / 2
+      ed.oy = (r.height - img.height * ed.scale) / 2
+      draw()
+    }
+    const toImg = (e) => {
+      const r = cv.getBoundingClientRect()
+      return { x: (e.clientX - r.left - ed.ox) / ed.scale, y: (e.clientY - r.top - ed.oy) / ed.scale }
+    }
+    function paint(ctx, m, k) {
+      // `k` = how many canvas pixels one picture pixel is (the zoom on screen, 1 when saving).
+      ctx.save()
+      ctx.strokeStyle = ctx.fillStyle = m.color
+      ctx.lineWidth = m.w * k
+      ctx.lineCap = ctx.lineJoin = 'round'
+      const X = (v) => v * k
+      if (m.t === 'rect') ctx.strokeRect(X(m.x), X(m.y), X(m.w2), X(m.h))
+      else if (m.t === 'ellipse') {
+        ctx.beginPath()
+        ctx.ellipse(X(m.x + m.w2 / 2), X(m.y + m.h / 2), Math.abs(X(m.w2 / 2)), Math.abs(X(m.h / 2)), 0, 0, Math.PI * 2)
+        ctx.stroke()
+      } else if (m.t === 'pen') {
+        ctx.beginPath()
+        m.pts.forEach(([x, y], n) => (n ? ctx.lineTo(X(x), X(y)) : ctx.moveTo(X(x), X(y))))
+        ctx.stroke()
+      } else if (m.t === 'arrow') {
+        const [x1, y1, x2, y2] = [X(m.x), X(m.y), X(m.x + m.w2), X(m.y + m.h)]
+        const a = Math.atan2(y2 - y1, x2 - x1), hl = Math.max(10, m.w * k * 4)
+        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke()
+        ctx.beginPath(); ctx.moveTo(x2, y2)
+        ctx.lineTo(x2 - hl * Math.cos(a - 0.45), y2 - hl * Math.sin(a - 0.45))
+        ctx.lineTo(x2 - hl * Math.cos(a + 0.45), y2 - hl * Math.sin(a + 0.45))
+        ctx.closePath(); ctx.fill()
+      } else if (m.t === 'text') {
+        ctx.font = `600 ${m.size * k}px system-ui,-apple-system,sans-serif`
+        ctx.textBaseline = 'top'
+        const lines = m.text.split('\n')
+        const lh = m.size * k * 1.25
+        const wmax = Math.max(...lines.map((l) => ctx.measureText(l).width))
+        // A white box under the words, so they read on any part of a screenshot.
+        ctx.fillStyle = m.color === '#ffffff' ? 'rgba(0,0,0,.75)' : 'rgba(255,255,255,.9)'
+        ctx.fillRect(X(m.x) - 6 * k, X(m.y) - 4 * k, wmax + 12 * k, lh * lines.length + 8 * k)
+        ctx.strokeStyle = m.color; ctx.lineWidth = Math.max(1, 2 * k)
+        ctx.strokeRect(X(m.x) - 6 * k, X(m.y) - 4 * k, wmax + 12 * k, lh * lines.length + 8 * k)
+        ctx.fillStyle = m.color
+        lines.forEach((l, n) => ctx.fillText(l, X(m.x), X(m.y) + n * lh))
+      }
+      ctx.restore()
+    }
+    function draw() {
+      cx.setTransform(1, 0, 0, 1, 0, 0)
+      cx.fillStyle = '#16181a'; cx.fillRect(0, 0, cv.width, cv.height)
+      cx.setTransform(dpr, 0, 0, dpr, 0, 0)
+      cx.imageSmoothingQuality = 'high'
+      cx.drawImage(img, ed.ox, ed.oy, img.width * ed.scale, img.height * ed.scale)
+      cx.save(); cx.translate(ed.ox, ed.oy)
+      for (const m of [...ed.marks, ...(ed.draft ? [ed.draft] : [])]) paint(cx, m, ed.scale)
+      cx.restore()
+      root.querySelector('.rv-ed-zoom').textContent = Math.round(ed.scale * 100) + ' %'
+      root.querySelectorAll('[data-tool]').forEach((b) => b.classList.toggle('on', b.dataset.tool === ed.tool))
+      root.querySelectorAll('[data-act=undo]').forEach((b) => (b.disabled = !ed.marks.length))
+      root.querySelectorAll('[data-act=redo]').forEach((b) => (b.disabled = !ed.redo.length))
+      root.querySelectorAll('[data-color]').forEach((b) => b.classList.toggle('on', b.dataset.color === ed.color))
+      cv.style.cursor = ed.panning ? 'grabbing' : ed.space ? 'grab' : !ed.tool ? 'default' : ed.tool === 'text' ? 'text' : 'crosshair'
+    }
+    // Stroke width and text size are chosen in SCREEN pixels and stored in picture pixels, so a mark drawn zoomed in
+    // is as thin on screen as one drawn zoomed out.
+    const strokeW = () => 3 / ed.scale
+    cv.addEventListener('wheel', (e) => {
+      e.preventDefault()
+      const r = cv.getBoundingClientRect()
+      const px = e.clientX - r.left, py = e.clientY - r.top
+      const f = Math.exp(-e.deltaY * 0.0015)
+      const ns = Math.min(16, Math.max(0.05, ed.scale * f))
+      ed.ox = px - ((px - ed.ox) * ns) / ed.scale
+      ed.oy = py - ((py - ed.oy) * ns) / ed.scale
+      ed.scale = ns
+      draw()
+    }, { passive: false })
+    // ⚠️ A press on the picture must never move the keyboard focus: the text box opened by that same press would lose
+    // it, and what is typed next goes nowhere (found by the skill's own test: the second text mark was lost).
+    cv.addEventListener('mousedown', (e) => e.preventDefault())
+    // The right button drags the picture (the PM, 2026-11-10: «instead of a mover button I can drag it by keeping the
+    // right click pressed») — so the browser's own menu must not open over it.
+    cv.addEventListener('contextmenu', (e) => e.preventDefault())
+    cv.addEventListener('pointerdown', (e) => {
+      // A press elsewhere on the picture while a text box is open keeps what was typed, and does nothing else.
+      if (ed.textDone) return ed.textDone(true)
+      cv.setPointerCapture(e.pointerId)
+      const p = toImg(e)
+      if (e.button === 2 || e.button === 1 || ed.space) {
+        ed.panning = { x: e.clientX, y: e.clientY, ox: ed.ox, oy: ed.oy }; draw(); return
+      }
+      if (e.button !== 0 || !ed.tool) return
+      if (ed.tool === 'text') return askText(e, p)
+      if (ed.tool === 'pen') ed.draft = { t: 'pen', color: ed.color, w: strokeW(), pts: [[p.x, p.y]] }
+      else ed.draft = { t: ed.tool, color: ed.color, w: strokeW(), x: p.x, y: p.y, w2: 0, h: 0 }
+      draw()
+    })
+    cv.addEventListener('pointermove', (e) => {
+      if (ed.panning) {
+        ed.ox = ed.panning.ox + (e.clientX - ed.panning.x); ed.oy = ed.panning.oy + (e.clientY - ed.panning.y); draw(); return
+      }
+      if (!ed.draft) return
+      const p = toImg(e)
+      if (ed.draft.t === 'pen') ed.draft.pts.push([p.x, p.y])
+      else { ed.draft.w2 = p.x - ed.draft.x; ed.draft.h = p.y - ed.draft.y }
+      draw()
+    })
+    cv.addEventListener('pointerup', () => {
+      if (ed.panning) { ed.panning = null; draw(); return }
+      if (!ed.draft) return
+      const m = ed.draft
+      ed.draft = null
+      if (m.t === 'rect' || m.t === 'ellipse') { if (m.w2 < 0) { m.x += m.w2; m.w2 = -m.w2 } if (m.h < 0) { m.y += m.h; m.h = -m.h } }
+      const tiny = m.t === 'pen' ? m.pts.length < 2 : Math.hypot(m.w2, m.h) * ed.scale < 4
+      if (!tiny) { ed.marks.push(m); ed.redo = [] }
+      draw()
+    })
+    function askText(e, p) {
+      const box = document.createElement('textarea')
+      box.className = 'rv-ed-text'
+      box.placeholder = 'Escribe… (Enter guarda, ⇧ Enter otra línea, Esc cancela)'
+      box.style.left = e.clientX + 'px'; box.style.top = e.clientY + 'px'; box.style.color = ed.color
+      root.appendChild(box)
+      box.focus()
+      setTimeout(() => box.isConnected && box.focus(), 30)
+      let finished = false
+      const done = (keep) => {
+        // ⚠️ Removing a focused box fires its own blur, which calls this again — the flag stops the second pass.
+        if (finished) return
+        finished = true
+        ed.textDone = null
+        const text = box.value.trim()
+        box.remove()
+        if (keep && text) { ed.marks.push({ t: 'text', color: ed.color, size: 20 / ed.scale, x: p.x, y: p.y, text }); ed.redo = [] }
+        draw()
+      }
+      box.addEventListener('keydown', (k) => {
+        k.stopPropagation()
+        if (k.key === 'Enter' && !k.shiftKey) { k.preventDefault(); done(true) }
+        if (k.key === 'Escape') { k.preventDefault(); done(false) }
+      })
+      box.addEventListener('blur', () => done(true))
+      ed.textDone = done
+    }
+    // The picture with its marks, at the picture's own size — what is attached, sent and copied.
+    function composite() {
+      const out = document.createElement('canvas')
+      out.width = img.width; out.height = img.height
+      const o = out.getContext('2d')
+      o.drawImage(img, 0, 0)
+      for (const m of ed.marks) paint(o, m, 1)
+      return out
+    }
+    // «Copiar» (the PM, 2026-11-10): the marked picture to the clipboard, to paste anywhere with ⌘V.
+    async function copy() {
+      const btn = root.querySelector('[data-act=copy]')
+      try {
+        const blob = await new Promise((res) => composite().toBlob(res, 'image/png'))
+        await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })])
+        btn.textContent = '✓ Copiada'
+      } catch {
+        btn.textContent = 'No se pudo copiar'
+      }
+      setTimeout(() => btn.isConnected && (btn.textContent = '⧉ Copiar'), 1600)
+    }
+    function close(keep) {
+      if (keep) {
+        const out = composite()
+        const d = draft(s.item)
+        d.orig ??= []
+        d.marks ??= []
+        const marked = ed.marks.length ? out.toDataURL('image/png') : null
+        if (opts.evidence) {
+          // The asker's picture becomes one of the comment's attachments — marked if he marked it — and the comment
+          // box opens so he can say what it shows.
+          const plain = marked ? null : out.toDataURL('image/png')
+          d.pics.push(marked ?? plain)
+          d.orig.push(plain ?? (() => { const c = document.createElement('canvas'); c.width = img.width; c.height = img.height; c.getContext('2d').drawImage(img, 0, 0); return c.toDataURL('image/png') })())
+          d.marks.push(ed.marks)
+          d.open = true
+        } else {
+          d.orig[i] = d.orig[i] ?? d.pics[i]
+          d.marks[i] = ed.marks
+          d.pics[i] = marked ?? d.orig[i]
+        }
+        save()
+      }
+      window.removeEventListener('keydown', onKey, true)
+      window.removeEventListener('keyup', onKeyUp, true)
+      window.removeEventListener('resize', size)
+      root.remove()
+      ed = null
+      render(s)
+      // An asker's picture attached to the comment: show it in the comment pop-up, ready to say what it shows.
+      if (keep && opts.evidence && !(modal?.kind === 'comment' && modal.s === s)) openComment(s)
+    }
+    const onKey = (e) => {
+      if (e.target.classList?.contains('rv-ed-text')) return
+      if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(false) }
+      else if (e.key === ' ') { e.preventDefault(); if (!ed.space) { ed.space = true; draw() } }
+      else if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'c') { e.preventDefault(); copy() }
+      else if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z') {
+        e.preventDefault()
+        if (e.shiftKey) { const m = ed.redo.pop(); if (m) ed.marks.push(m) } else { const m = ed.marks.pop(); if (m) ed.redo.push(m) }
+        draw()
+      }
+      e.stopPropagation()
+    }
+    const onKeyUp = (e) => { if (e.key === ' ' && ed) { ed.space = false; draw() } }
+    window.addEventListener('keydown', onKey, true)
+    window.addEventListener('keyup', onKeyUp, true)
+    window.addEventListener('resize', size)
+    // A press on the dimmed edge outside the pop-up closes it, like «Cerrar».
+    root.addEventListener('pointerdown', (e) => { if (e.target === root) close(false) })
+    root.addEventListener('click', (e) => {
+      const t = e.target.closest('button')
+      if (!t) return
+      if (t.dataset.tool) ed.tool = t.dataset.tool
+      if (t.dataset.color) ed.color = t.dataset.color
+      const a = t.dataset.act
+      if (a === 'undo') { const m = ed.marks.pop(); if (m) ed.redo.push(m) }
+      if (a === 'redo') { const m = ed.redo.pop(); if (m) ed.marks.push(m) }
+      if (a === 'clear' && ed.marks.length && confirm('¿Quitar todas las marcas de esta imagen?')) { ed.redo = []; ed.marks = [] }
+      if (a === 'fit') return fit()
+      if (a === 'copy') return copy()
+      if (a === 'cancel') return close(false)
+      if (a === 'save') return close(true)
+      draw()
+    })
+    size(); fit()
+  }
+
+  function addFiles(s, files) {
+    const d = draft(s.item)
+    for (const f of files) {
+      if (!f.type.startsWith('image/')) continue
+      if (f.size > 8 * 1024 * 1024) { alert('Esa imagen pesa más de 8 MB.'); continue }
+      const r = new FileReader()
+      r.onload = () => { d.pics.push(r.result); d.open = true; save(); render(s) }
+      r.readAsDataURL(f)
+    }
+  }
+  // The ticket on screen: the marked pane that is visible (its tab selected).
+  const onScreen = () => sections.find((s) => s.el.offsetParent !== null || s.el === document.body) ?? sections[0]
+  document.addEventListener('paste', (e) => {
+    const files = [...(e.clipboardData?.files ?? [])].filter((f) => f.type.startsWith('image/'))
+    if (!files.length) return
+    if (ed) return
+    // Into the comment pop-up that is open, else the ticket on screen — opening its pop-up.
+    const s = modal?.kind === 'comment' ? modal.s : onScreen()
+    const v = lastVerdict(s.item)
+    if (v?.verdict === 'approve' || ((v?.verdict === 'redo' || v?.verdict === 'reject') && v.version >= version)) return
+    e.preventDefault()
+    if (!(modal?.kind === 'comment' && modal.s === s)) openComment(s)
+    addFiles(s, files)
+  })
+
+  const context = () =>
+    [...document.querySelectorAll('button.on, [aria-selected="true"], [aria-pressed="true"], .active')]
+      .filter((b) => !b.closest('.rv-box') && !b.closest('.rv-m')).map((b) => b.textContent.trim()).filter(Boolean).slice(0, 4).join(' · ')
+  // Returns whether it was sent. «reject» = rejected without a comment (after the «¿Seguro?» pop-up).
+  async function send(s, verdict, option = '') {
+    const d = draft(s.item)
+    const it = { item: s.item, option: option || '', verdict, notes: verdict === 'redo' ? d.notes.trim() : verdict === 'opinion' ? (s.opq || '') : '', images: verdict === 'redo' ? d.pics : [] }
+    let r
+    if (window.__rvPublic) { sending[s.item] = true; delete failed[s.item]; render(s) }
+    try {
+      r = await fetch('/__review/submit', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ items: [it], context: context() }) })
+    } catch {}
+    if (window.__rvPublic) {
+      sending[s.item] = false
+      if (!r?.ok) {
+        failed[s.item] = { section: it.item, option: it.option, verdict, notes: it.notes, images: it.images, context: context() }
+        render(s)
+        // The pop-up stays open with the text and pictures; it says what happened where he is looking.
+        if (modal && modal.s === s) {
+          let e = modal.root.querySelector('.rv-m-err')
+          if (!e) { e = document.createElement('p'); e.className = 'rv-m-err'; modal.root.querySelector('.rv-m-b').appendChild(e) }
+          e.innerHTML = '<b>No se pudo enviar — revisa la conexión y vuelve a intentarlo.</b> <a target="_blank" rel="noopener">¿No funciona? Envíalo por GitHub</a>'
+          e.querySelector('a').href = window.__rvGithub(failed[s.item])
+        }
+        return false
+      }
+      delete failed[s.item]
+      opened[s.item] = { verdict, option: it.option, version }
+      try { localStorage.setItem(OPK, JSON.stringify(opened)) } catch {}
+      if (verdict === 'redo') drafts[s.item] = { notes: '', pics: [], open: false, pos: draft(s.item).pos }
+      save()
+      render(s)
+      return true
+    }
+    if (!r?.ok) { alert('No se pudo enviar. Intenta otra vez.'); return false }
+    history.push({ ...it, version, images: it.images.map(() => '') })
+    drafts[s.item] = { notes: '', pics: [], open: false, pos: draft(s.item).pos }
+    save()
+    render(s)
+    return true
+  }
+
+  // Which tab was open, so a reload lands back on it.
+  const remember = () => { try { sessionStorage.setItem(KEY + ':tab', onScreen().item) } catch {} }
+  document.addEventListener('click', () => setTimeout(remember, 0), true)
+
+  let loaded = null
+  let barLoaded = null
+  const poll = async () => {
+    try {
+      const s = await (await fetch('/__review/state', { cache: 'no-store' })).json()
+      if (loaded === null) {
+        loaded = s.mtime
+        barLoaded = s.bar
+        history = s.history
+        answers = s.answers ?? []
+        version = s.version
+        lane = s.lane ?? ''
+        branch = s.branch ?? ''
+        showLane()
+        let back = null
+        try { back = sessionStorage.getItem(KEY + ':tab') } catch {}
+        // Back on the ticket that was open before the reload: click the tab that shows its pane.
+        const target = sections.find((x) => x.item === back)
+        if (target && target.el.offsetParent === null) {
+          const id = target.el.id
+          const tab = [...document.querySelectorAll('[data-t], [data-tab], [role=tab]')].find((t) =>
+            id && (id.endsWith(t.dataset.t ?? '#') || t.dataset.tab === id || t.getAttribute('aria-controls') === id))
+          tab?.click()
+        }
+        renderAll()
+      } else if (JSON.stringify(s.answers ?? []) !== JSON.stringify(answers) && s.mtime === loaded) {
+        // A new answer with no new version (an opinion asked before approving): show it in place, no reload.
+        answers = s.answers ?? []
+        renderAll()
+      } else if ((s.mtime !== loaded || (s.bar && s.bar !== barLoaded)) && !editorOpen() && !modal) {
+        // ⚠️ Never while a picture is being marked or a pop-up is open: a reload would throw that work away.
+        remember()
+        location.reload()
+        return
+      }
+    } catch {}
+    setTimeout(poll, 2000)
+  }
+
+  // ── «Instrucciones» (the PM, 2026-11-23: «add the instructions for the mockup to a sticky button on top that when you
+  // click it a popup with the instructions follows you as you scroll the screen, this pop up is draggable and can close
+  // it and reopen it at any time»). A button fixed at the top right; it opens a window fixed on the screen (it stays as the
+  // page scrolls), dragged by its title, closed with ✕ or the button again. Open/closed and where it was dragged survive
+  // a new version. What it shows: the element the mockup marks `data-review-instructions` (the one on screen, when each
+  // ticket has its own), else the «How to test» / «Cómo probar» section — its heading and everything up to the next heading.
+  ;(() => {
+    const IK = KEY + ':instr'
+    const st = (() => { try { return JSON.parse(sessionStorage.getItem(IK) || '{}') } catch { return {} } })()
+    const keep = () => { try { sessionStorage.setItem(IK, JSON.stringify(st)) } catch {} }
+    const source = () => {
+      const marked = [...document.querySelectorAll('[data-review-instructions]')]
+      const shown = marked.find((m) => m.offsetParent !== null) ?? marked[0]
+      if (shown) return shown.innerHTML
+      const h = [...document.querySelectorAll('h2,h3,h4')].find((x) => /how to test|cómo probar/i.test(x.textContent || ''))
+      if (!h) return ''
+      let html = '', n = h.nextElementSibling
+      while (n && !/^H[1-4]$/.test(n.tagName)) { html += n.outerHTML; n = n.nextElementSibling }
+      return html
+    }
+    if (!source()) return
+    const icss = document.createElement('style')
+    icss.textContent = `
+    .rv-ibtn{position:fixed;top:10px;right:14px;z-index:2147483001;display:inline-flex;align-items:center;gap:6px;border:0;border-radius:999px;
+      background:#db5b23;color:#fff;font:600 13px/1 system-ui,-apple-system,'Segoe UI',sans-serif;padding:9px 14px;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer}
+    .rv-ibtn.on{background:#1d211c}
+    .rv-iwin{position:fixed;z-index:2147483002;width:min(440px,calc(100vw - 24px));max-height:min(72vh,680px);display:flex;flex-direction:column;
+      background:#fff;color:#1d211c;border:1px solid #d9dde3;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.28);font:13px/1.55 system-ui,-apple-system,'Segoe UI',sans-serif}
+    .rv-iwin .h{display:flex;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid #e3e6ea;cursor:move;user-select:none;touch-action:none;background:#f7f8fa;border-radius:12px 12px 0 0}
+    .rv-iwin .h b{flex:1;font-size:13.5px}
+    .rv-iwin .h small{color:#76796e;font-size:11px}
+    .rv-iwin .h button{border:0;background:none;font-size:18px;line-height:1;cursor:pointer;color:#76796e;padding:2px 4px}
+    .rv-iwin .b{overflow:auto;min-height:0;flex:1;padding:10px 16px 14px}
+    .rv-iwin.shift,.rv-iwin.shift *{cursor:ew-resize!important}
+    .rv-iwin .b ol,.rv-iwin .b ul{padding-left:20px;margin:6px 0} .rv-iwin .b li{margin:5px 0}
+    .rv-iwin .b p{margin:6px 0} .rv-iwin .b h4,.rv-iwin .b h3{margin:10px 0 4px;font-size:13.5px}`
+    document.head.appendChild(icss)
+    const btn = document.createElement('button')
+    btn.type = 'button'; btn.className = 'rv-ibtn'
+    btn.innerHTML = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M11 11h1v6M10 17h4"/><circle cx="12" cy="7.5" r=".9" fill="currentColor" stroke="none"/></svg>Instrucciones'
+    document.body.appendChild(btn)
+    let win = null
+    const place = () => {
+      if (st.w) { win.style.width = st.w + 'px'; win.style.maxHeight = 'none'; win.style.height = st.h + 'px' }
+      const w = win.offsetWidth, h = win.offsetHeight
+      const x = Math.min(Math.max(8, st.x ?? innerWidth - w - 14), innerWidth - w - 8)
+      const y = Math.min(Math.max(8, st.y ?? 54), Math.max(8, innerHeight - h - 8))
+      win.style.left = x + 'px'; win.style.top = y + 'px'
+    }
+    const close = () => { win?.remove(); win = null; st.open = false; keep(); btn.classList.remove('on') }
+    const open = () => {
+      if (win) return
+      win = document.createElement('div')
+      win.className = 'rv-iwin'
+      win.innerHTML = '<div class="h"><b>Instrucciones</b><small>arrástrala por aquí</small><button type="button" aria-label="Cerrar">×</button></div><div class="b"></div>'
+      win.querySelector('.b').innerHTML = source()
+      win.querySelector('.h button').onclick = close
+      document.body.appendChild(win)
+      place()
+      const head = win.querySelector('.h')
+      let d = null
+      head.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('button') || e.shiftKey) return
+        d = { x: e.clientX - win.offsetLeft, y: e.clientY - win.offsetTop }
+        head.setPointerCapture(e.pointerId)
+      })
+      head.addEventListener('pointermove', (e) => {
+        if (!d) return
+        st.x = e.clientX - d.x; st.y = e.clientY - d.y; place()
+      })
+      head.addEventListener('pointerup', () => { if (d) { d = null; keep() } })
+      // Shift + left button held anywhere inside it resizes it (the PM, 2026-11-23: «if i drag the mouse to the left it
+      // gets bigger and if I drag the right it gets smaller it only happens while im hovering the pointer inside»). The
+      // right edge stays put, so it grows to the left, under the pointer; both sides grow by the same amount.
+      let r = null
+      win.addEventListener('pointerdown', (e) => {
+        if (!e.shiftKey || e.button !== 0) return
+        e.preventDefault()
+        r = { x: e.clientX, w: win.offsetWidth, h: win.offsetHeight, right: win.offsetLeft + win.offsetWidth }
+        win.setPointerCapture(e.pointerId)
+      }, true)
+      win.addEventListener('pointermove', (e) => {
+        if (!r) return
+        const grow = r.x - e.clientX
+        st.w = Math.round(Math.min(innerWidth - 16, Math.max(300, r.w + grow)))
+        st.h = Math.round(Math.min(innerHeight - 16, Math.max(180, r.h + grow * (r.h / r.w))))
+        st.x = r.right - st.w
+        place()
+      })
+      win.addEventListener('pointerup', () => { if (r) { r = null; keep() } })
+      win.addEventListener('pointermove', (e) => win.classList.toggle('shift', e.shiftKey))
+      win.addEventListener('pointerleave', () => win.classList.remove('shift'))
+      st.open = true; keep(); btn.classList.add('on')
+    }
+    btn.onclick = () => (win ? close() : open())
+    addEventListener('resize', () => win && place())
+    // Another ticket on screen: the window follows it when each ticket marks its own steps.
+    document.addEventListener('click', () => setTimeout(() => { const b = win?.querySelector('.b'); const h = source(); if (b && b.innerHTML !== h) b.innerHTML = h }, 0))
+    if (st.open) open()
+  })()
+  renderAll()
+  poll()
+})()
+</script>
+</body></html>
