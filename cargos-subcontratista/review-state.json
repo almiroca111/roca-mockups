@@ -1,1 +1,8 @@
-{"version":1,"history":[],"answers":[],"changes":{}}
+{
+  "version": 2,
+  "history": [],
+  "answers": [],
+  "changes": {
+    "2": "Lo nuevo tiene borde morado: 1) Una disputa ya no se queda abierta para siempre. En CB-003 (pestaña 2), «Rebajarlo…» la arregla por una parte: un monto nuevo, nunca más que el cargo, con una razón que el subcontratista ve. 2) La ventana cuenta los días en disputa: a los 7 días se le recuerda al gerente de proyecto y a los 14 se le avisa al gerente general. 3) Los dos plazos se cambian en Ajustes (pestaña 5). Mientras esté en disputa no se descuenta, como dijiste."
+  }
+}

@@ -304,6 +304,7 @@ tr.tot td{border-top:1px solid var(--border)}
     <li>Pulsa CB-004 (Por poner precio — el que reportó el capataz en la pestaña 1): el reporte, «Razón», «Cómo se calcula» (cambia entre las dos) y «Partida». El aviso amarillo dice que al cliente ya se le cobró algo parecido en un boleto de Tiempo y materiales: marca «Lo sé» para seguir.</li>
     <li>«Pedir la aprobación» → «Aprobar el cargo» (eres el gerente de proyecto) → «Enviar el aviso»: sale el plazo. Luego ve a la pestaña 3 a contestar como el subcontratista, y vuelve.</li>
     <li>Pulsa CB-003 (En disputa): su razón, «Quitar el cargo» o «Cobrarlo de todos modos» (pide la razón).</li>
+    <li class="xv2">Nuevo en la versión 2: en CB-003, «Rebajarlo…» lo arregla por una parte: un monto nuevo, nunca más que el cargo, y una razón que él ve. Debajo de su razón, la línea azul cuenta los días en disputa: a los 7 días se le recuerda al gerente de proyecto y a los 14 se le avisa al gerente general (pestaña 5).</li>
     <li>En la pestaña 5 prende el cargo administrativo y la segunda aprobación, y vuelve a abrir CB-004.</li>
    </ol>
    <h2>Lo que no cambia</h2>
@@ -317,6 +318,7 @@ tr.tot td{border-top:1px solid var(--border)}
     <li>«Pendiente de recuperar» es solo información en el Presupuesto: no se suma al costo, porque lo que costó el arreglo ya entró por el ponche, los recibos y las órdenes de compra. Cuando se descuenta, sale «− Recuperado».</li>
     <li>«Crédito al cliente…» abre una orden de cambio que rebaja el contrato, en borrador, con ese monto. Nada se crea solo.</li>
     <li>En una obra cerrada, un cargo se crea o se descuenta solo después de «Reabrir la obra», como todo lo demás que mueve dinero.</li>
+    <li class="xv2">Una disputa no se queda abierta para siempre: el gerente de proyecto la puede quitar, cobrar completa o rebajar por lo que acuerden, y si nadie la resuelve se le recuerda y después se le avisa al gerente general. Mientras esté en disputa no se descuenta, como dijiste.</li>
    </ul>
    <h2>Lo que no está dibujado</h2>
    <ul><li>«Pendiente de recuperar» y «− Recuperado» en la página del Presupuesto (la ventana dice lo que va a salir).</li><li>El aviso al gerente de proyecto cuando el subcontratista contesta.</li></ul>
@@ -393,7 +395,7 @@ tr.tot td{border-top:1px solid var(--border)}
     <li>Cambia los días, marca la segunda aprobación y el cargo administrativo. Luego vuelve a abrir CB-004 en la pestaña 2.</li>
    </ol>
    <h2>Lo que decidimos donde no dijiste (dinos si no)</h2>
-   <ul><li>Marcada la segunda aprobación, de fábrica es el Gerente general, sobre $5,000.00.</li><li>El % del cargo administrativo va en la tarjeta de cada subcontratista; en blanco, a ese no se le cobra.</li></ul>
+   <ul><li class="xv2">Nuevo en la versión 2: «Si una disputa sigue sin resolver»: a los 7 días se le recuerda al gerente de proyecto y a los 14 se le avisa al gerente general (o al dueño). Los dos plazos se cambian.</li><li>Marcada la segunda aprobación, de fábrica es el Gerente general, sobre $5,000.00.</li><li>El % del cargo administrativo va en la tarjeta de cada subcontratista; en blanco, a ese no se le cobra.</li></ul>
   </div>
 </section>
 <script>
@@ -466,7 +468,7 @@ function toast(k){const T=S.toast[k];return T?`<div class="toast ${T[0]}"><span 
 /* ── state ── */
 const saved=JSON.parse(sessionStorage.getItem('m017')||'{}');
 const S=Object.assign({tab:'report',dev:'ph',thm:'light',v:{report:'prop',office:'prop',deduct:'prop',settings:'prop'},c:{sub:'normal',deduct:'fits'}},saved,
- {dd:{},txt:{},open:null,toast:{},sheet:true,toSub:true,files:2,saved:false,
+ {dd:{},escPm:7,escGg:14,lowering:false,txt:{},open:null,toast:{},sheet:true,toSub:true,files:2,saved:false,
   win:null,how:'parts',ack:false,adminOn:false,adminPct:'10',second:false,secondAmt:'5,000.00',days:3,
   st:{'004':'report'},ans:null,fromRet:false});
 const save=()=>sessionStorage.setItem('m017',JSON.stringify({real:S.real,tab:S.tab,dev:S.dev,thm:S.thm,v:S.v,c:S.c}));
@@ -480,7 +482,7 @@ const PARTS=[['Albañil · 3 h × $42.00 (costo)',126],['Pintor · 2 h × $40.00
 function cbAmt(id){const c=CB.find(x=>x.id===id);if(c.amt!=null)return c.amt;const base=S.how==='parts'?PARTS.reduce((a,p)=>a+p[1],0):1240;return base}
 function cbAdmin(id){return S.adminOn&&id==='004'?Math.round(cbAmt(id)*parseFloat(S.adminPct||0))/100:0}
 const STATE={report:['','Por poner precio'],priced:['warn','Por aprobar'],second:['warn','Falta la segunda aprobación'],approved:['ok','Aprobado'],notified:['','Avisado · hasta el 24 dic'],
- accepted:['ok','Aceptado · se descuenta'],disputed:['dan','En disputa'],charge:['ok','Se descuenta'],done:['ok','Descontado en Periodo 3'],fixedHim:['','Lo corrigió él · $0.00'],removed:['','Quitado']};
+ accepted:['ok','Aceptado · se descuenta'],disputed:['dan','En disputa'],charge:['ok','Se descuenta'],done:['ok','Descontado en Periodo 3'],fixedHim:['','Lo corrigió él · $0.00'],removed:['','Quitado'],lowered:['ok','Rebajado · se descuenta']};
 const stPill=s=>`<span class="pill ${STATE[s][0]}">${STATE[s][1]}</span>`;
 Object.assign(IC,{trash:'<path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/>',undo:'<path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>',paper:'<path d="m21.4 11.6-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"/>'});
 
@@ -568,7 +570,10 @@ function cbWin(id){
   notified:`<div class="notice"><div class="t">${ic('mail')} Avisado · 21 dic, 2:10 p. m.</div>Se le envió a oficina@plomeriamontana.com. ${S.emerg?'Emergencia: ya se arregló.':`Tiene hasta el <b>24 dic</b> para corregirlo él o contestar.`} Si no contesta, después se puede descontar.</div>`,
   accepted:`<div class="notice"><div class="t">${ic('ok')} Aceptado</div>Lo aceptó el ${id==='004'?'21':'13'} dic. Se descuenta en su próximo periodo.</div>`,
   disputed:`<div class="protest"><b>No está de acuerdo</b> · ${id==='004'?'21 dic':'16 dic'}<br>«${id==='004'?(S.txt.disp||'La pared ya estaba rota cuando llegamos.'):'El plafón lo tocó otro sub; nuestro tapón estaba puesto.'}»<br><span style="font-size:12px">No se descuenta hasta que el gerente de proyecto lo resuelva.</span></div>
+   <div class="xv2" style="margin-top:8px"><div class="info" style="margin:0">${ic('bell')} Lleva 5 días en disputa. Si sigue sin resolver, a los ${S.escPm} días se le recuerda a José Ramos y a los ${S.escGg} se le avisa al gerente general, Rosa Martínez.</div></div>
+   ${S.lowering?`<div class="xv2" style="margin-top:10px"><div class="field"><span class="lbl">Nuevo monto</span><div style="display:flex;align-items:center;gap:8px"><input class="num" style="width:110px" value="260.00"> <span class="ink2" style="font-size:11.5px">de ${$(cbAmt(id))}. Lo que acuerden; nunca más que el cargo.</span></div></div><div class="field"><span class="lbl">¿Por qué se rebaja? *</span>${ta('low','','Ej.: Lo hablamos con él; pagamos la mitad. La razón queda en el cargo y él la ve.')}</div></div>`:''}
    ${S.resolving?`<div class="field"><span class="lbl">¿Por qué se cobra de todos modos? *</span>${ta('res','','La razón queda en el cargo y él la ve')}</div>`:''}`,
+  lowered:`<div class="xv2"><div class="notice"><div class="t">${ic('ok')} Rebajado a $260.00</div>José Ramos: «${S.txt.low||'Lo hablamos con él; pagamos la mitad.'}» Se descuenta en su próximo periodo; él ve la razón.</div></div>`,
   charge:`<div class="notice"><div class="t">${ic('ok')} Se descuenta</div>José Ramos decidió cobrarlo: «${S.txt.res||'Las fotos de la inspección del 14 dic muestran el tapón sin poner.'}»</div>`,
   fixedHim:`<div class="notice"><div class="t">${ic('ok')} Lo corrigió él</div>No se le cobra nada.</div>`,removed:`<div class="notice"><div class="t">Quitado</div>No se le cobra.</div>`,
   done:`<div class="notice"><div class="t">${ic('ok')} Descontado en el Periodo 3</div>La partida 01 74 00 · Limpieza muestra «− Recuperado $380.00».</div>`};
@@ -579,8 +584,8 @@ function cbWin(id){
   approved:`<button class="btn" data-x>Cerrar</button><button class="btn pri" data-go="notified">${ic('mail')} Enviar el aviso</button>`,
   notified:`<button class="btn" data-go="fixedHim">Lo corrigió él</button><button class="btn" data-x>Cerrar</button>`,
   accepted:`${credit}<button class="btn" data-x>Cerrar</button>`,
-  disputed:S.resolving?`<button class="btn" data-resx>Volver</button><button class="btn pri ${S.txt.res?'':'dis'}" data-go="charge">Cobrarlo de todos modos</button>`:`<button class="btn" data-go="removed">Quitar el cargo</button><button class="btn pri" data-res>Cobrarlo de todos modos…</button>`,
-  charge:`<button class="btn" data-x>Cerrar</button>`,fixedHim:`<button class="btn" data-x>Cerrar</button>`,removed:`<button class="btn" data-x>Cerrar</button>`,done:`${credit}<button class="btn" data-x>Cerrar</button>`}[s];
+  disputed:S.lowering?`<button class="btn" data-lowx>Volver</button><button class="btn pri ${S.txt.low?'':'dis'}" data-go="lowered">Rebajar el cargo</button>`:S.resolving?`<button class="btn" data-resx>Volver</button><button class="btn pri ${S.txt.res?'':'dis'}" data-go="charge">Cobrarlo de todos modos</button>`:`<button class="btn" data-go="removed">Quitar el cargo</button><span class="xv2"><button class="btn" data-low>Rebajarlo…</button></span><button class="btn pri" data-res>Cobrarlo de todos modos…</button>`,
+  charge:`<button class="btn" data-x>Cerrar</button>`,fixedHim:`<button class="btn" data-x>Cerrar</button>`,removed:`<button class="btn" data-x>Cerrar</button>`,lowered:`<button class="btn" data-x>Cerrar</button>`,done:`${credit}<button class="btn" data-x>Cerrar</button>`}[s];
  const body=rep+steps[s]+dbl+reason+how+`<div class="blk"><div class="bh">Precio <span class="ink2">lo ve la oficina; el capataz no</span></div>${price}</div>`+line;
  return holder(`${ic('alert')} Cargo CB-${id} · Plomería Montaña ${stPill(s)}`,body,foot,true);
 }
@@ -653,6 +658,7 @@ function settings(){
  const prop=S.v.settings==='prop';
  const card=prop?`<div class="xnew"><div class="panel" style="margin:0"><h3>Cargos a subcontratistas</h3><p class="ink2">Lo que se le cobra a un subcontratista por daños o por trabajo suyo que hizo otro.</p>
   <div class="field" style="margin-top:10px"><span class="lbl">Plazo para que lo corrija él</span><div style="display:flex;align-items:center;gap:8px;font-size:13px"><input class="num" value="${S.days}" data-days> días <span class="ink2">Emergencia o seguridad: se avisa el mismo día.</span></div></div>
+  <div class="xv2" style="margin-top:10px"><div class="field" style="margin:0"><span class="lbl">Si una disputa sigue sin resolver</span><div style="display:flex;align-items:center;gap:8px;font-size:13px;flex-wrap:wrap">a los <input class="num" style="width:56px" value="${S.escPm}"> días se le recuerda al gerente de proyecto; a los <input class="num" style="width:56px" value="${S.escGg}"> días se le avisa al ${dd('esc',['Gerente general','Dueño'],'Gerente general')}</div></div></div>
   <label class="ck" style="margin-top:10px" data-second><span class="cbx ${S.second?'on':''}">${S.second?ic('ck'):''}</span><span>Pedir una segunda aprobación cuando pase de un monto</span></label>
   ${S.second?`<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:6px 0 0 26px;font-size:13px">Más de <input class="num" style="width:90px" value="${S.secondAmt}"> la aprueba también ${dd('who',['Gerente general','Gerencia de Proyectos','Dueño'],'Gerente general')}</div>`:''}
   <label class="ck" style="margin-top:10px" data-admin><span class="cbx ${S.adminOn?'on':''}">${S.adminOn?ic('ck'):''}</span><span>Cobrar el cargo administrativo que diga cada subcontrato</span></label>
@@ -691,7 +697,7 @@ function wire(app,k){
  const q=(s,f)=>app.querySelectorAll(s).forEach(e=>e.onclick=f);
  q('[data-dd]',e=>{const k2=e.currentTarget.dataset.dd;S.open=S.open===k2?null:k2;render()});
  q('[data-ddv]',e=>{const d=e.currentTarget.dataset;S.dd[d.ddk]=d.ddv;S.open=null;render()});
- app.querySelectorAll('[data-ta]').forEach(el=>el.oninput=()=>{S.txt[el.dataset.ta]=el.innerText;if(el.dataset.ta==='res'){const b=app.querySelector('[data-go="charge"]');if(b)b.classList.toggle('dis',!el.innerText.trim())}});
+ app.querySelectorAll('[data-ta]').forEach(el=>el.oninput=()=>{S.txt[el.dataset.ta]=el.innerText;if(el.dataset.ta==='res'){const b=app.querySelector('[data-go="charge"]');if(b)b.classList.toggle('dis',!el.innerText.trim())}if(el.dataset.ta==='low'){const b=app.querySelector('[data-go="lowered"]');if(b)b.classList.toggle('dis',!el.innerText.trim())}});
  q('[data-msg]',e=>{S.toast[k]=['info',e.currentTarget.dataset.msg];render()});
  q('[data-close]',()=>{if(k==='report')S.sheet=false;else S.win=null;S.resolving=false;render()});
  q('[data-x]',()=>{S.win=null;S.resolving=false;render()});
@@ -706,10 +712,12 @@ function wire(app,k){
  q('[data-emerg]',()=>{S.emerg=!S.emerg;S.c.sub=S.emerg?'emerg':'normal';render()});
  q('[data-go]',e=>{if(e.currentTarget.classList.contains('dis'))return;const to=e.currentTarget.dataset.go,id=S.win;
   if(id==='004')S.st['004']=to;else{CB.find(c=>c.id===id).fixed=to}
-  const msg={priced:'Se pidió la aprobación a José Ramos.',approved:'Cargo aprobado. Falta avisarle.',second:'Aprobado por el gerente de proyecto. Falta la segunda aprobación.',notified:'Se le envió el aviso a Plomería Montaña.',fixedHim:'El cargo quedó en $0.00: lo corrigió él.',removed:'Se quitó el cargo.',charge:'Se descuenta en su próximo periodo. Él ve tu razón.'}[to];
-  S.resolving=false;if(msg)S.toast.office=['ok',msg];render()});
+  const msg={priced:'Se pidió la aprobación a José Ramos.',approved:'Cargo aprobado. Falta avisarle.',second:'Aprobado por el gerente de proyecto. Falta la segunda aprobación.',notified:'Se le envió el aviso a Plomería Montaña.',fixedHim:'El cargo quedó en $0.00: lo corrigió él.',removed:'Se quitó el cargo.',charge:'Se descuenta en su próximo periodo. Él ve tu razón.',lowered:'Cargo rebajado a $260.00. Él ve tu razón.'}[to];
+  S.resolving=false;S.lowering=false;if(msg)S.toast.office=['ok',msg];render()});
  q('[data-res]',()=>{S.resolving=true;render()});
  q('[data-resx]',()=>{S.resolving=false;render()});
+ q('[data-low]',()=>{S.lowering=true;S.resolving=false;render()});
+ q('[data-lowx]',()=>{S.lowering=false;render()});
  q('[data-ans]',e=>{S.ans=e.currentTarget.dataset.ans;S.disputing=false;S.st['004']=S.ans==='yes'?'accepted':'disputed';render()});
  q('[data-ansx]',()=>{S.ans=null;S.st['004']='notified';render()});
  q('[data-disp]',()=>{S.disputing=true;render()});
