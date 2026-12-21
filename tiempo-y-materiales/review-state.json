@@ -1,6 +1,8 @@
 {
-  "version": 1,
+  "version": 2,
   "history": [],
   "answers": [],
-  "changes": {}
+  "changes": {
+    "2": "Con tus respuestas del 21 dic (lo nuevo tiene borde morado): 1) La oficina corrige un boleto firmado con «Corregir»: se guarda la versión firmada y sale la versión 2, que se firma otra vez; «Cambiar el precio» no pide firma (pestaña 3). 2) Horas regular, extra y doble: en el boleto, en el precio y en las tarifas de la obra (pestañas 1, 3 y 4). 3) Trabajo de un subcontratista en el boleto, con su propio markup (pestañas 1, 3 y 4). 4) Tope acordado con el cliente, opcional, con aviso antes de pasarse (pestañas 1, 3 y 4). 5) El enlace de firma dura 7 días y manda un recordatorio 2 días antes (pestaña 2)."
+  }
 }
