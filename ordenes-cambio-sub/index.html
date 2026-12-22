@@ -244,18 +244,15 @@ tr.tot td{border-top:1px solid var(--border)}
 @media (max-width:0px){}
 .app.ph .four{grid-template-columns:1fr 1fr}
 .tbl td:first-child,.tbl .pill{white-space:nowrap}
-.xv2{outline:none!important}</style></head>
+.ph .side.open{display:flex;position:absolute;left:0;top:0;bottom:0;z-index:60;box-shadow:0 8px 30px rgba(0,0,0,.25);overflow:auto}.side a,.mnav a{cursor:pointer}tr.xnew-row td{background:color-mix(in srgb,#2f7de1 8%,transparent)}.xv2{outline:none!important}</style></head>
 <body>
 <div class="xhead" id="xhead">
   <h1>Órdenes de cambio de los subcontratistas</h1>
   <div class="xrow">
-    <div class="xseg" id="tab">
-      <button data-v="order">1 · La orden del sub</button>
-      <button data-v="recover">2 · Recuperar del cliente</button>
-      <button data-v="absorb">3 · Absorber</button>
-      <button data-v="credit">4 · Si es un crédito</button>
-      <button data-v="watch">5 · Lo pendiente y Rentabilidad</button>
-      <button data-v="settings">6 · Ajustes</button>
+    <span style="font-size:12.5px;font-weight:600">Ver como:</span><div class="xseg" id="tab">
+      <button data-v="pm">Gerente de proyecto · José Ramos</button>
+      <button data-v="gg">Gerente general · Rosa Martínez</button>
+      <button data-v="settings">Dueño · Ajustes</button>
     </div>
     <div class="xseg" id="dev"><button data-v="pc">Computadora</button><button data-v="ph">Teléfono</button></div>
     <div class="xseg" id="thm"><button data-v="light">Claro</button><button data-v="dark">Oscuro</button></div>
@@ -264,12 +261,41 @@ tr.tot td{border-top:1px solid var(--border)}
   </div>
 </div>
 
-<!-- ───────── 1 ───────── -->
-<section class="xpane" data-pane="order" data-review-section="Órdenes del sub · 1 La orden del sub">
-  <div class="xsub"><div class="xseg vsel"><button data-v="hoy">Hoy</button><button data-v="prop">Propuesta</button></div>
-   <span class="xcap">Facturación › Subcontratos. «Nueva orden del sub» abre la ventana.</span></div>
+<section class="xpane" data-pane="pm" data-review-section="Órdenes del sub · Gerente de proyecto">
+  <div class="xsub"><div class="xseg vsel"><button data-v="hoy">Hoy</button><button data-v="prop">Propuesta</button></div><span class="xcap">La obra, como el gerente de proyecto. Su menú funciona.</span></div>
   <div class="xstage"><div class="app"></div></div><div class="xzoomnote"></div>
   <div class="xexp">
+<p><b>Versión nueva — se puede hacer el trabajo completo.</b> Las seis pestañas son ahora una sola obra que funciona. «Ver como», arriba, cambia la persona (gerente de proyecto, gerente general, dueño); los menús funcionan; lo que hace una persona es lo que ve la siguiente, y cada orden lleva su estado a «Órdenes de cambio», Rentabilidad y «Cerrar la obra». La frase del tipo de contrato quedó corregida: la obra ya guarda si es de Precio fijo o de Libro abierto (Editar proyecto › Contrato).</p>
+<h2>Cómo probarlo, paso a paso</h2>
+<div data-review-instructions>
+<p><b>Haz el trabajo completo, en este orden.</b> «Ver como», arriba, cambia la persona. Cada paso dice qué hacer en el app, con el ejemplo de este mockup entre paréntesis. Empieza en <b>Propuesta</b> (<b>Hoy</b> enseña el app como está hoy). En <b>Teléfono</b>, el menú está en ☰, arriba a la izquierda.</p>
+<h4>El gerente de proyecto — «Ver como: Gerente de proyecto · José Ramos»</h4>
+<ol start="1">
+<li>En «Proyectos», escoge la obra (Plaza Norte).</li>
+<li>En el menú de la obra, en «Finanzas», «Órdenes de cambio». <b>Nuevo:</b> la pestaña «De los subcontratistas» — cada orden del sub con lo pendiente, lo recuperado y lo absorbido, y el aviso de la que lleva más de 30 días (OCS-002). «Del cliente» es la lista como está hoy.</li>
+<li>En el menú de la obra, en «Finanzas», «Facturación» → pestaña «Subcontratos». La tarjeta del subcontratista (Instalaciones Yauco) gana «Contrato original» + «Órdenes de cambio» en su contrato, y el bloque «Órdenes de cambio de su subcontrato».</li>
+<li>Crea una: «Nueva orden del sub» — en la tarjeta del sub, o <b>(nuevo)</b> arriba en «Órdenes de cambio › De los subcontratistas», donde primero pregunta «Subcontratista» (Instalaciones Yauco) → «La pide el sub» → no marques orden del cliente (el aviso ámbar dice que queda «Pendiente de recuperar») → «Aprobar la orden del sub». Sale en la lista (OCS-005) y su contrato sube por su monto.</li>
+<li>Absórbela: abre la orden → «Absorber…» → escribe por qué → deja «Transferir de la contingencia». Sobre el límite de la compañía ($5,000.00) el botón dice «Pedir la aprobación al gerente general»; dale. La orden queda «Esperando a» la gerente general (Rosa Martínez).</li>
+</ol>
+<h4>La gerente general — «Ver como: Gerente general · Rosa Martínez»</h4>
+<ol start="6">
+<li>En el menú de la compañía, «Notificaciones» → «Por aprobar» (también desde la campana). Abre la solicitud (Absorber OCS-005): las cuatro cifras, la razón del gerente de proyecto y de dónde sale el dinero. «Aprobar» (o «No aprobar…», que pide por qué).</li>
+</ol>
+<h4>De vuelta al gerente de proyecto</h4>
+<ol start="7">
+<li>La orden dice «Absorbido», con quién lo aprobó y «Deshacer».</li>
+<li>Recupera lo que falta de una orden: abre una recuperada en parte (OCS-001; la CO-004 del cliente pagó $8,000.00 de $10,000.00) → «Ligar a otra orden del cliente» (añade la CO-006). O «Marcar en disputa» → escribe lo que dice el cliente. O «Absorber…» — bajo el límite, lo absorbe él mismo. Cierra.</li>
+<li>Aprueba un crédito: abre una orden que le baja el contrato al sub (OCS-003, «Crédito por aprobar») → «¿Se le pasa al cliente?». La línea de abajo nombra el tipo de contrato de la obra; «Ver con Libro abierto» enseña el otro caso. Escoge «Todo» → «Aprobar el crédito»: se abre una orden de cambio al cliente en borrador. En el menú, «Órdenes de cambio» → «Del cliente», ahí está (CO-008).</li>
+<li>En el menú de la obra, en «Finanzas», «Presupuesto»: la tarjeta de Rentabilidad «Órdenes de cambio de los subcontratistas» suma lo que hiciste (pendiente, recuperado, absorbido, ahorro). «Ver la lista» vuelve a la lista.</li>
+<li>En el menú de la obra, «Resumen» → «Cerrar la obra»: lo que sigue pendiente del cliente es una fila que «Puede entrar después»; «Ver» abre la lista.</li>
+</ol>
+<h4>El dueño de la compañía — «Ver como: Dueño · Ajustes»</h4>
+<ol start="12">
+<li>En el menú de la compañía, «Ajustes» → «Empresa», tarjeta «Órdenes de cambio de los subcontratistas». Marca «Sin orden del cliente, pedir una aprobación más…»: de vuelta como gerente de proyecto, una orden nueva sobre el límite sin orden del cliente dice «Pedir la aprobación». Desmarca «Absorber más de un monto…»: el gerente de proyecto absorbe cualquier monto él mismo.</li>
+</ol>
+<p>Lo del menú, las obras y los botones que este trabajo no usa dicen «… no es parte de este mockup».</p>
+</div>
+<details style="margin:8px 0"><summary style="cursor:pointer;font-weight:600">De dónde viene y qué decidimos — La orden del sub</summary>
    <h2>De dónde viene</h2>
    <p>De tu estudio «Del Bid a la Llave» (Certificaciones, órdenes de cambio de los subcontratistas) y de tus respuestas del 21 dic en el chat. Esta pestaña son tus puntos 1 a 3:</p>
    <div class="xquote">1. Cómo nace: de las tres maneras (la pide el sub, la da la obra, o sale de una del cliente). 2. Sin orden del cliente todavía: sí, pasa mucho. Se permite con un aviso y queda «Pendiente de recuperar». Configurable: que pida una aprobación más sobre cierto monto. 3. Relación: en las dos direcciones. Una del sub puede ir en varias del cliente y varias del sub en una, y se guarda cuánto va a cada una.</div>
@@ -278,13 +304,7 @@ tr.tot td{border-top:1px solid var(--border)}
    <p>Cada tarjeta de subcontratista en Facturación › Subcontratos gana «Órdenes de cambio de su subcontrato» (OCS-001…), y su escalera de dinero enseña «Contrato original», «+ Órdenes de cambio» y «Su contrato».</p>
    <p>«Nueva orden del sub» pregunta cómo nace, qué cambia, el monto a su precio (un crédito va en negativo) y en qué órdenes del cliente se cobra, con cuánto va en cada una. Sin orden del cliente todavía se permite con un aviso ámbar y queda «Pendiente de recuperar».</p>
    <p>Si sale de una orden del cliente que ya le da líneas a su subcontrato, la orden del sub toma esas líneas y añade solo la diferencia. Con CO-004 dándole $8,000.00 y la orden del sub en $10,000.00, su contrato sube $10,000.00, no $18,000.00. La ventana lo dice.</p>
-   <h2>Cómo probar</h2>
-   <ol data-review-instructions>
-    <li><b>Hoy</b>: la tarjeta del subcontratista como está hoy.</li>
-    <li><b>Propuesta</b>: el bloque nuevo con cuatro órdenes en cuatro estados y los escalones nuevos de la escalera.</li>
-    <li>«Nueva orden del sub»: cambia entre las tres maneras de nacer. «Sale de una del cliente» escoge CO-004 y enseña cuánto se añade; desmarca todas las órdenes del cliente para ver el aviso ámbar.</li>
-    <li>Escribe un monto de más de $5,000.00 sin orden del cliente: sale «Pedir la aprobación» (con la aprobación adicional de la pestaña 6 encendida).</li>
-   </ol>
+   
    <h2>Lo que no cambia</h2><ul><li>El resto de la tarjeta: retenido, relevos de gravamen, fianzas, su alcance y sus periodos. El retenido se aguanta también sobre lo que certifican sus órdenes de cambio, como hoy.</li></ul>
    <h2>Donde no dijiste, decidimos (dinos si algo no va)</h2>
    <ul>
@@ -294,47 +314,23 @@ tr.tot td{border-top:1px solid var(--border)}
     <li>Lo que se le debe al sub por su orden cuenta como costo comprometido, pero no entra en el presupuesto planificado (el que da la base del markup y los precios). El presupuesto crece solo cuando se recupera del cliente o cuando se absorbe con un traspaso de la contingencia. Así Rentabilidad enseña la pérdida de lo que no se recuperó.</li>
    </ul>
    <h2>Lo que no está dibujado</h2><ul><li>Que el subcontratista la pida él mismo por un enlace (los subcontratistas todavía no tienen acceso); la oficina la anota por él.</li></ul>
-  </div>
-</section>
-
-<!-- ───────── 2 ───────── -->
-<section class="xpane" data-pane="recover" data-review-section="Órdenes del sub · 2 Recuperar">
-  <div class="xsub"><div class="xseg csel"><button data-v="part">El cliente aprobó una parte</button><button data-v="none">Sin orden del cliente</button><button data-v="disp">En disputa</button></div>
-   <span class="xcap">La ventana de la orden del sub.</span></div>
-  <div class="xstage"><div class="app"></div></div><div class="xzoomnote"></div>
-  <div class="xexp">
+  </details>
+<details style="margin:8px 0"><summary style="cursor:pointer;font-weight:600">De dónde viene y qué decidimos — Cobrársela al cliente</summary>
    <h2>De dónde viene</h2>
    <div class="xquote">4. Estados: Pendiente, En disputa, Recuperado y Absorbido, por cantidad y no por orden completa. Si el cliente aprueba $8,000 de $10,000, hay $8,000 recuperados y $2,000 siguen pendientes hasta que alguien decida. Nunca se absorbe solo. Se compara el costo del sub sin contar nuestro markup.</div>
    <h2>Qué queremos hacer</h2>
    <p>La ventana parte el monto de la orden en cuatro cifras (Recuperado, Pendiente, En disputa, Absorbido) que siempre suman el total, con una barra. Cada orden del cliente en que se cobra es una fila: su número, su estado y cuánto de esta orden va en ella, al costo del sub. Si el cliente la aprueba, su parte pasa a «Recuperado»; si la rechaza, vuelve a «Pendiente». Nada se absorbe solo.</p>
    <p>Las cuatro cifras son etiquetas sobre dinero que ya se cuenta una vez: el costo, por los periodos certificados del sub; el ingreso, por la orden del cliente en el contrato. Rentabilidad no las suma otra vez.</p>
-   <h2>Cómo probar</h2>
-   <ol data-review-instructions>
-    <li><b>El cliente aprobó una parte</b>: OCS-001, $10,000.00; CO-004 aprobada por $8,000.00 → $8,000.00 recuperados y $2,000.00 pendientes. «Ligar a otra orden del cliente» añade CO-006 (todavía pendiente) por los $2,000.00.</li>
-    <li><b>Sin orden del cliente</b>: OCS-002, todo pendiente, 34 días. «Crear una orden de cambio al cliente con esto» (abre un borrador) o «Ligar a una orden del cliente».</li>
-    <li><b>En disputa</b>: «Marcar en disputa» pide qué dice el cliente; el monto pasa a «En disputa». «Quitar la disputa» lo devuelve.</li>
-    <li>«Absorber…» abre la ventana de la pestaña 3.</li>
-   </ol>
+   
    <h2>Donde no dijiste, decidimos (dinos si algo no va)</h2>
    <ul><li>«En disputa» quiere decir que el cliente la disputa (todavía se espera cobrarla); va en su propia columna, aparte de «Pendiente».</li><li>Los días se cuentan desde el día en que se aprobó la orden del sub.</li></ul>
-  </div>
-</section>
-
-<!-- ───────── 3 ───────── -->
-<section class="xpane" data-pane="absorb" data-review-section="Órdenes del sub · 3 Absorber">
-  <div class="xsub"><div class="xseg csel"><button data-v="small">Lo decide el gerente de proyecto</button><button data-v="big">Pasa del monto: el dueño o el gerente general</button></div>
-   <span class="xcap">«Absorber…» desde la ventana de la orden del sub.</span></div>
-  <div class="xstage"><div class="app"></div></div><div class="xzoomnote"></div>
-  <div class="xexp">
+  </details>
+<details style="margin:8px 0"><summary style="cursor:pointer;font-weight:600">De dónde viene y qué decidimos — Absorberla</summary>
    <h2>De dónde viene</h2>
    <div class="xquote">5. Quién absorbe: el gerente de proyecto, con razón escrita obligatoria. Configurable: sobre cierto monto, el dueño o el gerente general. 6. De dónde sale: quien lo absorbe escoge entre un traspaso de la contingencia (sugerido, si queda) o dejarlo como sobrecosto de la partida, que baja la ganancia. En los dos casos se ve en Rentabilidad como «Absorbido». El costo se cuenta una sola vez.</div>
    <h2>Qué queremos hacer</h2>
    <p>«Absorber» pide cuánto (todo lo pendiente o una parte), por qué la compañía lo paga (obligatorio) y de dónde sale: «Transferir de la contingencia» (marcado si la contingencia alcanza, con lo que queda) o «Dejarlo como sobrecosto de la partida» (baja la ganancia de la partida). La contingencia hace la misma transferencia del presupuesto que «Transferir» hace hoy, así que nada se cuenta dos veces.</p>
-   <h2>Cómo probar</h2>
-   <ol data-review-instructions>
-    <li><b>Lo decide el gerente de proyecto</b>: $2,000.00 de OCS-001; escoge cada origen; «Absorber» no se enciende hasta que escribas la razón.</li>
-    <li><b>Pasa del monto</b>: $6,500.00 con el límite de la compañía en $5,000.00 → «Pedir la aprobación al gerente general» en vez de «Absorber».</li>
-   </ol>
+   
    <h2>Donde no dijiste, decidimos (dinos si algo no va)</h2>
    <ul>
     <li>Absorbe quien maneja el presupuesto de la obra (los gerentes de proyecto); sobre el límite, el dueño o el gerente general.</li>
@@ -342,34 +338,18 @@ tr.tot td{border-top:1px solid var(--border)}
     <li>«Deshacer», mientras la obra esté abierta, por quien lo absorbió: la transferencia aprobada no se borra; el dinero se devuelve con un traspaso al revés.</li>
     <li>«Dejarlo como sobrecosto» no mueve dinero; la decisión queda anotada en la orden con nombre y fecha.</li>
    </ul>
-  </div>
-</section>
-
-<!-- ───────── 4 ───────── -->
-<section class="xpane" data-pane="credit" data-review-section="Órdenes del sub · 4 Crédito">
-  <div class="xsub"><div class="xseg csel"><button data-v="all">Todo al cliente</button><button data-v="partc">Una parte</button><button data-v="none">Nada</button></div>
-   <span class="xcap">Aprobar una orden del sub que le baja el subcontrato.</span></div>
-  <div class="xstage"><div class="app"></div></div><div class="xzoomnote"></div>
-  <div class="xexp">
+  </details>
+<details style="margin:8px 0"><summary style="cursor:pointer;font-weight:600">De dónde viene y qué decidimos — Un crédito</summary>
    <h2>De dónde viene</h2>
    <div class="xquote">7. Si es un crédito: el app pregunta «¿Se le pasa al cliente?» y la oficina decide: todo, una parte o nada, con razón. Depende del contrato: por costo, normalmente se le pasa; en precio fijo, si el cliente fue quien quitó el trabajo, también se le pasa. Si es un ahorro de compra nuestro en precio fijo, se queda en la compañía.</div>
    <h2>Qué queremos hacer</h2>
    <p>Al aprobar un crédito (OCS-003, −$1,500.00, «Quitar la acometida temporera») sale «¿Se le pasa al cliente?»: todo, una parte (un monto) o nada, con razón. «Todo» o «Una parte» abre en borrador una orden de cambio que le rebaja el contrato al cliente («Rebajar el contrato», que ya existe) por ese monto; no se envía sola. «Nada» deja el ahorro en la compañía y Rentabilidad lo dice.</p>
    <p>Esa orden al cliente lleva las mismas líneas del crédito, así que el subcontrato no baja dos veces. Y un crédito nunca puede bajar su contrato de lo que ya se le certificó.</p>
-   <h2>Cómo probar</h2>
-   <ol data-review-instructions><li>Cambia entre las tres respuestas; «Una parte» pide el monto; la razón se pide siempre.</li></ol>
+   
    <h2>Donde no dijiste, decidimos (dinos si algo no va)</h2>
    <ul><li><span class="xv2">Corregido: la obra sí guarda el tipo de contrato, en «Editar proyecto › Contrato»: «Precio fijo» o «Libro abierto» (lo que llamas «por costo»). La ventana lo dice. En libro abierto viene marcado «Todo»; en precio fijo lo decide la oficina, con tu regla como ayuda. «Mixto» no existe todavía.</span></li><li>Un crédito no es un cargo al subcontratista: el crédito es trabajo que sale de su alcance y le baja el contrato; un cargo es por su culpa, se descuenta de un pago y nunca le baja el contrato.</li></ul>
-  </div>
-</section>
-
-<!-- ───────── 5 ───────── -->
-<section class="xpane" data-pane="watch" data-review-section="Órdenes del sub · 5 Lo pendiente">
-  <div class="xsub"><div class="xseg vsel"><button data-v="hoy">Hoy</button><button data-v="prop">Propuesta</button></div>
-   <div class="xseg csel"><button data-v="list">Órdenes de cambio</button><button data-v="profit">Rentabilidad</button><button data-v="close">Al cerrar la obra</button></div>
-   <span class="xcap">La página de órdenes de cambio de la obra, Rentabilidad y la ventana de cierre.</span></div>
-  <div class="xstage"><div class="app"></div></div><div class="xzoomnote"></div>
-  <div class="xexp">
+  </details>
+<details style="margin:8px 0"><summary style="cursor:pointer;font-weight:600">De dónde viene y qué decidimos — Lo pendiente, Rentabilidad y el cierre</summary>
    <h2>De dónde viene</h2>
    <div class="xquote">8. Qué quiero ver: las tres cosas. Lista por obra de lo pendiente con sus días, totales en Rentabilidad (pendiente, recuperado, absorbido) y un aviso al gerente de proyecto a los 30 días, configurable. También un aviso al cerrar la obra si queda algo pendiente.</div>
    <h2>Qué queremos hacer</h2>
@@ -379,25 +359,240 @@ tr.tot td{border-top:1px solid var(--border)}
     <li><b>Aviso a los 30 días</b> al gerente de proyecto: «OCS-002 lleva 30 días pendiente de recuperar ($3,200.00)», en la campanita y por correo según sus avisos.</li>
     <li><b>Al cerrar la obra</b>: «Por resolver» gana una fila con las órdenes del sub que tienen algo pendiente, marcada «Puede entrar después» (no impide cerrar).</li>
    </ul>
-   <h2>Cómo probar</h2>
-   <ol data-review-instructions><li>Cambia entre los tres casos; en «Órdenes de cambio» marca «Solo lo pendiente»; pulsa una fila (abre la ventana de la pestaña 2).</li></ol>
+   
    <h2>Donde no dijiste, decidimos (dinos si algo no va)</h2>
    <ul><li>Lo pendiente no impide cerrar la obra; la fila está para que nadie cierre sin verlo.</li><li>Para cobrarlo después de cerrar hay que reabrir la obra: con la obra cerrada no entra una orden de cambio del cliente. Con la obra cerrada tampoco se puede crear una orden del sub ni absorber.</li></ul>
-  </div>
-</section>
-
-<!-- ───────── 6 ───────── -->
-<section class="xpane" data-pane="settings" data-review-section="Órdenes del sub · 6 Ajustes">
-  <div class="xsub"><div class="xseg vsel"><button data-v="hoy">Hoy</button><button data-v="prop">Propuesta</button></div>
-   <span class="xcap">Ajustes › Empresa, al lado de «Retenido de los subcontratistas».</span></div>
-  <div class="xstage"><div class="app"></div></div><div class="xzoomnote"></div>
-  <div class="xexp">
+  </details>
+<details style="margin:8px 0"><summary style="cursor:pointer;font-weight:600">De dónde viene y qué decidimos — Ajustes</summary>
    <h2>De dónde viene</h2>
    <p>Lo que dijiste que se configura: una aprobación más sobre cierto monto cuando no hay orden del cliente (punto 2), quién absorbe sobre cierto monto (punto 5) y el aviso a los 30 días (punto 8).</p>
    <h2>Qué queremos hacer</h2>
    <p>Un panel «Órdenes de cambio de los subcontratistas»: aprobación adicional sin orden del cliente (apagada; sobre $5,000.00, el gerente general), quién absorbe sobre cierto monto (encendida: sobre $5,000.00, el dueño o el gerente general) y el aviso después de N días (30).</p>
-   <h2>Cómo probar</h2><ol data-review-instructions><li>Marca y desmarca las cajas; cambia los días.</li></ol>
-  </div>
+   
+  </details>
+</div>
+</section>
+<section class="xpane" data-pane="gg" data-review-section="Órdenes del sub · Gerente general">
+  <div class="xsub"><span class="xcap">Lo que espera por la gerente general.</span></div>
+  <div class="xstage"><div class="app"></div></div><div class="xzoomnote"></div>
+  <div class="xexp">
+<p><b>Versión nueva — se puede hacer el trabajo completo.</b> Las seis pestañas son ahora una sola obra que funciona. «Ver como», arriba, cambia la persona (gerente de proyecto, gerente general, dueño); los menús funcionan; lo que hace una persona es lo que ve la siguiente, y cada orden lleva su estado a «Órdenes de cambio», Rentabilidad y «Cerrar la obra». La frase del tipo de contrato quedó corregida: la obra ya guarda si es de Precio fijo o de Libro abierto (Editar proyecto › Contrato).</p>
+<h2>Cómo probarlo, paso a paso</h2>
+<div data-review-instructions>
+<p><b>Haz el trabajo completo, en este orden.</b> «Ver como», arriba, cambia la persona. Cada paso dice qué hacer en el app, con el ejemplo de este mockup entre paréntesis. Empieza en <b>Propuesta</b> (<b>Hoy</b> enseña el app como está hoy). En <b>Teléfono</b>, el menú está en ☰, arriba a la izquierda.</p>
+<h4>El gerente de proyecto — «Ver como: Gerente de proyecto · José Ramos»</h4>
+<ol start="1">
+<li>En «Proyectos», escoge la obra (Plaza Norte).</li>
+<li>En el menú de la obra, en «Finanzas», «Órdenes de cambio». <b>Nuevo:</b> la pestaña «De los subcontratistas» — cada orden del sub con lo pendiente, lo recuperado y lo absorbido, y el aviso de la que lleva más de 30 días (OCS-002). «Del cliente» es la lista como está hoy.</li>
+<li>En el menú de la obra, en «Finanzas», «Facturación» → pestaña «Subcontratos». La tarjeta del subcontratista (Instalaciones Yauco) gana «Contrato original» + «Órdenes de cambio» en su contrato, y el bloque «Órdenes de cambio de su subcontrato».</li>
+<li>Crea una: «Nueva orden del sub» — en la tarjeta del sub, o <b>(nuevo)</b> arriba en «Órdenes de cambio › De los subcontratistas», donde primero pregunta «Subcontratista» (Instalaciones Yauco) → «La pide el sub» → no marques orden del cliente (el aviso ámbar dice que queda «Pendiente de recuperar») → «Aprobar la orden del sub». Sale en la lista (OCS-005) y su contrato sube por su monto.</li>
+<li>Absórbela: abre la orden → «Absorber…» → escribe por qué → deja «Transferir de la contingencia». Sobre el límite de la compañía ($5,000.00) el botón dice «Pedir la aprobación al gerente general»; dale. La orden queda «Esperando a» la gerente general (Rosa Martínez).</li>
+</ol>
+<h4>La gerente general — «Ver como: Gerente general · Rosa Martínez»</h4>
+<ol start="6">
+<li>En el menú de la compañía, «Notificaciones» → «Por aprobar» (también desde la campana). Abre la solicitud (Absorber OCS-005): las cuatro cifras, la razón del gerente de proyecto y de dónde sale el dinero. «Aprobar» (o «No aprobar…», que pide por qué).</li>
+</ol>
+<h4>De vuelta al gerente de proyecto</h4>
+<ol start="7">
+<li>La orden dice «Absorbido», con quién lo aprobó y «Deshacer».</li>
+<li>Recupera lo que falta de una orden: abre una recuperada en parte (OCS-001; la CO-004 del cliente pagó $8,000.00 de $10,000.00) → «Ligar a otra orden del cliente» (añade la CO-006). O «Marcar en disputa» → escribe lo que dice el cliente. O «Absorber…» — bajo el límite, lo absorbe él mismo. Cierra.</li>
+<li>Aprueba un crédito: abre una orden que le baja el contrato al sub (OCS-003, «Crédito por aprobar») → «¿Se le pasa al cliente?». La línea de abajo nombra el tipo de contrato de la obra; «Ver con Libro abierto» enseña el otro caso. Escoge «Todo» → «Aprobar el crédito»: se abre una orden de cambio al cliente en borrador. En el menú, «Órdenes de cambio» → «Del cliente», ahí está (CO-008).</li>
+<li>En el menú de la obra, en «Finanzas», «Presupuesto»: la tarjeta de Rentabilidad «Órdenes de cambio de los subcontratistas» suma lo que hiciste (pendiente, recuperado, absorbido, ahorro). «Ver la lista» vuelve a la lista.</li>
+<li>En el menú de la obra, «Resumen» → «Cerrar la obra»: lo que sigue pendiente del cliente es una fila que «Puede entrar después»; «Ver» abre la lista.</li>
+</ol>
+<h4>El dueño de la compañía — «Ver como: Dueño · Ajustes»</h4>
+<ol start="12">
+<li>En el menú de la compañía, «Ajustes» → «Empresa», tarjeta «Órdenes de cambio de los subcontratistas». Marca «Sin orden del cliente, pedir una aprobación más…»: de vuelta como gerente de proyecto, una orden nueva sobre el límite sin orden del cliente dice «Pedir la aprobación». Desmarca «Absorber más de un monto…»: el gerente de proyecto absorbe cualquier monto él mismo.</li>
+</ol>
+<p>Lo del menú, las obras y los botones que este trabajo no usa dicen «… no es parte de este mockup».</p>
+</div>
+<details style="margin:8px 0"><summary style="cursor:pointer;font-weight:600">De dónde viene y qué decidimos — La orden del sub</summary>
+   <h2>De dónde viene</h2>
+   <p>De tu estudio «Del Bid a la Llave» (Certificaciones, órdenes de cambio de los subcontratistas) y de tus respuestas del 21 dic en el chat. Esta pestaña son tus puntos 1 a 3:</p>
+   <div class="xquote">1. Cómo nace: de las tres maneras (la pide el sub, la da la obra, o sale de una del cliente). 2. Sin orden del cliente todavía: sí, pasa mucho. Se permite con un aviso y queda «Pendiente de recuperar». Configurable: que pida una aprobación más sobre cierto monto. 3. Relación: en las dos direcciones. Una del sub puede ir en varias del cliente y varias del sub en una, y se guarda cuánto va a cada una.</div>
+   <h2>Qué queremos hacer</h2>
+   <p>Hoy el contrato de un subcontratista es la suma de sus líneas en el presupuesto. Una orden de cambio del cliente cuyas líneas caen en su subcontrato ya le sube el contrato cuando el cliente la acepta. Lo que nada guarda es su precio por el cambio y si se le cobró al cliente: eso es lo que falta.</p>
+   <p>Cada tarjeta de subcontratista en Facturación › Subcontratos gana «Órdenes de cambio de su subcontrato» (OCS-001…), y su escalera de dinero enseña «Contrato original», «+ Órdenes de cambio» y «Su contrato».</p>
+   <p>«Nueva orden del sub» pregunta cómo nace, qué cambia, el monto a su precio (un crédito va en negativo) y en qué órdenes del cliente se cobra, con cuánto va en cada una. Sin orden del cliente todavía se permite con un aviso ámbar y queda «Pendiente de recuperar».</p>
+   <p>Si sale de una orden del cliente que ya le da líneas a su subcontrato, la orden del sub toma esas líneas y añade solo la diferencia. Con CO-004 dándole $8,000.00 y la orden del sub en $10,000.00, su contrato sube $10,000.00, no $18,000.00. La ventana lo dice.</p>
+   
+   <h2>Lo que no cambia</h2><ul><li>El resto de la tarjeta: retenido, relevos de gravamen, fianzas, su alcance y sus periodos. El retenido se aguanta también sobre lo que certifican sus órdenes de cambio, como hoy.</li></ul>
+   <h2>Donde no dijiste, decidimos (dinos si algo no va)</h2>
+   <ul>
+    <li>Se numeran por obra: OCS-001, OCS-002…</li>
+    <li>La aprueba quien puede aprobar las órdenes de cambio de la obra. Al aprobarla sube «Su contrato» y sus periodos la pueden certificar.</li>
+    <li>La comparación con el cliente es al costo del sub, nunca con nuestro markup.</li>
+    <li>Lo que se le debe al sub por su orden cuenta como costo comprometido, pero no entra en el presupuesto planificado (el que da la base del markup y los precios). El presupuesto crece solo cuando se recupera del cliente o cuando se absorbe con un traspaso de la contingencia. Así Rentabilidad enseña la pérdida de lo que no se recuperó.</li>
+   </ul>
+   <h2>Lo que no está dibujado</h2><ul><li>Que el subcontratista la pida él mismo por un enlace (los subcontratistas todavía no tienen acceso); la oficina la anota por él.</li></ul>
+  </details>
+<details style="margin:8px 0"><summary style="cursor:pointer;font-weight:600">De dónde viene y qué decidimos — Cobrársela al cliente</summary>
+   <h2>De dónde viene</h2>
+   <div class="xquote">4. Estados: Pendiente, En disputa, Recuperado y Absorbido, por cantidad y no por orden completa. Si el cliente aprueba $8,000 de $10,000, hay $8,000 recuperados y $2,000 siguen pendientes hasta que alguien decida. Nunca se absorbe solo. Se compara el costo del sub sin contar nuestro markup.</div>
+   <h2>Qué queremos hacer</h2>
+   <p>La ventana parte el monto de la orden en cuatro cifras (Recuperado, Pendiente, En disputa, Absorbido) que siempre suman el total, con una barra. Cada orden del cliente en que se cobra es una fila: su número, su estado y cuánto de esta orden va en ella, al costo del sub. Si el cliente la aprueba, su parte pasa a «Recuperado»; si la rechaza, vuelve a «Pendiente». Nada se absorbe solo.</p>
+   <p>Las cuatro cifras son etiquetas sobre dinero que ya se cuenta una vez: el costo, por los periodos certificados del sub; el ingreso, por la orden del cliente en el contrato. Rentabilidad no las suma otra vez.</p>
+   
+   <h2>Donde no dijiste, decidimos (dinos si algo no va)</h2>
+   <ul><li>«En disputa» quiere decir que el cliente la disputa (todavía se espera cobrarla); va en su propia columna, aparte de «Pendiente».</li><li>Los días se cuentan desde el día en que se aprobó la orden del sub.</li></ul>
+  </details>
+<details style="margin:8px 0"><summary style="cursor:pointer;font-weight:600">De dónde viene y qué decidimos — Absorberla</summary>
+   <h2>De dónde viene</h2>
+   <div class="xquote">5. Quién absorbe: el gerente de proyecto, con razón escrita obligatoria. Configurable: sobre cierto monto, el dueño o el gerente general. 6. De dónde sale: quien lo absorbe escoge entre un traspaso de la contingencia (sugerido, si queda) o dejarlo como sobrecosto de la partida, que baja la ganancia. En los dos casos se ve en Rentabilidad como «Absorbido». El costo se cuenta una sola vez.</div>
+   <h2>Qué queremos hacer</h2>
+   <p>«Absorber» pide cuánto (todo lo pendiente o una parte), por qué la compañía lo paga (obligatorio) y de dónde sale: «Transferir de la contingencia» (marcado si la contingencia alcanza, con lo que queda) o «Dejarlo como sobrecosto de la partida» (baja la ganancia de la partida). La contingencia hace la misma transferencia del presupuesto que «Transferir» hace hoy, así que nada se cuenta dos veces.</p>
+   
+   <h2>Donde no dijiste, decidimos (dinos si algo no va)</h2>
+   <ul>
+    <li>Absorbe quien maneja el presupuesto de la obra (los gerentes de proyecto); sobre el límite, el dueño o el gerente general.</li>
+    <li>Una sola aprobación: si pasa del límite de transferencias de la compañía, la aprobación de absorberlo aprueba también la transferencia. No se pide dos veces.</li>
+    <li>«Deshacer», mientras la obra esté abierta, por quien lo absorbió: la transferencia aprobada no se borra; el dinero se devuelve con un traspaso al revés.</li>
+    <li>«Dejarlo como sobrecosto» no mueve dinero; la decisión queda anotada en la orden con nombre y fecha.</li>
+   </ul>
+  </details>
+<details style="margin:8px 0"><summary style="cursor:pointer;font-weight:600">De dónde viene y qué decidimos — Un crédito</summary>
+   <h2>De dónde viene</h2>
+   <div class="xquote">7. Si es un crédito: el app pregunta «¿Se le pasa al cliente?» y la oficina decide: todo, una parte o nada, con razón. Depende del contrato: por costo, normalmente se le pasa; en precio fijo, si el cliente fue quien quitó el trabajo, también se le pasa. Si es un ahorro de compra nuestro en precio fijo, se queda en la compañía.</div>
+   <h2>Qué queremos hacer</h2>
+   <p>Al aprobar un crédito (OCS-003, −$1,500.00, «Quitar la acometida temporera») sale «¿Se le pasa al cliente?»: todo, una parte (un monto) o nada, con razón. «Todo» o «Una parte» abre en borrador una orden de cambio que le rebaja el contrato al cliente («Rebajar el contrato», que ya existe) por ese monto; no se envía sola. «Nada» deja el ahorro en la compañía y Rentabilidad lo dice.</p>
+   <p>Esa orden al cliente lleva las mismas líneas del crédito, así que el subcontrato no baja dos veces. Y un crédito nunca puede bajar su contrato de lo que ya se le certificó.</p>
+   
+   <h2>Donde no dijiste, decidimos (dinos si algo no va)</h2>
+   <ul><li><span class="xv2">Corregido: la obra sí guarda el tipo de contrato, en «Editar proyecto › Contrato»: «Precio fijo» o «Libro abierto» (lo que llamas «por costo»). La ventana lo dice. En libro abierto viene marcado «Todo»; en precio fijo lo decide la oficina, con tu regla como ayuda. «Mixto» no existe todavía.</span></li><li>Un crédito no es un cargo al subcontratista: el crédito es trabajo que sale de su alcance y le baja el contrato; un cargo es por su culpa, se descuenta de un pago y nunca le baja el contrato.</li></ul>
+  </details>
+<details style="margin:8px 0"><summary style="cursor:pointer;font-weight:600">De dónde viene y qué decidimos — Lo pendiente, Rentabilidad y el cierre</summary>
+   <h2>De dónde viene</h2>
+   <div class="xquote">8. Qué quiero ver: las tres cosas. Lista por obra de lo pendiente con sus días, totales en Rentabilidad (pendiente, recuperado, absorbido) y un aviso al gerente de proyecto a los 30 días, configurable. También un aviso al cerrar la obra si queda algo pendiente.</div>
+   <h2>Qué queremos hacer</h2>
+   <ul>
+    <li><b>Órdenes de cambio</b>: la página de la obra gana una segunda pestaña, «De los subcontratistas», al lado de las del cliente: cada orden del sub con su subcontratista, sus días y sus cuatro cifras, con «Solo lo pendiente».</li>
+    <li><b>Rentabilidad</b>: una tarjeta «Órdenes de cambio de los subcontratistas» con Pendiente, Recuperado y Absorbido; lo absorbido dice de dónde salió (contingencia o sobrecosto).</li>
+    <li><b>Aviso a los 30 días</b> al gerente de proyecto: «OCS-002 lleva 30 días pendiente de recuperar ($3,200.00)», en la campanita y por correo según sus avisos.</li>
+    <li><b>Al cerrar la obra</b>: «Por resolver» gana una fila con las órdenes del sub que tienen algo pendiente, marcada «Puede entrar después» (no impide cerrar).</li>
+   </ul>
+   
+   <h2>Donde no dijiste, decidimos (dinos si algo no va)</h2>
+   <ul><li>Lo pendiente no impide cerrar la obra; la fila está para que nadie cierre sin verlo.</li><li>Para cobrarlo después de cerrar hay que reabrir la obra: con la obra cerrada no entra una orden de cambio del cliente. Con la obra cerrada tampoco se puede crear una orden del sub ni absorber.</li></ul>
+  </details>
+<details style="margin:8px 0"><summary style="cursor:pointer;font-weight:600">De dónde viene y qué decidimos — Ajustes</summary>
+   <h2>De dónde viene</h2>
+   <p>Lo que dijiste que se configura: una aprobación más sobre cierto monto cuando no hay orden del cliente (punto 2), quién absorbe sobre cierto monto (punto 5) y el aviso a los 30 días (punto 8).</p>
+   <h2>Qué queremos hacer</h2>
+   <p>Un panel «Órdenes de cambio de los subcontratistas»: aprobación adicional sin orden del cliente (apagada; sobre $5,000.00, el gerente general), quién absorbe sobre cierto monto (encendida: sobre $5,000.00, el dueño o el gerente general) y el aviso después de N días (30).</p>
+   
+  </details>
+</div>
+</section>
+<section class="xpane" data-pane="settings" data-review-section="Órdenes del sub · Dueño · Ajustes">
+  <div class="xsub"><div class="xseg vsel"><button data-v="hoy">Hoy</button><button data-v="prop">Propuesta</button></div><span class="xcap">Ajustes › Empresa.</span></div>
+  <div class="xstage"><div class="app"></div></div><div class="xzoomnote"></div>
+  <div class="xexp">
+<p><b>Versión nueva — se puede hacer el trabajo completo.</b> Las seis pestañas son ahora una sola obra que funciona. «Ver como», arriba, cambia la persona (gerente de proyecto, gerente general, dueño); los menús funcionan; lo que hace una persona es lo que ve la siguiente, y cada orden lleva su estado a «Órdenes de cambio», Rentabilidad y «Cerrar la obra». La frase del tipo de contrato quedó corregida: la obra ya guarda si es de Precio fijo o de Libro abierto (Editar proyecto › Contrato).</p>
+<h2>Cómo probarlo, paso a paso</h2>
+<div data-review-instructions>
+<p><b>Haz el trabajo completo, en este orden.</b> «Ver como», arriba, cambia la persona. Cada paso dice qué hacer en el app, con el ejemplo de este mockup entre paréntesis. Empieza en <b>Propuesta</b> (<b>Hoy</b> enseña el app como está hoy). En <b>Teléfono</b>, el menú está en ☰, arriba a la izquierda.</p>
+<h4>El gerente de proyecto — «Ver como: Gerente de proyecto · José Ramos»</h4>
+<ol start="1">
+<li>En «Proyectos», escoge la obra (Plaza Norte).</li>
+<li>En el menú de la obra, en «Finanzas», «Órdenes de cambio». <b>Nuevo:</b> la pestaña «De los subcontratistas» — cada orden del sub con lo pendiente, lo recuperado y lo absorbido, y el aviso de la que lleva más de 30 días (OCS-002). «Del cliente» es la lista como está hoy.</li>
+<li>En el menú de la obra, en «Finanzas», «Facturación» → pestaña «Subcontratos». La tarjeta del subcontratista (Instalaciones Yauco) gana «Contrato original» + «Órdenes de cambio» en su contrato, y el bloque «Órdenes de cambio de su subcontrato».</li>
+<li>Crea una: «Nueva orden del sub» — en la tarjeta del sub, o <b>(nuevo)</b> arriba en «Órdenes de cambio › De los subcontratistas», donde primero pregunta «Subcontratista» (Instalaciones Yauco) → «La pide el sub» → no marques orden del cliente (el aviso ámbar dice que queda «Pendiente de recuperar») → «Aprobar la orden del sub». Sale en la lista (OCS-005) y su contrato sube por su monto.</li>
+<li>Absórbela: abre la orden → «Absorber…» → escribe por qué → deja «Transferir de la contingencia». Sobre el límite de la compañía ($5,000.00) el botón dice «Pedir la aprobación al gerente general»; dale. La orden queda «Esperando a» la gerente general (Rosa Martínez).</li>
+</ol>
+<h4>La gerente general — «Ver como: Gerente general · Rosa Martínez»</h4>
+<ol start="6">
+<li>En el menú de la compañía, «Notificaciones» → «Por aprobar» (también desde la campana). Abre la solicitud (Absorber OCS-005): las cuatro cifras, la razón del gerente de proyecto y de dónde sale el dinero. «Aprobar» (o «No aprobar…», que pide por qué).</li>
+</ol>
+<h4>De vuelta al gerente de proyecto</h4>
+<ol start="7">
+<li>La orden dice «Absorbido», con quién lo aprobó y «Deshacer».</li>
+<li>Recupera lo que falta de una orden: abre una recuperada en parte (OCS-001; la CO-004 del cliente pagó $8,000.00 de $10,000.00) → «Ligar a otra orden del cliente» (añade la CO-006). O «Marcar en disputa» → escribe lo que dice el cliente. O «Absorber…» — bajo el límite, lo absorbe él mismo. Cierra.</li>
+<li>Aprueba un crédito: abre una orden que le baja el contrato al sub (OCS-003, «Crédito por aprobar») → «¿Se le pasa al cliente?». La línea de abajo nombra el tipo de contrato de la obra; «Ver con Libro abierto» enseña el otro caso. Escoge «Todo» → «Aprobar el crédito»: se abre una orden de cambio al cliente en borrador. En el menú, «Órdenes de cambio» → «Del cliente», ahí está (CO-008).</li>
+<li>En el menú de la obra, en «Finanzas», «Presupuesto»: la tarjeta de Rentabilidad «Órdenes de cambio de los subcontratistas» suma lo que hiciste (pendiente, recuperado, absorbido, ahorro). «Ver la lista» vuelve a la lista.</li>
+<li>En el menú de la obra, «Resumen» → «Cerrar la obra»: lo que sigue pendiente del cliente es una fila que «Puede entrar después»; «Ver» abre la lista.</li>
+</ol>
+<h4>El dueño de la compañía — «Ver como: Dueño · Ajustes»</h4>
+<ol start="12">
+<li>En el menú de la compañía, «Ajustes» → «Empresa», tarjeta «Órdenes de cambio de los subcontratistas». Marca «Sin orden del cliente, pedir una aprobación más…»: de vuelta como gerente de proyecto, una orden nueva sobre el límite sin orden del cliente dice «Pedir la aprobación». Desmarca «Absorber más de un monto…»: el gerente de proyecto absorbe cualquier monto él mismo.</li>
+</ol>
+<p>Lo del menú, las obras y los botones que este trabajo no usa dicen «… no es parte de este mockup».</p>
+</div>
+<details style="margin:8px 0"><summary style="cursor:pointer;font-weight:600">De dónde viene y qué decidimos — La orden del sub</summary>
+   <h2>De dónde viene</h2>
+   <p>De tu estudio «Del Bid a la Llave» (Certificaciones, órdenes de cambio de los subcontratistas) y de tus respuestas del 21 dic en el chat. Esta pestaña son tus puntos 1 a 3:</p>
+   <div class="xquote">1. Cómo nace: de las tres maneras (la pide el sub, la da la obra, o sale de una del cliente). 2. Sin orden del cliente todavía: sí, pasa mucho. Se permite con un aviso y queda «Pendiente de recuperar». Configurable: que pida una aprobación más sobre cierto monto. 3. Relación: en las dos direcciones. Una del sub puede ir en varias del cliente y varias del sub en una, y se guarda cuánto va a cada una.</div>
+   <h2>Qué queremos hacer</h2>
+   <p>Hoy el contrato de un subcontratista es la suma de sus líneas en el presupuesto. Una orden de cambio del cliente cuyas líneas caen en su subcontrato ya le sube el contrato cuando el cliente la acepta. Lo que nada guarda es su precio por el cambio y si se le cobró al cliente: eso es lo que falta.</p>
+   <p>Cada tarjeta de subcontratista en Facturación › Subcontratos gana «Órdenes de cambio de su subcontrato» (OCS-001…), y su escalera de dinero enseña «Contrato original», «+ Órdenes de cambio» y «Su contrato».</p>
+   <p>«Nueva orden del sub» pregunta cómo nace, qué cambia, el monto a su precio (un crédito va en negativo) y en qué órdenes del cliente se cobra, con cuánto va en cada una. Sin orden del cliente todavía se permite con un aviso ámbar y queda «Pendiente de recuperar».</p>
+   <p>Si sale de una orden del cliente que ya le da líneas a su subcontrato, la orden del sub toma esas líneas y añade solo la diferencia. Con CO-004 dándole $8,000.00 y la orden del sub en $10,000.00, su contrato sube $10,000.00, no $18,000.00. La ventana lo dice.</p>
+   
+   <h2>Lo que no cambia</h2><ul><li>El resto de la tarjeta: retenido, relevos de gravamen, fianzas, su alcance y sus periodos. El retenido se aguanta también sobre lo que certifican sus órdenes de cambio, como hoy.</li></ul>
+   <h2>Donde no dijiste, decidimos (dinos si algo no va)</h2>
+   <ul>
+    <li>Se numeran por obra: OCS-001, OCS-002…</li>
+    <li>La aprueba quien puede aprobar las órdenes de cambio de la obra. Al aprobarla sube «Su contrato» y sus periodos la pueden certificar.</li>
+    <li>La comparación con el cliente es al costo del sub, nunca con nuestro markup.</li>
+    <li>Lo que se le debe al sub por su orden cuenta como costo comprometido, pero no entra en el presupuesto planificado (el que da la base del markup y los precios). El presupuesto crece solo cuando se recupera del cliente o cuando se absorbe con un traspaso de la contingencia. Así Rentabilidad enseña la pérdida de lo que no se recuperó.</li>
+   </ul>
+   <h2>Lo que no está dibujado</h2><ul><li>Que el subcontratista la pida él mismo por un enlace (los subcontratistas todavía no tienen acceso); la oficina la anota por él.</li></ul>
+  </details>
+<details style="margin:8px 0"><summary style="cursor:pointer;font-weight:600">De dónde viene y qué decidimos — Cobrársela al cliente</summary>
+   <h2>De dónde viene</h2>
+   <div class="xquote">4. Estados: Pendiente, En disputa, Recuperado y Absorbido, por cantidad y no por orden completa. Si el cliente aprueba $8,000 de $10,000, hay $8,000 recuperados y $2,000 siguen pendientes hasta que alguien decida. Nunca se absorbe solo. Se compara el costo del sub sin contar nuestro markup.</div>
+   <h2>Qué queremos hacer</h2>
+   <p>La ventana parte el monto de la orden en cuatro cifras (Recuperado, Pendiente, En disputa, Absorbido) que siempre suman el total, con una barra. Cada orden del cliente en que se cobra es una fila: su número, su estado y cuánto de esta orden va en ella, al costo del sub. Si el cliente la aprueba, su parte pasa a «Recuperado»; si la rechaza, vuelve a «Pendiente». Nada se absorbe solo.</p>
+   <p>Las cuatro cifras son etiquetas sobre dinero que ya se cuenta una vez: el costo, por los periodos certificados del sub; el ingreso, por la orden del cliente en el contrato. Rentabilidad no las suma otra vez.</p>
+   
+   <h2>Donde no dijiste, decidimos (dinos si algo no va)</h2>
+   <ul><li>«En disputa» quiere decir que el cliente la disputa (todavía se espera cobrarla); va en su propia columna, aparte de «Pendiente».</li><li>Los días se cuentan desde el día en que se aprobó la orden del sub.</li></ul>
+  </details>
+<details style="margin:8px 0"><summary style="cursor:pointer;font-weight:600">De dónde viene y qué decidimos — Absorberla</summary>
+   <h2>De dónde viene</h2>
+   <div class="xquote">5. Quién absorbe: el gerente de proyecto, con razón escrita obligatoria. Configurable: sobre cierto monto, el dueño o el gerente general. 6. De dónde sale: quien lo absorbe escoge entre un traspaso de la contingencia (sugerido, si queda) o dejarlo como sobrecosto de la partida, que baja la ganancia. En los dos casos se ve en Rentabilidad como «Absorbido». El costo se cuenta una sola vez.</div>
+   <h2>Qué queremos hacer</h2>
+   <p>«Absorber» pide cuánto (todo lo pendiente o una parte), por qué la compañía lo paga (obligatorio) y de dónde sale: «Transferir de la contingencia» (marcado si la contingencia alcanza, con lo que queda) o «Dejarlo como sobrecosto de la partida» (baja la ganancia de la partida). La contingencia hace la misma transferencia del presupuesto que «Transferir» hace hoy, así que nada se cuenta dos veces.</p>
+   
+   <h2>Donde no dijiste, decidimos (dinos si algo no va)</h2>
+   <ul>
+    <li>Absorbe quien maneja el presupuesto de la obra (los gerentes de proyecto); sobre el límite, el dueño o el gerente general.</li>
+    <li>Una sola aprobación: si pasa del límite de transferencias de la compañía, la aprobación de absorberlo aprueba también la transferencia. No se pide dos veces.</li>
+    <li>«Deshacer», mientras la obra esté abierta, por quien lo absorbió: la transferencia aprobada no se borra; el dinero se devuelve con un traspaso al revés.</li>
+    <li>«Dejarlo como sobrecosto» no mueve dinero; la decisión queda anotada en la orden con nombre y fecha.</li>
+   </ul>
+  </details>
+<details style="margin:8px 0"><summary style="cursor:pointer;font-weight:600">De dónde viene y qué decidimos — Un crédito</summary>
+   <h2>De dónde viene</h2>
+   <div class="xquote">7. Si es un crédito: el app pregunta «¿Se le pasa al cliente?» y la oficina decide: todo, una parte o nada, con razón. Depende del contrato: por costo, normalmente se le pasa; en precio fijo, si el cliente fue quien quitó el trabajo, también se le pasa. Si es un ahorro de compra nuestro en precio fijo, se queda en la compañía.</div>
+   <h2>Qué queremos hacer</h2>
+   <p>Al aprobar un crédito (OCS-003, −$1,500.00, «Quitar la acometida temporera») sale «¿Se le pasa al cliente?»: todo, una parte (un monto) o nada, con razón. «Todo» o «Una parte» abre en borrador una orden de cambio que le rebaja el contrato al cliente («Rebajar el contrato», que ya existe) por ese monto; no se envía sola. «Nada» deja el ahorro en la compañía y Rentabilidad lo dice.</p>
+   <p>Esa orden al cliente lleva las mismas líneas del crédito, así que el subcontrato no baja dos veces. Y un crédito nunca puede bajar su contrato de lo que ya se le certificó.</p>
+   
+   <h2>Donde no dijiste, decidimos (dinos si algo no va)</h2>
+   <ul><li><span class="xv2">Corregido: la obra sí guarda el tipo de contrato, en «Editar proyecto › Contrato»: «Precio fijo» o «Libro abierto» (lo que llamas «por costo»). La ventana lo dice. En libro abierto viene marcado «Todo»; en precio fijo lo decide la oficina, con tu regla como ayuda. «Mixto» no existe todavía.</span></li><li>Un crédito no es un cargo al subcontratista: el crédito es trabajo que sale de su alcance y le baja el contrato; un cargo es por su culpa, se descuenta de un pago y nunca le baja el contrato.</li></ul>
+  </details>
+<details style="margin:8px 0"><summary style="cursor:pointer;font-weight:600">De dónde viene y qué decidimos — Lo pendiente, Rentabilidad y el cierre</summary>
+   <h2>De dónde viene</h2>
+   <div class="xquote">8. Qué quiero ver: las tres cosas. Lista por obra de lo pendiente con sus días, totales en Rentabilidad (pendiente, recuperado, absorbido) y un aviso al gerente de proyecto a los 30 días, configurable. También un aviso al cerrar la obra si queda algo pendiente.</div>
+   <h2>Qué queremos hacer</h2>
+   <ul>
+    <li><b>Órdenes de cambio</b>: la página de la obra gana una segunda pestaña, «De los subcontratistas», al lado de las del cliente: cada orden del sub con su subcontratista, sus días y sus cuatro cifras, con «Solo lo pendiente».</li>
+    <li><b>Rentabilidad</b>: una tarjeta «Órdenes de cambio de los subcontratistas» con Pendiente, Recuperado y Absorbido; lo absorbido dice de dónde salió (contingencia o sobrecosto).</li>
+    <li><b>Aviso a los 30 días</b> al gerente de proyecto: «OCS-002 lleva 30 días pendiente de recuperar ($3,200.00)», en la campanita y por correo según sus avisos.</li>
+    <li><b>Al cerrar la obra</b>: «Por resolver» gana una fila con las órdenes del sub que tienen algo pendiente, marcada «Puede entrar después» (no impide cerrar).</li>
+   </ul>
+   
+   <h2>Donde no dijiste, decidimos (dinos si algo no va)</h2>
+   <ul><li>Lo pendiente no impide cerrar la obra; la fila está para que nadie cierre sin verlo.</li><li>Para cobrarlo después de cerrar hay que reabrir la obra: con la obra cerrada no entra una orden de cambio del cliente. Con la obra cerrada tampoco se puede crear una orden del sub ni absorber.</li></ul>
+  </details>
+<details style="margin:8px 0"><summary style="cursor:pointer;font-weight:600">De dónde viene y qué decidimos — Ajustes</summary>
+   <h2>De dónde viene</h2>
+   <p>Lo que dijiste que se configura: una aprobación más sobre cierto monto cuando no hay orden del cliente (punto 2), quién absorbe sobre cierto monto (punto 5) y el aviso a los 30 días (punto 8).</p>
+   <h2>Qué queremos hacer</h2>
+   <p>Un panel «Órdenes de cambio de los subcontratistas»: aprobación adicional sin orden del cliente (apagada; sobre $5,000.00, el gerente general), quién absorbe sobre cierto monto (encendida: sobre $5,000.00, el dueño o el gerente general) y el aviso después de N días (30).</p>
+   
+  </details>
+</div>
 </section>
 <script>
 const IC={x:'<path d="M18 6 6 18M6 6l12 12"/>',bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
@@ -467,84 +662,101 @@ function toast(k){const T=S.toast[k];return T?`<div class="toast ${T[0]}"><span 
 
 
 Object.assign(IC,{chart:'<path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/>'});
-const saved=JSON.parse(sessionStorage.getItem('m027')||'{}');
-const S=Object.assign({tab:'order',dev:'pc',thm:'light',v:{order:'prop',watch:'prop',settings:'prop'},c:{recover:'part',absorb:'small',credit:'all',watch:'list'}},saved,
+const saved=JSON.parse(sessionStorage.getItem('m027w')||'{}');
+const S=Object.assign({tab:'pm',dev:'pc',thm:'light',v:{pm:'prop',gg:'prop',settings:'prop'},c:{}},saved,
  {dd:{},txt:{},open:null,toast:{},win:null,nw:false,origin:'client',links:{'004':true},amt:'10,000.00',
-  extraOn:false,absSrc:'cont',disp:false,dispAsk:false,linked6:false,onlyPend:false,absorbOn:true,days:30,approved:false,creditDone:false});
-const save=()=>sessionStorage.setItem('m027',JSON.stringify({real:S.real,tab:S.tab,dev:S.dev,thm:S.thm,v:S.v,c:S.c}));
-const OCS=[{id:'001',t:'Circuito nuevo para el panel P-2 movido',amt:10000,rec:8000,pend:2000,disp:0,abs:0,days:41,co:'CO-004'},
- {id:'002',t:'Seis tomacorrientes más en el lobby',amt:3200,rec:0,pend:3200,disp:0,abs:0,days:34,co:'—'},
- {id:'003',t:'Quitar la acometida temporera (lo hace la AEE)',amt:-1500,rec:0,pend:0,disp:0,abs:0,days:0,co:'Crédito'},
- {id:'004',t:'Rehacer la canalización del cuarto 104 (error de coordinación nuestro)',amt:650,rec:0,pend:0,disp:0,abs:650,days:0,co:'—'}];
-const four=o=>`<div class="four">${[['Recuperado',o.rec,'ok'],['Pendiente',o.pend,'warn'],['En disputa',o.disp,'dan'],['Absorbido',o.abs,'']].map(([l,v,c])=>`<div class="f ${c}"><span>${l}</span><b>${$(v)}</b></div>`).join('')}</div>
- <div class="fbar">${[['ok',o.rec],['warn',o.pend],['dan',o.disp],['ab',o.abs]].map(([c,v])=>v>0?`<i class="${c}" style="flex:${v}"></i>`:'').join('')}</div>`;
-const stOf=o=>o.amt<0?['','Crédito · se le pasó al cliente']:o.abs===o.amt?['','Absorbido']:o.pend+o.disp===0?['ok','Recuperado']:o.disp?['dan','En disputa']:o.rec?['warn','Recuperado en parte']:['warn','Pendiente de recuperar'];
+  extraOn:false,absSrc:'cont',dispAsk:false,absorbOn:true,days:30,absWin:false,credWin:false,cred:'all',ct:'fixed',
+  page:'list',coTab:'sub',menu:false,closeWin:false,onlyPend:false,ask:null,ggWin:false,ggNo:false,
+  ocs:[{id:'001',t:'Circuito nuevo para el panel P-2 movido',amt:10000,co:[['004','Mover el panel P-2 al cuarto eléctrico','Aprobada',8000]],disp:false,abs:0,days:41,src:''},
+   {id:'002',t:'Seis tomacorrientes más en el lobby',amt:3200,co:[],disp:false,abs:0,days:34,src:''},
+   {id:'003',t:'Quitar la acometida temporera (lo hace la AEE)',amt:-1500,co:[],disp:false,abs:0,days:0,cred:null},
+   {id:'004',t:'Rehacer la canalización del cuarto 104 (error de coordinación nuestro)',amt:650,co:[],disp:false,abs:650,days:0,src:'cont'}]});
+const save=()=>sessionStorage.setItem('m027w',JSON.stringify({real:S.real,tab:S.tab,dev:S.dev,thm:S.thm,v:S.v}));
+const CLIENT=[['004','Mover el panel P-2 al cuarto eléctrico','Aprobada',8000],['006','Circuitos del lobby y del cuarto 104','Pendiente',2000],['007','Iluminación del estacionamiento','Borrador',0]];
+const num=v=>parseFloat(String(v).replace(/,/g,''))||0;
+// money of one sub change order, from its links and decisions
+function M(o){
+ if(o.amt<0)return {rec:0,pend:0,disp:0,abs:0};
+ const rec=Math.min(o.co.filter(c=>c[2]==='Aprobada').reduce((a,c)=>a+c[3],0),o.amt);
+ const left=Math.max(o.amt-rec-o.abs,0);
+ return {rec,pend:o.disp?0:left,disp:o.disp?left:0,abs:o.abs};
+}
+const OC=id=>S.ocs.find(o=>o.id===id);
+const four=m=>`<div class="four">${[['Recuperado',m.rec,'ok'],['Pendiente',m.pend,'warn'],['En disputa',m.disp,'dan'],['Absorbido',m.abs,'']].map(([l,v,c])=>`<div class="f ${c}"><span>${l}</span><b>${$(v)}</b></div>`).join('')}</div>
+ <div class="fbar">${[['ok',m.rec],['warn',m.pend],['dan',m.disp],['ab',m.abs]].map(([c,v])=>v>0?`<i class="${c}" style="flex:${v}"></i>`:'').join('')}</div>`;
+function stOf(o){const m=M(o);
+ if(o.amt<0)return o.cred===null?['warn','Crédito por aprobar']:o.cred==='none'?['','Crédito · ahorro de la compañía']:['','Crédito · se le pasó al cliente'];
+ if(o.wait)return ['warn','Esperando a Rosa Martínez'];
+ if(m.abs&&m.abs>=o.amt-m.rec&&m.rec===0)return ['','Absorbido'];
+ if(m.pend+m.disp===0)return m.abs?['ok','Recuperado y absorbido']:['ok','Recuperado'];
+ if(m.disp)return ['dan','En disputa'];
+ return m.rec?['warn','Recuperado en parte']:['warn','Pendiente de recuperar'];
+}
+const coOf=o=>o.amt<0?'Crédito':o.co.length?o.co.map(c=>'CO-'+c[0]).join(', '):'—';
+// ── job shell with a live menu (☰ on the phone) ──
+function J(active,crumb,body,over){
+ return jshell(active,crumb,body,over).replace(/<a class="(on)?">([\s\S]*?)<\/a>/g,(m0,on,inner)=>{const l=inner.replace(/<[^>]*>/g,'').trim();return `<a class="${on||''}" data-nav="${l}">${inner}</a>`})
+  .replace('<a class="back">','<a class="back" data-nav="Todos los proyectos">')
+  .replace('<nav class="side">',`<nav class="side ${S.menu?'open':''}">${S.dev==='ph'?`<div style="display:flex;justify-content:flex-end"><span data-menux style="cursor:pointer">${ic('x')}</span></div>`:''}`)
+  .replace(/<div class="topbar">(<svg[\s\S]*?<\/svg>)/,(m0,svg)=>`<div class="topbar"><span data-menu style="cursor:pointer;display:flex">${svg}</span>`);
+}
 function cardHead(){return `<div class="schead"><div><b style="font-size:13px">Instalaciones Yauco</b><div class="ink2" style="font-size:11px">26 05 00 · Electricidad</div></div>
- <div style="display:flex;gap:6px;flex-wrap:wrap"><div class="inp" style="width:176px;height:32px;font-size:12px;color:var(--ink2)">Nombre del periodo (opcional)</div><button class="btn sm ol">Abrir un periodo</button></div></div>`}
+ <div style="display:flex;gap:6px;flex-wrap:wrap"><div class="inp" style="width:176px;height:32px;font-size:12px;color:var(--ink2)">Nombre del periodo (opcional)</div><button class="btn sm ol" data-msg="«Abrir un periodo» no es parte de este mockup.">Abrir un periodo</button></div></div>`}
 function ladder(prop){
  const rung=(l,v,op,tot,nw)=>{const r=`<div class="rung">${op?`<span class="ink2" style="margin-right:6px">${op}</span>`:''}<span style="flex:1">${tot?`<b>${l}</b>`:l}</span><b class="${tot?'bigv':''}">${$(v)}</b></div>`;return nw?`<div class="xnew">${r}</div>`:r};
- const co=prop?12350:0,tot=48000+co;
- return `<div style="padding:4px 12px 8px">${prop?rung('Contrato original',48000,'',false,true)+rung('Órdenes de cambio',co,'+',false,true):''}${rung('Su contrato',tot)}${rung('Todavía sin certificar',tot-21600,'−')}${rung('Certificado a la fecha',21600)}${rung('Retenido hasta ahora',2160,'−')}${rung('Ya pagado',16440,'−')}${rung('Le debes',3000,'',true)}
+ const co=prop?S.ocs.filter(o=>!o.wait&&(o.amt>0||o.cred!==null)).reduce((a,o)=>a+o.amt,0):0,tot=48000+co;
+ return `<div style="padding:4px 12px 8px">${prop?rung('Contrato original',48000,'',false,true)+rung('Órdenes de cambio',co,co<0?'−':'+',false,true):''}${rung('Su contrato',tot)}${rung('Todavía sin certificar',tot-21600,'−')}${rung('Certificado a la fecha',21600)}${rung('Retenido hasta ahora',2160,'−')}${rung('Ya pagado',16440,'−')}${rung('Le debes',3000,'',true)}
   <div class="ink2" style="font-size:11px;padding-top:4px">Aprobarle un período es aprobarle el pago. Lo retenido vuelve cuando se marque la terminación sustancial del trabajo.</div></div>`}
 function ocsList(){
- const rows=OCS.map(o=>{const s=stOf(o);return S.dev==='ph'?`<div class="entry" data-ocs="${o.id}" style="cursor:pointer;margin:6px 0"><div style="display:flex;gap:6px;align-items:center"><b>OCS-${o.id}</b><span style="margin-left:auto"><span class="pill ${s[0]}">${s[1]}</span></span></div><div style="margin-top:3px">${o.t}</div><div style="text-align:right;margin-top:4px">${$(o.amt)}</div></div>`
-  :`<tr class="click" data-ocs="${o.id}"><td>OCS-${o.id}</td><td>${o.t}</td><td>${o.co}</td><td><span class="pill ${s[0]}">${s[1]}</span></td><td class="money">${$(o.amt)}</td></tr>`}).join('');
+ const rows=S.ocs.map(o=>{const s=stOf(o);return S.dev==='ph'?`<div class="entry" data-ocs="${o.id}" style="cursor:pointer;margin:6px 0"><div style="display:flex;gap:6px;align-items:center"><b>OCS-${o.id}</b><span style="margin-left:auto"><span class="pill ${s[0]}">${s[1]}</span></span></div><div style="margin-top:3px">${o.t}</div><div style="text-align:right;margin-top:4px">${$(o.amt)}</div></div>`
+  :`<tr class="click" data-ocs="${o.id}"><td>OCS-${o.id}</td><td>${o.t}</td><td>${coOf(o)}</td><td><span class="pill ${s[0]}">${s[1]}</span></td><td class="money">${$(o.amt)}</td></tr>`}).join('');
  return `<div class="xnew" style="margin:8px 12px 12px"><div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap"><b style="font-size:12.5px">Órdenes de cambio de su subcontrato</b><span class="ink2" style="font-size:11.5px">Lo que cambia su contrato, y si se le cobró al cliente</span><button class="btn sm" style="margin-left:auto" data-new>${ic('plus')} Nueva orden del sub</button></div>
   ${S.dev==='ph'?rows:`<table class="tbl"><tr class="lhd"><th>#</th><th>Qué cambia</th><th>Del cliente</th><th>Estado</th><th class="money">Monto (su precio)</th></tr>${rows}</table>`}</div>`}
 function restOfCard(){return `<div class="srow">Retención que le retienes <input class="num" value="10"> % <span class="ink2">igual que la del trabajo (10%)</span></div>
   <div class="srow"><b>Relevos de gravamen</b><span class="ink2" style="margin-left:auto">Condicional · parcial hasta el 30 nov</span></div>
   <div class="srow"><b>Fianzas de este subcontrato</b><span class="ink2" style="margin-left:auto">Ninguna</span></div>`}
-function bdTabs(){return `<div class="bdtabs">${['Avance','Certificación','Factura','Subcontratos'].map(x=>`<span class="${x==='Subcontratos'?'on':''}">${x}</span>`).join('')}</div>`}
-function factPage(prop,inner){return `<div class="h1">${ic('doc')}Facturación</div><div class="sub">Plaza Norte · Lo que le cobras al cliente y lo que le pagas a cada subcontratista.</div>${bdTabs()}
+function bdTabs(){return `<div class="bdtabs">${['Avance','Certificación','Factura','Subcontratos'].map(x=>`<span class="${x==='Subcontratos'?'on':''}" ${x==='Subcontratos'?'':`data-msg="«${x}» no es parte de este mockup."`} style="cursor:pointer">${x}</span>`).join('')}</div>`}
+function factPage(prop){return `<div class="h1">${ic('doc')}Facturación</div><div class="sub">Plaza Norte · Lo que le cobras al cliente y lo que le pagas a cada subcontratista.</div>${bdTabs()}
   <div class="info">Mientras los subcontratistas no tengan su propio acceso, las dos columnas se llenan acá: tú anotas lo que pidió y lo que le apruebas.</div>
-  <div class="panel" style="padding:0">${cardHead()}${ladder(prop)}${prop?ocsList():''}${restOfCard()}<div class="srow"><b>Periodo 3</b><span class="pill ok">Aprobada</span><span style="margin-left:auto"><b>$3,940.00</b> <span class="ink2">neto</span></span></div></div>${inner||''}`}
-const CLIENT=[['004','Mover el panel P-2 al cuarto eléctrico','Aprobada',8000],['006','Circuitos del lobby y del cuarto 104','Pendiente',2000],['007','Iluminación del estacionamiento','Borrador',0]];
+  <div class="panel" style="padding:0">${cardHead()}${ladder(prop)}${prop?ocsList():''}${restOfCard()}<div class="srow"><b>Periodo 3</b><span class="pill ok">Aprobada</span><span style="margin-left:auto"><b>$3,940.00</b> <span class="ink2">neto</span></span></div></div>`}
+// ── windows ──
 function newWin(){
- const n=parseFloat(String(S.amt).replace(/,/g,''))||0,anyLink=Object.values(S.links).some(Boolean);
+ const n=num(S.amt),anyLink=Object.values(S.links).some(Boolean);
  const org=[['sub','La pide el sub'],['job','La da la obra'],['client','Sale de una del cliente']];
  const links=CLIENT.map(([id,t,st,c])=>`<label class="ck" style="padding:6px 0;border-bottom:1px dashed var(--border)" data-link="${id}"><span class="cbx ${S.links[id]?'on':''}">${S.links[id]?ic('ck'):''}</span><span style="flex:1"><b>CO-${id}</b> ${t} <span class="pill ${st==='Aprobada'?'ok':st==='Pendiente'?'warn':''}">${st}</span></span>${S.links[id]?`<input class="num" style="width:96px" value="${c?$(c).slice(1):''}">`:''}</label>`).join('');
- const warn=!anyLink?`<div class="notice" style="border-color:var(--warn)"><div class="t" style="color:var(--warn)">${ic('alert')} Todavía no hay orden de cambio del cliente</div>Se puede aprobar. Queda «Pendiente de recuperar» hasta que la ligues a una orden del cliente.${S.extraOn&&n>5000?' <b>Pasa de $5,000.00: pide la aprobación del Gerente general.</b>':''}</div>`:'';
- const body=`<div class="field"><span class="lbl">Instalaciones Yauco · ¿Cómo nace?</span><div style="display:flex;gap:6px;flex-wrap:wrap">${org.map(([k,l])=>`<span class="chip ${S.origin===k?'on':''}" data-origin="${k}">${l}</span>`).join('')}</div></div>
-  <div class="field"><span class="lbl">Qué cambia *</span>${ta('what','Circuito nuevo para el panel P-2 movido')}</div>
+ const big=!anyLink&&S.extraOn&&n>5000;
+ const warn=!anyLink?`<div class="notice" style="border-color:var(--warn)"><div class="t" style="color:var(--warn)">${ic('alert')} Todavía no hay orden de cambio del cliente</div>Se puede aprobar. Queda «Pendiente de recuperar» hasta que la ligues a una orden del cliente.${big?' <b>Pasa de $5,000.00: pide la aprobación del Gerente general.</b>':''}</div>`:'';
+ const pick=S.nwFrom==='list',sub=pick?S.dd.nwsub:'Instalaciones Yauco',PL='Escoge el subcontratista';
+ const subF=pick?`<div class="xnew" style="margin:4px 0 12px;padding:6px 8px"><div class="field" style="margin:0"><span class="lbl">Subcontratista *</span>${dd('nwsub',['Instalaciones Yauco','Plomería Montaña','Pintura Los Llanos'],PL)}<span class="ink2" style="font-size:11.5px">Los subcontratistas ligados a esta obra.</span></div></div>`:'';
+ if(pick&&(!sub||sub===PL))return holder(`${ic('diff')} Nueva orden del sub`,subF,`<button class="btn" data-x>Cancelar</button><button class="btn pri dis">Aprobar la orden del sub</button>`,true);
+ if(pick&&sub!=='Instalaciones Yauco')return holder(`${ic('diff')} Nueva orden del sub`,subF+`<div class="info">En este mockup, la orden de ejemplo es de Instalaciones Yauco.</div>`,`<button class="btn" data-x>Cancelar</button><button class="btn pri dis">Aprobar la orden del sub</button>`,true);
+ const body=subF+`<div class="field"><span class="lbl">Instalaciones Yauco · ¿Cómo nace?</span><div style="display:flex;gap:6px;flex-wrap:wrap">${org.map(([k,l])=>`<span class="chip ${S.origin===k?'on':''}" data-origin="${k}">${l}</span>`).join('')}</div></div>
+  <div class="field"><span class="lbl">Qué cambia *</span>${ta('what',S.origin==='client'?'Circuitos del cuarto de bombas':'Cambio del tablero principal')}</div>
   <div class="field"><span class="lbl">Monto a su precio *</span><div style="display:flex;align-items:center;gap:8px"><input class="num" style="width:120px" value="${S.amt}" data-amt> <span class="ink2" style="font-size:11.5px">Si le rebaja el subcontrato, en negativo.</span></div></div>
   <div class="blk"><div class="bh">Se le cobra al cliente en <span class="ink2">cuánto va en cada una, al costo del sub (sin nuestro markup)</span></div>${links}${S.links['004']&&n>0?`<div class="xv2" style="margin-top:8px"><div class="info" style="margin:0">CO-004 ya le da ${$(8000)} a su subcontrato. Esta orden toma esas líneas y añade solo la diferencia: <b>${$(Math.max(n-8000,0))}</b>. Su contrato sube ${$(n)}, no ${$(n+8000)}.</div></div>`:''}</div>${warn}`;
- const foot=`<button class="btn" data-x>Cancelar</button><button class="btn pri" data-save>${!anyLink&&S.extraOn&&n>5000?'Pedir la aprobación':'Aprobar la orden del sub'}</button>`;
+ const foot=`<button class="btn" data-x>Cancelar</button><button class="btn pri" data-save>${big?'Pedir la aprobación':'Aprobar la orden del sub'}</button>`;
  return holder(`${ic('diff')} Nueva orden del sub · Instalaciones Yauco`,body,foot,true);
 }
-function order(){
- const prop=S.v.order==='prop';
- return jshell('Facturación','Plaza Norte › Finanzas › Facturación',factPage(prop),(S.nw?newWin():S.win?ocsWin(S.win):'')+toast('order'));
-}
 function ocsWin(id){
- const c=S.tab==='recover'?S.c.recover:null;
- const base=OCS.find(o=>o.id===id);const o=Object.assign({},base);
- let co=[['004','Mover el panel P-2 al cuarto eléctrico','Aprobada',8000]];
- if(id==='002'){co=[]}
- if(S.linked6&&id==='001')co.push(['006','Circuitos del lobby y del cuarto 104','Pendiente',2000]);
- if(S.disp){o.disp=o.pend;o.pend=0}
- if(S.absorbed&&id==='001'){o.abs=o.pend;o.pend=0}
- const s=stOf(o);
- const rows=co.length?co.map(([n,t,st,v])=>`<tr><td><b>CO-${n}</b> ${t}</td><td><span class="pill ${st==='Aprobada'?'ok':'warn'}">${st}</span></td><td class="money">${$(v)}</td></tr>`).join(''):`<tr><td colspan="3" class="ink2">Todavía no se ligó a ninguna orden de cambio del cliente.</td></tr>`;
- const body=`<div class="ink2" style="font-size:12px;margin-bottom:8px">Instalaciones Yauco · ${o.t} · aprobada el 10 nov por José Ramos · <b>${o.days} días</b></div>${four(o)}
+ const o=OC(id);const m=M(o);const s=stOf(o);
+ const rows=o.co.length?o.co.map(([n,t,st,v])=>`<tr><td><b>CO-${n}</b> ${t}</td><td><span class="pill ${st==='Aprobada'?'ok':'warn'}">${st}</span></td><td class="money">${$(v)}</td></tr>`).join(''):`<tr><td colspan="3" class="ink2">Todavía no se ligó a ninguna orden de cambio del cliente.</td></tr>`;
+ const canLink=!o.co.some(c=>c[0]==='006')&&m.pend+m.disp>0;
+ const body=`<div class="ink2" style="font-size:12px;margin-bottom:8px">Instalaciones Yauco · ${o.t} · aprobada ${o.days?'el 10 nov':'hoy'} por José Ramos · <b>${o.days} días</b></div>${four(m)}
   <div class="blk"><div class="bh">Del cliente <span class="ink2">al costo del sub, sin nuestro markup</span></div><table class="tbl price">${rows}</table>
-   <div class="addrow">${S.linked6||id==='002'&&S.linked6?'':`<button class="btn sm" data-link6>${ic('plus')} Ligar a ${id==='001'?'otra':'una'} orden del cliente</button>`}${id==='002'?`<button class="btn sm" data-msg="Abre «Nueva orden de cambio» del cliente con el título y el monto de esta orden más tu markup, en borrador. No se envía sola.">Crear una orden de cambio al cliente con esto</button>`:''}</div></div>
-  ${S.disp?`<div class="protest"><b>En disputa con el cliente</b> · ${S.txt.dr||'El cliente dice que el panel P-2 estaba en el plano original.'}</div>`:''}
+   <div class="addrow">${canLink?`<button class="btn sm" data-link6>${ic('plus')} Ligar a ${o.co.length?'otra':'una'} orden del cliente</button>`:''}${!o.co.length&&m.pend>0?`<button class="btn sm" data-msg="Abre «Nueva orden de cambio» del cliente con el título y el monto de esta orden más tu markup, en borrador. No se envía sola.">Crear una orden de cambio al cliente con esto</button>`:''}</div></div>
+  ${o.disp?`<div class="protest"><b>En disputa con el cliente</b> · ${S.txt.dr||'El cliente dice que el panel P-2 estaba en el plano original.'}</div>`:''}
   ${S.dispAsk?`<div class="field"><span class="lbl">¿Qué dice el cliente? *</span>${ta('dr','','Queda en la orden')}</div>`:''}
-  ${S.absorbed&&id==='001'?`<div class="notice"><div class="t">${ic('ok')} Absorbido · ${$(2000)}</div>José Ramos, 21 dic: «${S.txt.ar||'Lo aceptamos en la reunión de coordinación.'}» Transferido de la contingencia (TR-012). <a class="lnk" data-undoabs>Deshacer</a> <span class="xv2 ink2" style="font-size:11.5px">se devuelve con un traspaso al revés</span></div>`:''}`;
- const left=o.pend+o.disp>0;
+  ${o.wait?`<div class="notice" style="border-color:var(--warn)"><div class="t" style="color:var(--warn)">${ic('alert')} Esperando a Rosa Martínez (Gerente general)</div>Absorber ${$(o.wait)}: «${o.why||''}». Hasta que decida, sigue pendiente.</div>`:''}
+  ${o.no?`<div class="notice"><div class="t">${ic('alert')} Rosa Martínez no lo aprobó</div>«${o.no}» Sigue pendiente de recuperar.</div>`:''}
+  ${m.abs&&o.id!=='004'?`<div class="notice"><div class="t">${ic('ok')} Absorbido · ${$(m.abs)}</div>${o.absBy||'José Ramos'}, 22 dic: «${o.why||''}» ${o.src==='cont'?'Transferido de la contingencia (TR-012).':'Sobrecosto de 26 05 00 · Electricidad.'} <a class="lnk" data-undoabs>Deshacer</a> <span class="xv2 ink2" style="font-size:11.5px">se devuelve con un traspaso al revés</span></div>`:''}`;
+ const left=m.pend+m.disp>0&&!o.wait;
  const foot=S.dispAsk?`<button class="btn" data-dispx>Volver</button><button class="btn pri ${S.txt.dr?'':'dis'}" data-dispok>Marcar en disputa</button>`
-  :`${left?(S.disp?`<button class="btn" data-undisp>Quitar la disputa</button>`:`<button class="btn" data-disp>Marcar en disputa</button>`):''}<button class="btn" data-x>Cerrar</button>${left?`<button class="btn pri" data-absorb>Absorber…</button>`:''}`;
+  :`${left?(o.disp?`<button class="btn" data-undisp>Quitar la disputa</button>`:`<button class="btn" data-disp>Marcar en disputa</button>`):''}<button class="btn" data-x>Cerrar</button>${left?`<button class="btn pri" data-absorb>Absorber…</button>`:''}`;
  return holder(`${ic('diff')} OCS-${id} · ${$(o.amt)} <span class="pill ${s[0]}">${s[1]}</span>`,body,foot,true);
 }
-function recover(){
- const id=S.c.recover==='none'?'002':'001';
- if(S.c.recover==='disp'&&!S.dispInit){S.disp=true;S.dispInit=true}
- return jshell('Facturación','Plaza Norte › Finanzas › Facturación',factPage(true),(S.absWin?absWin():ocsWin(id))+toast('recover'));
-}
 function absWin(){
- const big=S.tab==='absorb'&&S.c.absorb==='big';const amt=big?6500:2000;
- const r=S.txt.ar;
- const body=`<div class="ink2" style="font-size:12px;margin-bottom:8px">OCS-${big?'005':'001'} · Instalaciones Yauco · ${big?'Cambio del tablero principal':'Circuito nuevo para el panel P-2 movido'}</div>
+ const o=OC(S.win);const m=M(o);const amt=m.pend+m.disp;const big=S.absorbOn&&amt>5000;
+ const body=`<div class="ink2" style="font-size:12px;margin-bottom:8px">OCS-${o.id} · Instalaciones Yauco · ${o.t}</div>
   <div class="field"><span class="lbl">Cuánto se absorbe</span><div style="display:flex;align-items:center;gap:8px"><input class="num" style="width:110px" value="${$(amt).slice(1)}"> <span class="ink2" style="font-size:11.5px">de ${$(amt)} pendiente</span></div></div>
   <div class="field"><span class="lbl">Por qué la compañía lo paga *</span>${ta('ar','','Ej.: Lo aceptamos en la reunión de coordinación. Queda en la orden.')}</div>
   <div class="field"><span class="lbl">De dónde sale</span>
@@ -552,12 +764,11 @@ function absWin(){
    <label class="ck" style="padding:6px 0" data-src="over"><span class="rdo ${S.absSrc==='over'?'on':''}"></span><span><b>Dejarlo como sobrecosto de la partida</b><br><span class="ink2" style="font-size:11.5px">26 05 00 · Electricidad gasta ${$(amt)} más de lo que tiene; baja la ganancia.</span> <span class="xv2 ink2" style="font-size:11.5px">No mueve dinero: queda anotado en la orden con tu nombre y la fecha.</span></span></label></div>
   <div class="ink2" style="font-size:11.5px">En los dos casos sale en Rentabilidad como «Absorbido». El costo se cuenta una sola vez.</div>
   ${big?`<div class="notice" style="border-color:var(--warn)"><div class="t" style="color:var(--warn)">${ic('alert')} Pasa de $5,000.00</div>Lo absorbe el dueño o el gerente general. Se le pide a Rosa Martínez (Gerente general).</div>`:''}`;
- const foot=`<button class="btn" data-absx>Cancelar</button><button class="btn pri ${r?'':'dis'}" data-absok>${big?'Pedir la aprobación al gerente general':'Absorber'}</button>`;
+ const foot=`<button class="btn" data-absx>Cancelar</button><button class="btn pri ${S.txt.ar?'':'dis'}" data-absok>${big?'Pedir la aprobación al gerente general':'Absorber'}</button>`;
  return holder(`${ic('alert')} Absorber`,body,foot,false);
 }
-function absorb(){return jshell('Facturación','Plaza Norte › Finanzas › Facturación',factPage(true),absWin()+toast('absorb'))}
-function credit(){
- const c=S.c.credit;
+function credWin(){
+ const c=S.cred;
  const body=`<div class="ink2" style="font-size:12px;margin-bottom:8px">OCS-003 · Instalaciones Yauco · Quitar la acometida temporera (lo hace la AEE) · <b>−$1,500.00</b> a su precio</div>
   <div class="field"><span class="lbl">¿Se le pasa al cliente?</span><div style="display:flex;gap:6px;flex-wrap:wrap">${[['all','Todo'],['partc','Una parte'],['none','Nada']].map(([k,l])=>`<span class="chip ${c===k?'on':''}" data-cr="${k}">${l}</span>`).join('')}</div>
    <div class="xv2" style="margin:8px 0 12px"><div class="ink2" style="font-size:11.5px">Esta obra es de <b>${S.ct==='open'?'Libro abierto':'Precio fijo'}</b> (Editar proyecto › Contrato). ${S.ct==='open'?'En libro abierto el crédito se le pasa al cliente: «Todo» viene marcado.':'En precio fijo lo decides tú: si el cliente quitó el trabajo, se le pasa; un ahorro de compra nuestro se queda en la compañía.'} <a data-ct style="color:var(--primary);cursor:pointer">Ver con ${S.ct==='open'?'Precio fijo':'Libro abierto'}</a></div></div></div>
@@ -567,37 +778,79 @@ function credit(){
   ${c==='none'?`<div class="notice"><div class="t">${ic('ok')} Se queda en la compañía</div>Sale en Rentabilidad como ahorro de esta orden: ${$(1500)}.</div>`
    :`<div class="notice"><div class="t">${ic('diff')} Se abre una orden de cambio al cliente</div>«Rebajar el contrato» en borrador por ${c==='all'?'$1,500.00 más tu markup ($1,725.00)':'$1,000.00 más tu markup ($1,150.00)'}. No se envía sola. <span class="xv2">Esa orden lleva las mismas líneas de esta OCS: el subcontrato no baja dos veces.</span></div>`}`;
  const foot=`<button class="btn" data-x>Cancelar</button><button class="btn pri" data-credok>Aprobar el crédito</button>`;
- return jshell('Facturación','Plaza Norte › Finanzas › Facturación',factPage(true),holder(`${ic('diff')} Aprobar OCS-003 · crédito`,body,foot,false)+toast('credit'));
+ return holder(`${ic('diff')} Aprobar OCS-003 · crédito`,body,foot,false);
 }
-function watch(){
- const prop=S.v.watch==='prop',c=S.c.watch;
- if(c==='profit'){
-  const card=prop?`<div class="xnew"><div class="panel" style="margin:0"><h3>Órdenes de cambio de los subcontratistas</h3>
-   <div class="kpis">${[['Pendiente de recuperar',5200,'warn','2 órdenes · la más vieja, 41 días'],['Recuperado',8000,'ok','del cliente'],['Absorbido',650,'','de la contingencia $650.00 · sobrecosto $0.00'],['Ahorro que se quedó',0,'','créditos no pasados al cliente']].map(([l,v,cl,s])=>`<div class="kpi"><span class="ink2">${l}</span><b class="${cl}">${$(v)}</b><small class="ink2">${s}</small></div>`).join('')}</div>
-   <div class="addrow"><button class="btn sm">Ver la lista</button></div></div></div><div style="height:14px"></div>`:'';
-  const body=`<div class="h1">${ic('chart')}Rentabilidad</div><div class="sub">Plaza Norte · ¿Gana dinero esta obra?</div>
+function closeWin(){
+ const pend=S.ocs.filter(o=>o.amt>0);const sum=pend.reduce((a,o)=>{const m=M(o);return a+m.pend+m.disp},0);
+ const list=pend.filter(o=>{const m=M(o);return m.pend+m.disp>0}).map(o=>{const m=M(o);return `OCS-${o.id} ${$(m.pend+m.disp)}`}).join(' · ');
+ const row=sum>0?`<div class="xnew"><div class="srow" style="border-top:none"><span style="flex:1"><b>Órdenes de los subcontratistas sin recuperar</b><br><span class="ink2">${list} — ${$(sum)} pendiente del cliente</span><br><span class="xv2 ink2" style="font-size:11.5px">Para cobrarlo después del cierre hay que reabrir la obra (la orden del cliente no entra con la obra cerrada).</span></span><span class="pill">Puede entrar después</span><button class="btn sm" data-nav="Órdenes de cambio">Ver</button></div></div>`:'';
+ const body=`<div class="ink2" style="font-size:12px">Antes de cerrar, esto es lo que la obra tiene abierto.</div>
+  <div class="blk"><div class="bh">Por resolver <span class="ink2">Faltan 2</span></div>
+  <div class="srow" style="border-top:none"><span style="flex:1"><b>Recibos sin aprobar</b><br><span class="ink2">3 recibos · $412.80</span></span><span class="pill warn">Hay que resolverlo</span><button class="btn sm" data-msg="«Aprobar» no es parte de este mockup.">Aprobar</button></div>${row}
+  <div class="srow"><span style="flex:1"><b>Turnos abiertos</b><br><span class="ink2">1 persona</span></span><span class="pill warn">Hay que resolverlo</span><button class="btn sm" data-msg="«Cerrar el turno» no es parte de este mockup.">Cerrar el turno</button></div></div>`;
+ return holder(`Cerrar la obra — Plaza Norte`,body,`<button class="btn" data-x>Cancelar</button><button class="btn pri dis">Cerrar la obra</button>`,true);
+}
+// ── pages of the project manager ──
+function coPage(prop){
+ const tabs=prop?`<div class="xnew" style="display:inline-block"><div class="bdtabs" style="margin:0"><span class="${S.coTab==='client'?'on':''}" data-cotab="client" style="cursor:pointer">Del cliente</span><span class="${S.coTab==='sub'?'on':''}" data-cotab="sub" style="cursor:pointer">De los subcontratistas</span></div></div>`:'';
+ const clientT=`<table class="tbl" style="margin-top:10px"><tr class="lhd"><th>#</th><th>Título</th><th>Estado</th><th class="money">Δ Costo</th><th class="money">Δ Venta</th></tr><tr><td>CO-004</td><td>Mover el panel P-2 al cuarto eléctrico</td><td><span class="pill ok">Aprobada</span></td><td class="money">$8,000.00</td><td class="money">$9,200.00</td></tr><tr><td>CO-006</td><td>Circuitos del lobby y del cuarto 104</td><td><span class="pill warn">Pendiente</span></td><td class="money">$2,000.00</td><td class="money">$2,300.00</td></tr>${S.credDraft?`<tr class="xnew-row"><td>CO-008</td><td>Rebajar el contrato: acometida temporera (OCS-003)</td><td><span class="pill">Borrador</span></td><td class="money">−$1,500.00</td><td class="money">−${S.credDraft}</td></tr>`:''}</table>`;
+ if(!prop||S.coTab==='client')return `<div class="h1">${ic('diff')}Órdenes de cambio</div><div class="sub">Plaza Norte · Lo que cambia el contrato después de firmado.</div>${tabs}${clientT}`;
+ const list=S.ocs.filter(o=>o.amt>0&&(!S.onlyPend||M(o).pend+M(o).disp>0));const tot=S.ocs.filter(o=>o.amt>0).reduce((a,o)=>a+M(o).pend,0);
+ const rows=list.map(o=>{const s=stOf(o),m=M(o);return S.dev==='ph'?`<div class="entry" data-ocs="${o.id}" style="cursor:pointer"><div style="display:flex"><b>OCS-${o.id}</b><span class="ink2" style="margin-left:6px">Instalaciones Yauco</span><span style="margin-left:auto">${o.days&&m.pend?`<span class="pill ${o.days>=30?'warn':''}">${o.days} días</span>`:''}</span></div><div>${o.t}</div><div class="ink2" style="font-size:11.5px">Pendiente ${$(m.pend)} · Recuperado ${$(m.rec)} · Absorbido ${$(m.abs)}</div></div>`
+  :`<tr class="click" data-ocs="${o.id}"><td>OCS-${o.id}</td><td>Instalaciones Yauco</td><td>${o.t}</td><td>${o.days&&m.pend?`<span class="pill ${o.days>=30?'warn':''}">${o.days} días</span>`:''}</td><td class="money">${$(m.pend)}</td><td class="money">${$(m.rec)}</td><td class="money">${$(m.abs)}</td><td><span class="pill ${s[0]}">${s[1]}</span></td></tr>`}).join('');
+ const old=S.ocs.find(o=>o.id==='002');const oldPend=M(old).pend;
+ return `<div class="h1">${ic('diff')}Órdenes de cambio</div><div class="sub">Plaza Norte · Lo que cambia el contrato después de firmado.</div>${tabs}
+  <div class="xnew" style="margin-top:12px"><div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap"><button class="btn pri" data-new="list">${ic('plus')}Nueva orden del sub</button><label class="ck" data-onlypend><span class="cbx ${S.onlyPend?'on':''}">${S.onlyPend?ic('ck'):''}</span>Solo lo pendiente</label><span class="ink2" style="margin-left:auto;font-size:12px">Pendiente de recuperar: <b>${$(tot)}</b></span></div>
+   ${S.dev==='ph'?rows:`<table class="tbl"><tr class="lhd"><th>#</th><th>Subcontratista</th><th>Qué cambia</th><th>Días</th><th class="money">Pendiente</th><th class="money">Recuperado</th><th class="money">Absorbido</th><th>Estado</th></tr>${rows}</table>`}</div>
+  ${oldPend>0?`<div class="xnew" style="margin-top:12px"><div class="notice"><div class="t">${ic('bell')} Aviso al gerente de proyecto</div>«Plaza Norte: OCS-002 de Instalaciones Yauco lleva ${old.days} días pendiente de recuperar (${$(oldPend)}).»</div></div>`:''}`;
+}
+function profitPage(prop){
+ const pos=S.ocs.filter(o=>o.amt>0);const pend=pos.reduce((a,o)=>a+M(o).pend+M(o).disp,0),rec=pos.reduce((a,o)=>a+M(o).rec,0);
+ const absC=pos.filter(o=>o.src==='cont').reduce((a,o)=>a+M(o).abs,0),absO=pos.filter(o=>o.src==='over').reduce((a,o)=>a+M(o).abs,0);
+ const nP=pos.filter(o=>M(o).pend+M(o).disp>0);const oldest=Math.max(0,...nP.map(o=>o.days));
+ const save=OC('003').cred==='none'?1500:0;
+ const card=prop?`<div class="xnew"><div class="panel" style="margin:0"><h3>Órdenes de cambio de los subcontratistas</h3>
+   <div class="kpis">${[['Pendiente de recuperar',pend,'warn',`${nP.length} órdenes${oldest?` · la más vieja, ${oldest} días`:''}`],['Recuperado',rec,'ok','del cliente'],['Absorbido',absC+absO,'',`de la contingencia ${$(absC)} · sobrecosto ${$(absO)}`],['Ahorro que se quedó',save,'','créditos no pasados al cliente']].map(([l,v,cl,s])=>`<div class="kpi"><span class="ink2">${l}</span><b class="${cl}">${$(v)}</b><small class="ink2">${s}</small></div>`).join('')}</div>
+   <div class="addrow"><button class="btn sm" data-gocosub>Ver la lista</button></div></div></div><div style="height:14px"></div>`:'';
+ return `<div class="h1">${ic('chart')}Rentabilidad</div><div class="sub">Plaza Norte · ¿Gana dinero esta obra?</div>
    <div class="panel"><h3>¿Rentable?</h3><p class="ink2">Margen proyectado 11.8 % · contrato a la fecha $1,284,500.00</p></div>${card}
    <div class="panel"><h3>Dónde perdemos</h3><p class="ink2">26 05 00 · Electricidad · gasto adelantado al avance</p></div>`;
-  return jshell('Presupuesto','Plaza Norte › Finanzas › Rentabilidad',body,toast('watch'));
- }
- if(c==='close'){
-  const row=prop?`<div class="xnew"><div class="srow" style="border-top:none"><span style="flex:1"><b>Órdenes de los subcontratistas sin recuperar</b><br><span class="ink2">OCS-001 ${$(2000)} · OCS-002 ${$(3200)} — ${$(5200)} pendiente del cliente</span><br><span class="xv2 ink2" style="font-size:11.5px">Para cobrarlo después del cierre hay que reabrir la obra (la orden del cliente no entra con la obra cerrada).</span></span><span class="pill">Puede entrar después</span><button class="btn sm">Ver</button></div></div>`:'';
-  const body=`<div class="ink2" style="font-size:12px">Antes de cerrar, esto es lo que la obra tiene abierto.</div>
-   <div class="blk"><div class="bh">Por resolver <span class="ink2">Faltan 2</span></div>
-   <div class="srow" style="border-top:none"><span style="flex:1"><b>Recibos sin aprobar</b><br><span class="ink2">3 recibos · $412.80</span></span><span class="pill warn">Hay que resolverlo</span><button class="btn sm">Aprobar</button></div>${row}
-   <div class="srow"><span style="flex:1"><b>Turnos abiertos</b><br><span class="ink2">1 persona</span></span><span class="pill warn">Hay que resolverlo</span><button class="btn sm">Cerrar el turno</button></div></div>`;
-  return jshell('Resumen','Plaza Norte › Resumen',`<div class="h1">${ic('dash')}Plaza Norte</div>`,holder(`Cerrar la obra — Plaza Norte`,body,`<button class="btn" data-x>Cancelar</button><button class="btn pri dis">Cerrar la obra</button>`,true)+toast('watch'));
- }
- const tabs=prop?`<div class="xnew" style="display:inline-block"><div class="bdtabs" style="margin:0"><span>Del cliente</span><span class="on">De los subcontratistas</span></div></div>`:'';
- const list=OCS.filter(o=>!S.onlyPend||o.pend+o.disp>0);
- const rows=list.map(o=>{const s=stOf(o);return S.dev==='ph'?`<div class="entry" data-ocs="${o.id}"><div style="display:flex"><b>OCS-${o.id}</b><span class="ink2" style="margin-left:6px">Instalaciones Yauco</span><span style="margin-left:auto">${o.days&&o.pend?`<span class="pill ${o.days>=30?'warn':''}">${o.days} días</span>`:''}</span></div><div>${o.t}</div><div class="ink2" style="font-size:11.5px">Pendiente ${$(o.pend)} · Recuperado ${$(o.rec)} · Absorbido ${$(o.abs)}</div></div>`
-  :`<tr class="click" data-ocs="${o.id}"><td>OCS-${o.id}</td><td>Instalaciones Yauco</td><td>${o.t}</td><td>${o.days&&o.pend?`<span class="pill ${o.days>=30?'warn':''}">${o.days} días</span>`:''}</td><td class="money">${$(o.pend)}</td><td class="money">${$(o.rec)}</td><td class="money">${$(o.abs)}</td><td><span class="pill ${s[0]}">${s[1]}</span></td></tr>`}).join('');
- const body=`<div class="h1">${ic('diff')}Órdenes de cambio</div><div class="sub">Plaza Norte · Lo que cambia el contrato después de firmado.</div>${tabs}
-  ${prop?`<div class="xnew" style="margin-top:12px"><div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><label class="ck" data-onlypend><span class="cbx ${S.onlyPend?'on':''}">${S.onlyPend?ic('ck'):''}</span>Solo lo pendiente</label><span class="ink2" style="margin-left:auto;font-size:12px">Pendiente de recuperar: <b>${$(5200)}</b></span></div>
-   ${S.dev==='ph'?rows:`<table class="tbl"><tr class="lhd"><th>#</th><th>Subcontratista</th><th>Qué cambia</th><th>Días</th><th class="money">Pendiente</th><th class="money">Recuperado</th><th class="money">Absorbido</th><th>Estado</th></tr>${rows}</table>`}</div>`
-   :`<table class="tbl" style="margin-top:10px"><tr class="lhd"><th>#</th><th>Título</th><th>Estado</th><th class="money">Δ Costo</th><th class="money">Δ Venta</th></tr><tr><td>CO-004</td><td>Mover el panel P-2 al cuarto eléctrico</td><td><span class="pill ok">Aprobada</span></td><td class="money">$8,000.00</td><td class="money">$9,200.00</td></tr><tr><td>CO-006</td><td>Circuitos del lobby y del cuarto 104</td><td><span class="pill warn">Pendiente</span></td><td class="money">$2,000.00</td><td class="money">$2,300.00</td></tr></table>`}
-  ${prop?`<div class="xnew" style="margin-top:12px"><div class="notice"><div class="t">${ic('bell')} Aviso al gerente de proyecto</div>«Plaza Norte: OCS-002 de Instalaciones Yauco lleva 30 días pendiente de recuperar (${$(3200)}).»</div></div>`:''}`;
- return jshell('Órdenes de cambio','Plaza Norte › Finanzas › Órdenes de cambio',body,(S.win?ocsWin(S.win):'')+toast('watch'));
+}
+function resumenPage(){return `<div class="h1">${ic('dash')}Plaza Norte</div><div class="sub">Resumen de la obra.</div><div style="margin:10px 0"><button class="btn ol" data-closejob>Cerrar la obra</button></div><div class="panel"><p class="ink2">El resto del resumen de la obra no cambia y no se dibuja en este mockup.</p></div>`}
+function pshell(active,crumb,body,over=''){
+ const items=[['dash','Panel'],['doc','Proyectos'],['ucirc','Portal del empleado'],['bell','Notificaciones'],['doc','Firmas y documentos'],['set','Ajustes']];
+ const pc=S.dev==='pc';
+ const side=`<nav class="side ${S.menu?'open':''}"><div class="brand"><span></span>BildKor${pc?'':`<span data-menux style="margin-left:auto;cursor:pointer">${ic('x')}</span>`}</div>${items.map(([k,l])=>`<a class="${l===active?'on':''}" data-nav="${l}">${ic(k)}${l}</a>`).join('')}</nav>`;
+ const top=`<div class="topbar">${pc?'':`<span data-menu style="cursor:pointer;display:flex">${ic('menu')}</span>`}<span class="co">Constructora Demo ${ic('down')}</span><span class="sp">${ic('sun')}${ic('help')}${ic('bell')}${ic('user')}</span></div>`;
+ return `<div class="shell">${side}<div class="main">${top}<div class="trail">${crumb}</div><div class="page">${body}</div>${over}</div></div>`;
+}
+function projPage(){
+ const P=[['Plaza Norte','Desarrollos del Norte, LLC','Activo'],['Torre Marina','Marina Holdings','Activo'],['Clínica San Pablo','Grupo Médico San Pablo','Activo']];
+ return `<div class="h1">${ic('doc')}Proyectos</div><div class="sub">Las obras de tu compañía. Escoge una para entrar.</div>
+  <div class="list">${P.map(([n,c,s],i)=>`<div class="entry" data-proj="${n}" style="cursor:pointer;display:flex;align-items:center;gap:10px;margin:8px 0"><div style="flex:1"><b>${n}</b><div class="ink2" style="font-size:12px">${c}</div></div><span class="pill ok">${s}</span></div>`).join('')}</div>
+  <div class="ink2" style="font-size:12px;margin-top:6px">En este mockup, la obra de ejemplo es Plaza Norte.</div>`;
+}
+
+function pm(){
+ const prop=S.v.pm==='prop';
+ const over=S.nw?newWin():S.credWin?credWin():S.absWin?absWin():S.win?ocsWin(S.win):S.closeWin?closeWin():'';
+ const P={co:['Órdenes de cambio','Plaza Norte › Finanzas › Órdenes de cambio',()=>coPage(prop)],fact:['Facturación','Plaza Norte › Finanzas › Facturación',()=>factPage(prop)],
+  profit:['Presupuesto','Plaza Norte › Finanzas › Rentabilidad',()=>profitPage(prop)],resumen:['Resumen','Plaza Norte › Resumen',resumenPage]}[S.page];
+ if(S.page==='list')return pshell('Proyectos','Proyectos',projPage(),toast('pm'));
+ return J(P[0],P[1],P[2](),over+toast('pm'));
+}
+// ── the general manager: what waits for her ──
+function gg(){
+ const w=S.ocs.filter(o=>o.wait);
+ const list=w.length?w.map(o=>`<div class="entry" style="cursor:pointer" data-ggopen="${o.id}"><div style="display:flex;gap:6px;align-items:center"><b>Absorber OCS-${o.id}</b><span class="ink2">Plaza Norte · Instalaciones Yauco</span><span style="margin-left:auto"><span class="pill warn">Espera tu aprobación</span></span></div><div style="margin-top:3px">${o.t} · <b>${$(o.wait)}</b></div><div class="ink2" style="font-size:12px">José Ramos pide absorberlo: «${o.why}»</div></div>`).join('')
+  :`<div class="panel"><p class="ink2">Nada espera tu aprobación. Cuando el gerente de proyecto pida absorber más de $5,000.00, llega aquí y a la campana.</p></div>`;
+ const o=S.ggWin?OC(S.ggWin):null;
+ const win=o?holder(`${ic('alert')} Absorber OCS-${o.id} · ${$(o.wait)}`,`<div class="ink2" style="font-size:12px;margin-bottom:8px">Plaza Norte · Instalaciones Yauco · ${o.t}</div>${four(M(o))}
+   <div class="blk"><div class="bh">Lo que pide José Ramos</div><div>«${o.why}»</div><div class="ink2" style="font-size:12px;margin-top:4px">${o.src==='cont'?'Transferir de la contingencia: $14,200.00 → quedan '+$(14200-o.wait)+'.':'Dejarlo como sobrecosto de 26 05 00 · Electricidad.'}</div></div>
+   ${S.ggNo?`<div class="field"><span class="lbl">Por qué no *</span>${ta('gn','','Se le dice a José Ramos')}</div>`:''}`,
+   S.ggNo?`<button class="btn" data-ggnox>Volver</button><button class="btn pri ${S.txt.gn?'':'dis'}" data-ggnook>No aprobar</button>`:`<button class="btn" data-ggno>No aprobar…</button><button class="btn" data-x>Cerrar</button><button class="btn pri" data-ggok>Aprobar</button>`,false):'';
+ const body=`<div class="h1">${ic('bell')}Notificaciones</div><div class="sub">Lo que espera tu decisión, de todas las obras.</div><div class="bdtabs"><span class="on">Por aprobar</span><span data-msg="«Todas» no es parte de este mockup." style="cursor:pointer">Todas</span></div><div class="xnew">${list}</div>`;
+ return pshell('Notificaciones','Notificaciones › Por aprobar',body,win+toast('gg'));
 }
 function settings(){
  const prop=S.v.settings==='prop';
@@ -610,11 +863,11 @@ function settings(){
  const body=`<div class="h1">${ic('set')}Empresa</div><div class="sub">Datos de tu compañía y cómo trabaja.</div>
   <div class="panel"><h3>Retenido de los subcontratistas</h3><p class="ink2">Igual que el cliente (de fábrica) · Pedir el relevo de gravamen final antes de pagarle el retenido.</p></div>${card}
   <div class="panel"><h3>Seguros de los subcontratistas</h3><p class="ink2">Responsabilidad pública y CFSE obligatorios · avisar 30 días antes · Solo avisar.</p></div>`;
- return cshell('Ajustes','Ajustes › Empresa',body,toast('settings'));
+ return cshell('Ajustes','Ajustes › Empresa',body,toast('settings')).replace(/<a class="(on)?">([\s\S]*?)<\/a>/g,(m0,on,inner)=>`<a class="${on||''}" data-nav="${inner.replace(/<[^>]*>/g,'').trim()}">${inner}</a>`);
 }
 
 /* ── frame ── */
-const DRAW={order,recover,absorb,credit,watch,settings};
+const DRAW={pm,gg,settings};
 function fit(pane){
  const app=pane.querySelector('.app');const w=S.dev==='pc'?1440:390;
  const z=S.dev==='pc'&&S.real!=='real'?(document.documentElement.clientWidth-40)/w:1;pane.querySelector('.xstage').classList.toggle('real',S.dev==='pc'&&S.real==='real');
@@ -636,49 +889,76 @@ function render(){
  });
  const h=document.getElementById('xhead').offsetHeight;document.querySelectorAll('.xsub').forEach(s=>s.style.top=h+'px');
  save();
+ clearTimeout(window._tt);if(Object.values(S.toast).some(Boolean))window._tt=setTimeout(()=>{S.toast={};render()},5000);
 }
 function wire(app,k){
  const q=(s,f)=>app.querySelectorAll(s).forEach(e=>e.onclick=f);
+ const say=(t,m)=>{S.toast[k]=[t,m]};
  q('[data-dd]',e=>{const k2=e.currentTarget.dataset.dd;S.open=S.open===k2?null:k2;render()});
  q('[data-ddv]',e=>{const d=e.currentTarget.dataset;S.dd[d.ddk]=d.ddv;S.open=null;render()});
- app.querySelectorAll('[data-ta]').forEach(el=>el.oninput=()=>{S.txt[el.dataset.ta]=el.innerText;const m={ar:'[data-absok]',dr:'[data-dispok]'}[el.dataset.ta];if(m){const b=app.querySelector(m);if(b)b.classList.toggle('dis',!el.innerText.trim())}});
- q('[data-msg]',e=>{S.toast[k]=['info',e.currentTarget.dataset.msg];render()});
- const closeAll=()=>{S.nw=false;S.win=null;S.absWin=false;S.dispAsk=false};
+ app.querySelectorAll('[data-ta]').forEach(el=>el.oninput=()=>{S.txt[el.dataset.ta]=el.innerText;const m={ar:'[data-absok]',dr:'[data-dispok]',gn:'[data-ggnook]'}[el.dataset.ta];if(m){const b=app.querySelector(m);if(b)b.classList.toggle('dis',!el.innerText.trim())}});
+ q('[data-msg]',e=>{say('info',e.currentTarget.dataset.msg);render()});
+ const closeAll=()=>{S.nw=false;S.win=null;S.absWin=false;S.dispAsk=false;S.credWin=false;S.closeWin=false;S.ggWin=false;S.ggNo=false};
+ // menus
+ q('[data-proj]',e=>{const n=e.currentTarget.dataset.proj;if(n==='Plaza Norte'){S.page='co';S.toast={}}else say('info',`«${n}» no es parte de este mockup: la obra de ejemplo es Plaza Norte.`);render()});
+ q('[data-menu]',()=>{S.menu=true;S.toast={};render()});q('[data-menux]',()=>{S.menu=false;render()});
+ q('[data-nav]',e=>{const l=e.currentTarget.dataset.nav;S.menu=false;S.open=null;S.toast={};closeAll();
+  const go={'Todos los proyectos':()=>{S.tab='pm';S.page='list'},'Proyectos':()=>{if(k==='gg')return say('info','«Proyectos» no es parte de este mockup para Rosa.');S.tab='pm';S.page='list'},'Notificaciones':()=>{if(k!=='gg')say('info','«Notificaciones» no es parte de este mockup para José.')},'Órdenes de cambio':()=>{S.tab='pm';S.page='co'},'Facturación':()=>{S.tab='pm';S.page='fact'},'Presupuesto':()=>{S.tab='pm';S.page='profit'},'Resumen':()=>{S.tab=k==='gg'?'gg':'pm';if(k!=='gg')S.page='resumen'},'Ajustes':()=>{if(k==='settings')return;say('info','En este mockup, «Ajustes» lo ve el dueño: «Ver como: Dueño · Ajustes» arriba.')}}[l];
+  if(go)go();else say('info',`«${l}» no es parte de este mockup.`);render()});
+ q('[data-cotab]',e=>{S.coTab=e.currentTarget.dataset.cotab;render()});
+ q('[data-gocosub]',()=>{S.page='co';S.coTab='sub';render()});
+ q('[data-closejob]',()=>{S.closeWin=true;render()});
  q('[data-close]',()=>{if(S.absWin){S.absWin=false}else closeAll();render()});
  q('[data-x]',()=>{closeAll();render()});
- q('[data-new]',()=>{S.nw=true;S.win=null;render()});
- q('[data-ocs]',e=>{S.win=e.currentTarget.dataset.ocs;S.nw=false;render()});
- q('[data-origin]',e=>{S.origin=e.currentTarget.dataset.origin;if(S.origin==='client'){S.links={'004':true};S.amt='10,000.00'}else{S.links={}};render()});
+ // a new sub change order
+ q('[data-new]',e=>{S.nw=true;S.win=null;S.txt.what=undefined;S.nwFrom=e.currentTarget.dataset.new||'card';S.dd.nwsub=undefined;S.open=null;render()});
+ q('[data-origin]',e=>{S.origin=e.currentTarget.dataset.origin;S.txt.what=undefined;if(S.origin==='client'){S.links={'004':true};S.amt='10,000.00'}else{S.links={};S.amt='6,500.00'};render()});
  q('[data-link]',e=>{if(e.target.tagName==='INPUT')return;const id=e.currentTarget.dataset.link;S.links[id]=!S.links[id];render()});
  app.querySelectorAll('[data-amt]').forEach(el=>el.onchange=()=>{S.amt=el.value;render()});
- q('[data-save]',()=>{const any=Object.values(S.links).some(Boolean),n=parseFloat(String(S.amt).replace(/,/g,''))||0;S.nw=false;S.toast[k]=['ok',!any&&S.extraOn&&n>5000?'Se le pidió la aprobación al Gerente general.':any?'Se aprobó OCS-005. Su contrato sube y queda ligada a la orden del cliente.':'Se aprobó OCS-005: queda «Pendiente de recuperar».'];render()});
- q('[data-link6]',()=>{S.linked6=true;S.toast[k]=['ok','Se ligó a CO-006 por $2,000.00. Cuando el cliente la apruebe, pasa a «Recuperado».'];render()});
+ q('[data-save]',()=>{const any=Object.values(S.links).some(Boolean),n=num(S.amt);const id=String(S.ocs.length+1).padStart(3,'0');
+  const t=(S.txt.what??(S.origin==='client'?'Circuitos del cuarto de bombas':'Cambio del tablero principal')).trim()||'Orden nueva';
+  const co=CLIENT.filter(c=>S.links[c[0]]).map(c=>c[0]==='004'?[c[0],c[1],c[2],Math.min(8000,n)]:c);
+  S.ocs.push({id,t,amt:n,co,disp:false,abs:0,days:0,src:'',cred:n<0?null:undefined});S.nw=false;
+  say('ok',!any&&S.extraOn&&n>5000?`Se le pidió la aprobación a Rosa Martínez (Gerente general) para OCS-${id}.`:any?`Se aprobó OCS-${id}. Su contrato sube y queda ligada a la orden del cliente.`:`Se aprobó OCS-${id}: queda «Pendiente de recuperar».`);render()});
+ // an order's window
+ q('[data-ocs]',e=>{const id=e.currentTarget.dataset.ocs;S.nw=false;if(OC(id).amt<0&&OC(id).cred===null){S.credWin=true;S.win=id}else S.win=id;render()});
+ q('[data-link6]',()=>{OC(S.win).co.push(['006','Circuitos del lobby y del cuarto 104','Pendiente',2000]);say('ok','Se ligó a CO-006 por $2,000.00. Cuando el cliente la apruebe, pasa a «Recuperado».');render()});
  q('[data-disp]',()=>{S.dispAsk=true;render()});
  q('[data-dispx]',()=>{S.dispAsk=false;render()});
- q('[data-dispok]',e=>{if(e.currentTarget.classList.contains('dis'))return;S.dispAsk=false;S.disp=true;render()});
- q('[data-undisp]',()=>{S.disp=false;render()});
- q('[data-absorb]',()=>{S.absWin=true;render()});
+ q('[data-dispok]',e=>{if(e.currentTarget.classList.contains('dis'))return;S.dispAsk=false;OC(S.win).disp=true;render()});
+ q('[data-undisp]',()=>{OC(S.win).disp=false;render()});
+ q('[data-absorb]',()=>{S.absWin=true;S.txt.ar=undefined;render()});
  q('[data-absx]',()=>{S.absWin=false;render()});
  q('[data-src]',e=>{S.absSrc=e.currentTarget.dataset.src;render()});
- q('[data-absok]',e=>{if(e.currentTarget.classList.contains('dis'))return;const big=S.tab==='absorb'&&S.c.absorb==='big';S.absWin=false;
-  if(big){S.toast[k]=['ok','Se le pidió a Rosa Martínez. Hasta que decida, sigue pendiente.']}else{S.absorbed=true;S.toast[k]=['ok',S.absSrc==='cont'?'Absorbido: se transfirieron $2,000.00 de la contingencia.':'Absorbido como sobrecosto de 26 05 00 · Electricidad.'];if(S.tab==='absorb'){S.tab='recover';S.c.recover='part'}}render()});
- q('[data-undoabs]',()=>{S.absorbed=false;S.toast[k]=['ok','Se deshizo: vuelve a estar pendiente y se revirtió la transferencia.'];render()});
- q('[data-cr]',e=>{S.c.credit=e.currentTarget.dataset.cr;render()});
- q('[data-ct]',()=>{S.ct=S.ct==='open'?'fixed':'open';if(S.ct==='open')S.c.credit='all';render()});
- q('[data-credok]',()=>{S.toast[k]=['ok',S.c.credit==='none'?'Crédito aprobado. El ahorro se queda en la compañía.':'Crédito aprobado. Se abrió la orden de cambio al cliente en borrador.'];render()});
+ q('[data-absok]',e=>{if(e.currentTarget.classList.contains('dis'))return;const o=OC(S.win),m=M(o),amt=m.pend+m.disp;S.absWin=false;o.why=S.txt.ar.trim();o.src=S.absSrc;o.no=null;
+  if(S.absorbOn&&amt>5000){o.wait=amt;say('ok','Se le pidió a Rosa Martínez. Hasta que decida, sigue pendiente. Para verlo como ella: «Ver como» arriba.')}
+  else{o.abs+=amt;o.disp=false;o.absBy='José Ramos';say('ok',S.absSrc==='cont'?`Absorbido: se transfirieron ${$(amt)} de la contingencia.`:'Absorbido como sobrecosto de 26 05 00 · Electricidad.')}render()});
+ q('[data-undoabs]',()=>{const o=OC(S.win);o.abs=0;say('ok','Se deshizo: vuelve a estar pendiente y se revirtió la transferencia.');render()});
+ // a credit
+ q('[data-cr]',e=>{S.cred=e.currentTarget.dataset.cr;render()});
+ q('[data-ct]',()=>{S.ct=S.ct==='open'?'fixed':'open';if(S.ct==='open')S.cred='all';render()});
+ q('[data-credok]',()=>{OC('003').cred=S.cred;if(S.cred!=='none')S.credDraft=S.cred==='all'?'1,725.00':'1,150.00';S.credWin=false;S.win=null;
+  say('ok',S.cred==='none'?'Crédito aprobado. El ahorro se queda en la compañía.':'Crédito aprobado. Se abrió la orden de cambio al cliente CO-008 en borrador, en «Órdenes de cambio › Del cliente».');render()});
  q('[data-onlypend]',()=>{S.onlyPend=!S.onlyPend;render()});
+ // the general manager
+ q('[data-ggopen]',e=>{S.ggWin=e.currentTarget.dataset.ggopen;S.ggNo=false;render()});
+ q('[data-ggno]',()=>{S.ggNo=true;S.txt.gn=undefined;render()});
+ q('[data-ggnox]',()=>{S.ggNo=false;render()});
+ q('[data-ggok]',()=>{const o=OC(S.ggWin);o.abs+=o.wait;o.disp=false;o.wait=0;o.absBy='Aprobado por Rosa Martínez, pedido por José Ramos';S.ggWin=false;say('ok',`Aprobado. OCS-${o.id} queda absorbida; José Ramos recibe el aviso.`);render()});
+ q('[data-ggnook]',e=>{if(e.currentTarget.classList.contains('dis'))return;const o=OC(S.ggWin);o.wait=0;o.no=S.txt.gn.trim();S.ggWin=false;S.ggNo=false;say('ok',`No se aprobó. OCS-${o.id} sigue pendiente y José Ramos recibe tu razón.`);render()});
+ // the owner's settings
  q('[data-extra]',()=>{S.extraOn=!S.extraOn;render()});
  q('[data-absorbon]',()=>{S.absorbOn=!S.absorbOn;render()});
  app.querySelectorAll('.win .wh').forEach(h=>{const w=h.closest('.win');let sx,sy,ox=0,oy=0;h.onmousedown=ev=>{if(ev.target.closest('[data-close]'))return;sx=ev.clientX;sy=ev.clientY;const m=e2=>{const z=parseFloat(app.style.zoom)||1;w.style.transform=`translate(${ox+(e2.clientX-sx)/z}px,${oy+(e2.clientY-sy)/z}px)`};const u=e2=>{const z=parseFloat(app.style.zoom)||1;ox+=(e2.clientX-sx)/z;oy+=(e2.clientY-sy)/z;removeEventListener('mousemove',m);removeEventListener('mouseup',u)};addEventListener('mousemove',m);addEventListener('mouseup',u)}});
 }
 
 const grp=(sel,f)=>document.querySelectorAll(sel).forEach(b=>b.onclick=()=>f(b));
-grp('#tab button',b=>{S.tab=b.dataset.v;S.win=null;S.nw=false;S.absWin=S.tab==='absorb';S.dispAsk=false;render()});
+grp('#tab button',b=>{S.tab=b.dataset.v;S.toast={};S.menu=false;S.win=null;S.nw=false;S.absWin=false;S.credWin=false;S.closeWin=false;S.ggWin=false;S.ggNo=false;S.dispAsk=false;render()});
 grp('#dev button',b=>{S.dev=b.dataset.v;render()});
 grp('#thm button',b=>{S.thm=b.dataset.v;render()});grp('#real button',b=>{S.real=b.dataset.v;render()});
 document.querySelectorAll('.xpane').forEach(p=>{const k=p.dataset.pane;
  p.querySelectorAll('.vsel button').forEach(b=>b.onclick=()=>{S.v[k]=b.dataset.v;S.toast[k]=null;render()});
- p.querySelectorAll('.csel button').forEach(b=>b.onclick=()=>{S.c[k]=b.dataset.v;S.toast[k]=null;S.disp=k==='recover'&&b.dataset.v==='disp';S.absWin=k==='absorb';render()});
+ p.querySelectorAll('.csel button').forEach(b=>b.onclick=()=>{S.c[k]=b.dataset.v;S.toast[k]=null;render()});
  p.querySelectorAll('.ssel button').forEach(b=>b.onclick=()=>{S.sub=b.dataset.v;render()});});
 document.getElementById('fs').onclick=()=>{const p=document.querySelector('.xpane.show .xstage');p.requestFullscreen?.()};
 addEventListener('resize',()=>{const p=document.querySelector('.xpane.show');if(p)fit(p)});
