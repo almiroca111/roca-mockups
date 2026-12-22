@@ -19,6 +19,8 @@ body{margin:0;font-family:PJS,system-ui,sans-serif;background:#eceae6;color:#1d2
 .xzoomnote{text-align:center;font-size:11.5px;color:#55584f;margin-top:-10px;padding-bottom:6px}
 .xnew{outline:2px dashed #2f7de1;outline-offset:3px;border-radius:8px}
 .xv2{outline:2px dashed #a855d6;outline-offset:3px;border-radius:8px;display:block}
+.xv3{outline:2px dashed #1f9d6b;outline-offset:3px;border-radius:8px;display:block}
+span.xv3{display:inline-block;outline-offset:1px}
 span.xv2{display:inline-block;outline-offset:1px}
 .capbar{height:6px;border-radius:3px;background:var(--muted);margin-top:6px;overflow:hidden}.capbar i{display:block;height:100%;background:var(--warn)}
 .xexp{max-width:1000px;margin:0 auto;padding:4px 24px 140px;font-size:13.5px;line-height:1.6;color:#2b2e29}
@@ -329,6 +331,8 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.8;stroke
    <h2>De dónde viene</h2>
    <p>Tus respuestas 3, 4 y 6 (17 dic): <q>Cada obra tiene sus tarifas T&amp;M acordadas. Si no hay, se usan las de la calculadora de mano de obra con el markup de la obra. Quien lo llena no ve el precio sin permiso.</q> y <q>En obra de precio fijo, cada boleto firmado se vuelve una orden de cambio, con la opción de juntar varios en una sola. En obra por costo entra directo en la próxima certificación.</q></p>
    <p><b>Versión 2.</b> Lo que tiene borde <span style="outline:2px dashed #a855d6;outline-offset:2px;border-radius:4px;padding:0 3px">morado</span> es lo que cambió con tus respuestas del 21 dic. El borde azul sigue marcando lo que es nuevo comparado con el app de hoy.</p>
+   <p><b>Versión 3.</b> Lo que tiene borde <span style="outline:2px dashed #1f9d6b;outline-offset:2px;border-radius:4px;padding:0 3px">verde</span> es tu cambio del 22 dic: la versión 2 de un boleto también se firma en la obra con el dedo. Al «Corregir», la oficina escoge «¿Cómo firma la versión 2?»: «Aquí, con el dedo» o «Le envío un enlace». Si ya se envió el enlace, sale «Firmar aquí en la obra», y al firmar aquí el enlace deja de servir.</p>
+   <p><b>Para probarlo:</b> abre el boleto 007, pulsa «Corregir», cambia las 3.0 h de Luis a 2.0, escoge «Aquí, con el dedo», pulsa «Guardar la versión 2 y firmar aquí», toca el recuadro y pulsa «Firmar la versión 2».</p>
    <h2>Lo que pediste el 21 dic, en esta pestaña</h2>
    <ul>
     <li><b>Corregir un boleto firmado</b>: «Corregir» en la ventana del boleto. Si cambian horas, materiales, equipo o subcontratistas, se guarda la versión firmada y sale la versión 2, que se pide firmar otra vez. «Cambiar el precio» no pide firma nueva.</li>
@@ -536,6 +540,7 @@ function summary(){
   <div class="xv2"><div class="lrow"><span class="nm">Subcontratistas</span><b style="font-weight:500">${S.subs.map(s=>s[0]+' · '+s[1]).join('<br>')}</b></div></div>
   <div class="lrow"><span class="nm">Fotos</span><b style="font-weight:500">2</b></div></div>`;
 }
+const V2=()=>['sent','pad','signed2'].includes(S.corr);
 function sign(){
  const c=S.c.sign;let body,foot;
  const how=`<div class="field"><span class="lbl">¿Cómo firma?</span>
@@ -594,24 +599,33 @@ function ticketWin(id){
   <tr><td>Materiales al costo (de recibos y catálogo)</td><td class="money">${$(640)}</td></tr><tr><td>Markup en materiales 15 %</td><td class="money">${$(96)}</td></tr>
   <tr><td>Escalera de extensión 24' · 3 h × $25.00/día</td><td class="money">${$(25)}</td></tr>${subL.map(x=>row(x[0],x[1],true)).join('')}
   <tr><td><b>Total del boleto</b></td><td class="money"><b>${$(is7?tot:t.p)}</b></td></tr></table>`;
- const hv=(i,v)=>ed?`<input class="hrs" data-cv="${i}" value="${v.toFixed(1)}"> h`:`${v.toFixed(1)} h`;
+ const hv=(i,v)=>ed?`<input class="hrs" data-cv="${i}" value="${(S.tkEdit?S.tkEdit[i]:v).toFixed(1)}"> h`:`${v.toFixed(1)} h`;
  const capOver=S.cap&&t.f==='wait'&&capUsed()+t.p>S.capAmt;
  const body=(pr?`<div class="protest"><b>Firmado bajo protesta</b> · 9 dic 2026, 3:10 p. m.<br>«Dice que la limpieza la cubría el contrato.» · 1 foto</div>`:'')+
-  `<div class="blk"><div class="bh">${is7&&S.corr==='sent'?'<span class="xv2">Versión 2 — falta su firma</span>':is7&&S.corr==='edit'?'<span class="xv2">Corrigiendo lo que se firmó</span>':'Lo que se firmó'} <span class="ink2">${t.d} 2026 · José Díaz</span></div><div style="font-size:13px">${t.w}</div>
+  `<div class="blk"><div class="bh">${is7&&V2()?(S.corr==='signed2'?'<span class="xv3">Versión 2 — firmada aquí en la obra</span>':'<span class="xv2">Versión 2 — falta su firma</span>'):is7&&S.corr==='edit'?'<span class="xv2">Corrigiendo lo que se firmó</span>':'Lo que se firmó'} <span class="ink2">${t.d} 2026 · José Díaz</span></div><div style="font-size:13px">${t.w}</div>
    <div class="lrow" style="margin-top:6px"><span class="nm">Luis Ortiz Rivera<small>Electricista oficial · hora regular</small></span><b style="font-weight:500">${hv(0,is7?l:3)}</b></div>
    <div class="lrow"><span class="nm">Pedro Santos Vega<small>Electricista oficial · <span class="xv2">hora extra</span> · ponchó 3.0 h <span class="pill warn" style="font-size:10.5px">a mano</span></small></span><b style="font-weight:500">${hv(1,is7?p:2.5)}</b></div>
    <div class="lrow"><span class="nm">José Díaz<small>Capataz · hora regular</small></span><b style="font-weight:500">${hv(2,is7?j:2.5)}</b></div>
    <div class="lrow"><span class="nm">Tubo EMT 3/4" · Caja 4x4 · Escalera 24'</span><span class="tiles"><span class="tile" style="width:34px;height:34px"></span><span class="tile b" style="width:34px;height:34px"></span></span></div>
    ${is7?`<div class="xv2"><div class="lrow"><span class="nm">Instalaciones Yauco<small>Subcontratista · Resanar y pintar la pared que se abrió</small></span><b style="font-weight:500">1 pared</b></div></div>`:''}</div>
   ${is7&&S.corr==='edit'?`<div class="xv2"><div class="notice"><div class="t">${ic('alertc')} Corregir un boleto firmado</div>Lo que firmó Ing. Marta Ruiz no se cambia. Si cambias horas, materiales, equipo o subcontratistas, se guarda la versión firmada y sale la <b>versión 2</b>, que hay que firmar otra vez. Cambiar solo el precio no pide firma nueva.</div></div>`:''}
-  ${is7&&S.corr==='sent'?`<div class="xv2"><div class="blk"><div class="bh">${ic('doc')} Versiones</div>
-   <div class="lrow"><span class="nm">Versión 2 · 21 dic, 9:10 a. m. · Carmen Vega (oficina)<small>${S.corrTxt} · enlace enviado a marta.ruiz@demo.com</small></span><span class="pill warn">Esperando firma</span></div>
+   ${is7&&S.corr==='edit'?`<div class="xv3"><div class="field" style="margin:0"><span class="lbl">¿Cómo firma la versión 2?</span>
+     <div class="radio ${S.how2==='here'?'on':''}" data-how2="here"><span class="rd"></span><span>Aquí, con el dedo<small>Está en la obra: le pasas el teléfono</small></span></div>
+     <div class="radio ${S.how2!=='here'?'on':''}" data-how2="link"><span class="rd"></span><span>Le envío un enlace<small>Firma desde su correo, con un código</small></span></div></div></div><div style="height:12px"></div>`:''}
+  ${is7&&S.corr==='pad'?`<div class="xv3"><div class="blk" style="margin:0"><div class="bh">${ic('sign')} Firma de la versión 2 <span class="ink2">aquí, con el dedo</span></div>
+     <div class="field"><span class="lbl">Firma como</span><div class="inp">Ing. Marta Ruiz</div></div>
+     <div class="pad" data-ink2>${S.sigInk2?'<svg class="sig" viewBox="0 0 300 100"><path d="M10 70 C40 20,60 20,70 60 S100 90,120 40 S160 10,170 60 S210 80,230 45 S270 30,290 55"/></svg>':'Dibuja la firma en el recuadro'}</div>
+     <div style="display:flex;justify-content:flex-end"><button class="btn sm" data-clear2>Borrar</button></div>
+     <div class="ink2" style="font-size:12px">Firma lo que cambió: ${S.corrTxt}. La versión 1 queda como se firmó.</div></div></div><div style="height:12px"></div>`:''}
+   ${is7&&V2()?`<div class="xv2"><div class="blk"><div class="bh">${ic('doc')} Versiones</div>
+   <div class="lrow"><span class="nm">Versión 2 · 21 dic, 9:10 a. m. · Carmen Vega (oficina)<small>${S.corrTxt}${S.corr==='signed2'?'<br><span class="xv3" style="margin-top:5px">firmada aquí en la obra con el dedo por Ing. Marta Ruiz, 21 dic, 9:24 a. m.</span>':' · '+(S.how2==='here'?'para firmar aquí en la obra':'enlace enviado a marta.ruiz@demo.com')}</small></span>${S.corr==='signed2'?'<span class="pill ok">Firmada</span>':'<span class="pill warn">Esperando firma</span>'}</div>
    <div class="lrow"><span class="nm">Versión 1 · 18 dic · firmada por Ing. Marta Ruiz<small>Se guarda como se firmó</small></span><button class="btn sm" data-msg="«Ver» abre la versión 1 tal como se firmó, con su firma.">Ver</button></div></div></div>`:''}
   ${capOver?`<div class="xv2"><div class="notice" style="border-color:var(--warn)"><div class="t" style="color:var(--warn)">${ic('alert')} Este boleto pasa el tope acordado</div>Cuando se firme, Plaza Norte llega a ${$(capUsed()+t.p)} de ${$(S.capAmt)} acordados con el cliente para tiempo y materiales. Se puede cobrar, pero habla con el cliente primero.</div></div>`:''}
-  ${pr||(is7&&S.corr==='sent')?'':`<div class="blk"><div class="bh">${ic('sign')} Firma <span class="ink2">Ing. Marta Ruiz · ${t.d}, 11:42 a. m. · con el dedo</span></div><svg class="sig" viewBox="0 0 300 60" style="width:180px;height:40px;stroke:var(--fg);fill:none;stroke-width:2"><path d="M10 40 C40 10,60 10,70 35 S100 55,120 25 S160 5,170 35 S210 50,230 28"/></svg></div>`}
+  ${is7&&S.corr==='signed2'?`<div class="xv3"><div class="blk" style="margin:0"><div class="bh">${ic('sign')} Firma de la versión 2 <span class="ink2">Ing. Marta Ruiz · 21 dic, 9:24 a. m. · con el dedo, aquí en la obra</span></div><svg class="sig" viewBox="0 0 300 60" style="width:180px;height:40px;stroke:var(--fg);fill:none;stroke-width:2"><path d="M10 45 C30 15,55 15,65 40 S95 55,115 30 S150 8,165 38 S205 52,235 25"/></svg></div></div><div style="height:12px"></div>`:''}
+  ${pr||(is7&&V2())?'':`<div class="blk"><div class="bh">${ic('sign')} Firma <span class="ink2">Ing. Marta Ruiz · ${t.d}, 11:42 a. m. · con el dedo</span></div><svg class="sig" viewBox="0 0 300 60" style="width:180px;height:40px;stroke:var(--fg);fill:none;stroke-width:2"><path d="M10 40 C40 10,60 10,70 35 S100 55,120 25 S160 5,170 35 S210 50,230 28"/></svg></div>`}
   <div class="blk"><div class="bh">Precio <span class="ink2">Con: Tarifas de tiempo y materiales de la obra</span>${is7&&S.corr!=='edit'?`<span class="xv2" style="margin-left:auto"><button class="btn sm" data-msg="«Cambiar el precio» deja cambiar tarifas y markup de este boleto. No pide firma nueva; el cambio queda en el historial del boleto.">${ic('pen')} Cambiar el precio</button></span>`:''}</div>${price}</div>`;
- const foot=ed?`<button class="btn" data-corrx>Cancelar</button><button class="btn pri" data-corrsave>${ic('sign')} Guardar la versión 2 y pedir la firma</button>`:(pr?`<button class="btn ol" data-msg="«Pasar a una reclamación» abre las reclamaciones de la obra con este boleto adjunto.">Pasar a una reclamación</button>`:'')+`<button class="btn" data-msg="«Anular» pide la razón; el boleto queda en la lista, tachado.">Anular</button>${is7&&!S.corr?`<span class="xv2"><button class="btn ol" data-corr>${ic('pen')} Corregir</button></span>`:''}<button class="btn ol" data-closeview>Cerrar</button>`;
- return `<div class="ov"><div class="win lg"><div class="wh">${ic('tm')} Boleto ${id}${is7&&S.corr==='sent'?' · versión 2':''} ${sigPill(t.f)}<span class="x" data-closeview>${ic('x')}</span></div><div class="wb">${body}</div><div class="wf">${foot}</div></div></div>`;
+ const foot=is7&&S.corr==='pad'?`<button class="btn" data-padx>Mejor le envío el enlace</button><span class="xv3"><button class="btn pri ${S.sigInk2?'':'dis'}" data-sign2>Firmar la versión 2</button></span>`:ed?`<button class="btn" data-corrx>Cancelar</button><span class="xv3"><button class="btn pri" data-corrsave>${ic('sign')} ${S.how2==='here'?'Guardar la versión 2 y firmar aquí':'Guardar la versión 2 y enviar el enlace'}</button></span>`:(pr?`<button class="btn ol" data-msg="«Pasar a una reclamación» abre las reclamaciones de la obra con este boleto adjunto.">Pasar a una reclamación</button>`:'')+`<button class="btn" data-msg="«Anular» pide la razón; el boleto queda en la lista, tachado.">Anular</button>${is7&&!S.corr?`<span class="xv2"><button class="btn ol" data-corr>${ic('pen')} Corregir</button></span>`:''}${is7&&S.corr==='sent'?`<span class="xv3"><button class="btn ol" data-tohere>${ic('sign')} Firmar aquí en la obra</button></span>`:''}<button class="btn ol" data-closeview>Cerrar</button>`;
+ return `<div class="ov"><div class="win lg"><div class="wh">${ic('tm')} Boleto ${id}${is7&&V2()?' · versión 2':''} ${sigPill(t.f)}<span class="x" data-closeview>${ic('x')}</span></div><div class="wb">${body}</div><div class="wf">${foot}</div></div></div>`;
 }
 function newCoWin(){
  const ls=T.filter(t=>S.sel.has(t.id)).reverse();const tot=ls.reduce((a,t)=>a+t.p,0);
@@ -644,7 +658,7 @@ function office(){
  const bar=!cost&&sel.length?`<div class="selbar"><b>${sel.length} boleto${sel.length>1?'s':''}</b> · ${$(selTot)}<button class="btn pri sm" data-newco>${ic('diff')} Crear una orden de cambio</button></div>`:'';
  const banner=cost?`<div class="banner">Obra por costo: cada boleto firmado entra solo en la próxima certificación. Así lo dice Ajustes › Precios y propuestas › Tiempo y materiales.</div>`:'';
  const body=`<div class="xnew"><div class="h1">${ic('tm')}Tiempo y materiales</div><div class="sub">Plaza Norte · ${cost?'Obra por costo':'Obra de precio fijo'} · Trabajo extra por administración, firmado en la obra.</div>${banner}
-  <div class="cards"><div class="scard"><div class="k">${cost?'En certificaciones':'Por cobrar'}</div><div class="v">${$(cost?signedSum:pend)}</div></div><div class="scard"><div class="k">En órdenes de cambio</div><div class="v">${$(cost?0:inCo)}</div></div><div class="scard"><div class="k">Bajo protesta</div><div class="v">1</div></div><div class="scard"><div class="k">Esperando firma</div><div class="v">${S.corr==='sent'?2:1}</div></div>
+  <div class="cards"><div class="scard"><div class="k">${cost?'En certificaciones':'Por cobrar'}</div><div class="v">${$(cost?signedSum:pend)}</div></div><div class="scard"><div class="k">En órdenes de cambio</div><div class="v">${$(cost?0:inCo)}</div></div><div class="scard"><div class="k">Bajo protesta</div><div class="v">1</div></div><div class="scard"><div class="k">Esperando firma</div><div class="v">${S.corr==='sent'||S.corr==='pad'?2:1}</div></div>
   ${S.cap?`<div class="xv2" style="flex:1 1 200px"><div class="scard" style="height:100%"><div class="k">Tope acordado</div><div class="v">${pct} %</div><div class="ink2" style="font-size:12px">${$(used)} de ${$(S.capAmt)}</div><div class="capbar"><i style="width:${Math.min(pct,100)}%"></i></div></div></div>`:''}</div>
   ${S.cap&&pct>=S.capPct?`<div class="xv2"><div class="banner" style="border-color:var(--warn);color:var(--warn)">${ic('alert')} Plaza Norte va por el ${pct} % del tope acordado con el cliente (${$(S.capAmt)}). Faltan ${$(Math.max(S.capAmt-used,0))}. Se le avisó al gerente de proyecto al llegar al ${S.capPct} %.</div></div><div style="height:10px"></div>`:''}
   ${bar}${ph?cards:`<div class="list"><table class="tbl"><tr class="lhd">${cost?'':'<th></th>'}<th>#</th><th>Fecha</th><th>Qué se hizo</th><th>Firma</th><th class="money">Horas</th><th class="money">Precio</th><th>Dónde está</th></tr>${rows}</table></div>`}</div>`;
@@ -740,7 +754,13 @@ function wire(app,k){
  app.querySelectorAll('[data-cv]').forEach(el=>el.onchange=()=>{S.tkEdit=S.tkEdit||S.tk.slice();S.tkEdit[+el.dataset.cv]=parseFloat(el.value)||0});
  q('[data-corrsave]',()=>{const nw=S.tkEdit||S.tk;const nm=['Luis','Pedro','José'];const ch=nw.map((v,i)=>v!==S.tk[i]?`${nm[i]} ${S.tk[i].toFixed(1)} → ${v.toFixed(1)} h`:null).filter(Boolean);
   if(!ch.length){S.toast.office=['info','No cambiaste horas, materiales ni equipo: no hace falta una versión nueva. Para cambiar solo el precio usa «Cambiar el precio».'];render();return}
-  S.tk=nw.slice();S.tkEdit=null;T[0].p=nw[0]*85+nw[1]*127.5+nw[2]*95+640+96+25+385;S.corr='sent';S.corrTxt=ch.join(', ');T[0].f='wait2';S.sel.delete('007');S.toast.office=['ok','Se guardó la versión 2 y se le envió el enlace a Ing. Marta Ruiz. La versión 1 queda como se firmó.'];render()});
+  S.tk=nw.slice();S.tkEdit=null;T[0].p=nw[0]*85+nw[1]*127.5+nw[2]*95+640+96+25+385;S.corrTxt=ch.join(', ');T[0].f='wait2';S.sel.delete('007');if(S.how2==='here'){S.corr='pad';S.sigInk2=false;S.toast.office=['ok','Se guardó la versión 2. Pásale el teléfono a Ing. Marta Ruiz para que la firme.']}else{S.corr='sent';S.toast.office=['ok','Se guardó la versión 2 y se le envió el enlace a Ing. Marta Ruiz. La versión 1 queda como se firmó.']}render()});
+ q('[data-how2]',e=>{S.how2=e.currentTarget.dataset.how2;render()});
+ q('[data-tohere]',()=>{S.corr='pad';S.sigInk2=false;render()});
+ q('[data-padx]',()=>{S.corr='sent';S.how2='link';S.toast.office=['ok','Se le envió el enlace a Ing. Marta Ruiz.'];render()});
+ q('[data-ink2]',()=>{S.sigInk2=true;render()});
+ q('[data-clear2]',()=>{S.sigInk2=false;render()});
+ q('[data-sign2]',()=>{if(!S.sigInk2)return;S.corr='signed2';T[0].f='ok';S.toast.office=['ok','La versión 2 quedó firmada. Si había un enlace, ya no sirve.'];render()});
  q('[data-cap]',()=>{S.cap=!S.cap;render()});
  q('[data-savetm]',()=>{S.saved=true;S.sheet=false;S.toast.field=['ok','Se guardó el boleto Boleto 007. Falta la firma.'];render()});
  q('[data-gosign]',()=>{S.saved=true;S.sheet=false;S.tab='sign';S.refWin=true;S.toast.sign=null;render()});

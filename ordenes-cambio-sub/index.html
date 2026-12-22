@@ -359,7 +359,7 @@ tr.tot td{border-top:1px solid var(--border)}
    <h2>Cómo probar</h2>
    <ol data-review-instructions><li>Cambia entre las tres respuestas; «Una parte» pide el monto; la razón se pide siempre.</li></ol>
    <h2>Donde no dijiste, decidimos (dinos si algo no va)</h2>
-   <ul><li>La obra no guarda hoy el tipo de contrato, así que tu regla aparece como texto de ayuda y no se escoge sola.</li><li>Un crédito no es un cargo al subcontratista: el crédito es trabajo que sale de su alcance y le baja el contrato; un cargo es por su culpa, se descuenta de un pago y nunca le baja el contrato.</li></ul>
+   <ul><li><span class="xv2">Corregido: la obra sí guarda el tipo de contrato, en «Editar proyecto › Contrato»: «Precio fijo» o «Libro abierto» (lo que llamas «por costo»). La ventana lo dice. En libro abierto viene marcado «Todo»; en precio fijo lo decide la oficina, con tu regla como ayuda. «Mixto» no existe todavía.</span></li><li>Un crédito no es un cargo al subcontratista: el crédito es trabajo que sale de su alcance y le baja el contrato; un cargo es por su culpa, se descuenta de un pago y nunca le baja el contrato.</li></ul>
   </div>
 </section>
 
@@ -560,7 +560,7 @@ function credit(){
  const c=S.c.credit;
  const body=`<div class="ink2" style="font-size:12px;margin-bottom:8px">OCS-003 · Instalaciones Yauco · Quitar la acometida temporera (lo hace la AEE) · <b>−$1,500.00</b> a su precio</div>
   <div class="field"><span class="lbl">¿Se le pasa al cliente?</span><div style="display:flex;gap:6px;flex-wrap:wrap">${[['all','Todo'],['partc','Una parte'],['none','Nada']].map(([k,l])=>`<span class="chip ${c===k?'on':''}" data-cr="${k}">${l}</span>`).join('')}</div>
-   <div class="ink2" style="font-size:11.5px;margin-top:6px">Depende del contrato: por costo, normalmente se le pasa; en precio fijo, si el cliente quitó el trabajo, también. Un ahorro de compra nuestro en precio fijo se queda en la compañía.</div></div>
+   <div class="xv2" style="margin:8px 0 12px"><div class="ink2" style="font-size:11.5px">Esta obra es de <b>${S.ct==='open'?'Libro abierto':'Precio fijo'}</b> (Editar proyecto › Contrato). ${S.ct==='open'?'En libro abierto el crédito se le pasa al cliente: «Todo» viene marcado.':'En precio fijo lo decides tú: si el cliente quitó el trabajo, se le pasa; un ahorro de compra nuestro se queda en la compañía.'} <a data-ct style="color:var(--primary);cursor:pointer">Ver con ${S.ct==='open'?'Precio fijo':'Libro abierto'}</a></div></div></div>
   ${c==='partc'?`<div class="field"><span class="lbl">Cuánto se le pasa</span><input class="num" style="width:110px" value="1,000.00"></div>`:''}
   <div class="xv2" style="margin-bottom:10px"><div class="info" style="margin:0">Su contrato baja de ${$(60350)} a ${$(58850)}. Nunca puede bajar de lo ya certificado (${$(41200)}).</div></div>
   <div class="field"><span class="lbl">Razón *</span>${ta('cr','El cliente pidió que la AEE hiciera la acometida.')}</div>
@@ -664,6 +664,7 @@ function wire(app,k){
   if(big){S.toast[k]=['ok','Se le pidió a Rosa Martínez. Hasta que decida, sigue pendiente.']}else{S.absorbed=true;S.toast[k]=['ok',S.absSrc==='cont'?'Absorbido: se transfirieron $2,000.00 de la contingencia.':'Absorbido como sobrecosto de 26 05 00 · Electricidad.'];if(S.tab==='absorb'){S.tab='recover';S.c.recover='part'}}render()});
  q('[data-undoabs]',()=>{S.absorbed=false;S.toast[k]=['ok','Se deshizo: vuelve a estar pendiente y se revirtió la transferencia.'];render()});
  q('[data-cr]',e=>{S.c.credit=e.currentTarget.dataset.cr;render()});
+ q('[data-ct]',()=>{S.ct=S.ct==='open'?'fixed':'open';if(S.ct==='open')S.c.credit='all';render()});
  q('[data-credok]',()=>{S.toast[k]=['ok',S.c.credit==='none'?'Crédito aprobado. El ahorro se queda en la compañía.':'Crédito aprobado. Se abrió la orden de cambio al cliente en borrador.'];render()});
  q('[data-onlypend]',()=>{S.onlyPend=!S.onlyPend;render()});
  q('[data-extra]',()=>{S.extraOn=!S.extraOn;render()});
