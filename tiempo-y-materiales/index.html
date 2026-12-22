@@ -216,21 +216,24 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 [contenteditable]{outline:none}[contenteditable]:focus{border-color:var(--primary)}
 .toast.info{background:var(--card);color:var(--fg);border:1px solid var(--border)}
 .ph .side{display:none}
+.ph .side.open{display:flex;position:absolute;left:0;top:0;bottom:0;z-index:60;box-shadow:0 8px 30px rgba(0,0,0,.25);overflow:auto}
+.side a{cursor:pointer}.mnav a{cursor:pointer}
+tr.xnew-row td{background:color-mix(in srgb,#2f7de1 8%,transparent)}
 .ph .two{grid-template-columns:1fr 1fr}
 .ph .tbl .hide-ph{display:none}
 .ph .panel{overflow-x:auto}
 .big.two{flex-direction:column;gap:2px;padding:8px 16px;text-align:center}.big.two b{display:flex;align-items:center;gap:8px;font-weight:600}
 .xnew-sheet .sheet,.xnew-sheet .win{outline:2px dashed #2f7de1;outline-offset:-2px}
-</style></head>
+.xv2,.xv3{outline:none!important}</style></head>
 <body>
 <div class="xhead" id="xhead">
   <h1>Tiempo y materiales — boletos firmados en la obra</h1>
   <div class="xrow">
-    <div class="xseg" id="tab">
-      <button data-v="field">1 · El boleto (capataz)</button>
-      <button data-v="sign">2 · La firma</button>
-      <button data-v="office">3 · Oficina: precio y cobro</button>
-      <button data-v="settings">4 · Ajustes y tarifas</button>
+    <span style="font-size:12.5px;font-weight:600">Ver como:</span><div class="xseg" id="tab">
+      <button data-v="field">Capataz · José Díaz</button>
+      <button data-v="sign">Quien firma · Ing. Marta Ruiz</button>
+      <button data-v="office">Oficina · Carmen Vega</button>
+      <button data-v="settings">Dueño · Ajustes</button>
     </div>
     <div class="xseg" id="dev"><button data-v="pc">Computadora</button><button data-v="ph">Teléfono</button></div>
     <div class="xseg" id="thm"><button data-v="light">Claro</button><button data-v="dark">Oscuro</button></div>
@@ -245,9 +248,41 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.8;stroke
    <span class="xcap">El teléfono del capataz. En computadora el mismo formulario abre en una ventana sobre «Reportes diarios».</span></div>
   <div class="xstage"><div class="app"></div></div><div class="xzoomnote"></div>
   <div class="xexp">
+<p><b>Versión nueva — se puede hacer el trabajo completo.</b> «Ver como», arriba, cambia la persona (capataz, quien firma, oficina, dueño); los menús funcionan, y el boleto que hace el capataz es el que firma el cliente y el que corrige y cobra la oficina. También: la versión 2 de un boleto se firma en la obra con el dedo (como pediste), y la obra que no es de Precio fijo se llama <b>Libro abierto</b>, como su tipo de contrato.</p>
+<h2>Cómo probarlo, paso a paso</h2>
+<div data-review-instructions>
+<p><b>Haz el trabajo completo, en este orden.</b> «Ver como», arriba, cambia la persona; lo que hace una persona es lo que ve la siguiente. Cada paso dice qué hacer en el app, con el ejemplo de este mockup entre paréntesis. Empieza en <b>Propuesta</b> (<b>Hoy</b> enseña el app como está hoy). En <b>Teléfono</b>, el menú de la computadora está en ☰, arriba a la izquierda.</p>
+<h4>El capataz — «Ver como: Capataz · José Díaz», Teléfono</h4>
+<ol start="1">
+<li>En su teléfono, abre «Bitácora» en el menú de abajo (este mockup abre ahí): «Mi reporte diario», donde ya escribe su día. <b>Nuevo:</b> el botón «Tiempo y materiales» debajo de «Anotar lo que hiciste».</li>
+<li>Toca «Tiempo y materiales». El formulario se llena con la cuadrilla que ponchó hoy (Luis, Pedro y José). Cambia lo que no cuadre: toca el tipo de hora de una persona para pasarla a regular / extra / doble (la «Hora extra» de Pedro; su fila dice «a mano»), añade materiales, equipo o «＋ Añadir un subcontratista». No hay precios.</li>
+<li>Toca «Pedir la firma». La página pasa a la persona que firma. («Guardar sin firmar» lo deja en la lista de hoy como «Esperando firma».)</li>
+</ol>
+<h4>Quien firma por el cliente — «Ver como: Quien firma · Ing. Marta Ruiz»</h4>
+<ol start="4">
+<li>Escoge cómo firma el representante del cliente: «Aquí, con el dedo» → dibuja en el recuadro → «Firmar el boleto»; o «Le envío un enlace» → «Enviar»; o, si no quiere firmar, «No quiere firmar» → «Guardar bajo protesta».</li>
+</ol>
+<h4>La oficina — «Ver como: Oficina · Carmen Vega», Computadora</h4>
+<ol start="5">
+<li>En «Proyectos», escoge la obra (Plaza Norte). La obra abre en sus órdenes de cambio, como hoy.</li>
+<li>En el menú de la obra, en «Campo», <b>«Tiempo y materiales»</b> (nuevo). El boleto que acaba de hacer el capataz está en la lista (Boleto 007), con la firma que consiguió: «Firmado», «Esperando firma» o «Bajo protesta».</li>
+<li>Abre el boleto: las personas con su tipo de hora, los materiales, el subcontratista, la firma y el precio con las tarifas acordadas de la obra.</li>
+<li>Para corregir un boleto firmado: «Corregir» → cambia lo que está mal (Luis de 3.0 a 2.0 h) → en «¿Cómo firma la versión 2?» escoge <b>«Aquí, con el dedo»</b> (nuevo) → «Guardar la versión 2 y firmar aquí» → firma en el recuadro → «Firmar la versión 2». El boleto dice «Versión 2 — firmada aquí en la obra». (Con «Le envío un enlace», la ventana después ofrece «Firmar aquí en la obra».) Cierra la ventana.</li>
+<li>Para cobrar boletos firmados en una obra de Precio fijo: márcalos (005, 006 y 007), «Crear una orden de cambio» → «Crear la orden». Las filas dicen «En CO-004».</li>
+<li>En el menú de la obra, en «Finanzas», «Órdenes de cambio»: la orden nueva está ahí como «Borrador» (CO-004).</li>
+<li>Arriba del marco, cambia a <b>Libro abierto</b>: en una obra de Libro abierto los mismos boletos entran en la próxima certificación.</li>
+</ol>
+<h4>El dueño de la compañía — «Ver como: Dueño · Ajustes»</h4>
+<ol start="12">
+<li>En el menú de la compañía, «Ajustes» → «Precios y propuestas»: la tarjeta «Tiempo y materiales» para todas las obras.</li>
+<li>Para las tarifas de una obra: en el menú de esa obra, «Editar proyecto» (o «Editar proyecto (la obra)» arriba del marco): las tarifas acordadas por tipo de hora, «＋ Añadir tarifa», «Copiar de otra obra».</li>
+</ol>
+<p>Lo del menú, las obras y los botones que este trabajo no usa dicen «… no es parte de este mockup».</p>
+</div>
+
    <h2>De dónde viene</h2>
    <p>De tu estudio «Del Bid a la Llave», etapa 9, en «Lo que no tenemos»: <q>Boletos de tiempo y materiales (T&amp;M tickets) para trabajo por administración.</q> Y de tus respuestas del 17 dic en el chat (abajo).</p>
-   <p>El administrador pidió quitar las siglas «T&amp;M» de las pantallas: confunden al capataz y al representante del dueño. Por eso todo dice «Tiempo y materiales» y un boleto es «Boleto 007». Escogimos «Tiempo y materiales» y no «Trabajo extra» porque en una obra por costo el boleto recoge trabajo normal, no extra. <b>¿Te parece bien ese nombre, o tu gente le dice de otra forma?</b></p>
+   <p>El administrador pidió quitar las siglas «T&amp;M» de las pantallas: confunden al capataz y al representante del dueño. Por eso todo dice «Tiempo y materiales» y un boleto es «Boleto 007». Escogimos «Tiempo y materiales» y no «Trabajo extra» porque en una obra de Libro abierto el boleto recoge trabajo normal, no extra. <b>¿Te parece bien ese nombre, o tu gente le dice de otra forma?</b></p>
    <p><b>Versión 2.</b> Lo que tiene borde <span style="outline:2px dashed #a855d6;outline-offset:2px;border-radius:4px;padding:0 3px">morado</span> es lo que cambió con tus respuestas del 21 dic. El borde azul sigue marcando lo que es nuevo comparado con el app de hoy.</p>
    <h2>Lo que pediste el 21 dic, en esta pestaña</h2>
    <ul>
@@ -262,22 +297,11 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.8;stroke
     <li>Cada obra con sus tarifas acordadas; si no hay, la calculadora de mano de obra con el markup de la obra. Quien lo llena no ve precios → pestañas 3 y 4.</li>
     <li>Precio fijo: cada boleto firmado se vuelve una orden de cambio, con la opción de juntar varios. Por costo: a la próxima certificación. Configurable → pestañas 3 y 4.</li>
     <li>Si no quiere firmar: «firmado bajo protesta», con fotos y hora, se puede pasar a una reclamación → pestaña 2.</li>
-    <li>Para las dos clases de obra → pestaña 3, «Obra de precio fijo» / «Obra por costo».</li>
+    <li>Para las dos clases de obra → pestaña 3, «Obra de precio fijo» / «Libro abierto».</li>
    </ol>
    <h2>Qué queremos hacer</h2>
    <p>En la «Bitácora» del teléfono, un botón nuevo «Tiempo y materiales» abre un formulario: la obra y el día, quién pidió el trabajo, qué se hizo, las personas y horas (del ponche de hoy, se pueden cambiar; lo cambiado lleva «a mano»), materiales (de un recibo, del catálogo o escritos), equipo y fotos. Sin precios. «Pedir la firma» lleva a la pestaña 2. Es un botón aparte de «Anotar lo que hiciste» porque el boleto tiene listas y una firma que una anotación no tiene.</p>
-   <h2>Cómo probar</h2>
-   <ol data-review-instructions>
-    <li><b>Teléfono</b>, <b>Hoy</b>: «Mi reporte diario» como está hoy.</li>
-    <li><b>Propuesta</b>: el botón nuevo «Tiempo y materiales» y el formulario «Nuevo boleto de tiempo y materiales» ya abierto.</li>
-    <li>En «Personas y horas», cambia las 3.0 de Pedro a 2.5: su renglón lleva «a mano». Desmarca a José: queda fuera del boleto.</li>
-    <li>Pulsa «De un recibo», «Del catálogo», «Escribirlo» o «Añadir equipo»: cada uno añade un renglón.</li>
-    <li>Toca «Hora regular» de Luis: pasa a «Hora extra», luego a «Hora doble», y lleva «a mano». La de Pedro ya viene «Hora extra» del ponche.</li>
-    <li>En «Subcontratistas», pulsa «Añadir un subcontratista»: entra Plomería Montaña.</li>
-    <li>No hay precios en ningún sitio: «Sin precios. La oficina le pone precio con las tarifas de la obra.»</li>
-    <li>«Guardar sin firmar» lo deja en «Lo que anotaste hoy» como «Esperando firma». «Pedir la firma» te lleva a la pestaña 2.</li>
-    <li>Cambia a <b>Computadora</b>: el mismo formulario en una ventana sobre «Campo › Reportes diarios». Prueba <b>Oscuro</b> también.</li>
-   </ol>
+   
    <h2>Lo que decidimos donde no dijiste (dinos si no)</h2>
    <ul>
     <li>Lo escribe quien puede escribir en la bitácora de esa obra (capataz para arriba).</li>
@@ -300,6 +324,38 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.8;stroke
    <span class="xcap">Caso: las tres formas de conseguir la firma.</span></div>
   <div class="xstage"><div class="app"></div></div><div class="xzoomnote"></div>
   <div class="xexp">
+<p><b>Versión nueva — se puede hacer el trabajo completo.</b> «Ver como», arriba, cambia la persona (capataz, quien firma, oficina, dueño); los menús funcionan, y el boleto que hace el capataz es el que firma el cliente y el que corrige y cobra la oficina. También: la versión 2 de un boleto se firma en la obra con el dedo (como pediste), y la obra que no es de Precio fijo se llama <b>Libro abierto</b>, como su tipo de contrato.</p>
+<h2>Cómo probarlo, paso a paso</h2>
+<div data-review-instructions>
+<p><b>Haz el trabajo completo, en este orden.</b> «Ver como», arriba, cambia la persona; lo que hace una persona es lo que ve la siguiente. Cada paso dice qué hacer en el app, con el ejemplo de este mockup entre paréntesis. Empieza en <b>Propuesta</b> (<b>Hoy</b> enseña el app como está hoy). En <b>Teléfono</b>, el menú de la computadora está en ☰, arriba a la izquierda.</p>
+<h4>El capataz — «Ver como: Capataz · José Díaz», Teléfono</h4>
+<ol start="1">
+<li>En su teléfono, abre «Bitácora» en el menú de abajo (este mockup abre ahí): «Mi reporte diario», donde ya escribe su día. <b>Nuevo:</b> el botón «Tiempo y materiales» debajo de «Anotar lo que hiciste».</li>
+<li>Toca «Tiempo y materiales». El formulario se llena con la cuadrilla que ponchó hoy (Luis, Pedro y José). Cambia lo que no cuadre: toca el tipo de hora de una persona para pasarla a regular / extra / doble (la «Hora extra» de Pedro; su fila dice «a mano»), añade materiales, equipo o «＋ Añadir un subcontratista». No hay precios.</li>
+<li>Toca «Pedir la firma». La página pasa a la persona que firma. («Guardar sin firmar» lo deja en la lista de hoy como «Esperando firma».)</li>
+</ol>
+<h4>Quien firma por el cliente — «Ver como: Quien firma · Ing. Marta Ruiz»</h4>
+<ol start="4">
+<li>Escoge cómo firma el representante del cliente: «Aquí, con el dedo» → dibuja en el recuadro → «Firmar el boleto»; o «Le envío un enlace» → «Enviar»; o, si no quiere firmar, «No quiere firmar» → «Guardar bajo protesta».</li>
+</ol>
+<h4>La oficina — «Ver como: Oficina · Carmen Vega», Computadora</h4>
+<ol start="5">
+<li>En «Proyectos», escoge la obra (Plaza Norte). La obra abre en sus órdenes de cambio, como hoy.</li>
+<li>En el menú de la obra, en «Campo», <b>«Tiempo y materiales»</b> (nuevo). El boleto que acaba de hacer el capataz está en la lista (Boleto 007), con la firma que consiguió: «Firmado», «Esperando firma» o «Bajo protesta».</li>
+<li>Abre el boleto: las personas con su tipo de hora, los materiales, el subcontratista, la firma y el precio con las tarifas acordadas de la obra.</li>
+<li>Para corregir un boleto firmado: «Corregir» → cambia lo que está mal (Luis de 3.0 a 2.0 h) → en «¿Cómo firma la versión 2?» escoge <b>«Aquí, con el dedo»</b> (nuevo) → «Guardar la versión 2 y firmar aquí» → firma en el recuadro → «Firmar la versión 2». El boleto dice «Versión 2 — firmada aquí en la obra». (Con «Le envío un enlace», la ventana después ofrece «Firmar aquí en la obra».) Cierra la ventana.</li>
+<li>Para cobrar boletos firmados en una obra de Precio fijo: márcalos (005, 006 y 007), «Crear una orden de cambio» → «Crear la orden». Las filas dicen «En CO-004».</li>
+<li>En el menú de la obra, en «Finanzas», «Órdenes de cambio»: la orden nueva está ahí como «Borrador» (CO-004).</li>
+<li>Arriba del marco, cambia a <b>Libro abierto</b>: en una obra de Libro abierto los mismos boletos entran en la próxima certificación.</li>
+</ol>
+<h4>El dueño de la compañía — «Ver como: Dueño · Ajustes»</h4>
+<ol start="12">
+<li>En el menú de la compañía, «Ajustes» → «Precios y propuestas»: la tarjeta «Tiempo y materiales» para todas las obras.</li>
+<li>Para las tarifas de una obra: en el menú de esa obra, «Editar proyecto» (o «Editar proyecto (la obra)» arriba del marco): las tarifas acordadas por tipo de hora, «＋ Añadir tarifa», «Copiar de otra obra».</li>
+</ol>
+<p>Lo del menú, las obras y los botones que este trabajo no usa dicen «… no es parte de este mockup».</p>
+</div>
+
    <h2>De dónde viene</h2>
    <p>Tus respuestas 1 y 5 (17 dic): <q>El representante del dueño firma de las dos formas: con el dedo en la obra o por enlace.</q> y <q>Si no quiere firmar, se guarda como «firmado bajo protesta», con fotos y hora, y se puede pasar a una reclamación. Nunca se pierde.</q></p>
    <p><b>Versión 2.</b> Lo que tiene borde <span style="outline:2px dashed #a855d6;outline-offset:2px;border-radius:4px;padding:0 3px">morado</span> es lo que cambió con tus respuestas del 21 dic. El borde azul sigue marcando lo que es nuevo comparado con el app de hoy.</p>
@@ -307,13 +363,7 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.8;stroke
    <ul><li><b>Enlace de firma</b>: 7 días, y si no ha firmado, 2 días antes de vencer le llega un recordatorio. El resumen también enseña las horas extra y el trabajo del subcontratista.</li></ul>
    <h2>Qué queremos hacer</h2>
    <p>«Pedir la firma» enseña el boleto como lo verá el representante (sin precios) y pregunta cómo firma: aquí con el dedo (el mismo recuadro de firma del app, «Dibujar / Escribir») o por un enlace a su correo, la misma página de firma que ya usan los clientes para las órdenes de cambio. «No quiere firmar» lo guarda «bajo protesta» con la hora, lo que dijo y una foto.</p>
-   <h2>Cómo probar</h2>
-   <ol data-review-instructions>
-    <li><b>Firma aquí con el dedo</b>: el resumen del Boleto 007, «Firma como: Ing. Marta Ruiz». Pulsa dentro del recuadro para firmar y luego «Firmar el boleto».</li>
-    <li><b>Le envío un enlace</b>: el correo y «Enviar enlace». Al pulsarlo queda «Enviado — esperando que firme», con «Reenviar» y «Cancelar el enlace».</li>
-    <li><b>No quiere firmar</b>: la hora ya puesta, «¿Qué dijo?» y «Tomar una foto». «Guardar bajo protesta» lo guarda; la pestaña 3 lo enseña con la marca «Bajo protesta».</li>
-    <li>Prueba cada caso en <b>Computadora</b> también.</li>
-   </ol>
+   
    <h2>Lo que decidimos donde no dijiste (dinos si no)</h2>
    <ul><li>El representante nunca ve precios, firme como firme.</li><li>El enlace vence en 7 días; luego dice «El enlace venció» y «Reenviar».</li><li>El recordatorio sale una sola vez, 2 días antes de vencer, y quien pidió la firma lo ve en el boleto.</li><li>«Bajo protesta» pide lo que dijo o una foto, al menos una, para que nunca quede vacío.</li></ul>
    <h2>Lo que no cambia</h2>
@@ -324,12 +374,44 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 <!-- ───────── 3 · Oficina ───────── -->
 <section class="xpane" data-pane="office" data-review-section="Tiempo y materiales · 3 Oficina">
   <div class="xsub"><div class="xseg vsel"><button data-v="hoy">Hoy</button><button data-v="prop">Propuesta</button></div>
-   <div class="xseg csel"><button data-v="fixed">Obra de precio fijo</button><button data-v="cost">Obra por costo</button></div>
+   <div class="xseg csel"><button data-v="fixed">Obra de Precio fijo</button><button data-v="cost">Libro abierto</button></div>
    <span class="xcap">Caso: los mismos boletos en cada clase de obra.</span></div>
   <div class="xstage"><div class="app"></div></div><div class="xzoomnote"></div>
   <div class="xexp">
+<p><b>Versión nueva — se puede hacer el trabajo completo.</b> «Ver como», arriba, cambia la persona (capataz, quien firma, oficina, dueño); los menús funcionan, y el boleto que hace el capataz es el que firma el cliente y el que corrige y cobra la oficina. También: la versión 2 de un boleto se firma en la obra con el dedo (como pediste), y la obra que no es de Precio fijo se llama <b>Libro abierto</b>, como su tipo de contrato.</p>
+<h2>Cómo probarlo, paso a paso</h2>
+<div data-review-instructions>
+<p><b>Haz el trabajo completo, en este orden.</b> «Ver como», arriba, cambia la persona; lo que hace una persona es lo que ve la siguiente. Cada paso dice qué hacer en el app, con el ejemplo de este mockup entre paréntesis. Empieza en <b>Propuesta</b> (<b>Hoy</b> enseña el app como está hoy). En <b>Teléfono</b>, el menú de la computadora está en ☰, arriba a la izquierda.</p>
+<h4>El capataz — «Ver como: Capataz · José Díaz», Teléfono</h4>
+<ol start="1">
+<li>En su teléfono, abre «Bitácora» en el menú de abajo (este mockup abre ahí): «Mi reporte diario», donde ya escribe su día. <b>Nuevo:</b> el botón «Tiempo y materiales» debajo de «Anotar lo que hiciste».</li>
+<li>Toca «Tiempo y materiales». El formulario se llena con la cuadrilla que ponchó hoy (Luis, Pedro y José). Cambia lo que no cuadre: toca el tipo de hora de una persona para pasarla a regular / extra / doble (la «Hora extra» de Pedro; su fila dice «a mano»), añade materiales, equipo o «＋ Añadir un subcontratista». No hay precios.</li>
+<li>Toca «Pedir la firma». La página pasa a la persona que firma. («Guardar sin firmar» lo deja en la lista de hoy como «Esperando firma».)</li>
+</ol>
+<h4>Quien firma por el cliente — «Ver como: Quien firma · Ing. Marta Ruiz»</h4>
+<ol start="4">
+<li>Escoge cómo firma el representante del cliente: «Aquí, con el dedo» → dibuja en el recuadro → «Firmar el boleto»; o «Le envío un enlace» → «Enviar»; o, si no quiere firmar, «No quiere firmar» → «Guardar bajo protesta».</li>
+</ol>
+<h4>La oficina — «Ver como: Oficina · Carmen Vega», Computadora</h4>
+<ol start="5">
+<li>En «Proyectos», escoge la obra (Plaza Norte). La obra abre en sus órdenes de cambio, como hoy.</li>
+<li>En el menú de la obra, en «Campo», <b>«Tiempo y materiales»</b> (nuevo). El boleto que acaba de hacer el capataz está en la lista (Boleto 007), con la firma que consiguió: «Firmado», «Esperando firma» o «Bajo protesta».</li>
+<li>Abre el boleto: las personas con su tipo de hora, los materiales, el subcontratista, la firma y el precio con las tarifas acordadas de la obra.</li>
+<li>Para corregir un boleto firmado: «Corregir» → cambia lo que está mal (Luis de 3.0 a 2.0 h) → en «¿Cómo firma la versión 2?» escoge <b>«Aquí, con el dedo»</b> (nuevo) → «Guardar la versión 2 y firmar aquí» → firma en el recuadro → «Firmar la versión 2». El boleto dice «Versión 2 — firmada aquí en la obra». (Con «Le envío un enlace», la ventana después ofrece «Firmar aquí en la obra».) Cierra la ventana.</li>
+<li>Para cobrar boletos firmados en una obra de Precio fijo: márcalos (005, 006 y 007), «Crear una orden de cambio» → «Crear la orden». Las filas dicen «En CO-004».</li>
+<li>En el menú de la obra, en «Finanzas», «Órdenes de cambio»: la orden nueva está ahí como «Borrador» (CO-004).</li>
+<li>Arriba del marco, cambia a <b>Libro abierto</b>: en una obra de Libro abierto los mismos boletos entran en la próxima certificación.</li>
+</ol>
+<h4>El dueño de la compañía — «Ver como: Dueño · Ajustes»</h4>
+<ol start="12">
+<li>En el menú de la compañía, «Ajustes» → «Precios y propuestas»: la tarjeta «Tiempo y materiales» para todas las obras.</li>
+<li>Para las tarifas de una obra: en el menú de esa obra, «Editar proyecto» (o «Editar proyecto (la obra)» arriba del marco): las tarifas acordadas por tipo de hora, «＋ Añadir tarifa», «Copiar de otra obra».</li>
+</ol>
+<p>Lo del menú, las obras y los botones que este trabajo no usa dicen «… no es parte de este mockup».</p>
+</div>
+
    <h2>De dónde viene</h2>
-   <p>Tus respuestas 3, 4 y 6 (17 dic): <q>Cada obra tiene sus tarifas T&amp;M acordadas. Si no hay, se usan las de la calculadora de mano de obra con el markup de la obra. Quien lo llena no ve el precio sin permiso.</q> y <q>En obra de precio fijo, cada boleto firmado se vuelve una orden de cambio, con la opción de juntar varios en una sola. En obra por costo entra directo en la próxima certificación.</q></p>
+   <p>Tus respuestas 3, 4 y 6 (17 dic): <q>Cada obra tiene sus tarifas T&amp;M acordadas. Si no hay, se usan las de la calculadora de mano de obra con el markup de la obra. Quien lo llena no ve el precio sin permiso.</q> y <q>En obra de precio fijo, cada boleto firmado se vuelve una orden de cambio, con la opción de juntar varios en una sola. En obra de Libro abierto entra directo en la próxima certificación.</q></p>
    <p><b>Versión 2.</b> Lo que tiene borde <span style="outline:2px dashed #a855d6;outline-offset:2px;border-radius:4px;padding:0 3px">morado</span> es lo que cambió con tus respuestas del 21 dic. El borde azul sigue marcando lo que es nuevo comparado con el app de hoy.</p>
    <p><b>Versión 3.</b> Lo que tiene borde <span style="outline:2px dashed #1f9d6b;outline-offset:2px;border-radius:4px;padding:0 3px">verde</span> es tu cambio del 22 dic: la versión 2 de un boleto también se firma en la obra con el dedo. Al «Corregir», la oficina escoge «¿Cómo firma la versión 2?»: «Aquí, con el dedo» o «Le envío un enlace». Si ya se envió el enlace, sale «Firmar aquí en la obra», y al firmar aquí el enlace deja de servir.</p>
    <p><b>Para probarlo:</b> abre el boleto 007, pulsa «Corregir», cambia las 3.0 h de Luis a 2.0, escoge «Aquí, con el dedo», pulsa «Guardar la versión 2 y firmar aquí», toca el recuadro y pulsa «Firmar la versión 2».</p>
@@ -341,21 +423,8 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.8;stroke
     <li><b>Tope</b>: una cifra nueva «Tope acordado» con su barra, un aviso al llegar al 80 %, y un boleto sin firmar que lo pasaría lo dice en su ventana.</li>
    </ul>
    <h2>Qué queremos hacer</h2>
-   <p>Una página nueva en el menú de la obra, «Campo › Tiempo y materiales»: cada boleto con su firma, horas, precio y dónde está su dinero. Cada boleto abre en una ventana con lo que se firmó y cómo se le puso precio. En obra de precio fijo la oficina marca uno o varios boletos firmados y pulsa «Crear una orden de cambio»: abre la misma ventana «Nueva orden de cambio» del app, ya llena. En obra por costo no hay botón: el boleto firmado entra solo en la próxima certificación.</p>
-   <h2>Cómo probar</h2>
-   <ol data-review-instructions>
-    <li><b>Hoy</b>: «Órdenes de cambio» como está hoy; no hay sitio para un boleto.</li>
-    <li><b>Propuesta</b>, <b>Obra de precio fijo</b>: «Tiempo y materiales» en el menú bajo «Campo», las cuatro cifras y la lista.</li>
-    <li>Pulsa el Boleto 007: la ventana enseña personas y horas (Pedro «a mano»), materiales, equipo, fotos, la firma y el precio con las tarifas de la obra.</li>
-    <li>Pulsa el Boleto 004 (Bajo protesta): la franja ámbar y «Pasar a una reclamación».</li>
-    <li>Marca los boletos 005, 006 y 007 y pulsa «Crear una orden de cambio»: la ventana trae una línea por boleto. «Crear la orden»: los tres dicen «En CO-004».</li>
-    <li>Cambia a <b>Obra por costo</b>: sin marcas ni botón; dicen «En la certificación 4».</li>
-    <li>Prueba <b>Teléfono</b>: la lista se vuelve tarjetas.</li>
-       <li>Mira la cifra «Tope acordado» (94 %) y el aviso debajo de las cifras.</li>
-    <li>Abre el Boleto 007: horas regular y extra con su tarifa, Instalaciones Yauco con su factura y su markup. Pulsa «Cambiar el precio»: no pide firma.</li>
-    <li>Pulsa «Corregir», cambia las 3.0 h de Luis a 2.0 y pulsa «Guardar la versión 2 y pedir la firma»: sale «Versiones» con la 1 firmada y la 2 esperando firma, y el boleto ya no se puede marcar en la lista.</li>
-    <li>Abre el Boleto 002 (sin firmar): dice que al firmarse pasa el tope.</li>
-   </ol>
+   <p>Una página nueva en el menú de la obra, «Campo › Tiempo y materiales»: cada boleto con su firma, horas, precio y dónde está su dinero. Cada boleto abre en una ventana con lo que se firmó y cómo se le puso precio. En obra de precio fijo la oficina marca uno o varios boletos firmados y pulsa «Crear una orden de cambio»: abre la misma ventana «Nueva orden de cambio» del app, ya llena. En obra de Libro abierto no hay botón: el boleto firmado entra solo en la próxima certificación.</p>
+   
    <h2>Lo que decidimos donde no dijiste (dinos si no)</h2>
    <ul><li>La versión 2 se le pide a la misma persona que firmó, por enlace. Mientras espera, el boleto no se puede poner en una orden de cambio ni en una certificación.</li><li>La versión 1 se sigue pudiendo ver tal como se firmó.</li><li>El tope cuenta el precio de los boletos firmados (también los bajo protesta). Pasarlo no bloquea: se puede cobrar, pero avisa antes.</li><li>El aviso del tope le llega al gerente de proyecto y a la oficina, una vez, al llegar al porcentaje.</li>
     <li>Ver precios pide un permiso nuevo, «Ver precios de tiempo y materiales» (dueño, gerente general y gerente de proyecto de fábrica).</li>
@@ -375,6 +444,38 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.8;stroke
    <div class="xseg ssel"><button data-v="company">Ajustes › Precios y propuestas</button><button data-v="job">Editar proyecto (la obra)</button></div></div>
   <div class="xstage"><div class="app"></div></div><div class="xzoomnote"></div>
   <div class="xexp">
+<p><b>Versión nueva — se puede hacer el trabajo completo.</b> «Ver como», arriba, cambia la persona (capataz, quien firma, oficina, dueño); los menús funcionan, y el boleto que hace el capataz es el que firma el cliente y el que corrige y cobra la oficina. También: la versión 2 de un boleto se firma en la obra con el dedo (como pediste), y la obra que no es de Precio fijo se llama <b>Libro abierto</b>, como su tipo de contrato.</p>
+<h2>Cómo probarlo, paso a paso</h2>
+<div data-review-instructions>
+<p><b>Haz el trabajo completo, en este orden.</b> «Ver como», arriba, cambia la persona; lo que hace una persona es lo que ve la siguiente. Cada paso dice qué hacer en el app, con el ejemplo de este mockup entre paréntesis. Empieza en <b>Propuesta</b> (<b>Hoy</b> enseña el app como está hoy). En <b>Teléfono</b>, el menú de la computadora está en ☰, arriba a la izquierda.</p>
+<h4>El capataz — «Ver como: Capataz · José Díaz», Teléfono</h4>
+<ol start="1">
+<li>En su teléfono, abre «Bitácora» en el menú de abajo (este mockup abre ahí): «Mi reporte diario», donde ya escribe su día. <b>Nuevo:</b> el botón «Tiempo y materiales» debajo de «Anotar lo que hiciste».</li>
+<li>Toca «Tiempo y materiales». El formulario se llena con la cuadrilla que ponchó hoy (Luis, Pedro y José). Cambia lo que no cuadre: toca el tipo de hora de una persona para pasarla a regular / extra / doble (la «Hora extra» de Pedro; su fila dice «a mano»), añade materiales, equipo o «＋ Añadir un subcontratista». No hay precios.</li>
+<li>Toca «Pedir la firma». La página pasa a la persona que firma. («Guardar sin firmar» lo deja en la lista de hoy como «Esperando firma».)</li>
+</ol>
+<h4>Quien firma por el cliente — «Ver como: Quien firma · Ing. Marta Ruiz»</h4>
+<ol start="4">
+<li>Escoge cómo firma el representante del cliente: «Aquí, con el dedo» → dibuja en el recuadro → «Firmar el boleto»; o «Le envío un enlace» → «Enviar»; o, si no quiere firmar, «No quiere firmar» → «Guardar bajo protesta».</li>
+</ol>
+<h4>La oficina — «Ver como: Oficina · Carmen Vega», Computadora</h4>
+<ol start="5">
+<li>En «Proyectos», escoge la obra (Plaza Norte). La obra abre en sus órdenes de cambio, como hoy.</li>
+<li>En el menú de la obra, en «Campo», <b>«Tiempo y materiales»</b> (nuevo). El boleto que acaba de hacer el capataz está en la lista (Boleto 007), con la firma que consiguió: «Firmado», «Esperando firma» o «Bajo protesta».</li>
+<li>Abre el boleto: las personas con su tipo de hora, los materiales, el subcontratista, la firma y el precio con las tarifas acordadas de la obra.</li>
+<li>Para corregir un boleto firmado: «Corregir» → cambia lo que está mal (Luis de 3.0 a 2.0 h) → en «¿Cómo firma la versión 2?» escoge <b>«Aquí, con el dedo»</b> (nuevo) → «Guardar la versión 2 y firmar aquí» → firma en el recuadro → «Firmar la versión 2». El boleto dice «Versión 2 — firmada aquí en la obra». (Con «Le envío un enlace», la ventana después ofrece «Firmar aquí en la obra».) Cierra la ventana.</li>
+<li>Para cobrar boletos firmados en una obra de Precio fijo: márcalos (005, 006 y 007), «Crear una orden de cambio» → «Crear la orden». Las filas dicen «En CO-004».</li>
+<li>En el menú de la obra, en «Finanzas», «Órdenes de cambio»: la orden nueva está ahí como «Borrador» (CO-004).</li>
+<li>Arriba del marco, cambia a <b>Libro abierto</b>: en una obra de Libro abierto los mismos boletos entran en la próxima certificación.</li>
+</ol>
+<h4>El dueño de la compañía — «Ver como: Dueño · Ajustes»</h4>
+<ol start="12">
+<li>En el menú de la compañía, «Ajustes» → «Precios y propuestas»: la tarjeta «Tiempo y materiales» para todas las obras.</li>
+<li>Para las tarifas de una obra: en el menú de esa obra, «Editar proyecto» (o «Editar proyecto (la obra)» arriba del marco): las tarifas acordadas por tipo de hora, «＋ Añadir tarifa», «Copiar de otra obra».</li>
+</ol>
+<p>Lo del menú, las obras y los botones que este trabajo no usa dicen «… no es parte de este mockup».</p>
+</div>
+
    <h2>De dónde viene</h2>
    <p>Tus respuestas 3 y 4 (17 dic): <q>Cada obra tiene sus tarifas T&amp;M acordadas.</q> y <q>Que la compañía lo pueda configurar.</q></p>
    <p><b>Versión 2.</b> Lo que tiene borde <span style="outline:2px dashed #a855d6;outline-offset:2px;border-radius:4px;padding:0 3px">morado</span> es lo que cambió con tus respuestas del 21 dic. El borde azul sigue marcando lo que es nuevo comparado con el app de hoy.</p>
@@ -385,18 +486,10 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.8;stroke
     <li><b>Tope</b>: «Tope acordado con el cliente», opcional: el máximo y a qué por ciento avisar.</li>
    </ul>
    <h2>Qué queremos hacer</h2>
-   <p>En la compañía, una tarjeta «Tiempo y materiales» en Ajustes › Precios y propuestas: cómo se cobra el boleto en una obra por costo (en la próxima certificación o en una orden de cambio). En precio fijo siempre va en una orden de cambio que la oficina hace con uno o varios boletos (pestaña 3), así que no lleva ajuste. En la obra, una tarjeta «Tarifas de tiempo y materiales acordadas» en «Editar proyecto»: las tarifas de ese cliente por puesto y por equipo, y el markup en materiales, con «Copiar de otra obra» para no escribir las mismas tarifas en cada obra.</p>
-   <h2>Cómo probar</h2>
-   <ol data-review-instructions>
-    <li><b>Ajustes › Precios y propuestas</b>, <b>Hoy</b>: «Cargas de la mano de obra» y «Tarifas de alquiler» como están.</li>
-    <li><b>Propuesta</b>: la tarjeta «Tiempo y materiales», con la escoja para la obra por costo.</li>
-    <li><b>Editar proyecto</b>, <b>Propuesta</b>: tres tarifas y el markup en materiales. Pulsa «Añadir tarifa».</li>
-    <li>Pulsa «Copiar de otra obra», escoge «Clínica San Pablo», mira sus tarifas y pulsa «Copiar 2 tarifas»: la tabla y el markup cambian.</li>
-    <li>Pulsa «Quitar todas»: dice que se usan la calculadora y el markup de la obra.</li>
-       <li><b>Editar proyecto</b>: las columnas Regular, Extra y Doble, «Markup en subcontratistas» y «Tope acordado con el cliente». Desmarca el tope: dice «Sin tope».</li>
-   </ol>
+   <p>En la compañía, una tarjeta «Tiempo y materiales» en Ajustes › Precios y propuestas: cómo se cobra el boleto en una obra de Libro abierto (en la próxima certificación o en una orden de cambio). En precio fijo siempre va en una orden de cambio que la oficina hace con uno o varios boletos (pestaña 3), así que no lleva ajuste. En la obra, una tarjeta «Tarifas de tiempo y materiales acordadas» en «Editar proyecto»: las tarifas de ese cliente por puesto y por equipo, y el markup en materiales, con «Copiar de otra obra» para no escribir las mismas tarifas en cada obra.</p>
+   
    <h2>Lo que decidimos donde no dijiste (dinos si no)</h2>
-   <ul><li>Al escribir la regular, la extra y la doble se llenan a 1.5 y 2 veces; se cambian si se acordó otra cosa. El equipo lleva una sola tarifa.</li><li>Sin tarifas acordadas, la extra y la doble salen de la calculadora con las reglas de horas extra de la compañía.</li><li>El aviso del tope viene al 80 % y se puede cambiar por obra.</li><li>Copiar tarifas reemplaza las de la obra (la ventana lo avisa antes); no se mezclan.</li><li>Si una tarifa cambia, los boletos que ya tienen precio no cambian; la oficina puede «Volver a calcular» uno que no se ha cobrado.</li><li>Si la obra es de precio fijo o por costo sale del «Tipo de contrato» que ya tiene la obra.</li></ul>
+   <ul><li>Al escribir la regular, la extra y la doble se llenan a 1.5 y 2 veces; se cambian si se acordó otra cosa. El equipo lleva una sola tarifa.</li><li>Sin tarifas acordadas, la extra y la doble salen de la calculadora con las reglas de horas extra de la compañía.</li><li>El aviso del tope viene al 80 % y se puede cambiar por obra.</li><li>Copiar tarifas reemplaza las de la obra (la ventana lo avisa antes); no se mezclan.</li><li>Si una tarifa cambia, los boletos que ya tienen precio no cambian; la oficina puede «Volver a calcular» uno que no se ha cobrado.</li><li>Si la obra es de precio fijo o de Libro abierto sale del «Tipo de contrato» que ya tiene la obra.</li></ul>
    <h2>Lo que no cambia</h2>
    <ul><li>Las demás tarjetas de las dos páginas, la calculadora de mano de obra y el markup de la obra. Las dos páginas están dibujadas cortas: enseñan solo algunas de sus tarjetas para que la nueva se vea.</li></ul>
   </div>
@@ -426,7 +519,7 @@ const ta=(key,def,ph='')=>`<div class="ta" contenteditable="true" data-ta="${key
 function msgToast(k){const T=S.toast[k];return typeof T==='string'&&T.startsWith('msg:')?`<div class="toast info"><span class="tx">${ic('ok')}</span>${T.slice(4)}</div>`:''}
 const saved=JSON.parse(sessionStorage.getItem('m024')||'{}');
 const S=Object.assign({tab:'field',dev:'ph',thm:'light',v:{field:'prop',office:'prop',settings:'prop'},c:{sign:'here',office:'fixed'},sub:'company'},saved,
- {dd:{},txt:{},open:null,toast:{},sheet:true,
+ {dd:{},txt:{},open:null,toast:{},sheet:false,sig7:null,opage:'list',menu:false,
   people:[['Luis Ortiz Rivera','Electricista oficial',3,true,false,'Regular'],['Pedro Santos Vega','Electricista oficial',3,true,false,'Extra'],['José Díaz (tú)','Capataz',2.5,true,false,'Regular']],
   subs:[['Instalaciones Yauco','Resanar y pintar la pared que se abrió','1 pared']],
   mats:[['Tubo EMT 3/4"','40 pies','del catálogo'],['Caja 4x4','3','del recibo #1121']],eq:[['Escalera de extensión 24\'','3 h']],
@@ -439,6 +532,8 @@ const OT=(a,u,r)=>u==='hora'?[a,u,r,(r*1.5).toFixed(2),(r*2).toFixed(2)]:[a,u,r,
 const OTHER={'Torre Marina':{mk:12,rows:[OT('Electricista oficial','hora','82.00'),OT('Ayudante','hora','52.00'),OT('Capataz','hora','92.00'),OT('Andamio 6\'','día','35.00')]},'Clínica San Pablo':{mk:15,rows:[OT('Electricista oficial','hora','88.00'),OT('Capataz','hora','98.00')]}};
 const HT={Regular:'Hora regular',Extra:'Hora extra',Doble:'Hora doble'},PUNCHT=['Regular','Extra','Regular'];
 const save=()=>sessionStorage.setItem('m024',JSON.stringify({real:S.real,tab:S.tab,dev:S.dev,thm:S.thm,v:S.v,c:S.c,sub:S.sub}));
+const TV=()=>S.saved?T:T.slice(1);
+function sync7(){if(!S.corr)T[0].f=S.sig7||'wait'}
 Object.assign(IC,{note:'<path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4"/><path d="M2 6h4M2 10h4M2 14h4M2 18h4"/><path d="M21.4 5.6a2.1 2.1 0 1 0-3-3L12.6 8.4a2 2 0 0 0-.5.9l-.8 3 3-.8a2 2 0 0 0 .9-.5Z"/>',
  list:'<path d="m3 17 2 2 4-4M3 7l2 2 4-4M13 6h8M13 12h8M13 18h8"/>',rec:'<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8M12 17.5v-11"/>',
  ucirc:'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="3"/><path d="M7 20.7V19a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v1.7"/>',
@@ -454,23 +549,23 @@ const $=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFraction
 function mshell(body,over=''){
  const nav=[['clock','Ponche'],['note','Bitácora'],['list','Tareas'],['team','Cuadrilla'],['rec','Recibos'],['ucirc','Yo']];
  return `<div class="mshell"><div class="mtop"><div class="wm"><b>bildkor</b><span>Constructora Demo</span></div><span class="sp">${ic('sun')}${ic('monitor')}</span></div>
-  <div class="mpage">${body}</div><nav class="mnav">${nav.map(([k,l])=>`<a class="${l==='Bitácora'?'on':''}">${ic(k)}${l}</a>`).join('')}</nav>${over}</div>`;
+  <div class="mpage">${body}</div><nav class="mnav">${nav.map(([k,l])=>`<a class="${l==='Bitácora'?'on':''}" data-nav="${l}">${ic(k)}${l}</a>`).join('')}</nav>${over}</div>`;
 }
 function jshell(active,crumb,body,over='',newItem=false){
  const pc=S.dev==='pc';
- const it=(k,l,n)=>{const a=`<a class="${l===active?'on':''}">${ic(k)}${l}</a>`;return n?`<div class="xnew">${a}</div>`:a};
- const side=`<nav class="side"><div class="brand"><span></span>BildKor</div><a class="back">${ic('back')}Todos los proyectos</a>
+ const it=(k,l,n)=>{const a=`<a class="${l===active?'on':''}" data-nav="${l}">${ic(k)}${l}</a>`;return n?`<div class="xnew">${a}</div>`:a};
+ const side=`<nav class="side ${S.menu?'open':''}"><div class="brand"><span></span>BildKor${pc?'':`<span class="x" data-menux style="margin-left:auto;cursor:pointer">${ic('x')}</span>`}</div><a class="back" data-nav="Todos los proyectos">${ic('back')}Todos los proyectos</a>
   <div class="proj">Plaza Norte ${ic('down')}</div>${it('dash','Resumen')}${it('map','Plano')}
   <div class="grp">Gestión del proyecto</div>${it('doc','RFI')}${it('cal','Reuniones')}${it('doc','Documentos')}
   <div class="grp">Campo</div>${it('note','Reportes diarios')}${newItem?it('tm','Tiempo y materiales',true):''}${it('list','Punch list')}${it('wrench','Gestión de herramientas')}
   <div class="grp">Finanzas</div>${it('calc','Presupuesto')}${it('doc','Facturación')}${it('diff','Órdenes de cambio')}${it('ware','Órdenes de compra')}
   <div class="grp">Equipo</div>${it('team','Jerarquía')}${it('set','Editar proyecto')}</nav>`;
- const top=`<div class="topbar">${pc?'':ic('menu')}<span class="co">Constructora Demo ${ic('down')}</span><span class="sp">${ic('sun')}${ic('help')}${ic('bell')}${ic('user')}</span></div>`;
+ const top=`<div class="topbar">${pc?'':`<span data-menu style="cursor:pointer;display:flex">${ic('menu')}</span>`}<span class="co">Constructora Demo ${ic('down')}</span><span class="sp">${ic('sun')}${ic('help')}${ic('bell')}${ic('user')}</span></div>`;
  return `<div class="shell">${side}<div class="main">${top}<div class="trail">${crumb}</div><div class="page">${body}</div>${over}</div></div>`;
 }
 function cshell(active,crumb,body,over=''){ // company settings shell
  const items=[['calc','Contabilidad'],['doc','Firmas y documentos'],['team','Centro del equipo'],['rep','Mis reportes'],['set','Ajustes']];
- const side=`<nav class="side"><div class="brand"><span></span>BildKor</div>${items.map(([k,l])=>`<a class="${l===active?'on':''}">${ic(k)}${l}</a>`).join('')}</nav>`;
+ const side=`<nav class="side"><div class="brand"><span></span>BildKor</div>${items.map(([k,l])=>`<a class="${l===active?'on':''}" data-nav="${l}">${ic(k)}${l}</a>`).join('')}</nav>`;
  const top=`<div class="topbar">${S.dev==='pc'?'':ic('menu')}<span class="co">Constructora Demo ${ic('down')}</span><span class="sp">${ic('sun')}${ic('help')}${ic('bell')}${ic('user')}</span></div>`;
  return `<div class="shell">${side}<div class="main">${top}<div class="trail">${crumb}</div><div class="page">${body}</div>${over}</div></div>`;
 }
@@ -579,7 +674,7 @@ function sign(){
 const T=[{id:'007',d:'18 dic',w:'Mover 3 salidas en el cuarto de máquinas',f:'ok',h:8,p:1957.25},{id:'006',d:'15 dic',w:'Reubicar 6 luminarias del vestíbulo',f:'ok',h:9,p:1150.5},
  {id:'005',d:'12 dic',w:'Abrir pared para la tubería nueva',f:'ok',h:6,p:612},{id:'004',d:'9 dic',w:'Limpieza extra después de la inspección',f:'protest',h:4,p:380},
  {id:'003',d:'2 dic',w:'Salida adicional en la cocina',f:'ok',h:3,p:420,done:'En CO-003'},{id:'002',d:'28 nov',w:'Cambiar 2 breakers por pedido del dueño',f:'wait',h:2,p:310}];
-function capUsed(){return T.filter(t=>t.f!=='wait').reduce((a,t)=>a+t.p,0)}
+function capUsed(){return TV().filter(t=>t.f!=='wait').reduce((a,t)=>a+t.p,0)}
 function capNear(){return S.cap&&capUsed()>=S.capAmt*S.capPct/100}
 function sigPill(f){if(f==='wait2')return '<span class="xv2"><span class="pill warn up">Versión 2 · esperando firma</span></span>';return f==='ok'?'<span class="pill ok up">Firmado</span>':f==='protest'?'<span class="pill warn up">Bajo protesta</span>':'<span class="pill up">Esperando firma</span>'}
 function state(t){const cost=S.c.office==='cost';
@@ -624,7 +719,7 @@ function ticketWin(id){
   ${is7&&S.corr==='signed2'?`<div class="xv3"><div class="blk" style="margin:0"><div class="bh">${ic('sign')} Firma de la versión 2 <span class="ink2">Ing. Marta Ruiz · 21 dic, 9:24 a. m. · con el dedo, aquí en la obra</span></div><svg class="sig" viewBox="0 0 300 60" style="width:180px;height:40px;stroke:var(--fg);fill:none;stroke-width:2"><path d="M10 45 C30 15,55 15,65 40 S95 55,115 30 S150 8,165 38 S205 52,235 25"/></svg></div></div><div style="height:12px"></div>`:''}
   ${pr||(is7&&V2())?'':`<div class="blk"><div class="bh">${ic('sign')} Firma <span class="ink2">Ing. Marta Ruiz · ${t.d}, 11:42 a. m. · con el dedo</span></div><svg class="sig" viewBox="0 0 300 60" style="width:180px;height:40px;stroke:var(--fg);fill:none;stroke-width:2"><path d="M10 40 C40 10,60 10,70 35 S100 55,120 25 S160 5,170 35 S210 50,230 28"/></svg></div>`}
   <div class="blk"><div class="bh">Precio <span class="ink2">Con: Tarifas de tiempo y materiales de la obra</span>${is7&&S.corr!=='edit'?`<span class="xv2" style="margin-left:auto"><button class="btn sm" data-msg="«Cambiar el precio» deja cambiar tarifas y markup de este boleto. No pide firma nueva; el cambio queda en el historial del boleto.">${ic('pen')} Cambiar el precio</button></span>`:''}</div>${price}</div>`;
- const foot=is7&&S.corr==='pad'?`<button class="btn" data-padx>Mejor le envío el enlace</button><span class="xv3"><button class="btn pri ${S.sigInk2?'':'dis'}" data-sign2>Firmar la versión 2</button></span>`:ed?`<button class="btn" data-corrx>Cancelar</button><span class="xv3"><button class="btn pri" data-corrsave>${ic('sign')} ${S.how2==='here'?'Guardar la versión 2 y firmar aquí':'Guardar la versión 2 y enviar el enlace'}</button></span>`:(pr?`<button class="btn ol" data-msg="«Pasar a una reclamación» abre las reclamaciones de la obra con este boleto adjunto.">Pasar a una reclamación</button>`:'')+`<button class="btn" data-msg="«Anular» pide la razón; el boleto queda en la lista, tachado.">Anular</button>${is7&&!S.corr?`<span class="xv2"><button class="btn ol" data-corr>${ic('pen')} Corregir</button></span>`:''}${is7&&S.corr==='sent'?`<span class="xv3"><button class="btn ol" data-tohere>${ic('sign')} Firmar aquí en la obra</button></span>`:''}<button class="btn ol" data-closeview>Cerrar</button>`;
+ const foot=is7&&S.corr==='pad'?`<button class="btn" data-padx>Mejor le envío el enlace</button><span class="xv3"><button class="btn pri ${S.sigInk2?'':'dis'}" data-sign2>Firmar la versión 2</button></span>`:ed?`<button class="btn" data-corrx>Cancelar</button><span class="xv3"><button class="btn pri" data-corrsave>${ic('sign')} ${S.how2==='here'?'Guardar la versión 2 y firmar aquí':'Guardar la versión 2 y enviar el enlace'}</button></span>`:(pr?`<button class="btn ol" data-msg="«Pasar a una reclamación» abre las reclamaciones de la obra con este boleto adjunto.">Pasar a una reclamación</button>`:'')+`<button class="btn" data-msg="«Anular» pide la razón; el boleto queda en la lista, tachado.">Anular</button>${is7&&!S.corr&&T[0].f==='ok'?`<span class="xv2"><button class="btn ol" data-corr>${ic('pen')} Corregir</button></span>`:''}${is7&&S.corr==='sent'?`<span class="xv3"><button class="btn ol" data-tohere>${ic('sign')} Firmar aquí en la obra</button></span>`:''}<button class="btn ol" data-closeview>Cerrar</button>`;
  return `<div class="ov"><div class="win lg"><div class="wh">${ic('tm')} Boleto ${id}${is7&&V2()?' · versión 2':''} ${sigPill(t.f)}<span class="x" data-closeview>${ic('x')}</span></div><div class="wb">${body}</div><div class="wf">${foot}</div></div></div>`;
 }
 function newCoWin(){
@@ -637,27 +732,43 @@ function newCoWin(){
   <div class="ink2" style="font-size:12px">Todavía no se guarda nada: la orden y su número se crean al pulsar <b>Crear la orden</b>. Si cancelas, no queda ningún borrador.</div></div>
   <div class="wf"><button class="btn" data-nocox>Cancelar</button><button class="btn pri" data-mkco>Crear la orden</button></div></div></div>`;
 }
+function pshell(active,crumb,body,over=''){
+ const items=[['dash','Panel'],['doc','Proyectos'],['ucirc','Portal del empleado'],['bell','Notificaciones'],['doc','Firmas y documentos'],['set','Ajustes']];
+ const pc=S.dev==='pc';
+ const side=`<nav class="side ${S.menu?'open':''}"><div class="brand"><span></span>BildKor${pc?'':`<span data-menux style="margin-left:auto;cursor:pointer">${ic('x')}</span>`}</div>${items.map(([k,l])=>`<a class="${l===active?'on':''}" data-nav="${l}">${ic(k)}${l}</a>`).join('')}</nav>`;
+ const top=`<div class="topbar">${pc?'':`<span data-menu style="cursor:pointer;display:flex">${ic('menu')}</span>`}<span class="co">Constructora Demo ${ic('down')}</span><span class="sp">${ic('sun')}${ic('help')}${ic('bell')}${ic('user')}</span></div>`;
+ return `<div class="shell">${side}<div class="main">${top}<div class="trail">${crumb}</div><div class="page">${body}</div>${over}</div></div>`;
+}
+function projPage(){
+ const P=[['Plaza Norte','Desarrollos del Norte, LLC','Activo'],['Torre Marina','Marina Holdings','Activo'],['Clínica San Pablo','Grupo Médico San Pablo','Activo']];
+ return `<div class="h1">${ic('doc')}Proyectos</div><div class="sub">Las obras de tu compañía. Escoge una para entrar.</div>
+  <div class="list">${P.map(([n,c,s],i)=>`<div class="entry" data-proj="${n}" style="cursor:pointer;display:flex;align-items:center;gap:10px;margin:8px 0"><div style="flex:1"><b>${n}</b><div class="ink2" style="font-size:12px">${c}</div></div><span class="pill ok">${s}</span></div>`).join('')}</div>
+  <div class="ink2" style="font-size:12px;margin-top:6px">En este mockup, la obra de ejemplo es Plaza Norte.</div>`;
+}
+
 function office(){
  const prop=S.v.office==='prop',cost=S.c.office==='cost',ph=S.dev==='ph';
- if(!prop){
+ if(S.opage==='list')return pshell('Proyectos','Proyectos',projPage(),toast('office'));
+ if(!prop||S.opage==='co'){
+  const co4=prop&&S.co?`<tr class="xnew-row"><td>CO-004</td><td>Tiempo y materiales: boletos 005, 006 y 007</td><td><span class="pill up">Borrador</span></td><td class="money">—</td><td class="money">${$(T.filter(t=>['005','006','007'].includes(t.id)).reduce((a,t)=>a+t.p,0))}</td><td>3</td></tr>`:'';
   const body=`<div class="h1">${ic('diff')}Órdenes de cambio</div><div class="sub">Plaza Norte · Ajustes al contrato y al presupuesto congelados. El dinero solo se mueve cuando apruebas.</div>
    <div style="margin-bottom:12px"><button class="btn pri sm">${ic('plus')} Nueva orden</button></div>
    <div class="cards"><div class="scard"><div class="k">Contrato original</div><div class="v">$184,500.00</div></div><div class="scard"><div class="k">Cambio neto por órdenes de cambio</div><div class="v">$2,940.00</div></div><div class="scard"><div class="k">Pendiente</div><div class="v">$0.00</div></div><div class="scard"><div class="k">Contrato a la fecha</div><div class="v">$187,440.00</div></div></div>
    <div class="list"><table class="tbl"><tr class="lhd"><th>#</th><th>Título</th><th>Estado</th><th class="money">Δ Costo</th><th class="money">Δ Venta</th><th>Líneas</th></tr>
-   <tr><td>CO-003</td><td>Salida adicional en la cocina</td><td><span class="pill ok up">Aprobada</span></td><td class="money">$310.00</td><td class="money">$420.00</td><td>1</td></tr>
+   ${co4}<tr><td>CO-003</td><td>Salida adicional en la cocina</td><td><span class="pill ok up">Aprobada</span></td><td class="money">$310.00</td><td class="money">$420.00</td><td>1</td></tr>
    <tr><td>CO-002</td><td>Mover el panel P-2 al cuarto eléctrico</td><td><span class="pill ok up">Firmada</span></td><td class="money">$1,900.00</td><td class="money">$2,520.00</td><td>3</td></tr></table></div>`;
-  return jshell('Órdenes de cambio','Plaza Norte › Finanzas › Órdenes de cambio',body);
+  return jshell('Órdenes de cambio','Plaza Norte › Finanzas › Órdenes de cambio',body,toast('office'),prop);
  }
- const sel=[...S.sel];const selTot=T.filter(t=>S.sel.has(t.id)).reduce((a,t)=>a+t.p,0);
- const open=T.filter(t=>t.f!=='wait'&&t.f!=='wait2'&&!t.done&&!(S.co&&['005','006','007'].includes(t.id)));
- const pend=cost?0:open.reduce((a,t)=>a+t.p,0);const signedSum=T.filter(t=>t.f==='ok'||t.f==='protest').reduce((a,t)=>a+t.p,0);const inCo=420+(S.co?T.filter(t=>['005','006','007'].includes(t.id)).reduce((a,t)=>a+t.p,0):0);
+ sync7();const sel=[...S.sel];const selTot=TV().filter(t=>S.sel.has(t.id)).reduce((a,t)=>a+t.p,0);
+ const open=TV().filter(t=>t.f!=='wait'&&t.f!=='wait2'&&!t.done&&!(S.co&&['005','006','007'].includes(t.id)));
+ const pend=cost?0:open.reduce((a,t)=>a+t.p,0);const signedSum=TV().filter(t=>t.f==='ok'||t.f==='protest').reduce((a,t)=>a+t.p,0);const inCo=420+(S.co?T.filter(t=>['005','006','007'].includes(t.id)).reduce((a,t)=>a+t.p,0):0);
  const used=capUsed(),pct=Math.round(used/S.capAmt*100);
  const canTick=t=>!cost&&t.f!=='wait'&&t.f!=='wait2'&&!t.done&&!(S.co&&['005','006','007'].includes(t.id));
- const rows=T.map(t=>`<tr class="click ${S.sel.has(t.id)?'sel':''}" data-view="${t.id}">${cost?'':`<td style="width:30px">${canTick(t)?`<span class="cbx ${S.sel.has(t.id)?'on':''}" data-tk="${t.id}">${S.sel.has(t.id)?ic('ck'):''}</span>`:''}</td>`}<td>${t.id}</td><td>${t.d}</td><td>${t.w}</td><td>${sigPill(t.f)}</td><td class="money">${t.h.toFixed(1)}</td><td class="money">${$(t.p)}</td><td>${state(t)}</td></tr>`).join('');
- const cards=T.map(t=>`<div class="entry" data-view="${t.id}" style="cursor:pointer"><div style="display:flex;gap:8px;align-items:center">${canTick(t)?`<span class="cbx ${S.sel.has(t.id)?'on':''}" data-tk="${t.id}">${S.sel.has(t.id)?ic('ck'):''}</span>`:''}<b>${t.id}</b> <span class="ink2">${t.d}</span><span style="margin-left:auto">${sigPill(t.f)}</span></div><div style="margin-top:4px">${t.w}</div><div style="display:flex;justify-content:space-between;margin-top:6px;font-size:12.5px"><span>${t.h.toFixed(1)} h · ${$(t.p)}</span>${state(t)}</div></div>`).join('');
+ const rows=TV().map(t=>`<tr class="click ${S.sel.has(t.id)?'sel':''}" data-view="${t.id}">${cost?'':`<td style="width:30px">${canTick(t)?`<span class="cbx ${S.sel.has(t.id)?'on':''}" data-tk="${t.id}">${S.sel.has(t.id)?ic('ck'):''}</span>`:''}</td>`}<td>${t.id}</td><td>${t.d}</td><td>${t.w}</td><td>${sigPill(t.f)}</td><td class="money">${t.h.toFixed(1)}</td><td class="money">${$(t.p)}</td><td>${state(t)}</td></tr>`).join('');
+ const cards=TV().map(t=>`<div class="entry" data-view="${t.id}" style="cursor:pointer"><div style="display:flex;gap:8px;align-items:center">${canTick(t)?`<span class="cbx ${S.sel.has(t.id)?'on':''}" data-tk="${t.id}">${S.sel.has(t.id)?ic('ck'):''}</span>`:''}<b>${t.id}</b> <span class="ink2">${t.d}</span><span style="margin-left:auto">${sigPill(t.f)}</span></div><div style="margin-top:4px">${t.w}</div><div style="display:flex;justify-content:space-between;margin-top:6px;font-size:12.5px"><span>${t.h.toFixed(1)} h · ${$(t.p)}</span>${state(t)}</div></div>`).join('');
  const bar=!cost&&sel.length?`<div class="selbar"><b>${sel.length} boleto${sel.length>1?'s':''}</b> · ${$(selTot)}<button class="btn pri sm" data-newco>${ic('diff')} Crear una orden de cambio</button></div>`:'';
- const banner=cost?`<div class="banner">Obra por costo: cada boleto firmado entra solo en la próxima certificación. Así lo dice Ajustes › Precios y propuestas › Tiempo y materiales.</div>`:'';
- const body=`<div class="xnew"><div class="h1">${ic('tm')}Tiempo y materiales</div><div class="sub">Plaza Norte · ${cost?'Obra por costo':'Obra de precio fijo'} · Trabajo extra por administración, firmado en la obra.</div>${banner}
+ const banner=cost?`<div class="banner">Obra de Libro abierto: cada boleto firmado entra solo en la próxima certificación. Así lo dice Ajustes › Precios y propuestas › Tiempo y materiales.</div>`:'';
+ const body=`<div class="xnew"><div class="h1">${ic('tm')}Tiempo y materiales</div><div class="sub">Plaza Norte · ${cost?'Obra de Libro abierto':'Obra de Precio fijo'} · Trabajo extra por administración, firmado en la obra.</div>${banner}
   <div class="cards"><div class="scard"><div class="k">${cost?'En certificaciones':'Por cobrar'}</div><div class="v">${$(cost?signedSum:pend)}</div></div><div class="scard"><div class="k">En órdenes de cambio</div><div class="v">${$(cost?0:inCo)}</div></div><div class="scard"><div class="k">Bajo protesta</div><div class="v">1</div></div><div class="scard"><div class="k">Esperando firma</div><div class="v">${S.corr==='sent'||S.corr==='pad'?2:1}</div></div>
   ${S.cap?`<div class="xv2" style="flex:1 1 200px"><div class="scard" style="height:100%"><div class="k">Tope acordado</div><div class="v">${pct} %</div><div class="ink2" style="font-size:12px">${$(used)} de ${$(S.capAmt)}</div><div class="capbar"><i style="width:${Math.min(pct,100)}%"></i></div></div></div>`:''}</div>
   ${S.cap&&pct>=S.capPct?`<div class="xv2"><div class="banner" style="border-color:var(--warn);color:var(--warn)">${ic('alert')} Plaza Norte va por el ${pct} % del tope acordado con el cliente (${$(S.capAmt)}). Faltan ${$(Math.max(S.capAmt-used,0))}. Se le avisó al gerente de proyecto al llegar al ${S.capPct} %.</div></div><div style="height:10px"></div>`:''}
@@ -696,7 +807,7 @@ function settings(){
  }
  const r=(k,v,l,s)=>`<div class="radio ${S[k]===v?'on':''}" data-rad="${k}:${v}"><span class="rd"></span><span>${l}<small>${s}</small></span></div>`;
  const card=prop?`<div class="xnew"><div class="panel" style="margin:0"><h3>Tiempo y materiales</h3><p class="ink2">Cómo se cobra un boleto de tiempo y materiales una vez firmado.</p>
-  <div style="margin-top:10px"><div class="sect">En obra por costo</div>${r('chargeCost','cert','En la próxima certificación','Entra solo, como una línea')}${r('chargeCost','co','En una orden de cambio','La oficina escoge uno o varios boletos y crea la orden')}</div>
+  <div style="margin-top:10px"><div class="sect">En una obra de Libro abierto</div>${r('chargeCost','cert','En la próxima certificación','Entra solo, como una línea')}${r('chargeCost','co','En una orden de cambio','La oficina escoge uno o varios boletos y crea la orden')}</div>
   <p class="ink2" style="font-size:12px;margin-top:8px">En obra de precio fijo siempre va en una orden de cambio: la oficina escoge uno o varios boletos firmados en «Tiempo y materiales» y crea la orden.</p>
   <p class="ink2" style="font-size:12px;margin-top:8px">Sin tarifas acordadas en la obra, el precio sale de la calculadora de mano de obra con el markup de la obra. Las tarifas se ponen en «Editar proyecto».</p>
   <div class="xv2" style="margin-top:8px"><p class="ink2" style="font-size:12px">Sin tarifas acordadas, la hora extra y la doble salen de la calculadora con las reglas de horas extra de la compañía (Plantilla de compensación › Reglas).</p></div>
@@ -730,9 +841,16 @@ function render(){
  });
  const h=document.getElementById('xhead').offsetHeight;document.querySelectorAll('.xsub').forEach(s=>s.style.top=h+'px');
  save();
+ clearTimeout(window._tt);if(Object.values(S.toast).some(Boolean))window._tt=setTimeout(()=>{S.toast={};render()},5000);
 }
 function wire(app,k){
  const q=(s,f)=>app.querySelectorAll(s).forEach(e=>e.onclick=f);
+ q('[data-menu]',()=>{S.menu=true;S.toast={};render()});
+ q('[data-proj]',e=>{const n=e.currentTarget.dataset.proj;if(n==='Plaza Norte'){S.opage='co';S.toast={}}else S.toast[k]=['info',`«${n}» no es parte de este mockup: la obra de ejemplo es Plaza Norte.`];render()});q('[data-menux]',()=>{S.menu=false;render()});
+ q('[data-nav]',e=>{const l=e.currentTarget.dataset.nav;S.menu=false;S.open=null;S.toast={};
+  const go={'Todos los proyectos':()=>{S.tab='office';S.opage='list';S.view=null},'Proyectos':()=>{S.tab='office';S.opage='list';S.view=null},'Tiempo y materiales':()=>{S.tab='office';S.opage='tm';S.view=null},'Órdenes de cambio':()=>{S.tab='office';S.opage='co';S.view=null},
+   'Reportes diarios':()=>{S.tab='field'},'Bitácora':()=>{S.tab='field'},'Editar proyecto':()=>{S.tab='settings';S.sub='job'},'Ajustes':()=>{S.tab='settings';S.sub='company'}}[l];
+  if(go){go();}else{S.toast[k]=['info',`«${l}» no es parte de este mockup.`];}render()});
  q('[data-dd]',e=>{const k2=e.currentTarget.dataset.dd;S.open=S.open===k2?null:k2;render()});
  q('[data-ddv]',e=>{const d=e.currentTarget.dataset;S.dd[d.ddk]=d.ddv;S.open=null;render()});
  app.querySelectorAll('[data-ta]').forEach(el=>el.oninput=()=>{S.txt[el.dataset.ta]=el.innerText});
@@ -767,10 +885,10 @@ function wire(app,k){
  q('[data-case]',e=>{S.c.sign=e.currentTarget.dataset.case;S.toast.sign=null;render()});
  q('[data-ink]',()=>{S.sigInk=true;render()});
  q('[data-clear]',()=>{S.sigInk=false;render()});
- q('[data-signok]',e=>{if(e.currentTarget.classList.contains('dis'))return;S.refWin=false;S.toast.sign=['ok','Firmado por Ing. Marta Ruiz. El boleto pasó a la oficina.'];render()});
- q('[data-send]',()=>{S.sent=true;render()});
+ q('[data-signok]',e=>{if(e.currentTarget.classList.contains('dis'))return;S.refWin=false;S.sig7='ok';S.toast.sign=['ok','Firmado por Ing. Marta Ruiz. El boleto pasó a la oficina: ve a «Oficina» en «Ver como».'];render()});
+ q('[data-send]',()=>{S.sent=true;S.sig7='wait';render()});
  q('[data-unsend]',()=>{S.sent=false;render()});
- q('[data-protest]',()=>{S.refWin=false;S.toast.sign=['warn','Se guardó bajo protesta, con la hora, lo que dijo y la foto. La oficina lo ve en «Tiempo y materiales».'];render()});
+ q('[data-protest]',()=>{S.refWin=false;S.sig7='protest';S.toast.sign=['warn','Se guardó bajo protesta, con la hora, lo que dijo y la foto. La oficina lo ve en «Tiempo y materiales».'];render()});
  q('[data-view]',e=>{if(e.target.closest('[data-tk]'))return;S.view=e.currentTarget.dataset.view;render()});
  q('[data-closeview]',()=>{S.view=null;if(S.corr==='edit')S.corr=null;render()});
  q('[data-tk]',e=>{e.stopPropagation();const id=e.currentTarget.dataset.tk;S.sel.has(id)?S.sel.delete(id):S.sel.add(id);render()});
